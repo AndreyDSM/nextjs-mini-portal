@@ -1,29 +1,37 @@
-export const runtime = "nodejs";
+import { NextRequest, NextResponse } from "next/server";
+import { findTenantByDomain } from "@/src/backend/tenants/findTenantByDomain";
 
-import { NextResponse } from "next/server";
-import { prisma } from "./../../../../backend/lib/prisma";
-
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const dominio = searchParams.get("dominio");
+  const dominioBruto = searchParams.get("dominio");
 
-  if (!dominio) {
+  // se NÃO receber domínio via query, pegar dos headers
+  let domain =
+    dominioBruto?.split(":")[0] ||
+    req.headers.get("x-forwarded-host")?.split(":")[0] ||
+    req.headers.get("host")?.split(":")[0];
+
+  console.log("🔎 Dominio recebido:", domain);
+
+  if (!domain)
     return NextResponse.json(
-      { erro: "domínio não informado" },
+      { sucesso: false, mensagem: "Domínio não informado" },
       { status: 400 }
     );
-  }
 
-  const cliente = await prisma.cliente.findFirst({
-    where: { dominio },
-  });
+  const cliente = await findTenantByDomain(domain);
 
-  if (!cliente) {
+  if (!cliente)
     return NextResponse.json(
-      { erro: "cliente não encontrado" },
+      {
+        sucesso: false,
+        mensagem: "Cliente não encontrado",
+      },
       { status: 404 }
     );
-  }
 
-  return NextResponse.json({ cliente });
+  return NextResponse.json({
+    sucesso: true,
+    cliente,
+  });
 }
