@@ -58,6 +58,9 @@ importers:
         specifier: ^4.1.13
         version: 4.1.13
     devDependencies:
+      '@brportais/prisma':
+        specifier: workspace:*
+        version: link:../../packages/prisma
       '@tailwindcss/postcss':
         specifier: ^4
         version: 4.1.17
@@ -133,6 +136,9 @@ importers:
       bcryptjs:
         specifier: ^2.4.3
         version: 2.4.3
+      dotenv:
+        specifier: ^17.2.3
+        version: 17.2.3
       prisma:
         specifier: 5.22.0
         version: 5.22.0
