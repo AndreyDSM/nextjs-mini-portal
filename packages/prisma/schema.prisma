@@ -8,7 +8,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-
 //
 // ===========================================================
 // ENUMS COMPARTILHADOS
@@ -41,6 +40,7 @@ model Usuario {
   telefone     String?
   senhaHash    String
   perfil       PerfilUsuario @default(USUARIO)
+  faq          Faq[]
   criadoEm     DateTime      @default(now())
   atualizadoEm DateTime      @updatedAt
 
@@ -603,4 +603,17 @@ model Aditivo {
 
   @@index([contratoId, tipo])
   @@map("aditivos")
+}
+
+model Faq {
+  id           String   @id @default(uuid())
+  pergunta     String
+  resposta     String
+  ativa        Boolean  @default(true)
+  Usuario      Usuario  @relation(fields: [criadoPor], references: [id])
+  criadoPor    String
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("faqs")
 }
