@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import prisma from "@/src/backend/lib/prisma";
+import prisma from "@brportais/prisma";
 import { requireAdmin } from "@/src/backend/auth/permissions";
 
 export async function GET(req: Request) {

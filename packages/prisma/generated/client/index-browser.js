@@ -411,7 +411,8 @@ exports.Prisma.FaqScalarFieldEnum = {
   ativa: 'ativa',
   criadoPor: 'criadoPor',
   criadoEm: 'criadoEm',
-  atualizadoEm: 'atualizadoEm'
+  atualizadoEm: 'atualizadoEm',
+  excluidoEm: 'excluidoEm'
 };
 
 exports.Prisma.SortOrder = {

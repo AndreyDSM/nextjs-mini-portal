@@ -606,14 +606,15 @@ model Aditivo {
 }
 
 model Faq {
-  id           String   @id @default(uuid())
+  id           String    @id @default(uuid())
   pergunta     String
   resposta     String
-  ativa        Boolean  @default(true)
-  Usuario      Usuario  @relation(fields: [criadoPor], references: [id])
+  ativa        Boolean   @default(true)
+  Usuario      Usuario   @relation(fields: [criadoPor], references: [id])
   criadoPor    String
-  criadoEm     DateTime @default(now())
-  atualizadoEm DateTime @updatedAt
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
 
   @@map("faqs")
 }
