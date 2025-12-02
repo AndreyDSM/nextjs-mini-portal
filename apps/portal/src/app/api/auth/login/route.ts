@@ -14,17 +14,14 @@ export async function POST(req: Request) {
 
   const res = NextResponse.json(result);
 
-if (!result.token) {
-  return NextResponse.json(
-    { erro: "Token não gerado." },
-    { status: 500 }
-  );
-}
+  if (!result.token) {
+    return NextResponse.json({ erro: "Token não gerado." }, { status: 500 });
+  }
 
-res.cookies.set("auth.token", result.token, {
-  httpOnly: true,
-  path: "/",
-});
+  res.cookies.set("auth.token", result.token, {
+    httpOnly: true,
+    path: "/",
+  });
 
-return res;
+  return res;
 }

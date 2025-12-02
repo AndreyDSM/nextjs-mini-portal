@@ -1,25 +1,25 @@
 {
-    "name": "@brportais/prisma",
-    "version": "1.0.0",
-    "private": true,
-    "type": "module",
-  
-    "prisma": {
-      "schema": "./schema.prisma"
-    },
-  
-    "scripts": {
-      "generate": "prisma generate",
-      "migrate": "prisma migrate dev",
-      "seed": "ts-node ./seed.ts"
-    },
-  
-    "dependencies": {
-      "@prisma/client": "5.22.0",
-      "prisma": "5.22.0",
-      "ts-node": "^10.9.2",
-      "typescript": "^5.0.4",
-      "bcryptjs": "^2.4.3"
-    }
+  "name": "@brportais/prisma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./prisma.ts"
+  },
+  "prisma": {
+    "schema": "./schema.prisma"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "seed": "ts-node ./seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "5.22.0",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^17.2.3",
+    "prisma": "5.22.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.4"
   }
-  
+}
