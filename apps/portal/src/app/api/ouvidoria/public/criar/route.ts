@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/src/backend/lib/prisma";
+import prisma, { TipoManifestacao, StatusManifestacao } from "@brportais/prisma";
 import { z } from "zod";
-import { TipoManifestacao, StatusManifestacao } from "@prisma/client";
 import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
 import { getClienteByRequest } from "@/src/backend/tenants/getClienteByRequest";
 
+//
+// -------------------------------
+// VALIDATION SCHEMA
+// -------------------------------
 const schema = z.object({
   tipo: z.nativeEnum(TipoManifestacao),
   descricao: z.string().min(3),
@@ -14,6 +17,10 @@ const schema = z.object({
   ),
 });
 
+//
+// -------------------------------
+// PROTOCOLO
+// -------------------------------
 function gerarProtocolo() {
   const d = new Date();
   const y = d.getFullYear().toString();
@@ -23,13 +30,19 @@ function gerarProtocolo() {
   return `${y}${m}${dd}-${rand}`;
 }
 
+//
+// -------------------------------
+// HANDLER PRINCIPAL
+// -------------------------------
 export async function POST(req: NextRequest) {
   try {
+    // 🔐 Recupera usuário autenticado (pode ser anônimo)
     const user = await getUserFromRequest();
 
-    let clienteId = user?.clienteId ?? null;
+    // Em rotas autenticadas → clienteId vem do token
+    let clienteId: string | null = user?.clienteId ?? null;
 
-    // MODO ANÔNIMO → descobrir pelo domínio
+    // Se for anônimo, descobrir via domínio (multi-tenant)
     if (!clienteId) {
       const tenant = await getClienteByRequest(req);
       if (!tenant) {
@@ -38,12 +51,23 @@ export async function POST(req: NextRequest) {
           { status: 400 }
         );
       }
-      clienteId = tenant.id;
+      clienteId = tenant.id; // agora temos um id válido
     }
 
-    // 🔒 SEMPRE VERIFICAR SE O CLIENTE EXISTE
+    // Segurança extra → clienteId deve ser válido
+    if (!clienteId) {
+      return NextResponse.json(
+        { sucesso: false, erro: "CLIENTE_INVALIDO" },
+        { status: 400 }
+      );
+    }
+
+    // Agora clienteId é **string garantidamente**
+    const cid = clienteId;
+
+    // Verifica se cliente existe
     const cliente = await prisma.cliente.findUnique({
-      where: { id: clienteId },
+      where: { id: cid },
     });
 
     if (!cliente) {
@@ -53,28 +77,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Valida body
     const data = schema.parse(await req.json());
 
-    const prazo = new Date();
-    prazo.setDate(prazo.getDate() + 20);
+    // Calcula prazo
+    const prazoResposta = new Date();
+    prazoResposta.setDate(prazoResposta.getDate() + 20);
 
+    // Gera protocolo único
     let protocolo = gerarProtocolo();
     for (let i = 0; i < 5; i++) {
       const exists = await prisma.manifestacao.findFirst({
-        where: { clienteId, protocolo },
+        where: { clienteId: cid, protocolo },
       });
       if (!exists) break;
       protocolo = gerarProtocolo();
     }
 
+    // Cria manifestação
     const created = await prisma.manifestacao.create({
       data: {
-        clienteId,
+        clienteId: cid,
         tipo: data.tipo,
         descricao: data.descricao,
         status: StatusManifestacao.ABERTO,
         protocolo,
-        prazoResposta: prazo,
+        prazoResposta,
         usuarioId: user?.usuarioId ?? data.usuarioId ?? null,
       },
       select: {
@@ -93,6 +121,7 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
     return NextResponse.json(
       { sucesso: false, erro: err?.message ?? "Erro inesperado" },
       { status: 500 }

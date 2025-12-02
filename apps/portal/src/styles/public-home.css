@@ -1,0 +1,86 @@
+/* ===============================
+   BASE DO LAYOUT DO PORTAL PÚBLICO
+   =============================== */
+
+   .public-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .public-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #1e293b; /* slate-800 */
+  }
+  
+  .public-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2.2rem;
+    color: #475569; /* slate-600 */
+  }
+  
+  /* ===============================
+     GRID DE MÓDULOS
+     =============================== */
+  
+  .grid-modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  
+  .card-modulo {
+    background: white;
+    border-radius: 16px;
+    padding: 1.4rem;
+    text-decoration: none;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.2s ease;
+    border: 1px solid #e2e8f0; /* slate-200 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .card-modulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0px 4px 14px rgba(0,0,0,0.12);
+  }
+  
+  .icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.9rem;
+  }
+  
+  .card-modulo span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #334155; /* slate-700 */
+  }
+  
+  /* ===============================
+     RESPONSIVIDADE
+     =============================== */
+  
+  @media (max-width: 480px) {
+    .public-title {
+      font-size: 1.7rem;
+    }
+    .public-subtitle {
+      font-size: 1rem;
+    }
+    .grid-modulos {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+  }
+  

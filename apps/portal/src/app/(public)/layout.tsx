@@ -1,19 +1,28 @@
-import { ReactNode } from "react";
-import { headers } from "next/headers";
-import { findTenantByDomain } from "@/src/backend/tenants/findTenantByDomain";
+import "./../../styles/base.css";
+import "./../../styles/public-home.css";
+import "./../../styles/tailwind.css";
 
-export default async function PublicLayout({ children }: { children: ReactNode }) {
-  const hostname = (await headers()).get("host")?.split(":")[0] || "";
-  const cliente = await findTenantByDomain(hostname);
+import { cookies } from "next/headers";
+import Topbar from "@/src/components/layout/Topbar";
+import Header from "@/src/components/layout/Header";
+import Footer from "@/src/components/layout/Footer";
+
+export default async function PublicLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const cookieStore = cookies();
+  const clienteId = (await cookieStore).get("clienteId")?.value ?? null;
 
   return (
-    <html>
-      <body>
-        <header>
-          <h1>{cliente?.nome ?? "Portal"}</h1>
-        </header>
-        {children}
-      </body>
-    </html>
+    <>
+      <Topbar clienteId={clienteId} />
+      <Header clienteId={clienteId} />
+
+      <main className="portal-container py-6">{children}</main>
+
+      <Footer clienteId={clienteId} />
+    </>
   );
 }

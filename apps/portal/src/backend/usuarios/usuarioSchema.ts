@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PerfilUsuario } from "@prisma/client";
+import { PerfilUsuario } from "@brportais/prisma";
 
 export const usuarioCreateSchema = z.object({
   nome: z.string().min(2),

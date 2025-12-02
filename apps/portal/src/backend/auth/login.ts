@@ -1,4 +1,4 @@
-import { prisma } from "@/src/backend/lib/prisma";
+import prisma from "@brportais/prisma";
 import bcrypt from "bcryptjs";
 import { gerarToken } from "../lib/token";
 

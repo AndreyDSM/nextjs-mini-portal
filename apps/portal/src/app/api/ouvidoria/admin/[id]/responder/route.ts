@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import prisma from "@/src/backend/lib/prisma";
+import prisma from "@brportais/prisma";
 import { requireAdmin } from "@/src/backend/auth/permissions";
-import { StatusManifestacao } from "@prisma/client";
+import { StatusManifestacao } from "@brportais/prisma";
 
 const schema = z.object({
   texto: z.string().min(3),
