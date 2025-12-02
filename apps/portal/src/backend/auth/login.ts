@@ -2,7 +2,11 @@ import prisma from "@brportais/prisma";
 import bcrypt from "bcryptjs";
 import { gerarToken } from "../lib/token";
 
-export async function loginService(email: string, senha: string, clienteId?: string) {
+export async function loginService(
+  email: string,
+  senha: string,
+  clienteId?: string
+) {
   // 1) Tenta buscar SUPERADMIN
   const usuarioSuper = await prisma.usuario.findFirst({
     where: {
@@ -33,7 +37,10 @@ export async function loginService(email: string, senha: string, clienteId?: str
 
   // 2) Validação normal (usuário comum precisa de clienteId)
   if (!clienteId) {
-    return { sucesso: false, mensagem: "Cliente não identificado (multi-tenant)." };
+    return {
+      sucesso: false,
+      mensagem: "Cliente não identificado (multi-tenant).",
+    };
   }
 
   const usuario = await prisma.usuario.findFirst({
@@ -63,7 +70,7 @@ export async function loginService(email: string, senha: string, clienteId?: str
     return { sucesso: false, mensagem: "Credenciais inválidas." };
   }
 
-  const modulos = usuario.cliente?.modulos.map(m => m.modulo.nome) ?? [];
+  const modulos = usuario.cliente?.modulos.map((m) => m.modulo.nome) ?? [];
 
   const token = gerarToken({
     sub: usuario.id,

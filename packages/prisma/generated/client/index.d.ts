@@ -27708,6 +27708,7 @@ export namespace Prisma {
     criadoPor: string | null
     criadoEm: Date | null
     atualizadoEm: Date | null
+    excluidoEm: Date | null
   }
 
   export type FaqMaxAggregateOutputType = {
@@ -27718,6 +27719,7 @@ export namespace Prisma {
     criadoPor: string | null
     criadoEm: Date | null
     atualizadoEm: Date | null
+    excluidoEm: Date | null
   }
 
   export type FaqCountAggregateOutputType = {
@@ -27728,6 +27730,7 @@ export namespace Prisma {
     criadoPor: number
     criadoEm: number
     atualizadoEm: number
+    excluidoEm: number
     _all: number
   }
 
@@ -27740,6 +27743,7 @@ export namespace Prisma {
     criadoPor?: true
     criadoEm?: true
     atualizadoEm?: true
+    excluidoEm?: true
   }
 
   export type FaqMaxAggregateInputType = {
@@ -27750,6 +27754,7 @@ export namespace Prisma {
     criadoPor?: true
     criadoEm?: true
     atualizadoEm?: true
+    excluidoEm?: true
   }
 
   export type FaqCountAggregateInputType = {
@@ -27760,6 +27765,7 @@ export namespace Prisma {
     criadoPor?: true
     criadoEm?: true
     atualizadoEm?: true
+    excluidoEm?: true
     _all?: true
   }
 
@@ -27843,6 +27849,7 @@ export namespace Prisma {
     criadoPor: string
     criadoEm: Date
     atualizadoEm: Date
+    excluidoEm: Date | null
     _count: FaqCountAggregateOutputType | null
     _min: FaqMinAggregateOutputType | null
     _max: FaqMaxAggregateOutputType | null
@@ -27870,6 +27877,7 @@ export namespace Prisma {
     criadoPor?: boolean
     criadoEm?: boolean
     atualizadoEm?: boolean
+    excluidoEm?: boolean
     Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["faq"]>
 
@@ -27882,6 +27890,7 @@ export namespace Prisma {
     criadoPor?: boolean
     criadoEm?: boolean
     atualizadoEm?: boolean
+    excluidoEm?: boolean
   }
 
   export type FaqInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -27901,6 +27910,7 @@ export namespace Prisma {
       criadoPor: string
       criadoEm: Date
       atualizadoEm: Date
+      excluidoEm: Date | null
     }, ExtArgs["result"]["faq"]>
     composites: {}
   }
@@ -28278,6 +28288,7 @@ export namespace Prisma {
     readonly criadoPor: FieldRef<"Faq", 'String'>
     readonly criadoEm: FieldRef<"Faq", 'DateTime'>
     readonly atualizadoEm: FieldRef<"Faq", 'DateTime'>
+    readonly excluidoEm: FieldRef<"Faq", 'DateTime'>
   }
     
 
@@ -28969,7 +28980,8 @@ export namespace Prisma {
     ativa: 'ativa',
     criadoPor: 'criadoPor',
     criadoEm: 'criadoEm',
-    atualizadoEm: 'atualizadoEm'
+    atualizadoEm: 'atualizadoEm',
+    excluidoEm: 'excluidoEm'
   };
 
   export type FaqScalarFieldEnum = (typeof FaqScalarFieldEnum)[keyof typeof FaqScalarFieldEnum]
@@ -31049,6 +31061,7 @@ export namespace Prisma {
     criadoPor?: StringFilter<"Faq"> | string
     criadoEm?: DateTimeFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeFilter<"Faq"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Faq"> | Date | string | null
     Usuario?: XOR<UsuarioRelationFilter, UsuarioWhereInput>
   }
 
@@ -31060,6 +31073,7 @@ export namespace Prisma {
     criadoPor?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
     Usuario?: UsuarioOrderByWithRelationInput
   }
 
@@ -31074,6 +31088,7 @@ export namespace Prisma {
     criadoPor?: StringFilter<"Faq"> | string
     criadoEm?: DateTimeFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeFilter<"Faq"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Faq"> | Date | string | null
     Usuario?: XOR<UsuarioRelationFilter, UsuarioWhereInput>
   }, "id">
 
@@ -31085,6 +31100,7 @@ export namespace Prisma {
     criadoPor?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
     _count?: FaqCountOrderByAggregateInput
     _max?: FaqMaxOrderByAggregateInput
     _min?: FaqMinOrderByAggregateInput
@@ -31101,6 +31117,7 @@ export namespace Prisma {
     criadoPor?: StringWithAggregatesFilter<"Faq"> | string
     criadoEm?: DateTimeWithAggregatesFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeWithAggregatesFilter<"Faq"> | Date | string
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Faq"> | Date | string | null
   }
 
   export type UsuarioCreateInput = {
@@ -33169,6 +33186,7 @@ export namespace Prisma {
     ativa?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
     Usuario: UsuarioCreateNestedOneWithoutFaqInput
   }
 
@@ -33180,6 +33198,7 @@ export namespace Prisma {
     criadoPor: string
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
   }
 
   export type FaqUpdateInput = {
@@ -33189,6 +33208,7 @@ export namespace Prisma {
     ativa?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Usuario?: UsuarioUpdateOneRequiredWithoutFaqNestedInput
   }
 
@@ -33200,6 +33220,7 @@ export namespace Prisma {
     criadoPor?: StringFieldUpdateOperationsInput | string
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type FaqCreateManyInput = {
@@ -33210,6 +33231,7 @@ export namespace Prisma {
     criadoPor: string
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
   }
 
   export type FaqUpdateManyMutationInput = {
@@ -33219,6 +33241,7 @@ export namespace Prisma {
     ativa?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type FaqUncheckedUpdateManyInput = {
@@ -33229,6 +33252,7 @@ export namespace Prisma {
     criadoPor?: StringFieldUpdateOperationsInput | string
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -34954,6 +34978,7 @@ export namespace Prisma {
     criadoPor?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+    excluidoEm?: SortOrder
   }
 
   export type FaqMaxOrderByAggregateInput = {
@@ -34964,6 +34989,7 @@ export namespace Prisma {
     criadoPor?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+    excluidoEm?: SortOrder
   }
 
   export type FaqMinOrderByAggregateInput = {
@@ -34974,6 +35000,7 @@ export namespace Prisma {
     criadoPor?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+    excluidoEm?: SortOrder
   }
 
   export type FaqCreateNestedManyWithoutUsuarioInput = {
@@ -37183,6 +37210,7 @@ export namespace Prisma {
     ativa?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
   }
 
   export type FaqUncheckedCreateWithoutUsuarioInput = {
@@ -37192,6 +37220,7 @@ export namespace Prisma {
     ativa?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
   }
 
   export type FaqCreateOrConnectWithoutUsuarioInput = {
@@ -37262,6 +37291,7 @@ export namespace Prisma {
     criadoPor?: StringFilter<"Faq"> | string
     criadoEm?: DateTimeFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeFilter<"Faq"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Faq"> | Date | string | null
   }
 
   export type ClienteUpsertWithoutUsuariosInput = {
@@ -40908,6 +40938,7 @@ export namespace Prisma {
     ativa?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
   }
 
   export type FaqUpdateWithoutUsuarioInput = {
@@ -40917,6 +40948,7 @@ export namespace Prisma {
     ativa?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type FaqUncheckedUpdateWithoutUsuarioInput = {
@@ -40926,6 +40958,7 @@ export namespace Prisma {
     ativa?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type FaqUncheckedUpdateManyWithoutUsuarioInput = {
@@ -40935,6 +40968,7 @@ export namespace Prisma {
     ativa?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type UsuarioCreateManyClienteInput = {
