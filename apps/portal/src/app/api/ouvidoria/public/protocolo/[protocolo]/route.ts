@@ -1,25 +1,50 @@
 import { NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
-import { getClienteByRequest } from "@/src/backend/tenants/getClienteByRequest";
+import { z } from "zod";
 
-export async function GET(req: Request, { params }: any) {
-  const user = await getUserFromRequest();
+// UUID validator
+const uuidSchema = z.string().uuid();
 
-  let cliente =
-    user?.cliente ??
-    (await getClienteByRequest(req as any));
+export async function GET(
+  req: Request,
+  context: { params: Promise<{ protocolo: string }> }
+) {
+  const { protocolo } = await context.params;
 
-  if (!cliente) {
+  console.log("🔍 Protocolo recebido:", protocolo);
+
+  if (!protocolo || protocolo.trim() === "") {
     return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_NAO_ENCONTRADO" },
+      { sucesso: false, erro: "PROTOCOLO_OBRIGATORIO" },
       { status: 400 }
     );
   }
 
-  // 🔒 validar cliente no banco
+  // 🔐 Regra obrigatória: precisa de x-cliente-id
+  const headerClienteId = req.headers.get("x-cliente-id");
+
+  if (!headerClienteId || headerClienteId.trim() === "") {
+    return NextResponse.json(
+      { sucesso: false, erro: "CLIENTE_HEADER_OBRIGATORIO" },
+      { status: 400 }
+    );
+  }
+
+  // Validar UUID
+  const parsed = uuidSchema.safeParse(headerClienteId.trim());
+  if (!parsed.success) {
+    return NextResponse.json(
+      { sucesso: false, erro: "CLIENTE_HEADER_INVALIDO" },
+      { status: 400 }
+    );
+  }
+
+  const clienteId = parsed.data;
+
+  // Validar cliente no banco
   const clienteDb = await prisma.cliente.findUnique({
-    where: { id: cliente.id },
+    where: { id: clienteId },
   });
 
   if (!clienteDb) {
@@ -29,11 +54,13 @@ export async function GET(req: Request, { params }: any) {
     );
   }
 
+  const user = await getUserFromRequest();
+  console.log("🔍 Usuário autenticado:", user?.usuarioId ?? "NÃO");
+
+  console.log("🔍 Consultando manifestação:", { clienteId, protocolo });
+
   const manifestacao = await prisma.manifestacao.findFirst({
-    where: {
-      clienteId: cliente.id,
-      protocolo: params.protocolo,
-    },
+    where: { clienteId, protocolo },
     include: { respostas: true },
   });
 
