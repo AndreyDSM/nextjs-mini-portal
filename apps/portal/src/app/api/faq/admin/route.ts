@@ -6,11 +6,11 @@ import { z } from "zod";
 const schema = z.object({
   pergunta: z
     .string("Digite uma pergunta válida")
-    .min(2, "Digite uma ergunta maior"),
+    .min(10, "A pergunta deve conter 10 caracteres ou mais."),
   resposta: z
     .string("Digite uma pergunta válida")
-    .min(2, "Digite uma resposta maior"),
-  ativa: z.boolean(),
+    .min(20, "A resposta deve conter 20 caracteres ou mais."),
+  ativa: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
@@ -31,7 +31,9 @@ export async function POST(req: Request) {
     data: {
       pergunta: body.data.pergunta,
       resposta: body.data.resposta,
-      ativa: body.data.ativa,
+      ...(Object.keys(body.data).includes("ativa") && {
+        ativa: body.data.ativa,
+      }),
       atualizadoEm: date,
       criadoEm: date,
       criadoPor: user.usuarioId,
@@ -46,88 +48,35 @@ export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
 
   const ativa = searchParams.get("ativa") === "sim";
+  const pagina = Number(searchParams.get("pagina")) || 1;
+  const limite = Number(searchParams.get("limite")) || 25;
 
-  const faqs = await prisma.faq.findMany({
-    where: {
-      criadoPor: user.usuarioId,
-      ativa: ativa,
-      excluidoEm: null,
-    },
-  });
+  const skip = (pagina - 1) * limite;
 
-  return NextResponse.json({ sucesso: true, faqs });
-}
-
-export async function PUT(req: Request) {
-  const user = await requireAdmin();
-  const { searchParams } = new URL(req.url);
-
-  const faqId = searchParams.get("faqId");
-
-  if (!faqId) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Formato de id inválido.",
+  const [faqs, total] = await prisma.$transaction([
+    prisma.faq.findMany({
+      where: {
+        criadoPor: user.usuarioId,
+        ativa: ativa,
+        excluidoEm: null,
       },
-      {
-        status: 400,
-      }
-    );
-  }
-
-  const body = schema.safeParse(await req.json());
-
-  if (!body.success) {
-    const msgError = body.error.issues[0].message;
-    return NextResponse.json(
-      { sucesso: false, mensagem: msgError },
-      { status: 400 }
-    );
-  }
-
-  const faq = await prisma.faq.update({
-    where: {
-      id: faqId,
-      criadoPor: user.usuarioId,
-      excluidoEm: null,
-    },
-    data: {
-      pergunta: body.data.pergunta,
-      resposta: body.data.resposta,
-      ativa: body.data.ativa,
-      atualizadoEm: new Date(),
-    },
-  });
-
-  return NextResponse.json({ sucesso: true, faq });
-}
-
-export async function DELETE(req: Request) {
-  const user = await requireAdmin();
-  const { searchParams } = new URL(req.url);
-
-  const faqId = searchParams.get("faqId");
-
-  if (!faqId) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Formato de id inválido.",
+      skip: skip,
+      take: limite,
+    }),
+    prisma.faq.count({
+      where: {
+        criadoPor: user.usuarioId,
+        excluidoEm: null,
       },
-      {
-        status: 400,
-      }
-    );
-  }
-
-  await prisma.faq.update({
-    where: { id: faqId, criadoPor: user.usuarioId },
-    data: { excluidoEm: new Date() },
-  });
+    }),
+  ]);
 
   return NextResponse.json({
     sucesso: true,
-    mensagem: "FAQ removido com sucesso.",
+    faqs,
+    pagina,
+    limite,
+    total,
+    totalPages: Math.ceil(total / limite),
   });
 }

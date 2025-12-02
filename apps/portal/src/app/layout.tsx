@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { prisma } from "@/src/backend/lib/prisma";
+import { prisma } from "@brportais/prisma";
 
 export default async function RootLayout({
   children,
@@ -13,7 +13,7 @@ export default async function RootLayout({
 
   if (clienteId) {
     cliente = await prisma.cliente.findUnique({
-      where: { id: clienteId }
+      where: { id: clienteId },
     });
   }
 
