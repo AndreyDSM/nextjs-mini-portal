@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/src/backend/lib/prisma";
+import prisma from "@brportais/prisma";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const dominio = searchParams.get("dominio");
 
+  let dominio = searchParams.get("dominio");
   if (!dominio) {
     return NextResponse.json(
       { sucesso: false, erro: "Domínio não informado" },
@@ -12,11 +12,23 @@ export async function GET(req: Request) {
     );
   }
 
+  // remove porta se vier host:3000
+  const semPorta = dominio.split(":")[0];
+  const dominioComPorta = `${semPorta}:3000`;
+
   try {
-    // Exemplo de busca: você já deve ter o SUPERADMIN criado.
-    // Aqui, você deve ajustar conforme seu modelo "Cliente"
     const cliente = await prisma.cliente.findFirst({
-      where: { dominioDev: dominio }, // <- altere conforme seu schema
+      where: {
+        OR: [
+          { dominio: semPorta },
+          { dominio: dominioComPorta },
+          { dominio: dominio },
+
+          { dominioDev: semPorta },
+          { dominioDev: dominioComPorta },
+          { dominioDev: dominio },
+        ],
+      },
     });
 
     if (!cliente) {

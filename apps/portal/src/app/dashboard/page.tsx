@@ -1,8 +1,10 @@
-export default async function DashboardPage() {
+export default function DashboardHome() {
   return (
-    <div className="p-6">
-      <h1 className="text-xl font-bold">Bem-vindo ao Dashboard!</h1>
-      <p className="text-gray-700 mt-2">Login funcionando 🎉</p>
+    <div className="dashboard-home">
+      <h2 className="home-title">Bem-vindo ao Painel</h2>
+      <p className="home-subtitle">
+        Escolha uma opção no menu ao lado para iniciar.
+      </p>
     </div>
   );
 }

@@ -1,3 +1,8 @@
+import "../styles/tailwind.css";
+
+export const metadata = {
+  title: "Portal Transparência",
+};
 import { cookies } from "next/headers";
 import { prisma } from "@brportais/prisma";
 
@@ -17,16 +22,10 @@ export default async function RootLayout({
     });
   }
 
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html>
-      <body>
-        {cliente ? (
-          <header>Portal de {cliente.nome}</header>
-        ) : (
-          <header>Portal</header>
-        )}
-        {children}
-      </body>
+    <html lang="pt-BR">
+      <body>{children}</body>
     </html>
   );
 }

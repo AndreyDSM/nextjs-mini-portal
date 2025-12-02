@@ -1,42 +1,89 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [loading, setLoading] = useState(false);
   const [erro, setErro] = useState("");
 
-  async function handleLogin() {
-    setLoading(true);
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
     setErro("");
-
-    const res = await fetch("/api/auth/login", {
-      method: "POST",
-      body: JSON.stringify({ email, senha }),
-    });
-
-    const data = await res.json();
-    setLoading(false);
-
-    if (!data.sucesso) {
-      setErro(data.mensagem || "Erro ao fazer login");
-      return;
+    setLoading(true);
+  
+    try {
+      // pegando o clienteId do cookie
+      const clienteId = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("clienteId="))
+        ?.split("=")[1];
+  
+      const resp = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-cliente-id": clienteId ?? "",   // 🔥 ESSENCIAL
+        },
+        body: JSON.stringify({ email, senha }),
+      });
+  
+      const data = await resp.json();
+  
+      if (!data.sucesso) {
+        setErro(data.mensagem || "Credenciais inválidas.");
+        setLoading(false);
+        return;
+      }
+  
+      if (data.usuario.perfil === "ADMIN") {
+        router.push("/dashboard");
+      } else {
+        router.push("/");
+      }
+    } catch (err) {
+      setErro("Erro ao conectar ao servidor.");
+    } finally {
+      setLoading(false);
     }
-
-    window.location.href = "/dashboard";
   }
+  
 
   return (
-    <div style={{ padding: 40 }}>
-      <h1>Login Administrativo</h1>
-      <input value={email} onChange={e => setEmail(e.target.value)} placeholder="E-mail" />
-      <input type="password" value={senha} onChange={e => setSenha(e.target.value)} placeholder="Senha" />
-      <button onClick={handleLogin} disabled={loading}>
-        {loading ? "Entrando..." : "Entrar"}
-      </button>
-      {erro && <p>{erro}</p>}
+    <div className="login-card">
+      <h1>Acesso ao Sistema</h1>
+
+      {erro && (
+        <p style={{ color: "red", fontSize: "0.9rem", textAlign: "center" }}>
+          {erro}
+        </p>
+      )}
+
+      <form onSubmit={handleSubmit}>
+        <input
+          type="email"
+          placeholder="E-mail"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+
+        <input
+          type="password"
+          placeholder="Senha"
+          value={senha}
+          onChange={(e) => setSenha(e.target.value)}
+          required
+        />
+
+        <button type="submit" disabled={loading}>
+          {loading ? "Acessando..." : "Acessar"}
+        </button>
+      </form>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/src/backend/lib/prisma";
+import prisma from "@brportais/prisma";
 import { z } from "zod";
 import { TipoManifestacao, StatusManifestacao } from "@prisma/client";
 import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";

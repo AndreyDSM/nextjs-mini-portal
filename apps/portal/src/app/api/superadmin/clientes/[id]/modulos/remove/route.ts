@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/src/backend/lib/prisma";
+import prisma from "@brportais/prisma";
 import { requireSuperAdmin } from "@/src/backend/auth/permissions";
 import { z } from "zod";
 

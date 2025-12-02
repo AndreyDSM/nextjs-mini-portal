@@ -534,7 +534,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "D:\\portaisbr\\packages\\prisma\\generated\\client",
+      "value": "/Users/edrianbiagi/Documents/projects/brportais/packages/prisma/generated/client",
       "fromEnvVar": null
     },
     "config": {
@@ -543,17 +543,16 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "windows",
+        "value": "darwin-arm64",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "D:\\portaisbr\\packages\\prisma\\schema.prisma",
+    "sourceFilePath": "/Users/edrianbiagi/Documents/projects/brportais/packages/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": null,
-    "schemaEnvPath": "../../.env"
+    "rootEnvPath": null
   },
   "relativePath": "../..",
   "clientVersion": "5.22.0",
@@ -562,6 +561,7 @@ const config = {
     "db"
   ],
   "activeProvider": "mysql",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
