@@ -3312,10 +3312,12 @@ export namespace Prisma {
    */
 
   export type UsuarioCountOutputType = {
+    fale_conosco_config: number
     faq: number
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fale_conosco_config?: boolean | UsuarioCountOutputTypeCountFale_conosco_configArgs
     faq?: boolean | UsuarioCountOutputTypeCountFaqArgs
   }
 
@@ -3333,6 +3335,13 @@ export namespace Prisma {
   /**
    * UsuarioCountOutputType without action
    */
+  export type UsuarioCountOutputTypeCountFale_conosco_configArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FaleConoscoConfigWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
   export type UsuarioCountOutputTypeCountFaqArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FaqWhereInput
   }
@@ -3345,11 +3354,13 @@ export namespace Prisma {
   export type ClienteCountOutputType = {
     usuarios: number
     modulos: number
+    fale_conosco_config: number
   }
 
   export type ClienteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuarios?: boolean | ClienteCountOutputTypeCountUsuariosArgs
     modulos?: boolean | ClienteCountOutputTypeCountModulosArgs
+    fale_conosco_config?: boolean | ClienteCountOutputTypeCountFale_conosco_configArgs
   }
 
   // Custom InputTypes
@@ -3375,6 +3386,13 @@ export namespace Prisma {
    */
   export type ClienteCountOutputTypeCountModulosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClienteModuloWhereInput
+  }
+
+  /**
+   * ClienteCountOutputType without action
+   */
+  export type ClienteCountOutputTypeCountFale_conosco_configArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FaleConoscoConfigWhereInput
   }
 
 
@@ -4119,8 +4137,9 @@ export namespace Prisma {
     criadoEm?: boolean
     atualizadoEm?: boolean
     clienteId?: boolean
-    faq?: boolean | Usuario$faqArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    fale_conosco_config?: boolean | Usuario$fale_conosco_configArgs<ExtArgs>
+    faq?: boolean | Usuario$faqArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuario"]>
 
@@ -4141,16 +4160,18 @@ export namespace Prisma {
 
   export type UsuarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "email" | "cpf" | "telefone" | "senhaHash" | "perfil" | "criadoEm" | "atualizadoEm" | "clienteId", ExtArgs["result"]["usuario"]>
   export type UsuarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    faq?: boolean | Usuario$faqArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    fale_conosco_config?: boolean | Usuario$fale_conosco_configArgs<ExtArgs>
+    faq?: boolean | Usuario$faqArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $UsuarioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Usuario"
     objects: {
-      faq: Prisma.$FaqPayload<ExtArgs>[]
       cliente: Prisma.$ClientePayload<ExtArgs>
+      fale_conosco_config: Prisma.$FaleConoscoConfigPayload<ExtArgs>[]
+      faq: Prisma.$FaqPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4503,8 +4524,9 @@ export namespace Prisma {
    */
   export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    faq<T extends Usuario$faqArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$faqArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    fale_conosco_config<T extends Usuario$fale_conosco_configArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$fale_conosco_configArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    faq<T extends Usuario$faqArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$faqArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4887,6 +4909,30 @@ export namespace Prisma {
   }
 
   /**
+   * Usuario.fale_conosco_config
+   */
+  export type Usuario$fale_conosco_configArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    where?: FaleConoscoConfigWhereInput
+    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
+    cursor?: FaleConoscoConfigWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FaleConoscoConfigScalarFieldEnum | FaleConoscoConfigScalarFieldEnum[]
+  }
+
+  /**
    * Usuario.faq
    */
   export type Usuario$faqArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5127,6 +5173,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
     modulos?: boolean | Cliente$modulosArgs<ExtArgs>
+    fale_conosco_config?: boolean | Cliente$fale_conosco_configArgs<ExtArgs>
     _count?: boolean | ClienteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cliente"]>
 
@@ -5148,6 +5195,7 @@ export namespace Prisma {
   export type ClienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
     modulos?: boolean | Cliente$modulosArgs<ExtArgs>
+    fale_conosco_config?: boolean | Cliente$fale_conosco_configArgs<ExtArgs>
     _count?: boolean | ClienteCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -5156,6 +5204,7 @@ export namespace Prisma {
     objects: {
       usuarios: Prisma.$UsuarioPayload<ExtArgs>[]
       modulos: Prisma.$ClienteModuloPayload<ExtArgs>[]
+      fale_conosco_config: Prisma.$FaleConoscoConfigPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5509,6 +5558,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuarios<T extends Cliente$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     modulos<T extends Cliente$modulosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$modulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    fale_conosco_config<T extends Cliente$fale_conosco_configArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$fale_conosco_configArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5935,6 +5985,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClienteModuloScalarFieldEnum | ClienteModuloScalarFieldEnum[]
+  }
+
+  /**
+   * Cliente.fale_conosco_config
+   */
+  export type Cliente$fale_conosco_configArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    where?: FaleConoscoConfigWhereInput
+    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
+    cursor?: FaleConoscoConfigWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FaleConoscoConfigScalarFieldEnum | FaleConoscoConfigScalarFieldEnum[]
   }
 
   /**
@@ -30322,37 +30396,40 @@ export namespace Prisma {
 
   export type FaleConoscoConfigMinAggregateOutputType = {
     id: string | null
-    emailDestino: string | null
+    email: string | null
     endereco: string | null
-    mensagemAutomatica: string | null
     horarioAtendimento: string | null
-    excluidoEm: Date | null
+    clienteId: string | null
+    usuarioId: string | null
     ativo: boolean | null
     criadoEm: Date | null
+    excluidoEm: Date | null
     atualizadoEm: Date | null
   }
 
   export type FaleConoscoConfigMaxAggregateOutputType = {
     id: string | null
-    emailDestino: string | null
+    email: string | null
     endereco: string | null
-    mensagemAutomatica: string | null
     horarioAtendimento: string | null
-    excluidoEm: Date | null
+    clienteId: string | null
+    usuarioId: string | null
     ativo: boolean | null
     criadoEm: Date | null
+    excluidoEm: Date | null
     atualizadoEm: Date | null
   }
 
   export type FaleConoscoConfigCountAggregateOutputType = {
     id: number
-    emailDestino: number
+    email: number
     endereco: number
-    mensagemAutomatica: number
     horarioAtendimento: number
-    excluidoEm: number
+    clienteId: number
+    usuarioId: number
     ativo: number
     criadoEm: number
+    excluidoEm: number
     atualizadoEm: number
     _all: number
   }
@@ -30360,37 +30437,40 @@ export namespace Prisma {
 
   export type FaleConoscoConfigMinAggregateInputType = {
     id?: true
-    emailDestino?: true
+    email?: true
     endereco?: true
-    mensagemAutomatica?: true
     horarioAtendimento?: true
-    excluidoEm?: true
+    clienteId?: true
+    usuarioId?: true
     ativo?: true
     criadoEm?: true
+    excluidoEm?: true
     atualizadoEm?: true
   }
 
   export type FaleConoscoConfigMaxAggregateInputType = {
     id?: true
-    emailDestino?: true
+    email?: true
     endereco?: true
-    mensagemAutomatica?: true
     horarioAtendimento?: true
-    excluidoEm?: true
+    clienteId?: true
+    usuarioId?: true
     ativo?: true
     criadoEm?: true
+    excluidoEm?: true
     atualizadoEm?: true
   }
 
   export type FaleConoscoConfigCountAggregateInputType = {
     id?: true
-    emailDestino?: true
+    email?: true
     endereco?: true
-    mensagemAutomatica?: true
     horarioAtendimento?: true
-    excluidoEm?: true
+    clienteId?: true
+    usuarioId?: true
     ativo?: true
     criadoEm?: true
+    excluidoEm?: true
     atualizadoEm?: true
     _all?: true
   }
@@ -30469,13 +30549,14 @@ export namespace Prisma {
 
   export type FaleConoscoConfigGroupByOutputType = {
     id: string
-    emailDestino: string
+    email: string
     endereco: string | null
-    mensagemAutomatica: string | null
     horarioAtendimento: string | null
-    excluidoEm: Date | null
+    clienteId: string
+    usuarioId: string
     ativo: boolean
     criadoEm: Date
+    excluidoEm: Date | null
     atualizadoEm: Date
     _count: FaleConoscoConfigCountAggregateOutputType | null
     _min: FaleConoscoConfigMinAggregateOutputType | null
@@ -30498,15 +30579,18 @@ export namespace Prisma {
 
   export type FaleConoscoConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    emailDestino?: boolean
+    email?: boolean
     endereco?: boolean
-    mensagemAutomatica?: boolean
     horarioAtendimento?: boolean
-    excluidoEm?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
     ativo?: boolean
     criadoEm?: boolean
+    excluidoEm?: boolean
     atualizadoEm?: boolean
     telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
+    Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["faleConoscoConfig"]>
 
@@ -30514,19 +30598,22 @@ export namespace Prisma {
 
   export type FaleConoscoConfigSelectScalar = {
     id?: boolean
-    emailDestino?: boolean
+    email?: boolean
     endereco?: boolean
-    mensagemAutomatica?: boolean
     horarioAtendimento?: boolean
-    excluidoEm?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
     ativo?: boolean
     criadoEm?: boolean
+    excluidoEm?: boolean
     atualizadoEm?: boolean
   }
 
-  export type FaleConoscoConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailDestino" | "endereco" | "mensagemAutomatica" | "horarioAtendimento" | "excluidoEm" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["faleConoscoConfig"]>
+  export type FaleConoscoConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "endereco" | "horarioAtendimento" | "clienteId" | "usuarioId" | "ativo" | "criadoEm" | "excluidoEm" | "atualizadoEm", ExtArgs["result"]["faleConoscoConfig"]>
   export type FaleConoscoConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
+    Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -30534,16 +30621,19 @@ export namespace Prisma {
     name: "FaleConoscoConfig"
     objects: {
       telefones: Prisma.$TelefonePayload<ExtArgs>[]
+      Cliente: Prisma.$ClientePayload<ExtArgs>
+      Usuario: Prisma.$UsuarioPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      emailDestino: string
+      email: string
       endereco: string | null
-      mensagemAutomatica: string | null
       horarioAtendimento: string | null
-      excluidoEm: Date | null
+      clienteId: string
+      usuarioId: string
       ativo: boolean
       criadoEm: Date
+      excluidoEm: Date | null
       atualizadoEm: Date
     }, ExtArgs["result"]["faleConoscoConfig"]>
     composites: {}
@@ -30886,6 +30976,8 @@ export namespace Prisma {
   export interface Prisma__FaleConoscoConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     telefones<T extends FaleConoscoConfig$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    Usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -30916,13 +31008,14 @@ export namespace Prisma {
    */
   interface FaleConoscoConfigFieldRefs {
     readonly id: FieldRef<"FaleConoscoConfig", 'String'>
-    readonly emailDestino: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly email: FieldRef<"FaleConoscoConfig", 'String'>
     readonly endereco: FieldRef<"FaleConoscoConfig", 'String'>
-    readonly mensagemAutomatica: FieldRef<"FaleConoscoConfig", 'String'>
     readonly horarioAtendimento: FieldRef<"FaleConoscoConfig", 'String'>
-    readonly excluidoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
+    readonly clienteId: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly usuarioId: FieldRef<"FaleConoscoConfig", 'String'>
     readonly ativo: FieldRef<"FaleConoscoConfig", 'Boolean'>
     readonly criadoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
+    readonly excluidoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
     readonly atualizadoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
   }
     
@@ -32636,13 +32729,14 @@ export namespace Prisma {
 
   export const FaleConoscoConfigScalarFieldEnum: {
     id: 'id',
-    emailDestino: 'emailDestino',
+    email: 'email',
     endereco: 'endereco',
-    mensagemAutomatica: 'mensagemAutomatica',
     horarioAtendimento: 'horarioAtendimento',
-    excluidoEm: 'excluidoEm',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
     ativo: 'ativo',
     criadoEm: 'criadoEm',
+    excluidoEm: 'excluidoEm',
     atualizadoEm: 'atualizadoEm'
   };
 
@@ -32970,10 +33064,11 @@ export namespace Prisma {
 
   export const FaleConoscoConfigOrderByRelevanceFieldEnum: {
     id: 'id',
-    emailDestino: 'emailDestino',
+    email: 'email',
     endereco: 'endereco',
-    mensagemAutomatica: 'mensagemAutomatica',
-    horarioAtendimento: 'horarioAtendimento'
+    horarioAtendimento: 'horarioAtendimento',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId'
   };
 
   export type FaleConoscoConfigOrderByRelevanceFieldEnum = (typeof FaleConoscoConfigOrderByRelevanceFieldEnum)[keyof typeof FaleConoscoConfigOrderByRelevanceFieldEnum]
@@ -33157,8 +33252,9 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"Usuario"> | Date | string
     atualizadoEm?: DateTimeFilter<"Usuario"> | Date | string
     clienteId?: StringFilter<"Usuario"> | string
-    faq?: FaqListRelationFilter
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    fale_conosco_config?: FaleConoscoConfigListRelationFilter
+    faq?: FaqListRelationFilter
   }
 
   export type UsuarioOrderByWithRelationInput = {
@@ -33172,8 +33268,9 @@ export namespace Prisma {
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     clienteId?: SortOrder
-    faq?: FaqOrderByRelationAggregateInput
     cliente?: ClienteOrderByWithRelationInput
+    fale_conosco_config?: FaleConoscoConfigOrderByRelationAggregateInput
+    faq?: FaqOrderByRelationAggregateInput
     _relevance?: UsuarioOrderByRelevanceInput
   }
 
@@ -33193,8 +33290,9 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"Usuario"> | Date | string
     atualizadoEm?: DateTimeFilter<"Usuario"> | Date | string
     clienteId?: StringFilter<"Usuario"> | string
-    faq?: FaqListRelationFilter
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    fale_conosco_config?: FaleConoscoConfigListRelationFilter
+    faq?: FaqListRelationFilter
   }, "id" | "clienteId_email" | "clienteId_cpf">
 
   export type UsuarioOrderByWithAggregationInput = {
@@ -33244,6 +33342,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Cliente"> | Date | string
     usuarios?: UsuarioListRelationFilter
     modulos?: ClienteModuloListRelationFilter
+    fale_conosco_config?: FaleConoscoConfigListRelationFilter
   }
 
   export type ClienteOrderByWithRelationInput = {
@@ -33258,6 +33357,7 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     usuarios?: UsuarioOrderByRelationAggregateInput
     modulos?: ClienteModuloOrderByRelationAggregateInput
+    fale_conosco_config?: FaleConoscoConfigOrderByRelationAggregateInput
     _relevance?: ClienteOrderByRelevanceInput
   }
 
@@ -33276,6 +33376,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Cliente"> | Date | string
     usuarios?: UsuarioListRelationFilter
     modulos?: ClienteModuloListRelationFilter
+    fale_conosco_config?: FaleConoscoConfigListRelationFilter
   }, "id" | "cnpj" | "dominio">
 
   export type ClienteOrderByWithAggregationInput = {
@@ -35143,28 +35244,34 @@ export namespace Prisma {
     OR?: FaleConoscoConfigWhereInput[]
     NOT?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
     id?: StringFilter<"FaleConoscoConfig"> | string
-    emailDestino?: StringFilter<"FaleConoscoConfig"> | string
+    email?: StringFilter<"FaleConoscoConfig"> | string
     endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
-    mensagemAutomatica?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
-    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
+    clienteId?: StringFilter<"FaleConoscoConfig"> | string
+    usuarioId?: StringFilter<"FaleConoscoConfig"> | string
     ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
     atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
     telefones?: TelefoneListRelationFilter
+    Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }
 
   export type FaleConoscoConfigOrderByWithRelationInput = {
     id?: SortOrder
-    emailDestino?: SortOrder
+    email?: SortOrder
     endereco?: SortOrderInput | SortOrder
-    mensagemAutomatica?: SortOrderInput | SortOrder
     horarioAtendimento?: SortOrderInput | SortOrder
-    excluidoEm?: SortOrderInput | SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
     atualizadoEm?: SortOrder
     telefones?: TelefoneOrderByRelationAggregateInput
+    Cliente?: ClienteOrderByWithRelationInput
+    Usuario?: UsuarioOrderByWithRelationInput
     _relevance?: FaleConoscoConfigOrderByRelevanceInput
   }
 
@@ -35173,26 +35280,30 @@ export namespace Prisma {
     AND?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
     OR?: FaleConoscoConfigWhereInput[]
     NOT?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
-    emailDestino?: StringFilter<"FaleConoscoConfig"> | string
+    email?: StringFilter<"FaleConoscoConfig"> | string
     endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
-    mensagemAutomatica?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
-    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
+    clienteId?: StringFilter<"FaleConoscoConfig"> | string
+    usuarioId?: StringFilter<"FaleConoscoConfig"> | string
     ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
     atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
     telefones?: TelefoneListRelationFilter
+    Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }, "id">
 
   export type FaleConoscoConfigOrderByWithAggregationInput = {
     id?: SortOrder
-    emailDestino?: SortOrder
+    email?: SortOrder
     endereco?: SortOrderInput | SortOrder
-    mensagemAutomatica?: SortOrderInput | SortOrder
     horarioAtendimento?: SortOrderInput | SortOrder
-    excluidoEm?: SortOrderInput | SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
     atualizadoEm?: SortOrder
     _count?: FaleConoscoConfigCountOrderByAggregateInput
     _max?: FaleConoscoConfigMaxOrderByAggregateInput
@@ -35204,13 +35315,14 @@ export namespace Prisma {
     OR?: FaleConoscoConfigScalarWhereWithAggregatesInput[]
     NOT?: FaleConoscoConfigScalarWhereWithAggregatesInput | FaleConoscoConfigScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
-    emailDestino?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
+    email?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
     endereco?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
-    mensagemAutomatica?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
-    excluidoEm?: DateTimeNullableWithAggregatesFilter<"FaleConoscoConfig"> | Date | string | null
+    clienteId?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
+    usuarioId?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
     ativo?: BoolWithAggregatesFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeWithAggregatesFilter<"FaleConoscoConfig"> | Date | string
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"FaleConoscoConfig"> | Date | string | null
     atualizadoEm?: DateTimeWithAggregatesFilter<"FaleConoscoConfig"> | Date | string
   }
 
@@ -35285,8 +35397,9 @@ export namespace Prisma {
     perfil?: $Enums.PerfilUsuario
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    faq?: FaqCreateNestedManyWithoutUsuarioInput
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateInput = {
@@ -35300,6 +35413,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
@@ -35313,8 +35427,9 @@ export namespace Prisma {
     perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    faq?: FaqUpdateManyWithoutUsuarioNestedInput
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateInput = {
@@ -35328,6 +35443,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -35381,6 +35497,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateInput = {
@@ -35395,6 +35512,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUpdateInput = {
@@ -35409,6 +35527,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateInput = {
@@ -35423,6 +35542,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteCreateManyInput = {
@@ -37412,89 +37532,94 @@ export namespace Prisma {
 
   export type FaleConoscoConfigCreateInput = {
     id?: string
-    emailDestino: string
+    email: string
     endereco?: string | null
-    mensagemAutomatica?: string | null
     horarioAtendimento?: string | null
-    excluidoEm?: Date | string | null
     ativo?: boolean
     criadoEm?: Date | string
+    excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
     telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
+    Cliente: ClienteCreateNestedOneWithoutFale_conosco_configInput
+    Usuario: UsuarioCreateNestedOneWithoutFale_conosco_configInput
   }
 
   export type FaleConoscoConfigUncheckedCreateInput = {
     id?: string
-    emailDestino: string
+    email: string
     endereco?: string | null
-    mensagemAutomatica?: string | null
     horarioAtendimento?: string | null
-    excluidoEm?: Date | string | null
+    clienteId: string
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
+    excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
     telefones?: TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput
   }
 
   export type FaleConoscoConfigUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    emailDestino?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
     endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
+    Cliente?: ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput
+    Usuario?: UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput
   }
 
   export type FaleConoscoConfigUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    emailDestino?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
     endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     telefones?: TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput
   }
 
   export type FaleConoscoConfigCreateManyInput = {
     id?: string
-    emailDestino: string
+    email: string
     endereco?: string | null
-    mensagemAutomatica?: string | null
     horarioAtendimento?: string | null
-    excluidoEm?: Date | string | null
+    clienteId: string
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
+    excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
   }
 
   export type FaleConoscoConfigUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    emailDestino?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
     endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FaleConoscoConfigUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    emailDestino?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
     endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -37608,20 +37733,30 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type ClienteScalarRelationFilter = {
+    is?: ClienteWhereInput
+    isNot?: ClienteWhereInput
+  }
+
+  export type FaleConoscoConfigListRelationFilter = {
+    every?: FaleConoscoConfigWhereInput
+    some?: FaleConoscoConfigWhereInput
+    none?: FaleConoscoConfigWhereInput
+  }
+
   export type FaqListRelationFilter = {
     every?: FaqWhereInput
     some?: FaqWhereInput
     none?: FaqWhereInput
   }
 
-  export type ClienteScalarRelationFilter = {
-    is?: ClienteWhereInput
-    isNot?: ClienteWhereInput
-  }
-
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type FaleConoscoConfigOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type FaqOrderByRelationAggregateInput = {
@@ -39486,37 +39621,40 @@ export namespace Prisma {
 
   export type FaleConoscoConfigCountOrderByAggregateInput = {
     id?: SortOrder
-    emailDestino?: SortOrder
+    email?: SortOrder
     endereco?: SortOrder
-    mensagemAutomatica?: SortOrder
     horarioAtendimento?: SortOrder
-    excluidoEm?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
+    excluidoEm?: SortOrder
     atualizadoEm?: SortOrder
   }
 
   export type FaleConoscoConfigMaxOrderByAggregateInput = {
     id?: SortOrder
-    emailDestino?: SortOrder
+    email?: SortOrder
     endereco?: SortOrder
-    mensagemAutomatica?: SortOrder
     horarioAtendimento?: SortOrder
-    excluidoEm?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
+    excluidoEm?: SortOrder
     atualizadoEm?: SortOrder
   }
 
   export type FaleConoscoConfigMinOrderByAggregateInput = {
     id?: SortOrder
-    emailDestino?: SortOrder
+    email?: SortOrder
     endereco?: SortOrder
-    mensagemAutomatica?: SortOrder
     horarioAtendimento?: SortOrder
-    excluidoEm?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
+    excluidoEm?: SortOrder
     atualizadoEm?: SortOrder
   }
 
@@ -39575,6 +39713,19 @@ export namespace Prisma {
     _max?: NestedEnumTipoTelefoneFilter<$PrismaModel>
   }
 
+  export type ClienteCreateNestedOneWithoutUsuariosInput = {
+    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type FaleConoscoConfigCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
+    createMany?: FaleConoscoConfigCreateManyUsuarioInputEnvelope
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+  }
+
   export type FaqCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<FaqCreateWithoutUsuarioInput, FaqUncheckedCreateWithoutUsuarioInput> | FaqCreateWithoutUsuarioInput[] | FaqUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaqCreateOrConnectWithoutUsuarioInput | FaqCreateOrConnectWithoutUsuarioInput[]
@@ -39582,10 +39733,11 @@ export namespace Prisma {
     connect?: FaqWhereUniqueInput | FaqWhereUniqueInput[]
   }
 
-  export type ClienteCreateNestedOneWithoutUsuariosInput = {
-    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
-    connect?: ClienteWhereUniqueInput
+  export type FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
+    createMany?: FaleConoscoConfigCreateManyUsuarioInputEnvelope
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
   }
 
   export type FaqUncheckedCreateNestedManyWithoutUsuarioInput = {
@@ -39611,6 +39763,28 @@ export namespace Prisma {
     set?: Date | string
   }
 
+  export type ClienteUpdateOneRequiredWithoutUsuariosNestedInput = {
+    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
+    upsert?: ClienteUpsertWithoutUsuariosInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutUsuariosInput, ClienteUpdateWithoutUsuariosInput>, ClienteUncheckedUpdateWithoutUsuariosInput>
+  }
+
+  export type FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
+    upsert?: FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput | FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: FaleConoscoConfigCreateManyUsuarioInputEnvelope
+    set?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    disconnect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    delete?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    update?: FaleConoscoConfigUpdateWithWhereUniqueWithoutUsuarioInput | FaleConoscoConfigUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: FaleConoscoConfigUpdateManyWithWhereWithoutUsuarioInput | FaleConoscoConfigUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
+  }
+
   export type FaqUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<FaqCreateWithoutUsuarioInput, FaqUncheckedCreateWithoutUsuarioInput> | FaqCreateWithoutUsuarioInput[] | FaqUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaqCreateOrConnectWithoutUsuarioInput | FaqCreateOrConnectWithoutUsuarioInput[]
@@ -39625,12 +39799,18 @@ export namespace Prisma {
     deleteMany?: FaqScalarWhereInput | FaqScalarWhereInput[]
   }
 
-  export type ClienteUpdateOneRequiredWithoutUsuariosNestedInput = {
-    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
-    upsert?: ClienteUpsertWithoutUsuariosInput
-    connect?: ClienteWhereUniqueInput
-    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutUsuariosInput, ClienteUpdateWithoutUsuariosInput>, ClienteUncheckedUpdateWithoutUsuariosInput>
+  export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
+    upsert?: FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput | FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: FaleConoscoConfigCreateManyUsuarioInputEnvelope
+    set?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    disconnect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    delete?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    update?: FaleConoscoConfigUpdateWithWhereUniqueWithoutUsuarioInput | FaleConoscoConfigUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: FaleConoscoConfigUpdateManyWithWhereWithoutUsuarioInput | FaleConoscoConfigUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
   }
 
   export type FaqUncheckedUpdateManyWithoutUsuarioNestedInput = {
@@ -39661,6 +39841,13 @@ export namespace Prisma {
     connect?: ClienteModuloWhereUniqueInput | ClienteModuloWhereUniqueInput[]
   }
 
+  export type FaleConoscoConfigCreateNestedManyWithoutClienteInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
+    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+  }
+
   export type UsuarioUncheckedCreateNestedManyWithoutClienteInput = {
     create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
@@ -39673,6 +39860,13 @@ export namespace Prisma {
     connectOrCreate?: ClienteModuloCreateOrConnectWithoutClienteInput | ClienteModuloCreateOrConnectWithoutClienteInput[]
     createMany?: ClienteModuloCreateManyClienteInputEnvelope
     connect?: ClienteModuloWhereUniqueInput | ClienteModuloWhereUniqueInput[]
+  }
+
+  export type FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
+    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -39707,6 +39901,20 @@ export namespace Prisma {
     deleteMany?: ClienteModuloScalarWhereInput | ClienteModuloScalarWhereInput[]
   }
 
+  export type FaleConoscoConfigUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
+    upsert?: FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
+    set?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    disconnect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    delete?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    update?: FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput | FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
+  }
+
   export type UsuarioUncheckedUpdateManyWithoutClienteNestedInput = {
     create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
@@ -39733,6 +39941,20 @@ export namespace Prisma {
     update?: ClienteModuloUpdateWithWhereUniqueWithoutClienteInput | ClienteModuloUpdateWithWhereUniqueWithoutClienteInput[]
     updateMany?: ClienteModuloUpdateManyWithWhereWithoutClienteInput | ClienteModuloUpdateManyWithWhereWithoutClienteInput[]
     deleteMany?: ClienteModuloScalarWhereInput | ClienteModuloScalarWhereInput[]
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
+    upsert?: FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
+    set?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    disconnect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    delete?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+    update?: FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput | FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
   }
 
   export type ClienteModuloCreateNestedManyWithoutModuloInput = {
@@ -41276,6 +41498,18 @@ export namespace Prisma {
     connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
   }
 
+  export type ClienteCreateNestedOneWithoutFale_conosco_configInput = {
+    create?: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutFale_conosco_configInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type UsuarioCreateNestedOneWithoutFale_conosco_configInput = {
+    create?: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutFale_conosco_configInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
   export type TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput = {
     create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
     connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
@@ -41295,6 +41529,22 @@ export namespace Prisma {
     update?: TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput | TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput[]
     updateMany?: TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput | TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput[]
     deleteMany?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+  }
+
+  export type ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput = {
+    create?: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutFale_conosco_configInput
+    upsert?: ClienteUpsertWithoutFale_conosco_configInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutFale_conosco_configInput, ClienteUpdateWithoutFale_conosco_configInput>, ClienteUncheckedUpdateWithoutFale_conosco_configInput>
+  }
+
+  export type UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput = {
+    create?: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutFale_conosco_configInput
+    upsert?: UsuarioUpsertWithoutFale_conosco_configInput
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutFale_conosco_configInput, UsuarioUpdateWithoutFale_conosco_configInput>, UsuarioUncheckedUpdateWithoutFale_conosco_configInput>
   }
 
   export type TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput = {
@@ -41856,6 +42106,75 @@ export namespace Prisma {
     _max?: NestedEnumTipoTelefoneFilter<$PrismaModel>
   }
 
+  export type ClienteCreateWithoutUsuariosInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutUsuariosInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutUsuariosInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+  }
+
+  export type FaleConoscoConfigCreateWithoutUsuarioInput = {
+    id?: string
+    email: string
+    endereco?: string | null
+    horarioAtendimento?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    atualizadoEm?: Date | string
+    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
+    Cliente: ClienteCreateNestedOneWithoutFale_conosco_configInput
+  }
+
+  export type FaleConoscoConfigUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    email: string
+    endereco?: string | null
+    horarioAtendimento?: string | null
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    atualizadoEm?: Date | string
+    telefones?: TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput
+  }
+
+  export type FaleConoscoConfigCreateOrConnectWithoutUsuarioInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    create: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type FaleConoscoConfigCreateManyUsuarioInputEnvelope = {
+    data: FaleConoscoConfigCreateManyUsuarioInput | FaleConoscoConfigCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
   export type FaqCreateWithoutUsuarioInput = {
     id?: string
     pergunta: string
@@ -41886,35 +42205,75 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ClienteCreateWithoutUsuariosInput = {
-    id?: string
-    nome: string
-    cnpj?: string | null
-    dominio?: string | null
-    dominioDev?: string | null
-    logoUrl?: string | null
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-  }
-
-  export type ClienteUncheckedCreateWithoutUsuariosInput = {
-    id?: string
-    nome: string
-    cnpj?: string | null
-    dominio?: string | null
-    dominioDev?: string | null
-    logoUrl?: string | null
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-  }
-
-  export type ClienteCreateOrConnectWithoutUsuariosInput = {
-    where: ClienteWhereUniqueInput
+  export type ClienteUpsertWithoutUsuariosInput = {
+    update: XOR<ClienteUpdateWithoutUsuariosInput, ClienteUncheckedUpdateWithoutUsuariosInput>
     create: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutUsuariosInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutUsuariosInput, ClienteUncheckedUpdateWithoutUsuariosInput>
+  }
+
+  export type ClienteUpdateWithoutUsuariosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutUsuariosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    update: XOR<FaleConoscoConfigUpdateWithoutUsuarioInput, FaleConoscoConfigUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type FaleConoscoConfigUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    data: XOR<FaleConoscoConfigUpdateWithoutUsuarioInput, FaleConoscoConfigUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type FaleConoscoConfigUpdateManyWithWhereWithoutUsuarioInput = {
+    where: FaleConoscoConfigScalarWhereInput
+    data: XOR<FaleConoscoConfigUpdateManyMutationInput, FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type FaleConoscoConfigScalarWhereInput = {
+    AND?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
+    OR?: FaleConoscoConfigScalarWhereInput[]
+    NOT?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
+    id?: StringFilter<"FaleConoscoConfig"> | string
+    email?: StringFilter<"FaleConoscoConfig"> | string
+    endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    clienteId?: StringFilter<"FaleConoscoConfig"> | string
+    usuarioId?: StringFilter<"FaleConoscoConfig"> | string
+    ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
+    criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
+    atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
   }
 
   export type FaqUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -41947,43 +42306,6 @@ export namespace Prisma {
     excluidoEm?: DateTimeNullableFilter<"Faq"> | Date | string | null
   }
 
-  export type ClienteUpsertWithoutUsuariosInput = {
-    update: XOR<ClienteUpdateWithoutUsuariosInput, ClienteUncheckedUpdateWithoutUsuariosInput>
-    create: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
-    where?: ClienteWhereInput
-  }
-
-  export type ClienteUpdateToOneWithWhereWithoutUsuariosInput = {
-    where?: ClienteWhereInput
-    data: XOR<ClienteUpdateWithoutUsuariosInput, ClienteUncheckedUpdateWithoutUsuariosInput>
-  }
-
-  export type ClienteUpdateWithoutUsuariosInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nome?: StringFieldUpdateOperationsInput | string
-    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
-    dominio?: NullableStringFieldUpdateOperationsInput | string | null
-    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
-    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-  }
-
-  export type ClienteUncheckedUpdateWithoutUsuariosInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    nome?: StringFieldUpdateOperationsInput | string
-    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
-    dominio?: NullableStringFieldUpdateOperationsInput | string | null
-    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
-    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-  }
-
   export type UsuarioCreateWithoutClienteInput = {
     id?: string
     nome?: string | null
@@ -41994,6 +42316,7 @@ export namespace Prisma {
     perfil?: $Enums.PerfilUsuario
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
   }
 
@@ -42007,6 +42330,7 @@ export namespace Prisma {
     perfil?: $Enums.PerfilUsuario
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
@@ -42039,6 +42363,42 @@ export namespace Prisma {
 
   export type ClienteModuloCreateManyClienteInputEnvelope = {
     data: ClienteModuloCreateManyClienteInput | ClienteModuloCreateManyClienteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FaleConoscoConfigCreateWithoutClienteInput = {
+    id?: string
+    email: string
+    endereco?: string | null
+    horarioAtendimento?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    atualizadoEm?: Date | string
+    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
+    Usuario: UsuarioCreateNestedOneWithoutFale_conosco_configInput
+  }
+
+  export type FaleConoscoConfigUncheckedCreateWithoutClienteInput = {
+    id?: string
+    email: string
+    endereco?: string | null
+    horarioAtendimento?: string | null
+    usuarioId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    atualizadoEm?: Date | string
+    telefones?: TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput
+  }
+
+  export type FaleConoscoConfigCreateOrConnectWithoutClienteInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    create: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+  }
+
+  export type FaleConoscoConfigCreateManyClienteInputEnvelope = {
+    data: FaleConoscoConfigCreateManyClienteInput | FaleConoscoConfigCreateManyClienteInput[]
     skipDuplicates?: boolean
   }
 
@@ -42100,6 +42460,22 @@ export namespace Prisma {
     ativo?: BoolFilter<"ClienteModulo"> | boolean
   }
 
+  export type FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    update: XOR<FaleConoscoConfigUpdateWithoutClienteInput, FaleConoscoConfigUncheckedUpdateWithoutClienteInput>
+    create: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+  }
+
+  export type FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    data: XOR<FaleConoscoConfigUpdateWithoutClienteInput, FaleConoscoConfigUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput = {
+    where: FaleConoscoConfigScalarWhereInput
+    data: XOR<FaleConoscoConfigUpdateManyMutationInput, FaleConoscoConfigUncheckedUpdateManyWithoutClienteInput>
+  }
+
   export type ClienteModuloCreateWithoutModuloInput = {
     id?: string
     ativo?: boolean
@@ -42149,6 +42525,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutModulosInput = {
@@ -42162,6 +42539,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutModulosInput = {
@@ -42206,6 +42584,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutModulosInput = {
@@ -42219,6 +42598,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type ModuloUpsertWithoutClientesInput = {
@@ -45527,6 +45907,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFaqInput = {
@@ -45540,6 +45921,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFaqInput = {
@@ -45569,6 +45951,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFaqInput = {
@@ -45582,6 +45965,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type TelefoneCreateWithoutFaleConoscoConfigInput = {
@@ -45608,6 +45992,72 @@ export namespace Prisma {
   export type TelefoneCreateManyFaleConoscoConfigInputEnvelope = {
     data: TelefoneCreateManyFaleConoscoConfigInput | TelefoneCreateManyFaleConoscoConfigInput[]
     skipDuplicates?: boolean
+  }
+
+  export type ClienteCreateWithoutFale_conosco_configInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutFale_conosco_configInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutFale_conosco_configInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
+  }
+
+  export type UsuarioCreateWithoutFale_conosco_configInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutFale_conosco_configInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutFale_conosco_configInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
   }
 
   export type TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput = {
@@ -45638,27 +46088,107 @@ export namespace Prisma {
     faleConoscoConfigId?: StringFilter<"Telefone"> | string
   }
 
+  export type ClienteUpsertWithoutFale_conosco_configInput = {
+    update: XOR<ClienteUpdateWithoutFale_conosco_configInput, ClienteUncheckedUpdateWithoutFale_conosco_configInput>
+    create: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutFale_conosco_configInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutFale_conosco_configInput, ClienteUncheckedUpdateWithoutFale_conosco_configInput>
+  }
+
+  export type ClienteUpdateWithoutFale_conosco_configInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutFale_conosco_configInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type UsuarioUpsertWithoutFale_conosco_configInput = {
+    update: XOR<UsuarioUpdateWithoutFale_conosco_configInput, UsuarioUncheckedUpdateWithoutFale_conosco_configInput>
+    create: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutFale_conosco_configInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutFale_conosco_configInput, UsuarioUncheckedUpdateWithoutFale_conosco_configInput>
+  }
+
+  export type UsuarioUpdateWithoutFale_conosco_configInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutFale_conosco_configInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
   export type FaleConoscoConfigCreateWithoutTelefonesInput = {
     id?: string
-    emailDestino: string
+    email: string
     endereco?: string | null
-    mensagemAutomatica?: string | null
     horarioAtendimento?: string | null
-    excluidoEm?: Date | string | null
     ativo?: boolean
     criadoEm?: Date | string
+    excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
+    Cliente: ClienteCreateNestedOneWithoutFale_conosco_configInput
+    Usuario: UsuarioCreateNestedOneWithoutFale_conosco_configInput
   }
 
   export type FaleConoscoConfigUncheckedCreateWithoutTelefonesInput = {
     id?: string
-    emailDestino: string
+    email: string
     endereco?: string | null
-    mensagemAutomatica?: string | null
     horarioAtendimento?: string | null
-    excluidoEm?: Date | string | null
+    clienteId: string
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
+    excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
   }
 
@@ -45680,26 +46210,40 @@ export namespace Prisma {
 
   export type FaleConoscoConfigUpdateWithoutTelefonesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    emailDestino?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
     endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Cliente?: ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput
+    Usuario?: UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput
   }
 
   export type FaleConoscoConfigUncheckedUpdateWithoutTelefonesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    emailDestino?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
     endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FaleConoscoConfigCreateManyUsuarioInput = {
+    id?: string
+    email: string
+    endereco?: string | null
+    horarioAtendimento?: string | null
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    atualizadoEm?: Date | string
   }
 
   export type FaqCreateManyUsuarioInput = {
@@ -45710,6 +46254,44 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     excluidoEm?: Date | string | null
+  }
+
+  export type FaleConoscoConfigUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
+    Cliente?: ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FaqUpdateWithoutUsuarioInput = {
@@ -45760,6 +46342,18 @@ export namespace Prisma {
     ativo?: boolean
   }
 
+  export type FaleConoscoConfigCreateManyClienteInput = {
+    id?: string
+    email: string
+    endereco?: string | null
+    horarioAtendimento?: string | null
+    usuarioId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    atualizadoEm?: Date | string
+  }
+
   export type UsuarioUpdateWithoutClienteInput = {
     id?: StringFieldUpdateOperationsInput | string
     nome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -45770,6 +46364,7 @@ export namespace Prisma {
     perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -45783,6 +46378,7 @@ export namespace Prisma {
     perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -45814,6 +46410,44 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     moduloId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type FaleConoscoConfigUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
+    Usuario?: UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateManyWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClienteModuloCreateManyModuloInput = {

@@ -45,12 +45,14 @@ model Usuario {
   telefone     String?
   senhaHash    String
   perfil       PerfilUsuario @default(USUARIO)
-  faq          Faq[]
   criadoEm     DateTime      @default(now())
   atualizadoEm DateTime      @updatedAt
 
   clienteId String
   cliente   Cliente @relation(fields: [clienteId], references: [id])
+
+  fale_conosco_config FaleConoscoConfig[]
+  faq                 Faq[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -69,8 +71,9 @@ model Cliente {
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
-  usuarios Usuario[]
-  modulos  ClienteModulo[]
+  usuarios            Usuario[]
+  modulos             ClienteModulo[]
+  fale_conosco_config FaleConoscoConfig[]
 
   @@map("clientes")
 }
@@ -626,14 +629,17 @@ model Faq {
 
 model FaleConoscoConfig {
   id                 String     @id @default(uuid())
-  emailDestino       String
+  email              String
   telefones          Telefone[]
   endereco           String?
-  mensagemAutomatica String?
   horarioAtendimento String?
-  excluidoEm         DateTime?
+  Cliente            Cliente    @relation(fields: [clienteId], references: [id])
+  clienteId          String
+  Usuario            Usuario    @relation(fields: [usuarioId], references: [id])
+  usuarioId          String
   ativo              Boolean    @default(true)
   criadoEm           DateTime   @default(now())
+  excluidoEm         DateTime?
   atualizadoEm       DateTime   @updatedAt
 
   @@map("fale_conosco_config")
