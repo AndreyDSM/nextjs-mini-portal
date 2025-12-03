@@ -7,7 +7,6 @@ export async function loginService(
   senha: string,
   clienteId?: string
 ) {
-  // 1) Tenta buscar SUPERADMIN
   const usuarioSuper = await prisma.usuario.findFirst({
     where: {
       email,

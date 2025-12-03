@@ -1,12 +1,12 @@
 {
   "name": "@brportais/prisma",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
+  "main": "./prisma.js",
   "exports": {
     ".": {
       "import": "./prisma.js",
-      "require": "./prisma.js",
       "types": "./generated/client/index.d.ts"
     }
   },
@@ -15,15 +15,17 @@
     "seed": "ts-node ./seed.ts"
   },
   "scripts": {
-    "seed": "ts-node ./seed.ts",
     "generate": "prisma generate --schema=./schema.prisma",
-    "migrate": "prisma migrate dev --schema=./schema.prisma"
+    "migrate": "prisma migrate dev --schema=./schema.prisma",
+    "seed": "ts-node ./seed.ts"
   },
   "dependencies": {
-    "@prisma/client": "5.22.0",
-    "dotenv": "^17.2.3",
-    "prisma": "5.22.0",
+    "@prisma/client": "6.19.0",
+    "prisma": "6.19.0",
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
     "ts-node": "^10.9.2",
-    "typescript": "^5.0.4"
+    "typescript": "^5.5.0"
   }
 }
