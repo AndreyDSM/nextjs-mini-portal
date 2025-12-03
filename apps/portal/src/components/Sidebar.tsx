@@ -2,44 +2,61 @@
 
 import {
   FiHome,
-  FiDollarSign,
   FiFileText,
   FiBook,
   FiMic,
   FiList,
   FiMenu,
+  FiHelpCircle
 } from "react-icons/fi";
+import { useTenant } from "@/src/hooks/useTenant";
 
-export default function Sidebar({
-  collapsed,
-  setCollapsed,
-}: {
+type SidebarProps = {
   collapsed: boolean;
   setCollapsed: (v: boolean) => void;
-}) {
-  const menu = [
-    { icon: <FiHome />, label: "Painel", link: "/dashboard" },
-    { icon: <FiDollarSign />, label: "Receitas", link: "/dashboard/receitas" },
-    { icon: <FiFileText />, label: "Despesas", link: "/dashboard/despesas" },
-    { icon: <FiList />, label: "Licitações", link: "/dashboard/licitacoes" },
-    { icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
-    { icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
+};
+
+export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
+  const { tenant, loading } = useTenant();
+
+  const todosMenus = [
+    { nome: "DESPESAS", icon: <FiFileText />, label: "Despesas", link: "/dashboard/despesas" },
+    { nome: "LICITACOES", icon: <FiList />, label: "Licitações", link: "/dashboard/licitacoes" },
+    { nome: "ESIC", icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
+    { nome: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
+    { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
+    { nome: "FAQ", icon: <FiHelpCircle />, label: "FAQ", link: "/dashboard/faq" }
+
   ];
+
+  if (loading) {
+    return (
+      <aside className="sidebar">
+        <div className="sidebar-header">Carregando menu...</div>
+      </aside>
+    );
+  }
+
+  const modulosAtivos = todosMenus.filter(item =>
+    tenant?.modulos?.includes(item.nome)
+  );
 
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
       <div className="sidebar-header">
         {!collapsed && <span className="sidebar-logo">Logo</span>}
-        <button
-          className="sidebar-toggle"
-          onClick={() => setCollapsed(!collapsed)}
-        >
+        <button className="sidebar-toggle" onClick={() => setCollapsed(!collapsed)}>
           <FiMenu size={22} />
         </button>
       </div>
 
       <nav className="sidebar-nav">
-        {menu.map((item, i) => (
+        <a href="/dashboard" className="sidebar-item">
+          <FiHome />
+          {!collapsed && <span>Painel</span>}
+        </a>
+
+        {modulosAtivos.map((item, i) => (
           <a key={i} href={item.link} className="sidebar-item">
             {item.icon}
             {!collapsed && <span>{item.label}</span>}

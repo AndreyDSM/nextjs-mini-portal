@@ -68,10 +68,10 @@ model Cliente {
   ativo        Boolean  @default(true)
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
-
   usuarios Usuario[]
   modulos  ClienteModulo[]
 
+  faqs         Faq[]
   @@map("clientes")
 }
 
@@ -615,8 +615,10 @@ model Faq {
   pergunta     String
   resposta     String
   ativa        Boolean   @default(true)
-  Usuario      Usuario   @relation(fields: [criadoPor], references: [id])
-  criadoPor    String
+  clienteId    String
+  cliente      Cliente   @relation(fields: [clienteId], references: [id])
+  usuarioId    String
+  usuario      Usuario   @relation(fields: [usuarioId], references: [id])
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
   excluidoEm   DateTime?
