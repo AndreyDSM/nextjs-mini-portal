@@ -1,16 +1,13 @@
 import "../styles/tailwind.css";
 import { cookies } from "next/headers";
 import { prisma } from "@brportais/prisma";
+import { Providers } from "./Providers";
 
 export const metadata = {
   title: "Portal Transparência",
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
   const clienteId = cookieStore.get("clienteId")?.value;
 
@@ -24,7 +21,11 @@ export default async function RootLayout({
 
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        <Providers>
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }

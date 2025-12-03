@@ -1,23 +1,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useToast } from "@/src/components/ui/toast/ToastProvider";
 
 interface Props {
   id: string;
   onClose: () => void;
 }
 
+interface RespostaOuvidoria {
+  id: string;
+  texto: string;
+  enviadoEm: string;
+  anexoUrl: string | null;
+}
+
 export function VerRespostasModal({ id, onClose }: Props) {
-  const [respostas, setRespostas] = useState<
-    { id: string; resposta: string; criadoEm: string; anexo?: string }[]
-  >([]);
+  const [respostas, setRespostas] = useState<RespostaOuvidoria[]>([]);
+  const { showToast } = useToast();
 
   async function carregar() {
-    const resp = await fetch(`/api/ouvidoria/admin/${id}/respostas`);
-    const json = await resp.json();
+    try {
+      const resp = await fetch(`/api/ouvidoria/admin/${id}/respostas`);
+      const json = await resp.json();
 
-    if (json.sucesso) {
-      setRespostas(json.respostas);
+      if (json.sucesso) {
+        setRespostas(json.respostas);
+        showToast("Respostas carregadas com sucesso!", "success");
+      } else {
+        showToast("Falha ao carregar respostas.", "warning");
+      }
+    } catch (err) {
+      showToast("Erro ao carregar respostas.", "error");
     }
   }
 
@@ -53,14 +67,14 @@ export function VerRespostasModal({ id, onClose }: Props) {
               marginBottom: "6px",
             }}
           >
-            {new Date(r.criadoEm).toLocaleString("pt-BR")}
+            {new Date(r.enviadoEm).toLocaleString("pt-BR")}
           </div>
 
-          <div style={{ whiteSpace: "pre-line" }}>{r.resposta}</div>
+          <div style={{ whiteSpace: "pre-line" }}>{r.texto}</div>
 
-          {r.anexo && (
+          {r.anexoUrl && (
             <a
-              href={r.anexo}
+              href={r.anexoUrl}
               target="_blank"
               style={{
                 display: "block",
