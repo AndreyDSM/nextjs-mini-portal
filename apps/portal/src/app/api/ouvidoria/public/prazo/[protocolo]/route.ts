@@ -1,17 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
-import { z } from "zod";
-
-const uuidSchema = z.string().uuid();
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
 export async function GET(
-  req: Request,
+  req: NextRequest,
   context: { params: Promise<{ protocolo: string }> }
 ) {
   const { protocolo } = await context.params;
-
-  console.log("🔍 Protocolo recebido:", protocolo);
 
   if (!protocolo || protocolo.trim() === "") {
     return NextResponse.json(
@@ -20,40 +15,9 @@ export async function GET(
     );
   }
 
-  const headerClienteId = req.headers.get("x-cliente-id");
-
-  if (!headerClienteId || headerClienteId.trim() === "") {
-    return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_HEADER_OBRIGATORIO" },
-      { status: 400 }
-    );
-  }
-
-  const parsed = uuidSchema.safeParse(headerClienteId.trim());
-  if (!parsed.success) {
-    return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_HEADER_INVALIDO" },
-      { status: 400 }
-    );
-  }
-
-  const clienteId = parsed.data;
-
-  const clienteDb = await prisma.cliente.findUnique({
-    where: { id: clienteId },
-  });
-
-  if (!clienteDb) {
-    return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_INVALIDO" },
-      { status: 400 }
-    );
-  }
-
-  const user = await getUserFromRequest();
-  console.log("🔍 Usuário autenticado:", user?.usuarioId ?? "NÃO");
-
-  console.log("🔍 Consultando prazo:", { clienteId, protocolo });
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+  const { clienteId } = tenant;
 
   const dados = await prisma.manifestacao.findFirst({
     where: { clienteId, protocolo },
@@ -67,5 +31,8 @@ export async function GET(
     );
   }
 
-  return NextResponse.json({ sucesso: true, prazo: dados.prazoResposta });
+  return NextResponse.json({
+    sucesso: true,
+    prazo: dados.prazoResposta,
+  });
 }

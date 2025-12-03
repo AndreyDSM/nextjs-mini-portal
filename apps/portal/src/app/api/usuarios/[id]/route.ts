@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/backend/auth/permissions";
+import { requireAdmin } from "@/src/core/auth/permissions";
 import bcrypt from "bcryptjs";
-import { usuarioUpdateSchema } from "@/src/backend/usuarios/usuarioSchema";
-import { safeUser } from "@/src/backend/usuarios/safeUser";
+import { usuarioUpdateSchema } from "@/src/core/usuarios/usuarioSchema";
+import { safeUser } from "@/src/core/usuarios/safeUser";
 
 /**
  * GET /api/usuarios/:id

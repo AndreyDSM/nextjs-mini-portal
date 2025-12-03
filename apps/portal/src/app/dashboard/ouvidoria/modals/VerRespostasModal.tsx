@@ -1,20 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-export function VerRespostasModal({
-  id,
-  onClose,
-}: {
+interface Props {
   id: string;
   onClose: () => void;
-}) {
-  const [respostas, setRespostas] = useState<any[]>([]);
+}
+
+export function VerRespostasModal({ id, onClose }: Props) {
+  const [respostas, setRespostas] = useState<
+    { id: string; resposta: string; criadoEm: string; anexo?: string }[]
+  >([]);
 
   async function carregar() {
     const resp = await fetch(`/api/ouvidoria/admin/${id}/respostas`);
     const json = await resp.json();
-    if (json.sucesso) setRespostas(json.respostas);
+
+    if (json.sucesso) {
+      setRespostas(json.respostas);
+    }
   }
 
   useEffect(() => {
@@ -22,40 +26,59 @@ export function VerRespostasModal({
   }, []);
 
   return (
-    <div className="modal-backdrop">
-      <div className="modal-card" style={{ width: 600 }}>
-        <h2>Respostas Enviadas</h2>
+    <div className="modal-content">
+      <h2>Respostas Enviadas</h2>
 
-        {respostas.length === 0 && <p>Nenhuma resposta enviada ainda.</p>}
+      {respostas.length === 0 && (
+        <p style={{ marginTop: "10px", color: "#475569" }}>
+          Nenhuma resposta enviada ainda.
+        </p>
+      )}
 
-        {respostas.map((r) => (
-          <div key={r.id} style={{ marginBottom: "1rem" }}>
-            <p>
-              <strong>{r.autorNome}</strong> —{" "}
-              {new Date(r.enviadoEm).toLocaleString("pt-BR")}
-            </p>
-            <p>{r.texto}</p>
-
-            {r.anexoUrl && (
-              <p>
-                Anexo:{" "}
-                <a
-                  href={r.anexoUrl}
-                  target="_blank"
-                  style={{ color: "#2563eb" }}
-                >
-                  abrir
-                </a>
-              </p>
-            )}
-
-            <hr style={{ margin: "0.7rem 0" }} />
+      {respostas.map((r) => (
+        <div
+          key={r.id}
+          style={{
+            background: "#f8fafc",
+            padding: "12px",
+            borderRadius: "8px",
+            marginBottom: "10px",
+            border: "1px solid #e2e8f0",
+          }}
+        >
+          <div
+            style={{
+              fontSize: "0.85rem",
+              color: "#64748b",
+              marginBottom: "6px",
+            }}
+          >
+            {new Date(r.criadoEm).toLocaleString("pt-BR")}
           </div>
-        ))}
 
-        <div className="modal-card-actions">
-          <button onClick={onClose}>Fechar</button>
+          <div style={{ whiteSpace: "pre-line" }}>{r.resposta}</div>
+
+          {r.anexo && (
+            <a
+              href={r.anexo}
+              target="_blank"
+              style={{
+                display: "block",
+                marginTop: "8px",
+                fontSize: "0.85rem",
+                color: "#2563eb",
+              }}
+            >
+              📎 Ver anexo
+            </a>
+          )}
         </div>
+      ))}
+
+      <div className="modal-actions">
+        <button className="btn-cancelar" onClick={onClose}>
+          Fechar
+        </button>
       </div>
     </div>
   );

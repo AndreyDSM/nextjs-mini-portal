@@ -20,16 +20,6 @@
 /* ==========================
    FILTROS
 ========================== */
-.filters-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  margin-bottom: 1.5rem;
-}
 
 .filter-item {
   display: flex;
@@ -104,27 +94,51 @@
 /* ==========================
    BADGES
 ========================== */
+/* ==========================
+   STATUS BADGES (NOVAS CORES)
+========================== */
+
 .badge {
-  padding: 4px 12px;
+  padding: 4px 14px;
   border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.3px;
+  min-width: 110px;
+  text-align: center;
 }
 
+/* ABERTO — Azul */
 .badge-aberto {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: #dbeafe;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
 }
 
+/* EM ANÁLISE — Amarelo */
+.badge-em_analise {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+/* RESPONDIDO — Verde */
 .badge-respondido {
-  background: #d1fae5;
-  color: #065f46;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
 }
 
+/* ARQUIVADO — Cinza */
 .badge-arquivado {
-  background: #e2e8f0;
+  background: #f1f5f9;
   color: #475569;
+  border: 1px solid #e2e8f0;
 }
+
 
 /* ==========================
    AÇÕES TABELA
@@ -220,4 +234,58 @@
 @keyframes fadeIn {
   from { opacity: 0; transform: scale(0.95); }
   to   { opacity: 1; transform: scale(1); }
+}
+
+
+/* CONTÊINER DOS FILTROS (2 colunas em cima, 3 embaixo) */
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Linha 1 */
+  grid-auto-rows: auto;
+  gap: 16px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Para a segunda linha, que terá 3 colunas */
+.filters-row .row-second {
+  grid-column: 1 / -1; /* força a linha completa */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 16px;
+}
+
+/* Itens */
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-item input,
+.filter-item select {
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* Botão */
+.filter-btn {
+  height: 42px;
+  padding: 0 16px;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .filters-row,
+  .filters-row .row-second {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,15 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma, { TipoManifestacao, StatusManifestacao } from "@brportais/prisma";
 import { z } from "zod";
-import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
+import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
 const schema = z.object({
   tipo: z.nativeEnum(TipoManifestacao),
   descricao: z.string().min(3),
-  usuarioId: z.preprocess(
-    v => (v === "" || v === null ? null : v),
-    z.string().uuid().nullable()
-  ),
 });
 
 function gerarProtocolo() {
@@ -23,38 +20,20 @@ function gerarProtocolo() {
 
 export async function POST(req: NextRequest) {
   try {
- 
-    const headerClienteId = req.headers.get("x-cliente-id");
+    // 🔹 Multi-tenant seguro
+    const tenant = await resolveTenant(req);
+    if (tenant instanceof NextResponse) return tenant;
+    const { clienteId } = tenant;
 
-    if (!headerClienteId || headerClienteId.trim() === "") {
-      return NextResponse.json(
-        { sucesso: false, erro: "CLIENTE_HEADER_OBRIGATORIO" },
-        { status: 400 }
-      );
-    }
-
-    const clienteId = headerClienteId.trim();
-
-    const cliente = await prisma.cliente.findUnique({
-      where: { id: clienteId },
-    });
-
-    if (!cliente) {
-      return NextResponse.json(
-        { sucesso: false, erro: "CLIENTE_INVALIDO" },
-        { status: 400 }
-      );
-    }
+    const body = await req.json();
+    const data = schema.parse(body);
 
     const user = await getUserFromRequest();
-
-
     const usuarioId = user?.usuarioId ?? null;
 
-    const data = schema.parse(await req.json());
-
+    // Garantir protocolo único
     let protocolo = gerarProtocolo();
-    for (let i = 0; i < 5; i++) {
+    for (let attempt = 0; attempt < 5; attempt++) {
       const exists = await prisma.manifestacao.findFirst({
         where: { clienteId, protocolo },
       });
@@ -78,22 +57,16 @@ export async function POST(req: NextRequest) {
       select: {
         id: true,
         protocolo: true,
-        status: true,
         prazoResposta: true,
+        status: true,
       },
     });
 
     return NextResponse.json({ sucesso: true, ...created }, { status: 201 });
 
   } catch (err: any) {
-    if (err?.issues) {
-      return NextResponse.json(
-        { sucesso: false, erro: "VALIDACAO", issues: err.issues },
-        { status: 400 }
-      );
-    }
     return NextResponse.json(
-      { sucesso: false, erro: err?.message },
+      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
       { status: 500 }
     );
   }
