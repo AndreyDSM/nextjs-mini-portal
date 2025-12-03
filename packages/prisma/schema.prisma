@@ -26,6 +26,11 @@ enum PerfilSnapshot {
   USUARIO
 }
 
+enum TipoTelefone {
+  CELULAR
+  FIXO
+}
+
 //
 // ===========================================================
 // AUTH
@@ -617,4 +622,31 @@ model Faq {
   excluidoEm   DateTime?
 
   @@map("faqs")
+}
+
+model FaleConoscoConfig {
+  id                 String     @id @default(uuid())
+  emailDestino       String
+  telefones          Telefone[]
+  endereco           String?
+  mensagemAutomatica String?
+  horarioAtendimento String?
+  excluidoEm         DateTime?
+  ativo              Boolean    @default(true)
+  criadoEm           DateTime   @default(now())
+  atualizadoEm       DateTime   @updatedAt
+
+  @@map("fale_conosco_config")
+}
+
+model Telefone {
+  id                  String            @id @default(uuid())
+  numero              String
+  tipo                TipoTelefone
+  ativo               Boolean           @default(true)
+  excluidoEm          DateTime?
+  faleConoscoConfigId String
+  faleConoscoConfig   FaleConoscoConfig @relation(fields: [faleConoscoConfigId], references: [id])
+
+  @@map("telefones_fc")
 }

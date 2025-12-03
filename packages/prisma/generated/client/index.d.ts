@@ -143,6 +143,16 @@ export type Aditivo = $Result.DefaultSelection<Prisma.$AditivoPayload>
  * 
  */
 export type Faq = $Result.DefaultSelection<Prisma.$FaqPayload>
+/**
+ * Model FaleConoscoConfig
+ * 
+ */
+export type FaleConoscoConfig = $Result.DefaultSelection<Prisma.$FaleConoscoConfigPayload>
+/**
+ * Model Telefone
+ * 
+ */
+export type Telefone = $Result.DefaultSelection<Prisma.$TelefonePayload>
 
 /**
  * Enums
@@ -292,6 +302,14 @@ export const TipoAditivo: {
 
 export type TipoAditivo = (typeof TipoAditivo)[keyof typeof TipoAditivo]
 
+
+export const TipoTelefone: {
+  CELULAR: 'CELULAR',
+  FIXO: 'FIXO'
+};
+
+export type TipoTelefone = (typeof TipoTelefone)[keyof typeof TipoTelefone]
+
 }
 
 export type PerfilUsuario = $Enums.PerfilUsuario
@@ -349,6 +367,10 @@ export const StatusContrato: typeof $Enums.StatusContrato
 export type TipoAditivo = $Enums.TipoAditivo
 
 export const TipoAditivo: typeof $Enums.TipoAditivo
+
+export type TipoTelefone = $Enums.TipoTelefone
+
+export const TipoTelefone: typeof $Enums.TipoTelefone
 
 /**
  * ##  Prisma Client ʲˢ
@@ -732,6 +754,26 @@ export class PrismaClient<
     * ```
     */
   get faq(): Prisma.FaqDelegate<ExtArgs>;
+
+  /**
+   * `prisma.faleConoscoConfig`: Exposes CRUD operations for the **FaleConoscoConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more FaleConoscoConfigs
+    * const faleConoscoConfigs = await prisma.faleConoscoConfig.findMany()
+    * ```
+    */
+  get faleConoscoConfig(): Prisma.FaleConoscoConfigDelegate<ExtArgs>;
+
+  /**
+   * `prisma.telefone`: Exposes CRUD operations for the **Telefone** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Telefones
+    * const telefones = await prisma.telefone.findMany()
+    * ```
+    */
+  get telefone(): Prisma.TelefoneDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1198,7 +1240,9 @@ export namespace Prisma {
     ARPItem: 'ARPItem',
     Contrato: 'Contrato',
     Aditivo: 'Aditivo',
-    Faq: 'Faq'
+    Faq: 'Faq',
+    FaleConoscoConfig: 'FaleConoscoConfig',
+    Telefone: 'Telefone'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1214,7 +1258,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "usuario" | "cliente" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "pedido" | "respostaEsic" | "recurso" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq"
+      modelProps: "usuario" | "cliente" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "pedido" | "respostaEsic" | "recurso" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2934,6 +2978,138 @@ export namespace Prisma {
           }
         }
       }
+      FaleConoscoConfig: {
+        payload: Prisma.$FaleConoscoConfigPayload<ExtArgs>
+        fields: Prisma.FaleConoscoConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.FaleConoscoConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.FaleConoscoConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.FaleConoscoConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.FaleConoscoConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>
+          }
+          findMany: {
+            args: Prisma.FaleConoscoConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>[]
+          }
+          create: {
+            args: Prisma.FaleConoscoConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>
+          }
+          createMany: {
+            args: Prisma.FaleConoscoConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.FaleConoscoConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>
+          }
+          update: {
+            args: Prisma.FaleConoscoConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.FaleConoscoConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.FaleConoscoConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.FaleConoscoConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$FaleConoscoConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.FaleConoscoConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateFaleConoscoConfig>
+          }
+          groupBy: {
+            args: Prisma.FaleConoscoConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<FaleConoscoConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.FaleConoscoConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<FaleConoscoConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      Telefone: {
+        payload: Prisma.$TelefonePayload<ExtArgs>
+        fields: Prisma.TelefoneFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TelefoneFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TelefoneFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>
+          }
+          findFirst: {
+            args: Prisma.TelefoneFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TelefoneFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>
+          }
+          findMany: {
+            args: Prisma.TelefoneFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>[]
+          }
+          create: {
+            args: Prisma.TelefoneCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>
+          }
+          createMany: {
+            args: Prisma.TelefoneCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.TelefoneDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>
+          }
+          update: {
+            args: Prisma.TelefoneUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>
+          }
+          deleteMany: {
+            args: Prisma.TelefoneDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TelefoneUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.TelefoneUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelefonePayload>
+          }
+          aggregate: {
+            args: Prisma.TelefoneAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTelefone>
+          }
+          groupBy: {
+            args: Prisma.TelefoneGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TelefoneGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TelefoneCountArgs<ExtArgs>
+            result: $Utils.Optional<TelefoneCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3660,6 +3836,37 @@ export namespace Prisma {
    */
   export type AditivoCountOutputTypeCountDocumentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DocumentoWhereInput
+  }
+
+
+  /**
+   * Count Type FaleConoscoConfigCountOutputType
+   */
+
+  export type FaleConoscoConfigCountOutputType = {
+    telefones: number
+  }
+
+  export type FaleConoscoConfigCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    telefones?: boolean | FaleConoscoConfigCountOutputTypeCountTelefonesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * FaleConoscoConfigCountOutputType without action
+   */
+  export type FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfigCountOutputType
+     */
+    select?: FaleConoscoConfigCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * FaleConoscoConfigCountOutputType without action
+   */
+  export type FaleConoscoConfigCountOutputTypeCountTelefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TelefoneWhereInput
   }
 
 
@@ -28603,6 +28810,1841 @@ export namespace Prisma {
 
 
   /**
+   * Model FaleConoscoConfig
+   */
+
+  export type AggregateFaleConoscoConfig = {
+    _count: FaleConoscoConfigCountAggregateOutputType | null
+    _min: FaleConoscoConfigMinAggregateOutputType | null
+    _max: FaleConoscoConfigMaxAggregateOutputType | null
+  }
+
+  export type FaleConoscoConfigMinAggregateOutputType = {
+    id: string | null
+    emailDestino: string | null
+    endereco: string | null
+    mensagemAutomatica: string | null
+    horarioAtendimento: string | null
+    excluidoEm: Date | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type FaleConoscoConfigMaxAggregateOutputType = {
+    id: string | null
+    emailDestino: string | null
+    endereco: string | null
+    mensagemAutomatica: string | null
+    horarioAtendimento: string | null
+    excluidoEm: Date | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type FaleConoscoConfigCountAggregateOutputType = {
+    id: number
+    emailDestino: number
+    endereco: number
+    mensagemAutomatica: number
+    horarioAtendimento: number
+    excluidoEm: number
+    ativo: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type FaleConoscoConfigMinAggregateInputType = {
+    id?: true
+    emailDestino?: true
+    endereco?: true
+    mensagemAutomatica?: true
+    horarioAtendimento?: true
+    excluidoEm?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type FaleConoscoConfigMaxAggregateInputType = {
+    id?: true
+    emailDestino?: true
+    endereco?: true
+    mensagemAutomatica?: true
+    horarioAtendimento?: true
+    excluidoEm?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type FaleConoscoConfigCountAggregateInputType = {
+    id?: true
+    emailDestino?: true
+    endereco?: true
+    mensagemAutomatica?: true
+    horarioAtendimento?: true
+    excluidoEm?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type FaleConoscoConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FaleConoscoConfig to aggregate.
+     */
+    where?: FaleConoscoConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FaleConoscoConfigs to fetch.
+     */
+    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: FaleConoscoConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FaleConoscoConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FaleConoscoConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned FaleConoscoConfigs
+    **/
+    _count?: true | FaleConoscoConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: FaleConoscoConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: FaleConoscoConfigMaxAggregateInputType
+  }
+
+  export type GetFaleConoscoConfigAggregateType<T extends FaleConoscoConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateFaleConoscoConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateFaleConoscoConfig[P]>
+      : GetScalarType<T[P], AggregateFaleConoscoConfig[P]>
+  }
+
+
+
+
+  export type FaleConoscoConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FaleConoscoConfigWhereInput
+    orderBy?: FaleConoscoConfigOrderByWithAggregationInput | FaleConoscoConfigOrderByWithAggregationInput[]
+    by: FaleConoscoConfigScalarFieldEnum[] | FaleConoscoConfigScalarFieldEnum
+    having?: FaleConoscoConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: FaleConoscoConfigCountAggregateInputType | true
+    _min?: FaleConoscoConfigMinAggregateInputType
+    _max?: FaleConoscoConfigMaxAggregateInputType
+  }
+
+  export type FaleConoscoConfigGroupByOutputType = {
+    id: string
+    emailDestino: string
+    endereco: string | null
+    mensagemAutomatica: string | null
+    horarioAtendimento: string | null
+    excluidoEm: Date | null
+    ativo: boolean
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: FaleConoscoConfigCountAggregateOutputType | null
+    _min: FaleConoscoConfigMinAggregateOutputType | null
+    _max: FaleConoscoConfigMaxAggregateOutputType | null
+  }
+
+  type GetFaleConoscoConfigGroupByPayload<T extends FaleConoscoConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<FaleConoscoConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof FaleConoscoConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], FaleConoscoConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], FaleConoscoConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type FaleConoscoConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    emailDestino?: boolean
+    endereco?: boolean
+    mensagemAutomatica?: boolean
+    horarioAtendimento?: boolean
+    excluidoEm?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
+    _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["faleConoscoConfig"]>
+
+
+  export type FaleConoscoConfigSelectScalar = {
+    id?: boolean
+    emailDestino?: boolean
+    endereco?: boolean
+    mensagemAutomatica?: boolean
+    horarioAtendimento?: boolean
+    excluidoEm?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type FaleConoscoConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
+    _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $FaleConoscoConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "FaleConoscoConfig"
+    objects: {
+      telefones: Prisma.$TelefonePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      emailDestino: string
+      endereco: string | null
+      mensagemAutomatica: string | null
+      horarioAtendimento: string | null
+      excluidoEm: Date | null
+      ativo: boolean
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["faleConoscoConfig"]>
+    composites: {}
+  }
+
+  type FaleConoscoConfigGetPayload<S extends boolean | null | undefined | FaleConoscoConfigDefaultArgs> = $Result.GetResult<Prisma.$FaleConoscoConfigPayload, S>
+
+  type FaleConoscoConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<FaleConoscoConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: FaleConoscoConfigCountAggregateInputType | true
+    }
+
+  export interface FaleConoscoConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FaleConoscoConfig'], meta: { name: 'FaleConoscoConfig' } }
+    /**
+     * Find zero or one FaleConoscoConfig that matches the filter.
+     * @param {FaleConoscoConfigFindUniqueArgs} args - Arguments to find a FaleConoscoConfig
+     * @example
+     * // Get one FaleConoscoConfig
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends FaleConoscoConfigFindUniqueArgs>(args: SelectSubset<T, FaleConoscoConfigFindUniqueArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one FaleConoscoConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {FaleConoscoConfigFindUniqueOrThrowArgs} args - Arguments to find a FaleConoscoConfig
+     * @example
+     * // Get one FaleConoscoConfig
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends FaleConoscoConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, FaleConoscoConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first FaleConoscoConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigFindFirstArgs} args - Arguments to find a FaleConoscoConfig
+     * @example
+     * // Get one FaleConoscoConfig
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends FaleConoscoConfigFindFirstArgs>(args?: SelectSubset<T, FaleConoscoConfigFindFirstArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first FaleConoscoConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigFindFirstOrThrowArgs} args - Arguments to find a FaleConoscoConfig
+     * @example
+     * // Get one FaleConoscoConfig
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends FaleConoscoConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, FaleConoscoConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more FaleConoscoConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all FaleConoscoConfigs
+     * const faleConoscoConfigs = await prisma.faleConoscoConfig.findMany()
+     * 
+     * // Get first 10 FaleConoscoConfigs
+     * const faleConoscoConfigs = await prisma.faleConoscoConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const faleConoscoConfigWithIdOnly = await prisma.faleConoscoConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends FaleConoscoConfigFindManyArgs>(args?: SelectSubset<T, FaleConoscoConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a FaleConoscoConfig.
+     * @param {FaleConoscoConfigCreateArgs} args - Arguments to create a FaleConoscoConfig.
+     * @example
+     * // Create one FaleConoscoConfig
+     * const FaleConoscoConfig = await prisma.faleConoscoConfig.create({
+     *   data: {
+     *     // ... data to create a FaleConoscoConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends FaleConoscoConfigCreateArgs>(args: SelectSubset<T, FaleConoscoConfigCreateArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many FaleConoscoConfigs.
+     * @param {FaleConoscoConfigCreateManyArgs} args - Arguments to create many FaleConoscoConfigs.
+     * @example
+     * // Create many FaleConoscoConfigs
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends FaleConoscoConfigCreateManyArgs>(args?: SelectSubset<T, FaleConoscoConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a FaleConoscoConfig.
+     * @param {FaleConoscoConfigDeleteArgs} args - Arguments to delete one FaleConoscoConfig.
+     * @example
+     * // Delete one FaleConoscoConfig
+     * const FaleConoscoConfig = await prisma.faleConoscoConfig.delete({
+     *   where: {
+     *     // ... filter to delete one FaleConoscoConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends FaleConoscoConfigDeleteArgs>(args: SelectSubset<T, FaleConoscoConfigDeleteArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one FaleConoscoConfig.
+     * @param {FaleConoscoConfigUpdateArgs} args - Arguments to update one FaleConoscoConfig.
+     * @example
+     * // Update one FaleConoscoConfig
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends FaleConoscoConfigUpdateArgs>(args: SelectSubset<T, FaleConoscoConfigUpdateArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more FaleConoscoConfigs.
+     * @param {FaleConoscoConfigDeleteManyArgs} args - Arguments to filter FaleConoscoConfigs to delete.
+     * @example
+     * // Delete a few FaleConoscoConfigs
+     * const { count } = await prisma.faleConoscoConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends FaleConoscoConfigDeleteManyArgs>(args?: SelectSubset<T, FaleConoscoConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more FaleConoscoConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many FaleConoscoConfigs
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends FaleConoscoConfigUpdateManyArgs>(args: SelectSubset<T, FaleConoscoConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one FaleConoscoConfig.
+     * @param {FaleConoscoConfigUpsertArgs} args - Arguments to update or create a FaleConoscoConfig.
+     * @example
+     * // Update or create a FaleConoscoConfig
+     * const faleConoscoConfig = await prisma.faleConoscoConfig.upsert({
+     *   create: {
+     *     // ... data to create a FaleConoscoConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the FaleConoscoConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends FaleConoscoConfigUpsertArgs>(args: SelectSubset<T, FaleConoscoConfigUpsertArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of FaleConoscoConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigCountArgs} args - Arguments to filter FaleConoscoConfigs to count.
+     * @example
+     * // Count the number of FaleConoscoConfigs
+     * const count = await prisma.faleConoscoConfig.count({
+     *   where: {
+     *     // ... the filter for the FaleConoscoConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends FaleConoscoConfigCountArgs>(
+      args?: Subset<T, FaleConoscoConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], FaleConoscoConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a FaleConoscoConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends FaleConoscoConfigAggregateArgs>(args: Subset<T, FaleConoscoConfigAggregateArgs>): Prisma.PrismaPromise<GetFaleConoscoConfigAggregateType<T>>
+
+    /**
+     * Group by FaleConoscoConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {FaleConoscoConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends FaleConoscoConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: FaleConoscoConfigGroupByArgs['orderBy'] }
+        : { orderBy?: FaleConoscoConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, FaleConoscoConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFaleConoscoConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the FaleConoscoConfig model
+   */
+  readonly fields: FaleConoscoConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for FaleConoscoConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__FaleConoscoConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    telefones<T extends FaleConoscoConfig$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the FaleConoscoConfig model
+   */ 
+  interface FaleConoscoConfigFieldRefs {
+    readonly id: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly emailDestino: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly endereco: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly mensagemAutomatica: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly horarioAtendimento: FieldRef<"FaleConoscoConfig", 'String'>
+    readonly excluidoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
+    readonly ativo: FieldRef<"FaleConoscoConfig", 'Boolean'>
+    readonly criadoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"FaleConoscoConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * FaleConoscoConfig findUnique
+   */
+  export type FaleConoscoConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which FaleConoscoConfig to fetch.
+     */
+    where: FaleConoscoConfigWhereUniqueInput
+  }
+
+  /**
+   * FaleConoscoConfig findUniqueOrThrow
+   */
+  export type FaleConoscoConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which FaleConoscoConfig to fetch.
+     */
+    where: FaleConoscoConfigWhereUniqueInput
+  }
+
+  /**
+   * FaleConoscoConfig findFirst
+   */
+  export type FaleConoscoConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which FaleConoscoConfig to fetch.
+     */
+    where?: FaleConoscoConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FaleConoscoConfigs to fetch.
+     */
+    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FaleConoscoConfigs.
+     */
+    cursor?: FaleConoscoConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FaleConoscoConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FaleConoscoConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FaleConoscoConfigs.
+     */
+    distinct?: FaleConoscoConfigScalarFieldEnum | FaleConoscoConfigScalarFieldEnum[]
+  }
+
+  /**
+   * FaleConoscoConfig findFirstOrThrow
+   */
+  export type FaleConoscoConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which FaleConoscoConfig to fetch.
+     */
+    where?: FaleConoscoConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FaleConoscoConfigs to fetch.
+     */
+    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for FaleConoscoConfigs.
+     */
+    cursor?: FaleConoscoConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FaleConoscoConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FaleConoscoConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of FaleConoscoConfigs.
+     */
+    distinct?: FaleConoscoConfigScalarFieldEnum | FaleConoscoConfigScalarFieldEnum[]
+  }
+
+  /**
+   * FaleConoscoConfig findMany
+   */
+  export type FaleConoscoConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * Filter, which FaleConoscoConfigs to fetch.
+     */
+    where?: FaleConoscoConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of FaleConoscoConfigs to fetch.
+     */
+    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing FaleConoscoConfigs.
+     */
+    cursor?: FaleConoscoConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` FaleConoscoConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` FaleConoscoConfigs.
+     */
+    skip?: number
+    distinct?: FaleConoscoConfigScalarFieldEnum | FaleConoscoConfigScalarFieldEnum[]
+  }
+
+  /**
+   * FaleConoscoConfig create
+   */
+  export type FaleConoscoConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to create a FaleConoscoConfig.
+     */
+    data: XOR<FaleConoscoConfigCreateInput, FaleConoscoConfigUncheckedCreateInput>
+  }
+
+  /**
+   * FaleConoscoConfig createMany
+   */
+  export type FaleConoscoConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many FaleConoscoConfigs.
+     */
+    data: FaleConoscoConfigCreateManyInput | FaleConoscoConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * FaleConoscoConfig update
+   */
+  export type FaleConoscoConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * The data needed to update a FaleConoscoConfig.
+     */
+    data: XOR<FaleConoscoConfigUpdateInput, FaleConoscoConfigUncheckedUpdateInput>
+    /**
+     * Choose, which FaleConoscoConfig to update.
+     */
+    where: FaleConoscoConfigWhereUniqueInput
+  }
+
+  /**
+   * FaleConoscoConfig updateMany
+   */
+  export type FaleConoscoConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update FaleConoscoConfigs.
+     */
+    data: XOR<FaleConoscoConfigUpdateManyMutationInput, FaleConoscoConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which FaleConoscoConfigs to update
+     */
+    where?: FaleConoscoConfigWhereInput
+  }
+
+  /**
+   * FaleConoscoConfig upsert
+   */
+  export type FaleConoscoConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * The filter to search for the FaleConoscoConfig to update in case it exists.
+     */
+    where: FaleConoscoConfigWhereUniqueInput
+    /**
+     * In case the FaleConoscoConfig found by the `where` argument doesn't exist, create a new FaleConoscoConfig with this data.
+     */
+    create: XOR<FaleConoscoConfigCreateInput, FaleConoscoConfigUncheckedCreateInput>
+    /**
+     * In case the FaleConoscoConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<FaleConoscoConfigUpdateInput, FaleConoscoConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * FaleConoscoConfig delete
+   */
+  export type FaleConoscoConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+    /**
+     * Filter which FaleConoscoConfig to delete.
+     */
+    where: FaleConoscoConfigWhereUniqueInput
+  }
+
+  /**
+   * FaleConoscoConfig deleteMany
+   */
+  export type FaleConoscoConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which FaleConoscoConfigs to delete
+     */
+    where?: FaleConoscoConfigWhereInput
+  }
+
+  /**
+   * FaleConoscoConfig.telefones
+   */
+  export type FaleConoscoConfig$telefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    where?: TelefoneWhereInput
+    orderBy?: TelefoneOrderByWithRelationInput | TelefoneOrderByWithRelationInput[]
+    cursor?: TelefoneWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TelefoneScalarFieldEnum | TelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * FaleConoscoConfig without action
+   */
+  export type FaleConoscoConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FaleConoscoConfig
+     */
+    select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FaleConoscoConfigInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Telefone
+   */
+
+  export type AggregateTelefone = {
+    _count: TelefoneCountAggregateOutputType | null
+    _min: TelefoneMinAggregateOutputType | null
+    _max: TelefoneMaxAggregateOutputType | null
+  }
+
+  export type TelefoneMinAggregateOutputType = {
+    id: string | null
+    numero: string | null
+    tipo: $Enums.TipoTelefone | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    faleConoscoConfigId: string | null
+  }
+
+  export type TelefoneMaxAggregateOutputType = {
+    id: string | null
+    numero: string | null
+    tipo: $Enums.TipoTelefone | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    faleConoscoConfigId: string | null
+  }
+
+  export type TelefoneCountAggregateOutputType = {
+    id: number
+    numero: number
+    tipo: number
+    ativo: number
+    excluidoEm: number
+    faleConoscoConfigId: number
+    _all: number
+  }
+
+
+  export type TelefoneMinAggregateInputType = {
+    id?: true
+    numero?: true
+    tipo?: true
+    ativo?: true
+    excluidoEm?: true
+    faleConoscoConfigId?: true
+  }
+
+  export type TelefoneMaxAggregateInputType = {
+    id?: true
+    numero?: true
+    tipo?: true
+    ativo?: true
+    excluidoEm?: true
+    faleConoscoConfigId?: true
+  }
+
+  export type TelefoneCountAggregateInputType = {
+    id?: true
+    numero?: true
+    tipo?: true
+    ativo?: true
+    excluidoEm?: true
+    faleConoscoConfigId?: true
+    _all?: true
+  }
+
+  export type TelefoneAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Telefone to aggregate.
+     */
+    where?: TelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Telefones to fetch.
+     */
+    orderBy?: TelefoneOrderByWithRelationInput | TelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Telefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Telefones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Telefones
+    **/
+    _count?: true | TelefoneCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TelefoneMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TelefoneMaxAggregateInputType
+  }
+
+  export type GetTelefoneAggregateType<T extends TelefoneAggregateArgs> = {
+        [P in keyof T & keyof AggregateTelefone]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTelefone[P]>
+      : GetScalarType<T[P], AggregateTelefone[P]>
+  }
+
+
+
+
+  export type TelefoneGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TelefoneWhereInput
+    orderBy?: TelefoneOrderByWithAggregationInput | TelefoneOrderByWithAggregationInput[]
+    by: TelefoneScalarFieldEnum[] | TelefoneScalarFieldEnum
+    having?: TelefoneScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TelefoneCountAggregateInputType | true
+    _min?: TelefoneMinAggregateInputType
+    _max?: TelefoneMaxAggregateInputType
+  }
+
+  export type TelefoneGroupByOutputType = {
+    id: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo: boolean
+    excluidoEm: Date | null
+    faleConoscoConfigId: string
+    _count: TelefoneCountAggregateOutputType | null
+    _min: TelefoneMinAggregateOutputType | null
+    _max: TelefoneMaxAggregateOutputType | null
+  }
+
+  type GetTelefoneGroupByPayload<T extends TelefoneGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TelefoneGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TelefoneGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TelefoneGroupByOutputType[P]>
+            : GetScalarType<T[P], TelefoneGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TelefoneSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    numero?: boolean
+    tipo?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    faleConoscoConfigId?: boolean
+    faleConoscoConfig?: boolean | FaleConoscoConfigDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["telefone"]>
+
+
+  export type TelefoneSelectScalar = {
+    id?: boolean
+    numero?: boolean
+    tipo?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    faleConoscoConfigId?: boolean
+  }
+
+  export type TelefoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    faleConoscoConfig?: boolean | FaleConoscoConfigDefaultArgs<ExtArgs>
+  }
+
+  export type $TelefonePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Telefone"
+    objects: {
+      faleConoscoConfig: Prisma.$FaleConoscoConfigPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      numero: string
+      tipo: $Enums.TipoTelefone
+      ativo: boolean
+      excluidoEm: Date | null
+      faleConoscoConfigId: string
+    }, ExtArgs["result"]["telefone"]>
+    composites: {}
+  }
+
+  type TelefoneGetPayload<S extends boolean | null | undefined | TelefoneDefaultArgs> = $Result.GetResult<Prisma.$TelefonePayload, S>
+
+  type TelefoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<TelefoneFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: TelefoneCountAggregateInputType | true
+    }
+
+  export interface TelefoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Telefone'], meta: { name: 'Telefone' } }
+    /**
+     * Find zero or one Telefone that matches the filter.
+     * @param {TelefoneFindUniqueArgs} args - Arguments to find a Telefone
+     * @example
+     * // Get one Telefone
+     * const telefone = await prisma.telefone.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TelefoneFindUniqueArgs>(args: SelectSubset<T, TelefoneFindUniqueArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Telefone that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {TelefoneFindUniqueOrThrowArgs} args - Arguments to find a Telefone
+     * @example
+     * // Get one Telefone
+     * const telefone = await prisma.telefone.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TelefoneFindUniqueOrThrowArgs>(args: SelectSubset<T, TelefoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Telefone that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneFindFirstArgs} args - Arguments to find a Telefone
+     * @example
+     * // Get one Telefone
+     * const telefone = await prisma.telefone.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TelefoneFindFirstArgs>(args?: SelectSubset<T, TelefoneFindFirstArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Telefone that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneFindFirstOrThrowArgs} args - Arguments to find a Telefone
+     * @example
+     * // Get one Telefone
+     * const telefone = await prisma.telefone.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TelefoneFindFirstOrThrowArgs>(args?: SelectSubset<T, TelefoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Telefones that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Telefones
+     * const telefones = await prisma.telefone.findMany()
+     * 
+     * // Get first 10 Telefones
+     * const telefones = await prisma.telefone.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const telefoneWithIdOnly = await prisma.telefone.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TelefoneFindManyArgs>(args?: SelectSubset<T, TelefoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Telefone.
+     * @param {TelefoneCreateArgs} args - Arguments to create a Telefone.
+     * @example
+     * // Create one Telefone
+     * const Telefone = await prisma.telefone.create({
+     *   data: {
+     *     // ... data to create a Telefone
+     *   }
+     * })
+     * 
+     */
+    create<T extends TelefoneCreateArgs>(args: SelectSubset<T, TelefoneCreateArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Telefones.
+     * @param {TelefoneCreateManyArgs} args - Arguments to create many Telefones.
+     * @example
+     * // Create many Telefones
+     * const telefone = await prisma.telefone.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TelefoneCreateManyArgs>(args?: SelectSubset<T, TelefoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Telefone.
+     * @param {TelefoneDeleteArgs} args - Arguments to delete one Telefone.
+     * @example
+     * // Delete one Telefone
+     * const Telefone = await prisma.telefone.delete({
+     *   where: {
+     *     // ... filter to delete one Telefone
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TelefoneDeleteArgs>(args: SelectSubset<T, TelefoneDeleteArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Telefone.
+     * @param {TelefoneUpdateArgs} args - Arguments to update one Telefone.
+     * @example
+     * // Update one Telefone
+     * const telefone = await prisma.telefone.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TelefoneUpdateArgs>(args: SelectSubset<T, TelefoneUpdateArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Telefones.
+     * @param {TelefoneDeleteManyArgs} args - Arguments to filter Telefones to delete.
+     * @example
+     * // Delete a few Telefones
+     * const { count } = await prisma.telefone.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TelefoneDeleteManyArgs>(args?: SelectSubset<T, TelefoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Telefones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Telefones
+     * const telefone = await prisma.telefone.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TelefoneUpdateManyArgs>(args: SelectSubset<T, TelefoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Telefone.
+     * @param {TelefoneUpsertArgs} args - Arguments to update or create a Telefone.
+     * @example
+     * // Update or create a Telefone
+     * const telefone = await prisma.telefone.upsert({
+     *   create: {
+     *     // ... data to create a Telefone
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Telefone we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TelefoneUpsertArgs>(args: SelectSubset<T, TelefoneUpsertArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Telefones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneCountArgs} args - Arguments to filter Telefones to count.
+     * @example
+     * // Count the number of Telefones
+     * const count = await prisma.telefone.count({
+     *   where: {
+     *     // ... the filter for the Telefones we want to count
+     *   }
+     * })
+    **/
+    count<T extends TelefoneCountArgs>(
+      args?: Subset<T, TelefoneCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TelefoneCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Telefone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TelefoneAggregateArgs>(args: Subset<T, TelefoneAggregateArgs>): Prisma.PrismaPromise<GetTelefoneAggregateType<T>>
+
+    /**
+     * Group by Telefone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelefoneGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TelefoneGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TelefoneGroupByArgs['orderBy'] }
+        : { orderBy?: TelefoneGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TelefoneGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTelefoneGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Telefone model
+   */
+  readonly fields: TelefoneFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Telefone.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TelefoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    faleConoscoConfig<T extends FaleConoscoConfigDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfigDefaultArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Telefone model
+   */ 
+  interface TelefoneFieldRefs {
+    readonly id: FieldRef<"Telefone", 'String'>
+    readonly numero: FieldRef<"Telefone", 'String'>
+    readonly tipo: FieldRef<"Telefone", 'TipoTelefone'>
+    readonly ativo: FieldRef<"Telefone", 'Boolean'>
+    readonly excluidoEm: FieldRef<"Telefone", 'DateTime'>
+    readonly faleConoscoConfigId: FieldRef<"Telefone", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Telefone findUnique
+   */
+  export type TelefoneFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Telefone to fetch.
+     */
+    where: TelefoneWhereUniqueInput
+  }
+
+  /**
+   * Telefone findUniqueOrThrow
+   */
+  export type TelefoneFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Telefone to fetch.
+     */
+    where: TelefoneWhereUniqueInput
+  }
+
+  /**
+   * Telefone findFirst
+   */
+  export type TelefoneFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Telefone to fetch.
+     */
+    where?: TelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Telefones to fetch.
+     */
+    orderBy?: TelefoneOrderByWithRelationInput | TelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Telefones.
+     */
+    cursor?: TelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Telefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Telefones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Telefones.
+     */
+    distinct?: TelefoneScalarFieldEnum | TelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * Telefone findFirstOrThrow
+   */
+  export type TelefoneFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Telefone to fetch.
+     */
+    where?: TelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Telefones to fetch.
+     */
+    orderBy?: TelefoneOrderByWithRelationInput | TelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Telefones.
+     */
+    cursor?: TelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Telefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Telefones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Telefones.
+     */
+    distinct?: TelefoneScalarFieldEnum | TelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * Telefone findMany
+   */
+  export type TelefoneFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which Telefones to fetch.
+     */
+    where?: TelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Telefones to fetch.
+     */
+    orderBy?: TelefoneOrderByWithRelationInput | TelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Telefones.
+     */
+    cursor?: TelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Telefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Telefones.
+     */
+    skip?: number
+    distinct?: TelefoneScalarFieldEnum | TelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * Telefone create
+   */
+  export type TelefoneCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Telefone.
+     */
+    data: XOR<TelefoneCreateInput, TelefoneUncheckedCreateInput>
+  }
+
+  /**
+   * Telefone createMany
+   */
+  export type TelefoneCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Telefones.
+     */
+    data: TelefoneCreateManyInput | TelefoneCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Telefone update
+   */
+  export type TelefoneUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Telefone.
+     */
+    data: XOR<TelefoneUpdateInput, TelefoneUncheckedUpdateInput>
+    /**
+     * Choose, which Telefone to update.
+     */
+    where: TelefoneWhereUniqueInput
+  }
+
+  /**
+   * Telefone updateMany
+   */
+  export type TelefoneUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Telefones.
+     */
+    data: XOR<TelefoneUpdateManyMutationInput, TelefoneUncheckedUpdateManyInput>
+    /**
+     * Filter which Telefones to update
+     */
+    where?: TelefoneWhereInput
+  }
+
+  /**
+   * Telefone upsert
+   */
+  export type TelefoneUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Telefone to update in case it exists.
+     */
+    where: TelefoneWhereUniqueInput
+    /**
+     * In case the Telefone found by the `where` argument doesn't exist, create a new Telefone with this data.
+     */
+    create: XOR<TelefoneCreateInput, TelefoneUncheckedCreateInput>
+    /**
+     * In case the Telefone was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TelefoneUpdateInput, TelefoneUncheckedUpdateInput>
+  }
+
+  /**
+   * Telefone delete
+   */
+  export type TelefoneDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+    /**
+     * Filter which Telefone to delete.
+     */
+    where: TelefoneWhereUniqueInput
+  }
+
+  /**
+   * Telefone deleteMany
+   */
+  export type TelefoneDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Telefones to delete
+     */
+    where?: TelefoneWhereInput
+  }
+
+  /**
+   * Telefone without action
+   */
+  export type TelefoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Telefone
+     */
+    select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelefoneInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -28987,6 +31029,33 @@ export namespace Prisma {
   export type FaqScalarFieldEnum = (typeof FaqScalarFieldEnum)[keyof typeof FaqScalarFieldEnum]
 
 
+  export const FaleConoscoConfigScalarFieldEnum: {
+    id: 'id',
+    emailDestino: 'emailDestino',
+    endereco: 'endereco',
+    mensagemAutomatica: 'mensagemAutomatica',
+    horarioAtendimento: 'horarioAtendimento',
+    excluidoEm: 'excluidoEm',
+    ativo: 'ativo',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type FaleConoscoConfigScalarFieldEnum = (typeof FaleConoscoConfigScalarFieldEnum)[keyof typeof FaleConoscoConfigScalarFieldEnum]
+
+
+  export const TelefoneScalarFieldEnum: {
+    id: 'id',
+    numero: 'numero',
+    tipo: 'tipo',
+    ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
+    faleConoscoConfigId: 'faleConoscoConfigId'
+  };
+
+  export type TelefoneScalarFieldEnum = (typeof TelefoneScalarFieldEnum)[keyof typeof TelefoneScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -29138,6 +31207,13 @@ export namespace Prisma {
    * Reference to a field of type 'TipoAditivo'
    */
   export type EnumTipoAditivoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoAditivo'>
+    
+
+
+  /**
+   * Reference to a field of type 'TipoTelefone'
+   */
+  export type EnumTipoTelefoneFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoTelefone'>
     
 
 
@@ -31118,6 +33194,141 @@ export namespace Prisma {
     criadoEm?: DateTimeWithAggregatesFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeWithAggregatesFilter<"Faq"> | Date | string
     excluidoEm?: DateTimeNullableWithAggregatesFilter<"Faq"> | Date | string | null
+  }
+
+  export type FaleConoscoConfigWhereInput = {
+    AND?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
+    OR?: FaleConoscoConfigWhereInput[]
+    NOT?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
+    id?: StringFilter<"FaleConoscoConfig"> | string
+    emailDestino?: StringFilter<"FaleConoscoConfig"> | string
+    endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    mensagemAutomatica?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
+    ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
+    criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    telefones?: TelefoneListRelationFilter
+  }
+
+  export type FaleConoscoConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    emailDestino?: SortOrder
+    endereco?: SortOrderInput | SortOrder
+    mensagemAutomatica?: SortOrderInput | SortOrder
+    horarioAtendimento?: SortOrderInput | SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    telefones?: TelefoneOrderByRelationAggregateInput
+  }
+
+  export type FaleConoscoConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
+    OR?: FaleConoscoConfigWhereInput[]
+    NOT?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
+    emailDestino?: StringFilter<"FaleConoscoConfig"> | string
+    endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    mensagemAutomatica?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
+    ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
+    criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
+    telefones?: TelefoneListRelationFilter
+  }, "id">
+
+  export type FaleConoscoConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    emailDestino?: SortOrder
+    endereco?: SortOrderInput | SortOrder
+    mensagemAutomatica?: SortOrderInput | SortOrder
+    horarioAtendimento?: SortOrderInput | SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: FaleConoscoConfigCountOrderByAggregateInput
+    _max?: FaleConoscoConfigMaxOrderByAggregateInput
+    _min?: FaleConoscoConfigMinOrderByAggregateInput
+  }
+
+  export type FaleConoscoConfigScalarWhereWithAggregatesInput = {
+    AND?: FaleConoscoConfigScalarWhereWithAggregatesInput | FaleConoscoConfigScalarWhereWithAggregatesInput[]
+    OR?: FaleConoscoConfigScalarWhereWithAggregatesInput[]
+    NOT?: FaleConoscoConfigScalarWhereWithAggregatesInput | FaleConoscoConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
+    emailDestino?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
+    endereco?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
+    mensagemAutomatica?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
+    horarioAtendimento?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"FaleConoscoConfig"> | Date | string | null
+    ativo?: BoolWithAggregatesFilter<"FaleConoscoConfig"> | boolean
+    criadoEm?: DateTimeWithAggregatesFilter<"FaleConoscoConfig"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"FaleConoscoConfig"> | Date | string
+  }
+
+  export type TelefoneWhereInput = {
+    AND?: TelefoneWhereInput | TelefoneWhereInput[]
+    OR?: TelefoneWhereInput[]
+    NOT?: TelefoneWhereInput | TelefoneWhereInput[]
+    id?: StringFilter<"Telefone"> | string
+    numero?: StringFilter<"Telefone"> | string
+    tipo?: EnumTipoTelefoneFilter<"Telefone"> | $Enums.TipoTelefone
+    ativo?: BoolFilter<"Telefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
+    faleConoscoConfigId?: StringFilter<"Telefone"> | string
+    faleConoscoConfig?: XOR<FaleConoscoConfigRelationFilter, FaleConoscoConfigWhereInput>
+  }
+
+  export type TelefoneOrderByWithRelationInput = {
+    id?: SortOrder
+    numero?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    faleConoscoConfigId?: SortOrder
+    faleConoscoConfig?: FaleConoscoConfigOrderByWithRelationInput
+  }
+
+  export type TelefoneWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TelefoneWhereInput | TelefoneWhereInput[]
+    OR?: TelefoneWhereInput[]
+    NOT?: TelefoneWhereInput | TelefoneWhereInput[]
+    numero?: StringFilter<"Telefone"> | string
+    tipo?: EnumTipoTelefoneFilter<"Telefone"> | $Enums.TipoTelefone
+    ativo?: BoolFilter<"Telefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
+    faleConoscoConfigId?: StringFilter<"Telefone"> | string
+    faleConoscoConfig?: XOR<FaleConoscoConfigRelationFilter, FaleConoscoConfigWhereInput>
+  }, "id">
+
+  export type TelefoneOrderByWithAggregationInput = {
+    id?: SortOrder
+    numero?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    faleConoscoConfigId?: SortOrder
+    _count?: TelefoneCountOrderByAggregateInput
+    _max?: TelefoneMaxOrderByAggregateInput
+    _min?: TelefoneMinOrderByAggregateInput
+  }
+
+  export type TelefoneScalarWhereWithAggregatesInput = {
+    AND?: TelefoneScalarWhereWithAggregatesInput | TelefoneScalarWhereWithAggregatesInput[]
+    OR?: TelefoneScalarWhereWithAggregatesInput[]
+    NOT?: TelefoneScalarWhereWithAggregatesInput | TelefoneScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Telefone"> | string
+    numero?: StringWithAggregatesFilter<"Telefone"> | string
+    tipo?: EnumTipoTelefoneWithAggregatesFilter<"Telefone"> | $Enums.TipoTelefone
+    ativo?: BoolWithAggregatesFilter<"Telefone"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Telefone"> | Date | string | null
+    faleConoscoConfigId?: StringWithAggregatesFilter<"Telefone"> | string
   }
 
   export type UsuarioCreateInput = {
@@ -33255,6 +35466,156 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type FaleConoscoConfigCreateInput = {
+    id?: string
+    emailDestino: string
+    endereco?: string | null
+    mensagemAutomatica?: string | null
+    horarioAtendimento?: string | null
+    excluidoEm?: Date | string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
+  }
+
+  export type FaleConoscoConfigUncheckedCreateInput = {
+    id?: string
+    emailDestino: string
+    endereco?: string | null
+    mensagemAutomatica?: string | null
+    horarioAtendimento?: string | null
+    excluidoEm?: Date | string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    telefones?: TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput
+  }
+
+  export type FaleConoscoConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailDestino?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailDestino?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput
+  }
+
+  export type FaleConoscoConfigCreateManyInput = {
+    id?: string
+    emailDestino: string
+    endereco?: string | null
+    mensagemAutomatica?: string | null
+    horarioAtendimento?: string | null
+    excluidoEm?: Date | string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type FaleConoscoConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailDestino?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailDestino?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TelefoneCreateInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    faleConoscoConfig: FaleConoscoConfigCreateNestedOneWithoutTelefonesInput
+  }
+
+  export type TelefoneUncheckedCreateInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    faleConoscoConfigId: string
+  }
+
+  export type TelefoneUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    faleConoscoConfig?: FaleConoscoConfigUpdateOneRequiredWithoutTelefonesNestedInput
+  }
+
+  export type TelefoneUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    faleConoscoConfigId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TelefoneCreateManyInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    faleConoscoConfigId: string
+  }
+
+  export type TelefoneUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TelefoneUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    faleConoscoConfigId?: StringFieldUpdateOperationsInput | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -35003,6 +37364,101 @@ export namespace Prisma {
     excluidoEm?: SortOrder
   }
 
+  export type TelefoneListRelationFilter = {
+    every?: TelefoneWhereInput
+    some?: TelefoneWhereInput
+    none?: TelefoneWhereInput
+  }
+
+  export type TelefoneOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type FaleConoscoConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    emailDestino?: SortOrder
+    endereco?: SortOrder
+    mensagemAutomatica?: SortOrder
+    horarioAtendimento?: SortOrder
+    excluidoEm?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type FaleConoscoConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    emailDestino?: SortOrder
+    endereco?: SortOrder
+    mensagemAutomatica?: SortOrder
+    horarioAtendimento?: SortOrder
+    excluidoEm?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type FaleConoscoConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    emailDestino?: SortOrder
+    endereco?: SortOrder
+    mensagemAutomatica?: SortOrder
+    horarioAtendimento?: SortOrder
+    excluidoEm?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type EnumTipoTelefoneFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoTelefone | EnumTipoTelefoneFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoTelefone[]
+    notIn?: $Enums.TipoTelefone[]
+    not?: NestedEnumTipoTelefoneFilter<$PrismaModel> | $Enums.TipoTelefone
+  }
+
+  export type FaleConoscoConfigRelationFilter = {
+    is?: FaleConoscoConfigWhereInput
+    isNot?: FaleConoscoConfigWhereInput
+  }
+
+  export type TelefoneCountOrderByAggregateInput = {
+    id?: SortOrder
+    numero?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    faleConoscoConfigId?: SortOrder
+  }
+
+  export type TelefoneMaxOrderByAggregateInput = {
+    id?: SortOrder
+    numero?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    faleConoscoConfigId?: SortOrder
+  }
+
+  export type TelefoneMinOrderByAggregateInput = {
+    id?: SortOrder
+    numero?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    faleConoscoConfigId?: SortOrder
+  }
+
+  export type EnumTipoTelefoneWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoTelefone | EnumTipoTelefoneFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoTelefone[]
+    notIn?: $Enums.TipoTelefone[]
+    not?: NestedEnumTipoTelefoneWithAggregatesFilter<$PrismaModel> | $Enums.TipoTelefone
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoTelefoneFilter<$PrismaModel>
+    _max?: NestedEnumTipoTelefoneFilter<$PrismaModel>
+  }
+
   export type FaqCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<FaqCreateWithoutUsuarioInput, FaqUncheckedCreateWithoutUsuarioInput> | FaqCreateWithoutUsuarioInput[] | FaqUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaqCreateOrConnectWithoutUsuarioInput | FaqCreateOrConnectWithoutUsuarioInput[]
@@ -36697,6 +39153,66 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutFaqInput, UsuarioUpdateWithoutFaqInput>, UsuarioUncheckedUpdateWithoutFaqInput>
   }
 
+  export type TelefoneCreateNestedManyWithoutFaleConoscoConfigInput = {
+    create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
+    connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
+    createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
+    connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+  }
+
+  export type TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput = {
+    create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
+    connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
+    createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
+    connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+  }
+
+  export type TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput = {
+    create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
+    connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
+    upsert?: TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput | TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput[]
+    createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
+    set?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    disconnect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    delete?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    update?: TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput | TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput[]
+    updateMany?: TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput | TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput[]
+    deleteMany?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+  }
+
+  export type TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput = {
+    create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
+    connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
+    upsert?: TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput | TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput[]
+    createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
+    set?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    disconnect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    delete?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+    update?: TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput | TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput[]
+    updateMany?: TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput | TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput[]
+    deleteMany?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+  }
+
+  export type FaleConoscoConfigCreateNestedOneWithoutTelefonesInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutTelefonesInput, FaleConoscoConfigUncheckedCreateWithoutTelefonesInput>
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutTelefonesInput
+    connect?: FaleConoscoConfigWhereUniqueInput
+  }
+
+  export type EnumTipoTelefoneFieldUpdateOperationsInput = {
+    set?: $Enums.TipoTelefone
+  }
+
+  export type FaleConoscoConfigUpdateOneRequiredWithoutTelefonesNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutTelefonesInput, FaleConoscoConfigUncheckedCreateWithoutTelefonesInput>
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutTelefonesInput
+    upsert?: FaleConoscoConfigUpsertWithoutTelefonesInput
+    connect?: FaleConoscoConfigWhereUniqueInput
+    update?: XOR<XOR<FaleConoscoConfigUpdateToOneWithWhereWithoutTelefonesInput, FaleConoscoConfigUpdateWithoutTelefonesInput>, FaleConoscoConfigUncheckedUpdateWithoutTelefonesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -37201,6 +39717,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTipoAditivoFilter<$PrismaModel>
     _max?: NestedEnumTipoAditivoFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTipoTelefoneFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoTelefone | EnumTipoTelefoneFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoTelefone[]
+    notIn?: $Enums.TipoTelefone[]
+    not?: NestedEnumTipoTelefoneFilter<$PrismaModel> | $Enums.TipoTelefone
+  }
+
+  export type NestedEnumTipoTelefoneWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoTelefone | EnumTipoTelefoneFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoTelefone[]
+    notIn?: $Enums.TipoTelefone[]
+    not?: NestedEnumTipoTelefoneWithAggregatesFilter<$PrismaModel> | $Enums.TipoTelefone
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoTelefoneFilter<$PrismaModel>
+    _max?: NestedEnumTipoTelefoneFilter<$PrismaModel>
   }
 
   export type FaqCreateWithoutUsuarioInput = {
@@ -40931,6 +43464,124 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type TelefoneCreateWithoutFaleConoscoConfigInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+  }
+
+  export type TelefoneUncheckedCreateWithoutFaleConoscoConfigInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+  }
+
+  export type TelefoneCreateOrConnectWithoutFaleConoscoConfigInput = {
+    where: TelefoneWhereUniqueInput
+    create: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneCreateManyFaleConoscoConfigInputEnvelope = {
+    data: TelefoneCreateManyFaleConoscoConfigInput | TelefoneCreateManyFaleConoscoConfigInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput = {
+    where: TelefoneWhereUniqueInput
+    update: XOR<TelefoneUpdateWithoutFaleConoscoConfigInput, TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput>
+    create: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput = {
+    where: TelefoneWhereUniqueInput
+    data: XOR<TelefoneUpdateWithoutFaleConoscoConfigInput, TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput = {
+    where: TelefoneScalarWhereInput
+    data: XOR<TelefoneUpdateManyMutationInput, TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneScalarWhereInput = {
+    AND?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+    OR?: TelefoneScalarWhereInput[]
+    NOT?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+    id?: StringFilter<"Telefone"> | string
+    numero?: StringFilter<"Telefone"> | string
+    tipo?: EnumTipoTelefoneFilter<"Telefone"> | $Enums.TipoTelefone
+    ativo?: BoolFilter<"Telefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
+    faleConoscoConfigId?: StringFilter<"Telefone"> | string
+  }
+
+  export type FaleConoscoConfigCreateWithoutTelefonesInput = {
+    id?: string
+    emailDestino: string
+    endereco?: string | null
+    mensagemAutomatica?: string | null
+    horarioAtendimento?: string | null
+    excluidoEm?: Date | string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type FaleConoscoConfigUncheckedCreateWithoutTelefonesInput = {
+    id?: string
+    emailDestino: string
+    endereco?: string | null
+    mensagemAutomatica?: string | null
+    horarioAtendimento?: string | null
+    excluidoEm?: Date | string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type FaleConoscoConfigCreateOrConnectWithoutTelefonesInput = {
+    where: FaleConoscoConfigWhereUniqueInput
+    create: XOR<FaleConoscoConfigCreateWithoutTelefonesInput, FaleConoscoConfigUncheckedCreateWithoutTelefonesInput>
+  }
+
+  export type FaleConoscoConfigUpsertWithoutTelefonesInput = {
+    update: XOR<FaleConoscoConfigUpdateWithoutTelefonesInput, FaleConoscoConfigUncheckedUpdateWithoutTelefonesInput>
+    create: XOR<FaleConoscoConfigCreateWithoutTelefonesInput, FaleConoscoConfigUncheckedCreateWithoutTelefonesInput>
+    where?: FaleConoscoConfigWhereInput
+  }
+
+  export type FaleConoscoConfigUpdateToOneWithWhereWithoutTelefonesInput = {
+    where?: FaleConoscoConfigWhereInput
+    data: XOR<FaleConoscoConfigUpdateWithoutTelefonesInput, FaleConoscoConfigUncheckedUpdateWithoutTelefonesInput>
+  }
+
+  export type FaleConoscoConfigUpdateWithoutTelefonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailDestino?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateWithoutTelefonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    emailDestino?: StringFieldUpdateOperationsInput | string
+    endereco?: NullableStringFieldUpdateOperationsInput | string | null
+    mensagemAutomatica?: NullableStringFieldUpdateOperationsInput | string | null
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type FaqCreateManyUsuarioInput = {
     id?: string
     pergunta: string
@@ -42263,6 +44914,38 @@ export namespace Prisma {
     url?: StringFieldUpdateOperationsInput | string
   }
 
+  export type TelefoneCreateManyFaleConoscoConfigInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+  }
+
+  export type TelefoneUpdateWithoutFaleConoscoConfigInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    numero?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
 
 
   /**
@@ -42328,6 +45011,10 @@ export namespace Prisma {
      * @deprecated Use AditivoCountOutputTypeDefaultArgs instead
      */
     export type AditivoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AditivoCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use FaleConoscoConfigCountOutputTypeDefaultArgs instead
+     */
+    export type FaleConoscoConfigCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UsuarioDefaultArgs instead
      */
@@ -42432,6 +45119,14 @@ export namespace Prisma {
      * @deprecated Use FaqDefaultArgs instead
      */
     export type FaqArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaqDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use FaleConoscoConfigDefaultArgs instead
+     */
+    export type FaleConoscoConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaleConoscoConfigDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use TelefoneDefaultArgs instead
+     */
+    export type TelefoneArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TelefoneDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany
