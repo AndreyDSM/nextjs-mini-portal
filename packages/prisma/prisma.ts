@@ -1,5 +1,3 @@
-import dotenv from "dotenv";
-dotenv.config({ path: require("path").resolve(process.cwd(), "../../.env") });
 import { PrismaClient } from "./generated/client";
 
 const globalForPrisma = globalThis as unknown as {
