@@ -415,6 +415,27 @@ exports.Prisma.FaqScalarFieldEnum = {
   excluidoEm: 'excluidoEm'
 };
 
+exports.Prisma.FaleConoscoConfigScalarFieldEnum = {
+  id: 'id',
+  emailDestino: 'emailDestino',
+  endereco: 'endereco',
+  mensagemAutomatica: 'mensagemAutomatica',
+  horarioAtendimento: 'horarioAtendimento',
+  excluidoEm: 'excluidoEm',
+  ativo: 'ativo',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
+exports.Prisma.TelefoneScalarFieldEnum = {
+  id: 'id',
+  numero: 'numero',
+  tipo: 'tipo',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  faleConoscoConfigId: 'faleConoscoConfigId'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -527,6 +548,11 @@ exports.TipoAditivo = exports.$Enums.TipoAditivo = {
   OUTROS: 'OUTROS'
 };
 
+exports.TipoTelefone = exports.$Enums.TipoTelefone = {
+  CELULAR: 'CELULAR',
+  FIXO: 'FIXO'
+};
+
 exports.Prisma.ModelName = {
   Usuario: 'Usuario',
   Cliente: 'Cliente',
@@ -553,7 +579,9 @@ exports.Prisma.ModelName = {
   ARPItem: 'ARPItem',
   Contrato: 'Contrato',
   Aditivo: 'Aditivo',
-  Faq: 'Faq'
+  Faq: 'Faq',
+  FaleConoscoConfig: 'FaleConoscoConfig',
+  Telefone: 'Telefone'
 };
 
 /**
