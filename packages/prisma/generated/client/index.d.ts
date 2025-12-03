@@ -167,6 +167,23 @@ export namespace $Enums {
 export type PerfilUsuario = (typeof PerfilUsuario)[keyof typeof PerfilUsuario]
 
 
+export const PerfilSnapshot: {
+  SUPERADMIN: 'SUPERADMIN',
+  ADMIN: 'ADMIN',
+  USUARIO: 'USUARIO'
+};
+
+export type PerfilSnapshot = (typeof PerfilSnapshot)[keyof typeof PerfilSnapshot]
+
+
+export const TipoTelefone: {
+  CELULAR: 'CELULAR',
+  FIXO: 'FIXO'
+};
+
+export type TipoTelefone = (typeof TipoTelefone)[keyof typeof TipoTelefone]
+
+
 export const FaseDespesa: {
   EMPENHO: 'EMPENHO',
   LIQUIDACAO: 'LIQUIDACAO',
@@ -174,16 +191,6 @@ export const FaseDespesa: {
 };
 
 export type FaseDespesa = (typeof FaseDespesa)[keyof typeof FaseDespesa]
-
-
-export const FormaResposta: {
-  EMAIL: 'EMAIL',
-  PORTAL: 'PORTAL',
-  CORREIO: 'CORREIO',
-  PRESENCIAL: 'PRESENCIAL'
-};
-
-export type FormaResposta = (typeof FormaResposta)[keyof typeof FormaResposta]
 
 
 export const StatusPedido: {
@@ -198,13 +205,24 @@ export const StatusPedido: {
 export type StatusPedido = (typeof StatusPedido)[keyof typeof StatusPedido]
 
 
-export const PerfilSnapshot: {
-  SUPERADMIN: 'SUPERADMIN',
-  ADMIN: 'ADMIN',
-  USUARIO: 'USUARIO'
+export const FormaResposta: {
+  EMAIL: 'EMAIL',
+  PORTAL: 'PORTAL',
+  CORREIO: 'CORREIO',
+  PRESENCIAL: 'PRESENCIAL'
 };
 
-export type PerfilSnapshot = (typeof PerfilSnapshot)[keyof typeof PerfilSnapshot]
+export type FormaResposta = (typeof FormaResposta)[keyof typeof FormaResposta]
+
+
+export const StatusManifestacao: {
+  ABERTO: 'ABERTO',
+  EM_ANALISE: 'EM_ANALISE',
+  RESPONDIDO: 'RESPONDIDO',
+  ARQUIVADO: 'ARQUIVADO'
+};
+
+export type StatusManifestacao = (typeof StatusManifestacao)[keyof typeof StatusManifestacao]
 
 
 export const TipoManifestacao: {
@@ -216,16 +234,6 @@ export const TipoManifestacao: {
 };
 
 export type TipoManifestacao = (typeof TipoManifestacao)[keyof typeof TipoManifestacao]
-
-
-export const StatusManifestacao: {
-  ABERTO: 'ABERTO',
-  EM_ANALISE: 'EM_ANALISE',
-  RESPONDIDO: 'RESPONDIDO',
-  ARQUIVADO: 'ARQUIVADO'
-};
-
-export type StatusManifestacao = (typeof StatusManifestacao)[keyof typeof StatusManifestacao]
 
 
 export const Modalidade: {
@@ -302,43 +310,39 @@ export const TipoAditivo: {
 
 export type TipoAditivo = (typeof TipoAditivo)[keyof typeof TipoAditivo]
 
-
-export const TipoTelefone: {
-  CELULAR: 'CELULAR',
-  FIXO: 'FIXO'
-};
-
-export type TipoTelefone = (typeof TipoTelefone)[keyof typeof TipoTelefone]
-
 }
 
 export type PerfilUsuario = $Enums.PerfilUsuario
 
 export const PerfilUsuario: typeof $Enums.PerfilUsuario
 
+export type PerfilSnapshot = $Enums.PerfilSnapshot
+
+export const PerfilSnapshot: typeof $Enums.PerfilSnapshot
+
+export type TipoTelefone = $Enums.TipoTelefone
+
+export const TipoTelefone: typeof $Enums.TipoTelefone
+
 export type FaseDespesa = $Enums.FaseDespesa
 
 export const FaseDespesa: typeof $Enums.FaseDespesa
-
-export type FormaResposta = $Enums.FormaResposta
-
-export const FormaResposta: typeof $Enums.FormaResposta
 
 export type StatusPedido = $Enums.StatusPedido
 
 export const StatusPedido: typeof $Enums.StatusPedido
 
-export type PerfilSnapshot = $Enums.PerfilSnapshot
+export type FormaResposta = $Enums.FormaResposta
 
-export const PerfilSnapshot: typeof $Enums.PerfilSnapshot
-
-export type TipoManifestacao = $Enums.TipoManifestacao
-
-export const TipoManifestacao: typeof $Enums.TipoManifestacao
+export const FormaResposta: typeof $Enums.FormaResposta
 
 export type StatusManifestacao = $Enums.StatusManifestacao
 
 export const StatusManifestacao: typeof $Enums.StatusManifestacao
+
+export type TipoManifestacao = $Enums.TipoManifestacao
+
+export const TipoManifestacao: typeof $Enums.TipoManifestacao
 
 export type Modalidade = $Enums.Modalidade
 
@@ -368,13 +372,9 @@ export type TipoAditivo = $Enums.TipoAditivo
 
 export const TipoAditivo: typeof $Enums.TipoAditivo
 
-export type TipoTelefone = $Enums.TipoTelefone
-
-export const TipoTelefone: typeof $Enums.TipoTelefone
-
 /**
  * ##  Prisma Client ʲˢ
- * 
+ *
  * Type-safe database client for TypeScript & Node.js
  * @example
  * ```
@@ -383,19 +383,19 @@ export const TipoTelefone: typeof $Enums.TipoTelefone
  * const usuarios = await prisma.usuario.findMany()
  * ```
  *
- * 
+ *
  * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
  */
 export class PrismaClient<
   ClientOptions extends Prisma.PrismaClientOptions = Prisma.PrismaClientOptions,
-  U = 'log' extends keyof ClientOptions ? ClientOptions['log'] extends Array<Prisma.LogLevel | Prisma.LogDefinition> ? Prisma.GetEvents<ClientOptions['log']> : never : never,
+  const U = 'log' extends keyof ClientOptions ? ClientOptions['log'] extends Array<Prisma.LogLevel | Prisma.LogDefinition> ? Prisma.GetEvents<ClientOptions['log']> : never : never,
   ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs
 > {
   [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['other'] }
 
     /**
    * ##  Prisma Client ʲˢ
-   * 
+   *
    * Type-safe database client for TypeScript & Node.js
    * @example
    * ```
@@ -404,12 +404,12 @@ export class PrismaClient<
    * const usuarios = await prisma.usuario.findMany()
    * ```
    *
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client).
    */
 
   constructor(optionsArg ?: Prisma.Subset<ClientOptions, Prisma.PrismaClientOptions>);
-  $on<V extends U>(eventType: V, callback: (event: V extends 'query' ? Prisma.QueryEvent : Prisma.LogEvent) => void): void;
+  $on<V extends U>(eventType: V, callback: (event: V extends 'query' ? Prisma.QueryEvent : Prisma.LogEvent) => void): PrismaClient;
 
   /**
    * Connect with the database
@@ -421,20 +421,13 @@ export class PrismaClient<
    */
   $disconnect(): $Utils.JsPromise<void>;
 
-  /**
-   * Add a middleware
-   * @deprecated since 4.16.0. For new code, prefer client extensions instead.
-   * @see https://pris.ly/d/extensions
-   */
-  $use(cb: Prisma.Middleware): void
-
 /**
    * Executes a prepared raw query and returns the number of affected rows.
    * @example
    * ```
    * const result = await prisma.$executeRaw`UPDATE User SET cool = ${true} WHERE email = ${'user@email.com'};`
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
    */
   $executeRaw<T = unknown>(query: TemplateStringsArray | Prisma.Sql, ...values: any[]): Prisma.PrismaPromise<number>;
@@ -446,7 +439,7 @@ export class PrismaClient<
    * ```
    * const result = await prisma.$executeRawUnsafe('UPDATE User SET cool = $1 WHERE email = $2 ;', true, 'user@email.com')
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
    */
   $executeRawUnsafe<T = unknown>(query: string, ...values: any[]): Prisma.PrismaPromise<number>;
@@ -457,7 +450,7 @@ export class PrismaClient<
    * ```
    * const result = await prisma.$queryRaw`SELECT * FROM User WHERE id = ${1} OR email = ${'user@email.com'};`
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
    */
   $queryRaw<T = unknown>(query: TemplateStringsArray | Prisma.Sql, ...values: any[]): Prisma.PrismaPromise<T>;
@@ -469,7 +462,7 @@ export class PrismaClient<
    * ```
    * const result = await prisma.$queryRawUnsafe('SELECT * FROM User WHERE id = $1 OR email = $2;', 1, 'user@email.com')
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/raw-database-access).
    */
   $queryRawUnsafe<T = unknown>(query: string, ...values: any[]): Prisma.PrismaPromise<T>;
@@ -493,7 +486,9 @@ export class PrismaClient<
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => $Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<R>
 
 
-  $extends: $Extensions.ExtendsHook<"extends", Prisma.TypeMapCb, ExtArgs>
+  $extends: $Extensions.ExtendsHook<"extends", Prisma.TypeMapCb<ClientOptions>, ExtArgs, $Utils.Call<Prisma.TypeMapCb<ClientOptions>, {
+    extArgs: ExtArgs
+  }>>
 
       /**
    * `prisma.usuario`: Exposes CRUD operations for the **Usuario** model.
@@ -503,7 +498,7 @@ export class PrismaClient<
     * const usuarios = await prisma.usuario.findMany()
     * ```
     */
-  get usuario(): Prisma.UsuarioDelegate<ExtArgs>;
+  get usuario(): Prisma.UsuarioDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.cliente`: Exposes CRUD operations for the **Cliente** model.
@@ -513,7 +508,7 @@ export class PrismaClient<
     * const clientes = await prisma.cliente.findMany()
     * ```
     */
-  get cliente(): Prisma.ClienteDelegate<ExtArgs>;
+  get cliente(): Prisma.ClienteDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.modulo`: Exposes CRUD operations for the **Modulo** model.
@@ -523,7 +518,7 @@ export class PrismaClient<
     * const modulos = await prisma.modulo.findMany()
     * ```
     */
-  get modulo(): Prisma.ModuloDelegate<ExtArgs>;
+  get modulo(): Prisma.ModuloDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.clienteModulo`: Exposes CRUD operations for the **ClienteModulo** model.
@@ -533,7 +528,7 @@ export class PrismaClient<
     * const clienteModulos = await prisma.clienteModulo.findMany()
     * ```
     */
-  get clienteModulo(): Prisma.ClienteModuloDelegate<ExtArgs>;
+  get clienteModulo(): Prisma.ClienteModuloDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.orgao`: Exposes CRUD operations for the **Orgao** model.
@@ -543,7 +538,7 @@ export class PrismaClient<
     * const orgaos = await prisma.orgao.findMany()
     * ```
     */
-  get orgao(): Prisma.OrgaoDelegate<ExtArgs>;
+  get orgao(): Prisma.OrgaoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.unidadeOrcamentaria`: Exposes CRUD operations for the **UnidadeOrcamentaria** model.
@@ -553,7 +548,7 @@ export class PrismaClient<
     * const unidadeOrcamentarias = await prisma.unidadeOrcamentaria.findMany()
     * ```
     */
-  get unidadeOrcamentaria(): Prisma.UnidadeOrcamentariaDelegate<ExtArgs>;
+  get unidadeOrcamentaria(): Prisma.UnidadeOrcamentariaDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.credor`: Exposes CRUD operations for the **Credor** model.
@@ -563,7 +558,7 @@ export class PrismaClient<
     * const credors = await prisma.credor.findMany()
     * ```
     */
-  get credor(): Prisma.CredorDelegate<ExtArgs>;
+  get credor(): Prisma.CredorDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.despesa`: Exposes CRUD operations for the **Despesa** model.
@@ -573,7 +568,7 @@ export class PrismaClient<
     * const despesas = await prisma.despesa.findMany()
     * ```
     */
-  get despesa(): Prisma.DespesaDelegate<ExtArgs>;
+  get despesa(): Prisma.DespesaDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.atualizacaoDespesas`: Exposes CRUD operations for the **AtualizacaoDespesas** model.
@@ -583,7 +578,7 @@ export class PrismaClient<
     * const atualizacaoDespesas = await prisma.atualizacaoDespesas.findMany()
     * ```
     */
-  get atualizacaoDespesas(): Prisma.AtualizacaoDespesasDelegate<ExtArgs>;
+  get atualizacaoDespesas(): Prisma.AtualizacaoDespesasDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.pedido`: Exposes CRUD operations for the **Pedido** model.
@@ -593,7 +588,7 @@ export class PrismaClient<
     * const pedidos = await prisma.pedido.findMany()
     * ```
     */
-  get pedido(): Prisma.PedidoDelegate<ExtArgs>;
+  get pedido(): Prisma.PedidoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.respostaEsic`: Exposes CRUD operations for the **RespostaEsic** model.
@@ -603,7 +598,7 @@ export class PrismaClient<
     * const respostaEsics = await prisma.respostaEsic.findMany()
     * ```
     */
-  get respostaEsic(): Prisma.RespostaEsicDelegate<ExtArgs>;
+  get respostaEsic(): Prisma.RespostaEsicDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.recurso`: Exposes CRUD operations for the **Recurso** model.
@@ -613,7 +608,7 @@ export class PrismaClient<
     * const recursos = await prisma.recurso.findMany()
     * ```
     */
-  get recurso(): Prisma.RecursoDelegate<ExtArgs>;
+  get recurso(): Prisma.RecursoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.manifestacao`: Exposes CRUD operations for the **Manifestacao** model.
@@ -623,7 +618,7 @@ export class PrismaClient<
     * const manifestacaos = await prisma.manifestacao.findMany()
     * ```
     */
-  get manifestacao(): Prisma.ManifestacaoDelegate<ExtArgs>;
+  get manifestacao(): Prisma.ManifestacaoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.respostaOuvidoria`: Exposes CRUD operations for the **RespostaOuvidoria** model.
@@ -633,7 +628,7 @@ export class PrismaClient<
     * const respostaOuvidorias = await prisma.respostaOuvidoria.findMany()
     * ```
     */
-  get respostaOuvidoria(): Prisma.RespostaOuvidoriaDelegate<ExtArgs>;
+  get respostaOuvidoria(): Prisma.RespostaOuvidoriaDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.processo`: Exposes CRUD operations for the **Processo** model.
@@ -643,7 +638,7 @@ export class PrismaClient<
     * const processos = await prisma.processo.findMany()
     * ```
     */
-  get processo(): Prisma.ProcessoDelegate<ExtArgs>;
+  get processo(): Prisma.ProcessoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.faseProcesso`: Exposes CRUD operations for the **FaseProcesso** model.
@@ -653,7 +648,7 @@ export class PrismaClient<
     * const faseProcessos = await prisma.faseProcesso.findMany()
     * ```
     */
-  get faseProcesso(): Prisma.FaseProcessoDelegate<ExtArgs>;
+  get faseProcesso(): Prisma.FaseProcessoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.lote`: Exposes CRUD operations for the **Lote** model.
@@ -663,7 +658,7 @@ export class PrismaClient<
     * const lotes = await prisma.lote.findMany()
     * ```
     */
-  get lote(): Prisma.LoteDelegate<ExtArgs>;
+  get lote(): Prisma.LoteDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.item`: Exposes CRUD operations for the **Item** model.
@@ -673,7 +668,7 @@ export class PrismaClient<
     * const items = await prisma.item.findMany()
     * ```
     */
-  get item(): Prisma.ItemDelegate<ExtArgs>;
+  get item(): Prisma.ItemDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.participante`: Exposes CRUD operations for the **Participante** model.
@@ -683,7 +678,7 @@ export class PrismaClient<
     * const participantes = await prisma.participante.findMany()
     * ```
     */
-  get participante(): Prisma.ParticipanteDelegate<ExtArgs>;
+  get participante(): Prisma.ParticipanteDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.proposta`: Exposes CRUD operations for the **Proposta** model.
@@ -693,7 +688,7 @@ export class PrismaClient<
     * const propostas = await prisma.proposta.findMany()
     * ```
     */
-  get proposta(): Prisma.PropostaDelegate<ExtArgs>;
+  get proposta(): Prisma.PropostaDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.documento`: Exposes CRUD operations for the **Documento** model.
@@ -703,7 +698,7 @@ export class PrismaClient<
     * const documentos = await prisma.documento.findMany()
     * ```
     */
-  get documento(): Prisma.DocumentoDelegate<ExtArgs>;
+  get documento(): Prisma.DocumentoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.ataRegistroPreco`: Exposes CRUD operations for the **AtaRegistroPreco** model.
@@ -713,7 +708,7 @@ export class PrismaClient<
     * const ataRegistroPrecos = await prisma.ataRegistroPreco.findMany()
     * ```
     */
-  get ataRegistroPreco(): Prisma.AtaRegistroPrecoDelegate<ExtArgs>;
+  get ataRegistroPreco(): Prisma.AtaRegistroPrecoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.aRPItem`: Exposes CRUD operations for the **ARPItem** model.
@@ -723,7 +718,7 @@ export class PrismaClient<
     * const aRPItems = await prisma.aRPItem.findMany()
     * ```
     */
-  get aRPItem(): Prisma.ARPItemDelegate<ExtArgs>;
+  get aRPItem(): Prisma.ARPItemDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.contrato`: Exposes CRUD operations for the **Contrato** model.
@@ -733,7 +728,7 @@ export class PrismaClient<
     * const contratoes = await prisma.contrato.findMany()
     * ```
     */
-  get contrato(): Prisma.ContratoDelegate<ExtArgs>;
+  get contrato(): Prisma.ContratoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.aditivo`: Exposes CRUD operations for the **Aditivo** model.
@@ -743,7 +738,7 @@ export class PrismaClient<
     * const aditivos = await prisma.aditivo.findMany()
     * ```
     */
-  get aditivo(): Prisma.AditivoDelegate<ExtArgs>;
+  get aditivo(): Prisma.AditivoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.faq`: Exposes CRUD operations for the **Faq** model.
@@ -753,7 +748,7 @@ export class PrismaClient<
     * const faqs = await prisma.faq.findMany()
     * ```
     */
-  get faq(): Prisma.FaqDelegate<ExtArgs>;
+  get faq(): Prisma.FaqDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.faleConoscoConfig`: Exposes CRUD operations for the **FaleConoscoConfig** model.
@@ -763,7 +758,7 @@ export class PrismaClient<
     * const faleConoscoConfigs = await prisma.faleConoscoConfig.findMany()
     * ```
     */
-  get faleConoscoConfig(): Prisma.FaleConoscoConfigDelegate<ExtArgs>;
+  get faleConoscoConfig(): Prisma.FaleConoscoConfigDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.telefone`: Exposes CRUD operations for the **Telefone** model.
@@ -773,7 +768,7 @@ export class PrismaClient<
     * const telefones = await prisma.telefone.findMany()
     * ```
     */
-  get telefone(): Prisma.TelefoneDelegate<ExtArgs>;
+  get telefone(): Prisma.TelefoneDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -794,7 +789,6 @@ export namespace Prisma {
   export import PrismaClientRustPanicError = runtime.PrismaClientRustPanicError
   export import PrismaClientInitializationError = runtime.PrismaClientInitializationError
   export import PrismaClientValidationError = runtime.PrismaClientValidationError
-  export import NotFoundError = runtime.NotFoundError
 
   /**
    * Re-export of sql-template-tag
@@ -815,7 +809,7 @@ export namespace Prisma {
   export type DecimalJsLike = runtime.DecimalJsLike
 
   /**
-   * Metrics 
+   * Metrics
    */
   export type Metrics = runtime.Metrics
   export type Metric<T> = runtime.Metric<T>
@@ -833,20 +827,21 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 5.22.0
-   * Query Engine version: 605197351a3c8bdd595af2d2a9bc3025bca48ea2
+   * Prisma Client JS version: 6.19.0
+   * Query Engine version: 2ba551f319ab1df4bc874a89965d8b3641056773
    */
   export type PrismaVersion = {
     client: string
   }
 
-  export const prismaVersion: PrismaVersion 
+  export const prismaVersion: PrismaVersion
 
   /**
    * Utility Types
    */
 
 
+  export import Bytes = runtime.Bytes
   export import JsonObject = runtime.JsonObject
   export import JsonArray = runtime.JsonArray
   export import JsonValue = runtime.JsonValue
@@ -856,15 +851,15 @@ export namespace Prisma {
 
   /**
    * Types of the values used to represent different kinds of `null` values when working with JSON fields.
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   namespace NullTypes {
     /**
     * Type of `Prisma.DbNull`.
-    * 
+    *
     * You cannot use other instances of this class. Please use the `Prisma.DbNull` value.
-    * 
+    *
     * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
     */
     class DbNull {
@@ -874,9 +869,9 @@ export namespace Prisma {
 
     /**
     * Type of `Prisma.JsonNull`.
-    * 
+    *
     * You cannot use other instances of this class. Please use the `Prisma.JsonNull` value.
-    * 
+    *
     * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
     */
     class JsonNull {
@@ -886,9 +881,9 @@ export namespace Prisma {
 
     /**
     * Type of `Prisma.AnyNull`.
-    * 
+    *
     * You cannot use other instances of this class. Please use the `Prisma.AnyNull` value.
-    * 
+    *
     * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
     */
     class AnyNull {
@@ -899,21 +894,21 @@ export namespace Prisma {
 
   /**
    * Helper for filtering JSON entries that have `null` on the database (empty on the db)
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   export const DbNull: NullTypes.DbNull
 
   /**
    * Helper for filtering JSON entries that have JSON `null` values (not empty on the db)
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   export const JsonNull: NullTypes.JsonNull
 
   /**
    * Helper for filtering JSON entries that are `Prisma.DbNull` or `Prisma.JsonNull`
-   * 
+   *
    * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
    */
   export const AnyNull: NullTypes.AnyNull
@@ -1101,7 +1096,7 @@ export namespace Prisma {
   type AtLeast<O extends object, K extends string> = NoExpand<
     O extends unknown
     ? | (K extends keyof O ? { [P in K]: O[P] } & O : O)
-      | {[P in keyof O as P extends K ? K : never]-?: O[P]} & O
+      | {[P in keyof O as P extends K ? P : never]-?: O[P]} & O
     : never>;
 
   type _Strict<U, _U = U> = U extends unknown ? U & OptionalFlat<_Record<Exclude<Keys<_U>, keyof U>, never>> : never;
@@ -1252,11 +1247,14 @@ export namespace Prisma {
     db?: Datasource
   }
 
-  interface TypeMapCb extends $Utils.Fn<{extArgs: $Extensions.InternalArgs, clientOptions: PrismaClientOptions }, $Utils.Record<string, any>> {
-    returns: Prisma.TypeMap<this['params']['extArgs'], this['params']['clientOptions']>
+  interface TypeMapCb<ClientOptions = {}> extends $Utils.Fn<{extArgs: $Extensions.InternalArgs }, $Utils.Record<string, any>> {
+    returns: Prisma.TypeMap<this['params']['extArgs'], ClientOptions extends { omit: infer OmitOptions } ? OmitOptions : {}>
   }
 
-  export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
+  export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> = {
+    globalOmitOptions: {
+      omit: GlobalOmitOptions
+    }
     meta: {
       modelProps: "usuario" | "cliente" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "pedido" | "respostaEsic" | "recurso" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone"
       txIsolationLevel: Prisma.TransactionIsolationLevel
@@ -3153,16 +3151,24 @@ export namespace Prisma {
     /**
      * @example
      * ```
-     * // Defaults to stdout
+     * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
      * 
-     * // Emit as events
+     * // Emit as events only
      * log: [
-     *   { emit: 'stdout', level: 'query' },
-     *   { emit: 'stdout', level: 'info' },
-     *   { emit: 'stdout', level: 'warn' }
-     *   { emit: 'stdout', level: 'error' }
+     *   { emit: 'event', level: 'query' },
+     *   { emit: 'event', level: 'info' },
+     *   { emit: 'event', level: 'warn' }
+     *   { emit: 'event', level: 'error' }
      * ]
+     * 
+     * / Emit as events and log to stdout
+     * og: [
+     *  { emit: 'stdout', level: 'query' },
+     *  { emit: 'stdout', level: 'info' },
+     *  { emit: 'stdout', level: 'warn' }
+     *  { emit: 'stdout', level: 'error' }
+     * 
      * ```
      * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/logging#the-log-option).
      */
@@ -3177,8 +3183,56 @@ export namespace Prisma {
       timeout?: number
       isolationLevel?: Prisma.TransactionIsolationLevel
     }
+    /**
+     * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-planetscale`
+     */
+    adapter?: runtime.SqlDriverAdapterFactory | null
+    /**
+     * Global configuration for omitting model fields by default.
+     * 
+     * @example
+     * ```
+     * const prisma = new PrismaClient({
+     *   omit: {
+     *     user: {
+     *       password: true
+     *     }
+     *   }
+     * })
+     * ```
+     */
+    omit?: Prisma.GlobalOmitConfig
   }
-
+  export type GlobalOmitConfig = {
+    usuario?: UsuarioOmit
+    cliente?: ClienteOmit
+    modulo?: ModuloOmit
+    clienteModulo?: ClienteModuloOmit
+    orgao?: OrgaoOmit
+    unidadeOrcamentaria?: UnidadeOrcamentariaOmit
+    credor?: CredorOmit
+    despesa?: DespesaOmit
+    atualizacaoDespesas?: AtualizacaoDespesasOmit
+    pedido?: PedidoOmit
+    respostaEsic?: RespostaEsicOmit
+    recurso?: RecursoOmit
+    manifestacao?: ManifestacaoOmit
+    respostaOuvidoria?: RespostaOuvidoriaOmit
+    processo?: ProcessoOmit
+    faseProcesso?: FaseProcessoOmit
+    lote?: LoteOmit
+    item?: ItemOmit
+    participante?: ParticipanteOmit
+    proposta?: PropostaOmit
+    documento?: DocumentoOmit
+    ataRegistroPreco?: AtaRegistroPrecoOmit
+    aRPItem?: ARPItemOmit
+    contrato?: ContratoOmit
+    aditivo?: AditivoOmit
+    faq?: FaqOmit
+    faleConoscoConfig?: FaleConoscoConfigOmit
+    telefone?: TelefoneOmit
+  }
 
   /* Types for Logging */
   export type LogLevel = 'info' | 'query' | 'warn' | 'error'
@@ -3187,10 +3241,15 @@ export namespace Prisma {
     emit: 'stdout' | 'event'
   }
 
-  export type GetLogType<T extends LogLevel | LogDefinition> = T extends LogDefinition ? T['emit'] extends 'event' ? T['level'] : never : never
-  export type GetEvents<T extends any> = T extends Array<LogLevel | LogDefinition> ?
-    GetLogType<T[0]> | GetLogType<T[1]> | GetLogType<T[2]> | GetLogType<T[3]>
-    : never
+  export type CheckIsLogLevel<T> = T extends LogLevel ? T : never;
+
+  export type GetLogType<T> = CheckIsLogLevel<
+    T extends LogDefinition ? T['level'] : T
+  >;
+
+  export type GetEvents<T extends any[]> = T extends Array<LogLevel | LogDefinition>
+    ? GetLogType<T[number]>
+    : never;
 
   export type QueryEvent = {
     timestamp: Date
@@ -3219,6 +3278,7 @@ export namespace Prisma {
     | 'createManyAndReturn'
     | 'update'
     | 'updateMany'
+    | 'updateManyAndReturn'
     | 'upsert'
     | 'delete'
     | 'deleteMany'
@@ -3229,25 +3289,6 @@ export namespace Prisma {
     | 'runCommandRaw'
     | 'findRaw'
     | 'groupBy'
-
-  /**
-   * These options are being passed into the middleware as "params"
-   */
-  export type MiddlewareParams = {
-    model?: ModelName
-    action: PrismaAction
-    args: any
-    dataPath: string[]
-    runInTransaction: boolean
-  }
-
-  /**
-   * The `T` type makes sure, that the `return proceed` is not forgotten in the middleware implementation
-   */
-  export type Middleware<T = any> = (
-    params: MiddlewareParams,
-    next: (params: MiddlewareParams) => $Utils.JsPromise<T>,
-  ) => $Utils.JsPromise<T>
 
   // tested in getLogLevel.test.ts
   export function getLogLevel(log: Array<LogLevel | LogDefinition>): LogLevel | undefined;
@@ -4084,6 +4125,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["usuario"]>
 
 
+
   export type UsuarioSelectScalar = {
     id?: boolean
     nome?: boolean
@@ -4097,6 +4139,7 @@ export namespace Prisma {
     clienteId?: boolean
   }
 
+  export type UsuarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "email" | "cpf" | "telefone" | "senhaHash" | "perfil" | "criadoEm" | "atualizadoEm" | "clienteId", ExtArgs["result"]["usuario"]>
   export type UsuarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     faq?: boolean | Usuario$faqArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
@@ -4126,12 +4169,12 @@ export namespace Prisma {
 
   type UsuarioGetPayload<S extends boolean | null | undefined | UsuarioDefaultArgs> = $Result.GetResult<Prisma.$UsuarioPayload, S>
 
-  type UsuarioCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<UsuarioFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type UsuarioCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UsuarioFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: UsuarioCountAggregateInputType | true
     }
 
-  export interface UsuarioDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface UsuarioDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Usuario'], meta: { name: 'Usuario' } }
     /**
      * Find zero or one Usuario that matches the filter.
@@ -4144,10 +4187,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends UsuarioFindUniqueArgs>(args: SelectSubset<T, UsuarioFindUniqueArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends UsuarioFindUniqueArgs>(args: SelectSubset<T, UsuarioFindUniqueArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Usuario that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Usuario that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {UsuarioFindUniqueOrThrowArgs} args - Arguments to find a Usuario
      * @example
@@ -4158,7 +4201,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends UsuarioFindUniqueOrThrowArgs>(args: SelectSubset<T, UsuarioFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends UsuarioFindUniqueOrThrowArgs>(args: SelectSubset<T, UsuarioFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Usuario that matches the filter.
@@ -4173,7 +4216,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends UsuarioFindFirstArgs>(args?: SelectSubset<T, UsuarioFindFirstArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends UsuarioFindFirstArgs>(args?: SelectSubset<T, UsuarioFindFirstArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Usuario that matches the filter or
@@ -4189,7 +4232,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends UsuarioFindFirstOrThrowArgs>(args?: SelectSubset<T, UsuarioFindFirstOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends UsuarioFindFirstOrThrowArgs>(args?: SelectSubset<T, UsuarioFindFirstOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Usuarios that matches the filter.
@@ -4207,7 +4250,7 @@ export namespace Prisma {
      * const usuarioWithIdOnly = await prisma.usuario.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends UsuarioFindManyArgs>(args?: SelectSubset<T, UsuarioFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends UsuarioFindManyArgs>(args?: SelectSubset<T, UsuarioFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Usuario.
@@ -4221,7 +4264,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends UsuarioCreateArgs>(args: SelectSubset<T, UsuarioCreateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends UsuarioCreateArgs>(args: SelectSubset<T, UsuarioCreateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Usuarios.
@@ -4249,7 +4292,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends UsuarioDeleteArgs>(args: SelectSubset<T, UsuarioDeleteArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends UsuarioDeleteArgs>(args: SelectSubset<T, UsuarioDeleteArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Usuario.
@@ -4266,7 +4309,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends UsuarioUpdateArgs>(args: SelectSubset<T, UsuarioUpdateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends UsuarioUpdateArgs>(args: SelectSubset<T, UsuarioUpdateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Usuarios.
@@ -4318,7 +4361,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends UsuarioUpsertArgs>(args: SelectSubset<T, UsuarioUpsertArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends UsuarioUpsertArgs>(args: SelectSubset<T, UsuarioUpsertArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -4458,10 +4501,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    faq<T extends Usuario$faqArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$faqArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany"> | Null>
-    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    faq<T extends Usuario$faqArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$faqArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4489,7 +4532,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Usuario model
-   */ 
+   */
   interface UsuarioFieldRefs {
     readonly id: FieldRef<"Usuario", 'String'>
     readonly nome: FieldRef<"Usuario", 'String'>
@@ -4514,6 +4557,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4532,6 +4579,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4549,6 +4600,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Usuario
      */
     select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4598,6 +4653,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4646,6 +4705,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4689,6 +4752,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4718,6 +4785,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4743,6 +4814,10 @@ export namespace Prisma {
      * Filter which Usuarios to update
      */
     where?: UsuarioWhereInput
+    /**
+     * Limit how many Usuarios to update.
+     */
+    limit?: number
   }
 
   /**
@@ -4753,6 +4828,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Usuario
      */
     select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4780,6 +4859,10 @@ export namespace Prisma {
      */
     select?: UsuarioSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UsuarioInclude<ExtArgs> | null
@@ -4797,6 +4880,10 @@ export namespace Prisma {
      * Filter which Usuarios to delete
      */
     where?: UsuarioWhereInput
+    /**
+     * Limit how many Usuarios to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -4807,6 +4894,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Faq
      */
     select?: FaqSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4827,6 +4918,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Usuario
      */
     select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5036,6 +5131,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["cliente"]>
 
 
+
   export type ClienteSelectScalar = {
     id?: boolean
     nome?: boolean
@@ -5048,6 +5144,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type ClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "cnpj" | "dominio" | "dominioDev" | "logoUrl" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["cliente"]>
   export type ClienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
     modulos?: boolean | Cliente$modulosArgs<ExtArgs>
@@ -5076,12 +5173,12 @@ export namespace Prisma {
 
   type ClienteGetPayload<S extends boolean | null | undefined | ClienteDefaultArgs> = $Result.GetResult<Prisma.$ClientePayload, S>
 
-  type ClienteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ClienteFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ClienteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ClienteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ClienteCountAggregateInputType | true
     }
 
-  export interface ClienteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ClienteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Cliente'], meta: { name: 'Cliente' } }
     /**
      * Find zero or one Cliente that matches the filter.
@@ -5094,10 +5191,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ClienteFindUniqueArgs>(args: SelectSubset<T, ClienteFindUniqueArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ClienteFindUniqueArgs>(args: SelectSubset<T, ClienteFindUniqueArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Cliente that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Cliente that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ClienteFindUniqueOrThrowArgs} args - Arguments to find a Cliente
      * @example
@@ -5108,7 +5205,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ClienteFindUniqueOrThrowArgs>(args: SelectSubset<T, ClienteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ClienteFindUniqueOrThrowArgs>(args: SelectSubset<T, ClienteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Cliente that matches the filter.
@@ -5123,7 +5220,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ClienteFindFirstArgs>(args?: SelectSubset<T, ClienteFindFirstArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ClienteFindFirstArgs>(args?: SelectSubset<T, ClienteFindFirstArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Cliente that matches the filter or
@@ -5139,7 +5236,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ClienteFindFirstOrThrowArgs>(args?: SelectSubset<T, ClienteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ClienteFindFirstOrThrowArgs>(args?: SelectSubset<T, ClienteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Clientes that matches the filter.
@@ -5157,7 +5254,7 @@ export namespace Prisma {
      * const clienteWithIdOnly = await prisma.cliente.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ClienteFindManyArgs>(args?: SelectSubset<T, ClienteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ClienteFindManyArgs>(args?: SelectSubset<T, ClienteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Cliente.
@@ -5171,7 +5268,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ClienteCreateArgs>(args: SelectSubset<T, ClienteCreateArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ClienteCreateArgs>(args: SelectSubset<T, ClienteCreateArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Clientes.
@@ -5199,7 +5296,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ClienteDeleteArgs>(args: SelectSubset<T, ClienteDeleteArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ClienteDeleteArgs>(args: SelectSubset<T, ClienteDeleteArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Cliente.
@@ -5216,7 +5313,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ClienteUpdateArgs>(args: SelectSubset<T, ClienteUpdateArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ClienteUpdateArgs>(args: SelectSubset<T, ClienteUpdateArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Clientes.
@@ -5268,7 +5365,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ClienteUpsertArgs>(args: SelectSubset<T, ClienteUpsertArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ClienteUpsertArgs>(args: SelectSubset<T, ClienteUpsertArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -5408,10 +5505,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ClienteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ClienteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    usuarios<T extends Cliente$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany"> | Null>
-    modulos<T extends Cliente$modulosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$modulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany"> | Null>
+    usuarios<T extends Cliente$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    modulos<T extends Cliente$modulosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$modulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5439,7 +5536,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Cliente model
-   */ 
+   */
   interface ClienteFieldRefs {
     readonly id: FieldRef<"Cliente", 'String'>
     readonly nome: FieldRef<"Cliente", 'String'>
@@ -5463,6 +5560,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5481,6 +5582,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5498,6 +5603,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Cliente
      */
     select?: ClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5547,6 +5656,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5595,6 +5708,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5638,6 +5755,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5667,6 +5788,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5692,6 +5817,10 @@ export namespace Prisma {
      * Filter which Clientes to update
      */
     where?: ClienteWhereInput
+    /**
+     * Limit how many Clientes to update.
+     */
+    limit?: number
   }
 
   /**
@@ -5702,6 +5831,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Cliente
      */
     select?: ClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5729,6 +5862,10 @@ export namespace Prisma {
      */
     select?: ClienteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
@@ -5746,6 +5883,10 @@ export namespace Prisma {
      * Filter which Clientes to delete
      */
     where?: ClienteWhereInput
+    /**
+     * Limit how many Clientes to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -5756,6 +5897,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Usuario
      */
     select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5777,6 +5922,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -5796,6 +5945,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Cliente
      */
     select?: ClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5948,11 +6101,13 @@ export namespace Prisma {
   }, ExtArgs["result"]["modulo"]>
 
 
+
   export type ModuloSelectScalar = {
     id?: boolean
     nome?: boolean
   }
 
+  export type ModuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome", ExtArgs["result"]["modulo"]>
   export type ModuloInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clientes?: boolean | Modulo$clientesArgs<ExtArgs>
     _count?: boolean | ModuloCountOutputTypeDefaultArgs<ExtArgs>
@@ -5972,12 +6127,12 @@ export namespace Prisma {
 
   type ModuloGetPayload<S extends boolean | null | undefined | ModuloDefaultArgs> = $Result.GetResult<Prisma.$ModuloPayload, S>
 
-  type ModuloCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ModuloFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ModuloCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ModuloFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ModuloCountAggregateInputType | true
     }
 
-  export interface ModuloDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ModuloDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Modulo'], meta: { name: 'Modulo' } }
     /**
      * Find zero or one Modulo that matches the filter.
@@ -5990,10 +6145,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ModuloFindUniqueArgs>(args: SelectSubset<T, ModuloFindUniqueArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ModuloFindUniqueArgs>(args: SelectSubset<T, ModuloFindUniqueArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Modulo that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Modulo that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ModuloFindUniqueOrThrowArgs} args - Arguments to find a Modulo
      * @example
@@ -6004,7 +6159,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ModuloFindUniqueOrThrowArgs>(args: SelectSubset<T, ModuloFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ModuloFindUniqueOrThrowArgs>(args: SelectSubset<T, ModuloFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Modulo that matches the filter.
@@ -6019,7 +6174,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ModuloFindFirstArgs>(args?: SelectSubset<T, ModuloFindFirstArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ModuloFindFirstArgs>(args?: SelectSubset<T, ModuloFindFirstArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Modulo that matches the filter or
@@ -6035,7 +6190,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ModuloFindFirstOrThrowArgs>(args?: SelectSubset<T, ModuloFindFirstOrThrowArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ModuloFindFirstOrThrowArgs>(args?: SelectSubset<T, ModuloFindFirstOrThrowArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Modulos that matches the filter.
@@ -6053,7 +6208,7 @@ export namespace Prisma {
      * const moduloWithIdOnly = await prisma.modulo.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ModuloFindManyArgs>(args?: SelectSubset<T, ModuloFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ModuloFindManyArgs>(args?: SelectSubset<T, ModuloFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Modulo.
@@ -6067,7 +6222,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ModuloCreateArgs>(args: SelectSubset<T, ModuloCreateArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ModuloCreateArgs>(args: SelectSubset<T, ModuloCreateArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Modulos.
@@ -6095,7 +6250,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ModuloDeleteArgs>(args: SelectSubset<T, ModuloDeleteArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ModuloDeleteArgs>(args: SelectSubset<T, ModuloDeleteArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Modulo.
@@ -6112,7 +6267,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ModuloUpdateArgs>(args: SelectSubset<T, ModuloUpdateArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ModuloUpdateArgs>(args: SelectSubset<T, ModuloUpdateArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Modulos.
@@ -6164,7 +6319,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ModuloUpsertArgs>(args: SelectSubset<T, ModuloUpsertArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ModuloUpsertArgs>(args: SelectSubset<T, ModuloUpsertArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -6304,9 +6459,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ModuloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ModuloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    clientes<T extends Modulo$clientesArgs<ExtArgs> = {}>(args?: Subset<T, Modulo$clientesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany"> | Null>
+    clientes<T extends Modulo$clientesArgs<ExtArgs> = {}>(args?: Subset<T, Modulo$clientesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6334,7 +6489,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Modulo model
-   */ 
+   */
   interface ModuloFieldRefs {
     readonly id: FieldRef<"Modulo", 'String'>
     readonly nome: FieldRef<"Modulo", 'String'>
@@ -6350,6 +6505,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Modulo
      */
     select?: ModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -6369,6 +6528,10 @@ export namespace Prisma {
      */
     select?: ModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ModuloInclude<ExtArgs> | null
@@ -6386,6 +6549,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Modulo
      */
     select?: ModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -6435,6 +6602,10 @@ export namespace Prisma {
      */
     select?: ModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ModuloInclude<ExtArgs> | null
@@ -6483,6 +6654,10 @@ export namespace Prisma {
      */
     select?: ModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ModuloInclude<ExtArgs> | null
@@ -6526,6 +6701,10 @@ export namespace Prisma {
      */
     select?: ModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ModuloInclude<ExtArgs> | null
@@ -6555,6 +6734,10 @@ export namespace Prisma {
      */
     select?: ModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ModuloInclude<ExtArgs> | null
@@ -6580,6 +6763,10 @@ export namespace Prisma {
      * Filter which Modulos to update
      */
     where?: ModuloWhereInput
+    /**
+     * Limit how many Modulos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -6590,6 +6777,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Modulo
      */
     select?: ModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -6617,6 +6808,10 @@ export namespace Prisma {
      */
     select?: ModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ModuloInclude<ExtArgs> | null
@@ -6634,6 +6829,10 @@ export namespace Prisma {
      * Filter which Modulos to delete
      */
     where?: ModuloWhereInput
+    /**
+     * Limit how many Modulos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -6644,6 +6843,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ClienteModulo
      */
     select?: ClienteModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -6664,6 +6867,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Modulo
      */
     select?: ModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Modulo
+     */
+    omit?: ModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -6832,6 +7039,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["clienteModulo"]>
 
 
+
   export type ClienteModuloSelectScalar = {
     id?: boolean
     clienteId?: boolean
@@ -6839,6 +7047,7 @@ export namespace Prisma {
     ativo?: boolean
   }
 
+  export type ClienteModuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "moduloId" | "ativo", ExtArgs["result"]["clienteModulo"]>
   export type ClienteModuloInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     modulo?: boolean | ModuloDefaultArgs<ExtArgs>
@@ -6861,12 +7070,12 @@ export namespace Prisma {
 
   type ClienteModuloGetPayload<S extends boolean | null | undefined | ClienteModuloDefaultArgs> = $Result.GetResult<Prisma.$ClienteModuloPayload, S>
 
-  type ClienteModuloCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ClienteModuloFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ClienteModuloCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ClienteModuloFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ClienteModuloCountAggregateInputType | true
     }
 
-  export interface ClienteModuloDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ClienteModuloDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ClienteModulo'], meta: { name: 'ClienteModulo' } }
     /**
      * Find zero or one ClienteModulo that matches the filter.
@@ -6879,10 +7088,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ClienteModuloFindUniqueArgs>(args: SelectSubset<T, ClienteModuloFindUniqueArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ClienteModuloFindUniqueArgs>(args: SelectSubset<T, ClienteModuloFindUniqueArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one ClienteModulo that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one ClienteModulo that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ClienteModuloFindUniqueOrThrowArgs} args - Arguments to find a ClienteModulo
      * @example
@@ -6893,7 +7102,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ClienteModuloFindUniqueOrThrowArgs>(args: SelectSubset<T, ClienteModuloFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ClienteModuloFindUniqueOrThrowArgs>(args: SelectSubset<T, ClienteModuloFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first ClienteModulo that matches the filter.
@@ -6908,7 +7117,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ClienteModuloFindFirstArgs>(args?: SelectSubset<T, ClienteModuloFindFirstArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ClienteModuloFindFirstArgs>(args?: SelectSubset<T, ClienteModuloFindFirstArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first ClienteModulo that matches the filter or
@@ -6924,7 +7133,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ClienteModuloFindFirstOrThrowArgs>(args?: SelectSubset<T, ClienteModuloFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ClienteModuloFindFirstOrThrowArgs>(args?: SelectSubset<T, ClienteModuloFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more ClienteModulos that matches the filter.
@@ -6942,7 +7151,7 @@ export namespace Prisma {
      * const clienteModuloWithIdOnly = await prisma.clienteModulo.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ClienteModuloFindManyArgs>(args?: SelectSubset<T, ClienteModuloFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ClienteModuloFindManyArgs>(args?: SelectSubset<T, ClienteModuloFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a ClienteModulo.
@@ -6956,7 +7165,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ClienteModuloCreateArgs>(args: SelectSubset<T, ClienteModuloCreateArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ClienteModuloCreateArgs>(args: SelectSubset<T, ClienteModuloCreateArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many ClienteModulos.
@@ -6984,7 +7193,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ClienteModuloDeleteArgs>(args: SelectSubset<T, ClienteModuloDeleteArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ClienteModuloDeleteArgs>(args: SelectSubset<T, ClienteModuloDeleteArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one ClienteModulo.
@@ -7001,7 +7210,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ClienteModuloUpdateArgs>(args: SelectSubset<T, ClienteModuloUpdateArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ClienteModuloUpdateArgs>(args: SelectSubset<T, ClienteModuloUpdateArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more ClienteModulos.
@@ -7053,7 +7262,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ClienteModuloUpsertArgs>(args: SelectSubset<T, ClienteModuloUpsertArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ClienteModuloUpsertArgs>(args: SelectSubset<T, ClienteModuloUpsertArgs<ExtArgs>>): Prisma__ClienteModuloClient<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -7193,10 +7402,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ClienteModuloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ClienteModuloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    modulo<T extends ModuloDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ModuloDefaultArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    modulo<T extends ModuloDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ModuloDefaultArgs<ExtArgs>>): Prisma__ModuloClient<$Result.GetResult<Prisma.$ModuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7224,7 +7433,7 @@ export namespace Prisma {
 
   /**
    * Fields of the ClienteModulo model
-   */ 
+   */
   interface ClienteModuloFieldRefs {
     readonly id: FieldRef<"ClienteModulo", 'String'>
     readonly clienteId: FieldRef<"ClienteModulo", 'String'>
@@ -7242,6 +7451,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ClienteModulo
      */
     select?: ClienteModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -7261,6 +7474,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -7278,6 +7495,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ClienteModulo
      */
     select?: ClienteModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -7327,6 +7548,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -7375,6 +7600,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -7418,6 +7647,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -7447,6 +7680,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -7472,6 +7709,10 @@ export namespace Prisma {
      * Filter which ClienteModulos to update
      */
     where?: ClienteModuloWhereInput
+    /**
+     * Limit how many ClienteModulos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -7482,6 +7723,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ClienteModulo
      */
     select?: ClienteModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -7509,6 +7754,10 @@ export namespace Prisma {
      */
     select?: ClienteModuloSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteModuloInclude<ExtArgs> | null
@@ -7526,6 +7775,10 @@ export namespace Prisma {
      * Filter which ClienteModulos to delete
      */
     where?: ClienteModuloWhereInput
+    /**
+     * Limit how many ClienteModulos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -7536,6 +7789,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ClienteModulo
      */
     select?: ClienteModuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClienteModulo
+     */
+    omit?: ClienteModuloOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -7713,6 +7970,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["orgao"]>
 
 
+
   export type OrgaoSelectScalar = {
     id?: boolean
     codigo?: boolean
@@ -7721,6 +7979,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type OrgaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "codigo" | "nome" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["orgao"]>
   export type OrgaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     despesas?: boolean | Orgao$despesasArgs<ExtArgs>
     unidadesOrcamentarias?: boolean | Orgao$unidadesOrcamentariasArgs<ExtArgs>
@@ -7745,12 +8004,12 @@ export namespace Prisma {
 
   type OrgaoGetPayload<S extends boolean | null | undefined | OrgaoDefaultArgs> = $Result.GetResult<Prisma.$OrgaoPayload, S>
 
-  type OrgaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<OrgaoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type OrgaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrgaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: OrgaoCountAggregateInputType | true
     }
 
-  export interface OrgaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface OrgaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Orgao'], meta: { name: 'Orgao' } }
     /**
      * Find zero or one Orgao that matches the filter.
@@ -7763,10 +8022,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends OrgaoFindUniqueArgs>(args: SelectSubset<T, OrgaoFindUniqueArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends OrgaoFindUniqueArgs>(args: SelectSubset<T, OrgaoFindUniqueArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Orgao that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Orgao that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {OrgaoFindUniqueOrThrowArgs} args - Arguments to find a Orgao
      * @example
@@ -7777,7 +8036,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends OrgaoFindUniqueOrThrowArgs>(args: SelectSubset<T, OrgaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends OrgaoFindUniqueOrThrowArgs>(args: SelectSubset<T, OrgaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Orgao that matches the filter.
@@ -7792,7 +8051,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends OrgaoFindFirstArgs>(args?: SelectSubset<T, OrgaoFindFirstArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends OrgaoFindFirstArgs>(args?: SelectSubset<T, OrgaoFindFirstArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Orgao that matches the filter or
@@ -7808,7 +8067,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends OrgaoFindFirstOrThrowArgs>(args?: SelectSubset<T, OrgaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends OrgaoFindFirstOrThrowArgs>(args?: SelectSubset<T, OrgaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Orgaos that matches the filter.
@@ -7826,7 +8085,7 @@ export namespace Prisma {
      * const orgaoWithIdOnly = await prisma.orgao.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends OrgaoFindManyArgs>(args?: SelectSubset<T, OrgaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends OrgaoFindManyArgs>(args?: SelectSubset<T, OrgaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Orgao.
@@ -7840,7 +8099,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends OrgaoCreateArgs>(args: SelectSubset<T, OrgaoCreateArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends OrgaoCreateArgs>(args: SelectSubset<T, OrgaoCreateArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Orgaos.
@@ -7868,7 +8127,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends OrgaoDeleteArgs>(args: SelectSubset<T, OrgaoDeleteArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends OrgaoDeleteArgs>(args: SelectSubset<T, OrgaoDeleteArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Orgao.
@@ -7885,7 +8144,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends OrgaoUpdateArgs>(args: SelectSubset<T, OrgaoUpdateArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends OrgaoUpdateArgs>(args: SelectSubset<T, OrgaoUpdateArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Orgaos.
@@ -7937,7 +8196,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends OrgaoUpsertArgs>(args: SelectSubset<T, OrgaoUpsertArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends OrgaoUpsertArgs>(args: SelectSubset<T, OrgaoUpsertArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -8077,10 +8336,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__OrgaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__OrgaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    despesas<T extends Orgao$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Orgao$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany"> | Null>
-    unidadesOrcamentarias<T extends Orgao$unidadesOrcamentariasArgs<ExtArgs> = {}>(args?: Subset<T, Orgao$unidadesOrcamentariasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findMany"> | Null>
+    despesas<T extends Orgao$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Orgao$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    unidadesOrcamentarias<T extends Orgao$unidadesOrcamentariasArgs<ExtArgs> = {}>(args?: Subset<T, Orgao$unidadesOrcamentariasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8108,7 +8367,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Orgao model
-   */ 
+   */
   interface OrgaoFieldRefs {
     readonly id: FieldRef<"Orgao", 'String'>
     readonly codigo: FieldRef<"Orgao", 'String'>
@@ -8128,6 +8387,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8146,6 +8409,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8163,6 +8430,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Orgao
      */
     select?: OrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -8212,6 +8483,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8260,6 +8535,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8303,6 +8582,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8332,6 +8615,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8357,6 +8644,10 @@ export namespace Prisma {
      * Filter which Orgaos to update
      */
     where?: OrgaoWhereInput
+    /**
+     * Limit how many Orgaos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -8367,6 +8658,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Orgao
      */
     select?: OrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -8394,6 +8689,10 @@ export namespace Prisma {
      */
     select?: OrgaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: OrgaoInclude<ExtArgs> | null
@@ -8411,6 +8710,10 @@ export namespace Prisma {
      * Filter which Orgaos to delete
      */
     where?: OrgaoWhereInput
+    /**
+     * Limit how many Orgaos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -8421,6 +8724,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Despesa
      */
     select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -8442,6 +8749,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -8461,6 +8772,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Orgao
      */
     select?: OrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -8646,6 +8961,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["unidadeOrcamentaria"]>
 
 
+
   export type UnidadeOrcamentariaSelectScalar = {
     id?: boolean
     codigo?: boolean
@@ -8655,6 +8971,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type UnidadeOrcamentariaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "codigo" | "nome" | "orgaoId" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["unidadeOrcamentaria"]>
   export type UnidadeOrcamentariaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orgao?: boolean | UnidadeOrcamentaria$orgaoArgs<ExtArgs>
     despesas?: boolean | UnidadeOrcamentaria$despesasArgs<ExtArgs>
@@ -8680,12 +8997,12 @@ export namespace Prisma {
 
   type UnidadeOrcamentariaGetPayload<S extends boolean | null | undefined | UnidadeOrcamentariaDefaultArgs> = $Result.GetResult<Prisma.$UnidadeOrcamentariaPayload, S>
 
-  type UnidadeOrcamentariaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<UnidadeOrcamentariaFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type UnidadeOrcamentariaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UnidadeOrcamentariaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: UnidadeOrcamentariaCountAggregateInputType | true
     }
 
-  export interface UnidadeOrcamentariaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface UnidadeOrcamentariaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['UnidadeOrcamentaria'], meta: { name: 'UnidadeOrcamentaria' } }
     /**
      * Find zero or one UnidadeOrcamentaria that matches the filter.
@@ -8698,10 +9015,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends UnidadeOrcamentariaFindUniqueArgs>(args: SelectSubset<T, UnidadeOrcamentariaFindUniqueArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends UnidadeOrcamentariaFindUniqueArgs>(args: SelectSubset<T, UnidadeOrcamentariaFindUniqueArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one UnidadeOrcamentaria that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one UnidadeOrcamentaria that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {UnidadeOrcamentariaFindUniqueOrThrowArgs} args - Arguments to find a UnidadeOrcamentaria
      * @example
@@ -8712,7 +9029,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends UnidadeOrcamentariaFindUniqueOrThrowArgs>(args: SelectSubset<T, UnidadeOrcamentariaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends UnidadeOrcamentariaFindUniqueOrThrowArgs>(args: SelectSubset<T, UnidadeOrcamentariaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first UnidadeOrcamentaria that matches the filter.
@@ -8727,7 +9044,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends UnidadeOrcamentariaFindFirstArgs>(args?: SelectSubset<T, UnidadeOrcamentariaFindFirstArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends UnidadeOrcamentariaFindFirstArgs>(args?: SelectSubset<T, UnidadeOrcamentariaFindFirstArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first UnidadeOrcamentaria that matches the filter or
@@ -8743,7 +9060,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends UnidadeOrcamentariaFindFirstOrThrowArgs>(args?: SelectSubset<T, UnidadeOrcamentariaFindFirstOrThrowArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends UnidadeOrcamentariaFindFirstOrThrowArgs>(args?: SelectSubset<T, UnidadeOrcamentariaFindFirstOrThrowArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more UnidadeOrcamentarias that matches the filter.
@@ -8761,7 +9078,7 @@ export namespace Prisma {
      * const unidadeOrcamentariaWithIdOnly = await prisma.unidadeOrcamentaria.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends UnidadeOrcamentariaFindManyArgs>(args?: SelectSubset<T, UnidadeOrcamentariaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends UnidadeOrcamentariaFindManyArgs>(args?: SelectSubset<T, UnidadeOrcamentariaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a UnidadeOrcamentaria.
@@ -8775,7 +9092,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends UnidadeOrcamentariaCreateArgs>(args: SelectSubset<T, UnidadeOrcamentariaCreateArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends UnidadeOrcamentariaCreateArgs>(args: SelectSubset<T, UnidadeOrcamentariaCreateArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many UnidadeOrcamentarias.
@@ -8803,7 +9120,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends UnidadeOrcamentariaDeleteArgs>(args: SelectSubset<T, UnidadeOrcamentariaDeleteArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends UnidadeOrcamentariaDeleteArgs>(args: SelectSubset<T, UnidadeOrcamentariaDeleteArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one UnidadeOrcamentaria.
@@ -8820,7 +9137,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends UnidadeOrcamentariaUpdateArgs>(args: SelectSubset<T, UnidadeOrcamentariaUpdateArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends UnidadeOrcamentariaUpdateArgs>(args: SelectSubset<T, UnidadeOrcamentariaUpdateArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more UnidadeOrcamentarias.
@@ -8872,7 +9189,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends UnidadeOrcamentariaUpsertArgs>(args: SelectSubset<T, UnidadeOrcamentariaUpsertArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends UnidadeOrcamentariaUpsertArgs>(args: SelectSubset<T, UnidadeOrcamentariaUpsertArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -9012,10 +9329,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__UnidadeOrcamentariaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__UnidadeOrcamentariaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    orgao<T extends UnidadeOrcamentaria$orgaoArgs<ExtArgs> = {}>(args?: Subset<T, UnidadeOrcamentaria$orgaoArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    despesas<T extends UnidadeOrcamentaria$despesasArgs<ExtArgs> = {}>(args?: Subset<T, UnidadeOrcamentaria$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany"> | Null>
+    orgao<T extends UnidadeOrcamentaria$orgaoArgs<ExtArgs> = {}>(args?: Subset<T, UnidadeOrcamentaria$orgaoArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    despesas<T extends UnidadeOrcamentaria$despesasArgs<ExtArgs> = {}>(args?: Subset<T, UnidadeOrcamentaria$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9043,7 +9360,7 @@ export namespace Prisma {
 
   /**
    * Fields of the UnidadeOrcamentaria model
-   */ 
+   */
   interface UnidadeOrcamentariaFieldRefs {
     readonly id: FieldRef<"UnidadeOrcamentaria", 'String'>
     readonly codigo: FieldRef<"UnidadeOrcamentaria", 'String'>
@@ -9064,6 +9381,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9082,6 +9403,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9099,6 +9424,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the UnidadeOrcamentaria
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9148,6 +9477,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9196,6 +9529,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9239,6 +9576,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9268,6 +9609,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9293,6 +9638,10 @@ export namespace Prisma {
      * Filter which UnidadeOrcamentarias to update
      */
     where?: UnidadeOrcamentariaWhereInput
+    /**
+     * Limit how many UnidadeOrcamentarias to update.
+     */
+    limit?: number
   }
 
   /**
@@ -9303,6 +9652,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the UnidadeOrcamentaria
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9330,6 +9683,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -9347,6 +9704,10 @@ export namespace Prisma {
      * Filter which UnidadeOrcamentarias to delete
      */
     where?: UnidadeOrcamentariaWhereInput
+    /**
+     * Limit how many UnidadeOrcamentarias to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -9357,6 +9718,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Orgao
      */
     select?: OrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9372,6 +9737,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Despesa
      */
     select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9392,6 +9761,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the UnidadeOrcamentaria
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -9576,6 +9949,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["credor"]>
 
 
+
   export type CredorSelectScalar = {
     id?: boolean
     nome?: boolean
@@ -9585,6 +9959,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type CredorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "cpfCnpj" | "tipoPessoa" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["credor"]>
   export type CredorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     despesas?: boolean | Credor$despesasArgs<ExtArgs>
     _count?: boolean | CredorCountOutputTypeDefaultArgs<ExtArgs>
@@ -9608,12 +9983,12 @@ export namespace Prisma {
 
   type CredorGetPayload<S extends boolean | null | undefined | CredorDefaultArgs> = $Result.GetResult<Prisma.$CredorPayload, S>
 
-  type CredorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<CredorFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type CredorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CredorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: CredorCountAggregateInputType | true
     }
 
-  export interface CredorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface CredorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Credor'], meta: { name: 'Credor' } }
     /**
      * Find zero or one Credor that matches the filter.
@@ -9626,10 +10001,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends CredorFindUniqueArgs>(args: SelectSubset<T, CredorFindUniqueArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends CredorFindUniqueArgs>(args: SelectSubset<T, CredorFindUniqueArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Credor that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Credor that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {CredorFindUniqueOrThrowArgs} args - Arguments to find a Credor
      * @example
@@ -9640,7 +10015,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends CredorFindUniqueOrThrowArgs>(args: SelectSubset<T, CredorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends CredorFindUniqueOrThrowArgs>(args: SelectSubset<T, CredorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Credor that matches the filter.
@@ -9655,7 +10030,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends CredorFindFirstArgs>(args?: SelectSubset<T, CredorFindFirstArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends CredorFindFirstArgs>(args?: SelectSubset<T, CredorFindFirstArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Credor that matches the filter or
@@ -9671,7 +10046,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends CredorFindFirstOrThrowArgs>(args?: SelectSubset<T, CredorFindFirstOrThrowArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends CredorFindFirstOrThrowArgs>(args?: SelectSubset<T, CredorFindFirstOrThrowArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Credors that matches the filter.
@@ -9689,7 +10064,7 @@ export namespace Prisma {
      * const credorWithIdOnly = await prisma.credor.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends CredorFindManyArgs>(args?: SelectSubset<T, CredorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends CredorFindManyArgs>(args?: SelectSubset<T, CredorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Credor.
@@ -9703,7 +10078,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends CredorCreateArgs>(args: SelectSubset<T, CredorCreateArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends CredorCreateArgs>(args: SelectSubset<T, CredorCreateArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Credors.
@@ -9731,7 +10106,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends CredorDeleteArgs>(args: SelectSubset<T, CredorDeleteArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends CredorDeleteArgs>(args: SelectSubset<T, CredorDeleteArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Credor.
@@ -9748,7 +10123,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends CredorUpdateArgs>(args: SelectSubset<T, CredorUpdateArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends CredorUpdateArgs>(args: SelectSubset<T, CredorUpdateArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Credors.
@@ -9800,7 +10175,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends CredorUpsertArgs>(args: SelectSubset<T, CredorUpsertArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends CredorUpsertArgs>(args: SelectSubset<T, CredorUpsertArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -9940,9 +10315,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__CredorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__CredorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    despesas<T extends Credor$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Credor$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany"> | Null>
+    despesas<T extends Credor$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Credor$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9970,7 +10345,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Credor model
-   */ 
+   */
   interface CredorFieldRefs {
     readonly id: FieldRef<"Credor", 'String'>
     readonly nome: FieldRef<"Credor", 'String'>
@@ -9991,6 +10366,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10009,6 +10388,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10026,6 +10409,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Credor
      */
     select?: CredorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -10075,6 +10462,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10123,6 +10514,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10166,6 +10561,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10195,6 +10594,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10220,6 +10623,10 @@ export namespace Prisma {
      * Filter which Credors to update
      */
     where?: CredorWhereInput
+    /**
+     * Limit how many Credors to update.
+     */
+    limit?: number
   }
 
   /**
@@ -10230,6 +10637,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Credor
      */
     select?: CredorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -10257,6 +10668,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -10274,6 +10689,10 @@ export namespace Prisma {
      * Filter which Credors to delete
      */
     where?: CredorWhereInput
+    /**
+     * Limit how many Credors to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -10284,6 +10703,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Despesa
      */
     select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -10304,6 +10727,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Credor
      */
     select?: CredorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -10763,6 +11190,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["despesa"]>
 
 
+
   export type DespesaSelectScalar = {
     id?: boolean
     exercicio?: boolean
@@ -10800,6 +11228,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type DespesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exercicio" | "dataRegistro" | "dataEmpenho" | "dataLiquidacao" | "dataPagamento" | "numeroEmpenho" | "numeroLiquidacao" | "numeroPagamento" | "fase" | "valorEmpenhado" | "valorLiquidado" | "valorPago" | "descricao" | "orgaoSuperiorId" | "unidadeOrcId" | "funcao" | "subfuncao" | "programa" | "acao" | "categoriaEconomica" | "grupoDespesa" | "modalidadeAplicacao" | "elementoDespesa" | "subelemento" | "fonteRecurso" | "credorId" | "cpfCnpjFavorecido" | "nomeFavorecido" | "modalidadeLicitacao" | "numeroLicitacao" | "anoLicitacao" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["despesa"]>
   export type DespesaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orgaoSuperior?: boolean | Despesa$orgaoSuperiorArgs<ExtArgs>
     unidadeOrc?: boolean | Despesa$unidadeOrcArgs<ExtArgs>
@@ -10854,12 +11283,12 @@ export namespace Prisma {
 
   type DespesaGetPayload<S extends boolean | null | undefined | DespesaDefaultArgs> = $Result.GetResult<Prisma.$DespesaPayload, S>
 
-  type DespesaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DespesaFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type DespesaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DespesaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: DespesaCountAggregateInputType | true
     }
 
-  export interface DespesaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface DespesaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Despesa'], meta: { name: 'Despesa' } }
     /**
      * Find zero or one Despesa that matches the filter.
@@ -10872,10 +11301,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends DespesaFindUniqueArgs>(args: SelectSubset<T, DespesaFindUniqueArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends DespesaFindUniqueArgs>(args: SelectSubset<T, DespesaFindUniqueArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Despesa that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Despesa that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {DespesaFindUniqueOrThrowArgs} args - Arguments to find a Despesa
      * @example
@@ -10886,7 +11315,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends DespesaFindUniqueOrThrowArgs>(args: SelectSubset<T, DespesaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends DespesaFindUniqueOrThrowArgs>(args: SelectSubset<T, DespesaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Despesa that matches the filter.
@@ -10901,7 +11330,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends DespesaFindFirstArgs>(args?: SelectSubset<T, DespesaFindFirstArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends DespesaFindFirstArgs>(args?: SelectSubset<T, DespesaFindFirstArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Despesa that matches the filter or
@@ -10917,7 +11346,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends DespesaFindFirstOrThrowArgs>(args?: SelectSubset<T, DespesaFindFirstOrThrowArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends DespesaFindFirstOrThrowArgs>(args?: SelectSubset<T, DespesaFindFirstOrThrowArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Despesas that matches the filter.
@@ -10935,7 +11364,7 @@ export namespace Prisma {
      * const despesaWithIdOnly = await prisma.despesa.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends DespesaFindManyArgs>(args?: SelectSubset<T, DespesaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends DespesaFindManyArgs>(args?: SelectSubset<T, DespesaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Despesa.
@@ -10949,7 +11378,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends DespesaCreateArgs>(args: SelectSubset<T, DespesaCreateArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends DespesaCreateArgs>(args: SelectSubset<T, DespesaCreateArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Despesas.
@@ -10977,7 +11406,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends DespesaDeleteArgs>(args: SelectSubset<T, DespesaDeleteArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends DespesaDeleteArgs>(args: SelectSubset<T, DespesaDeleteArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Despesa.
@@ -10994,7 +11423,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends DespesaUpdateArgs>(args: SelectSubset<T, DespesaUpdateArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends DespesaUpdateArgs>(args: SelectSubset<T, DespesaUpdateArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Despesas.
@@ -11046,7 +11475,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends DespesaUpsertArgs>(args: SelectSubset<T, DespesaUpsertArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends DespesaUpsertArgs>(args: SelectSubset<T, DespesaUpsertArgs<ExtArgs>>): Prisma__DespesaClient<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -11186,11 +11615,11 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__DespesaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__DespesaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    orgaoSuperior<T extends Despesa$orgaoSuperiorArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$orgaoSuperiorArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    unidadeOrc<T extends Despesa$unidadeOrcArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$unidadeOrcArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    credor<T extends Despesa$credorArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$credorArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    orgaoSuperior<T extends Despesa$orgaoSuperiorArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$orgaoSuperiorArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    unidadeOrc<T extends Despesa$unidadeOrcArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$unidadeOrcArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    credor<T extends Despesa$credorArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$credorArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11218,7 +11647,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Despesa model
-   */ 
+   */
   interface DespesaFieldRefs {
     readonly id: FieldRef<"Despesa", 'String'>
     readonly exercicio: FieldRef<"Despesa", 'Int'>
@@ -11267,6 +11696,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11285,6 +11718,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11302,6 +11739,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Despesa
      */
     select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -11351,6 +11792,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11399,6 +11844,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11442,6 +11891,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11471,6 +11924,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11496,6 +11953,10 @@ export namespace Prisma {
      * Filter which Despesas to update
      */
     where?: DespesaWhereInput
+    /**
+     * Limit how many Despesas to update.
+     */
+    limit?: number
   }
 
   /**
@@ -11506,6 +11967,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Despesa
      */
     select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -11533,6 +11998,10 @@ export namespace Prisma {
      */
     select?: DespesaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DespesaInclude<ExtArgs> | null
@@ -11550,6 +12019,10 @@ export namespace Prisma {
      * Filter which Despesas to delete
      */
     where?: DespesaWhereInput
+    /**
+     * Limit how many Despesas to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -11560,6 +12033,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Orgao
      */
     select?: OrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Orgao
+     */
+    omit?: OrgaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -11576,6 +12053,10 @@ export namespace Prisma {
      */
     select?: UnidadeOrcamentariaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the UnidadeOrcamentaria
+     */
+    omit?: UnidadeOrcamentariaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: UnidadeOrcamentariaInclude<ExtArgs> | null
@@ -11591,6 +12072,10 @@ export namespace Prisma {
      */
     select?: CredorSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Credor
+     */
+    omit?: CredorOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: CredorInclude<ExtArgs> | null
@@ -11605,6 +12090,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Despesa
      */
     select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -11771,6 +12260,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["atualizacaoDespesas"]>
 
 
+
   export type AtualizacaoDespesasSelectScalar = {
     id?: boolean
     dataUltimaCarga?: boolean
@@ -11778,6 +12268,7 @@ export namespace Prisma {
     criadoEm?: boolean
   }
 
+  export type AtualizacaoDespesasOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "dataUltimaCarga" | "origemSistema" | "criadoEm", ExtArgs["result"]["atualizacaoDespesas"]>
 
   export type $AtualizacaoDespesasPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "AtualizacaoDespesas"
@@ -11793,12 +12284,12 @@ export namespace Prisma {
 
   type AtualizacaoDespesasGetPayload<S extends boolean | null | undefined | AtualizacaoDespesasDefaultArgs> = $Result.GetResult<Prisma.$AtualizacaoDespesasPayload, S>
 
-  type AtualizacaoDespesasCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<AtualizacaoDespesasFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type AtualizacaoDespesasCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AtualizacaoDespesasFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: AtualizacaoDespesasCountAggregateInputType | true
     }
 
-  export interface AtualizacaoDespesasDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface AtualizacaoDespesasDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AtualizacaoDespesas'], meta: { name: 'AtualizacaoDespesas' } }
     /**
      * Find zero or one AtualizacaoDespesas that matches the filter.
@@ -11811,10 +12302,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends AtualizacaoDespesasFindUniqueArgs>(args: SelectSubset<T, AtualizacaoDespesasFindUniqueArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends AtualizacaoDespesasFindUniqueArgs>(args: SelectSubset<T, AtualizacaoDespesasFindUniqueArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one AtualizacaoDespesas that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one AtualizacaoDespesas that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {AtualizacaoDespesasFindUniqueOrThrowArgs} args - Arguments to find a AtualizacaoDespesas
      * @example
@@ -11825,7 +12316,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AtualizacaoDespesasFindUniqueOrThrowArgs>(args: SelectSubset<T, AtualizacaoDespesasFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends AtualizacaoDespesasFindUniqueOrThrowArgs>(args: SelectSubset<T, AtualizacaoDespesasFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first AtualizacaoDespesas that matches the filter.
@@ -11840,7 +12331,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends AtualizacaoDespesasFindFirstArgs>(args?: SelectSubset<T, AtualizacaoDespesasFindFirstArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends AtualizacaoDespesasFindFirstArgs>(args?: SelectSubset<T, AtualizacaoDespesasFindFirstArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first AtualizacaoDespesas that matches the filter or
@@ -11856,7 +12347,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends AtualizacaoDespesasFindFirstOrThrowArgs>(args?: SelectSubset<T, AtualizacaoDespesasFindFirstOrThrowArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends AtualizacaoDespesasFindFirstOrThrowArgs>(args?: SelectSubset<T, AtualizacaoDespesasFindFirstOrThrowArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more AtualizacaoDespesas that matches the filter.
@@ -11874,7 +12365,7 @@ export namespace Prisma {
      * const atualizacaoDespesasWithIdOnly = await prisma.atualizacaoDespesas.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends AtualizacaoDespesasFindManyArgs>(args?: SelectSubset<T, AtualizacaoDespesasFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends AtualizacaoDespesasFindManyArgs>(args?: SelectSubset<T, AtualizacaoDespesasFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a AtualizacaoDespesas.
@@ -11888,7 +12379,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends AtualizacaoDespesasCreateArgs>(args: SelectSubset<T, AtualizacaoDespesasCreateArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends AtualizacaoDespesasCreateArgs>(args: SelectSubset<T, AtualizacaoDespesasCreateArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many AtualizacaoDespesas.
@@ -11916,7 +12407,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends AtualizacaoDespesasDeleteArgs>(args: SelectSubset<T, AtualizacaoDespesasDeleteArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends AtualizacaoDespesasDeleteArgs>(args: SelectSubset<T, AtualizacaoDespesasDeleteArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one AtualizacaoDespesas.
@@ -11933,7 +12424,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends AtualizacaoDespesasUpdateArgs>(args: SelectSubset<T, AtualizacaoDespesasUpdateArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends AtualizacaoDespesasUpdateArgs>(args: SelectSubset<T, AtualizacaoDespesasUpdateArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more AtualizacaoDespesas.
@@ -11985,7 +12476,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends AtualizacaoDespesasUpsertArgs>(args: SelectSubset<T, AtualizacaoDespesasUpsertArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends AtualizacaoDespesasUpsertArgs>(args: SelectSubset<T, AtualizacaoDespesasUpsertArgs<ExtArgs>>): Prisma__AtualizacaoDespesasClient<$Result.GetResult<Prisma.$AtualizacaoDespesasPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -12125,7 +12616,7 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AtualizacaoDespesasClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__AtualizacaoDespesasClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -12154,7 +12645,7 @@ export namespace Prisma {
 
   /**
    * Fields of the AtualizacaoDespesas model
-   */ 
+   */
   interface AtualizacaoDespesasFieldRefs {
     readonly id: FieldRef<"AtualizacaoDespesas", 'String'>
     readonly dataUltimaCarga: FieldRef<"AtualizacaoDespesas", 'DateTime'>
@@ -12173,6 +12664,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * Filter, which AtualizacaoDespesas to fetch.
      */
     where: AtualizacaoDespesasWhereUniqueInput
@@ -12187,6 +12682,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * Filter, which AtualizacaoDespesas to fetch.
      */
     where: AtualizacaoDespesasWhereUniqueInput
@@ -12200,6 +12699,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the AtualizacaoDespesas
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
     /**
      * Filter, which AtualizacaoDespesas to fetch.
      */
@@ -12245,6 +12748,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * Filter, which AtualizacaoDespesas to fetch.
      */
     where?: AtualizacaoDespesasWhereInput
@@ -12289,6 +12796,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * Filter, which AtualizacaoDespesas to fetch.
      */
     where?: AtualizacaoDespesasWhereInput
@@ -12328,6 +12839,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * The data needed to create a AtualizacaoDespesas.
      */
     data: XOR<AtualizacaoDespesasCreateInput, AtualizacaoDespesasUncheckedCreateInput>
@@ -12353,6 +12868,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * The data needed to update a AtualizacaoDespesas.
      */
     data: XOR<AtualizacaoDespesasUpdateInput, AtualizacaoDespesasUncheckedUpdateInput>
@@ -12374,6 +12893,10 @@ export namespace Prisma {
      * Filter which AtualizacaoDespesas to update
      */
     where?: AtualizacaoDespesasWhereInput
+    /**
+     * Limit how many AtualizacaoDespesas to update.
+     */
+    limit?: number
   }
 
   /**
@@ -12384,6 +12907,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the AtualizacaoDespesas
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
     /**
      * The filter to search for the AtualizacaoDespesas to update in case it exists.
      */
@@ -12407,6 +12934,10 @@ export namespace Prisma {
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
+    /**
      * Filter which AtualizacaoDespesas to delete.
      */
     where: AtualizacaoDespesasWhereUniqueInput
@@ -12420,6 +12951,10 @@ export namespace Prisma {
      * Filter which AtualizacaoDespesas to delete
      */
     where?: AtualizacaoDespesasWhereInput
+    /**
+     * Limit how many AtualizacaoDespesas to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -12430,6 +12965,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the AtualizacaoDespesas
      */
     select?: AtualizacaoDespesasSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AtualizacaoDespesas
+     */
+    omit?: AtualizacaoDespesasOmit<ExtArgs> | null
   }
 
 
@@ -12643,6 +13182,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["pedido"]>
 
 
+
   export type PedidoSelectScalar = {
     id?: boolean
     clienteId?: boolean
@@ -12656,6 +13196,7 @@ export namespace Prisma {
     usuarioId?: boolean
   }
 
+  export type PedidoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "descricao" | "formaResposta" | "status" | "protocolo" | "prazoFinal" | "criadoEm" | "atualizadoEm" | "usuarioId", ExtArgs["result"]["pedido"]>
   export type PedidoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     respostas?: boolean | Pedido$respostasArgs<ExtArgs>
     recursos?: boolean | Pedido$recursosArgs<ExtArgs>
@@ -12685,12 +13226,12 @@ export namespace Prisma {
 
   type PedidoGetPayload<S extends boolean | null | undefined | PedidoDefaultArgs> = $Result.GetResult<Prisma.$PedidoPayload, S>
 
-  type PedidoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<PedidoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type PedidoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PedidoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: PedidoCountAggregateInputType | true
     }
 
-  export interface PedidoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface PedidoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Pedido'], meta: { name: 'Pedido' } }
     /**
      * Find zero or one Pedido that matches the filter.
@@ -12703,10 +13244,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends PedidoFindUniqueArgs>(args: SelectSubset<T, PedidoFindUniqueArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends PedidoFindUniqueArgs>(args: SelectSubset<T, PedidoFindUniqueArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Pedido that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Pedido that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {PedidoFindUniqueOrThrowArgs} args - Arguments to find a Pedido
      * @example
@@ -12717,7 +13258,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PedidoFindUniqueOrThrowArgs>(args: SelectSubset<T, PedidoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends PedidoFindUniqueOrThrowArgs>(args: SelectSubset<T, PedidoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Pedido that matches the filter.
@@ -12732,7 +13273,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends PedidoFindFirstArgs>(args?: SelectSubset<T, PedidoFindFirstArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends PedidoFindFirstArgs>(args?: SelectSubset<T, PedidoFindFirstArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Pedido that matches the filter or
@@ -12748,7 +13289,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends PedidoFindFirstOrThrowArgs>(args?: SelectSubset<T, PedidoFindFirstOrThrowArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends PedidoFindFirstOrThrowArgs>(args?: SelectSubset<T, PedidoFindFirstOrThrowArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Pedidos that matches the filter.
@@ -12766,7 +13307,7 @@ export namespace Prisma {
      * const pedidoWithIdOnly = await prisma.pedido.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PedidoFindManyArgs>(args?: SelectSubset<T, PedidoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends PedidoFindManyArgs>(args?: SelectSubset<T, PedidoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Pedido.
@@ -12780,7 +13321,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends PedidoCreateArgs>(args: SelectSubset<T, PedidoCreateArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends PedidoCreateArgs>(args: SelectSubset<T, PedidoCreateArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Pedidos.
@@ -12808,7 +13349,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends PedidoDeleteArgs>(args: SelectSubset<T, PedidoDeleteArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends PedidoDeleteArgs>(args: SelectSubset<T, PedidoDeleteArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Pedido.
@@ -12825,7 +13366,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PedidoUpdateArgs>(args: SelectSubset<T, PedidoUpdateArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends PedidoUpdateArgs>(args: SelectSubset<T, PedidoUpdateArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Pedidos.
@@ -12877,7 +13418,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends PedidoUpsertArgs>(args: SelectSubset<T, PedidoUpsertArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends PedidoUpsertArgs>(args: SelectSubset<T, PedidoUpsertArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -13017,10 +13558,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PedidoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__PedidoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    respostas<T extends Pedido$respostasArgs<ExtArgs> = {}>(args?: Subset<T, Pedido$respostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findMany"> | Null>
-    recursos<T extends Pedido$recursosArgs<ExtArgs> = {}>(args?: Subset<T, Pedido$recursosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findMany"> | Null>
+    respostas<T extends Pedido$respostasArgs<ExtArgs> = {}>(args?: Subset<T, Pedido$respostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    recursos<T extends Pedido$recursosArgs<ExtArgs> = {}>(args?: Subset<T, Pedido$recursosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13048,7 +13589,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Pedido model
-   */ 
+   */
   interface PedidoFieldRefs {
     readonly id: FieldRef<"Pedido", 'String'>
     readonly clienteId: FieldRef<"Pedido", 'String'>
@@ -13073,6 +13614,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13091,6 +13636,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13108,6 +13657,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Pedido
      */
     select?: PedidoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -13157,6 +13710,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13205,6 +13762,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13248,6 +13809,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13277,6 +13842,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13302,6 +13871,10 @@ export namespace Prisma {
      * Filter which Pedidos to update
      */
     where?: PedidoWhereInput
+    /**
+     * Limit how many Pedidos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -13312,6 +13885,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Pedido
      */
     select?: PedidoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -13339,6 +13916,10 @@ export namespace Prisma {
      */
     select?: PedidoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PedidoInclude<ExtArgs> | null
@@ -13356,6 +13937,10 @@ export namespace Prisma {
      * Filter which Pedidos to delete
      */
     where?: PedidoWhereInput
+    /**
+     * Limit how many Pedidos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -13366,6 +13951,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaEsic
      */
     select?: RespostaEsicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -13387,6 +13976,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -13406,6 +13999,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Pedido
      */
     select?: PedidoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pedido
+     */
+    omit?: PedidoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -13605,6 +14202,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["respostaEsic"]>
 
 
+
   export type RespostaEsicSelectScalar = {
     id?: boolean
     pedidoId?: boolean
@@ -13616,6 +14214,7 @@ export namespace Prisma {
     autorNome?: boolean
   }
 
+  export type RespostaEsicOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pedidoId" | "texto" | "anexoUrl" | "enviadoEm" | "autorId" | "autorPerfil" | "autorNome", ExtArgs["result"]["respostaEsic"]>
   export type RespostaEsicInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pedido?: boolean | PedidoDefaultArgs<ExtArgs>
   }
@@ -13640,12 +14239,12 @@ export namespace Prisma {
 
   type RespostaEsicGetPayload<S extends boolean | null | undefined | RespostaEsicDefaultArgs> = $Result.GetResult<Prisma.$RespostaEsicPayload, S>
 
-  type RespostaEsicCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<RespostaEsicFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type RespostaEsicCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RespostaEsicFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: RespostaEsicCountAggregateInputType | true
     }
 
-  export interface RespostaEsicDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface RespostaEsicDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RespostaEsic'], meta: { name: 'RespostaEsic' } }
     /**
      * Find zero or one RespostaEsic that matches the filter.
@@ -13658,10 +14257,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends RespostaEsicFindUniqueArgs>(args: SelectSubset<T, RespostaEsicFindUniqueArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends RespostaEsicFindUniqueArgs>(args: SelectSubset<T, RespostaEsicFindUniqueArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one RespostaEsic that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one RespostaEsic that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {RespostaEsicFindUniqueOrThrowArgs} args - Arguments to find a RespostaEsic
      * @example
@@ -13672,7 +14271,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends RespostaEsicFindUniqueOrThrowArgs>(args: SelectSubset<T, RespostaEsicFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends RespostaEsicFindUniqueOrThrowArgs>(args: SelectSubset<T, RespostaEsicFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first RespostaEsic that matches the filter.
@@ -13687,7 +14286,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends RespostaEsicFindFirstArgs>(args?: SelectSubset<T, RespostaEsicFindFirstArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends RespostaEsicFindFirstArgs>(args?: SelectSubset<T, RespostaEsicFindFirstArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first RespostaEsic that matches the filter or
@@ -13703,7 +14302,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends RespostaEsicFindFirstOrThrowArgs>(args?: SelectSubset<T, RespostaEsicFindFirstOrThrowArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends RespostaEsicFindFirstOrThrowArgs>(args?: SelectSubset<T, RespostaEsicFindFirstOrThrowArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more RespostaEsics that matches the filter.
@@ -13721,7 +14320,7 @@ export namespace Prisma {
      * const respostaEsicWithIdOnly = await prisma.respostaEsic.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends RespostaEsicFindManyArgs>(args?: SelectSubset<T, RespostaEsicFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends RespostaEsicFindManyArgs>(args?: SelectSubset<T, RespostaEsicFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a RespostaEsic.
@@ -13735,7 +14334,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends RespostaEsicCreateArgs>(args: SelectSubset<T, RespostaEsicCreateArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends RespostaEsicCreateArgs>(args: SelectSubset<T, RespostaEsicCreateArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many RespostaEsics.
@@ -13763,7 +14362,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends RespostaEsicDeleteArgs>(args: SelectSubset<T, RespostaEsicDeleteArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends RespostaEsicDeleteArgs>(args: SelectSubset<T, RespostaEsicDeleteArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one RespostaEsic.
@@ -13780,7 +14379,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends RespostaEsicUpdateArgs>(args: SelectSubset<T, RespostaEsicUpdateArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends RespostaEsicUpdateArgs>(args: SelectSubset<T, RespostaEsicUpdateArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more RespostaEsics.
@@ -13832,7 +14431,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends RespostaEsicUpsertArgs>(args: SelectSubset<T, RespostaEsicUpsertArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends RespostaEsicUpsertArgs>(args: SelectSubset<T, RespostaEsicUpsertArgs<ExtArgs>>): Prisma__RespostaEsicClient<$Result.GetResult<Prisma.$RespostaEsicPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -13972,9 +14571,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__RespostaEsicClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__RespostaEsicClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    pedido<T extends PedidoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PedidoDefaultArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    pedido<T extends PedidoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PedidoDefaultArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14002,7 +14601,7 @@ export namespace Prisma {
 
   /**
    * Fields of the RespostaEsic model
-   */ 
+   */
   interface RespostaEsicFieldRefs {
     readonly id: FieldRef<"RespostaEsic", 'String'>
     readonly pedidoId: FieldRef<"RespostaEsic", 'String'>
@@ -14025,6 +14624,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14043,6 +14646,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14060,6 +14667,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaEsic
      */
     select?: RespostaEsicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -14109,6 +14720,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14157,6 +14772,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14200,6 +14819,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14229,6 +14852,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14254,6 +14881,10 @@ export namespace Prisma {
      * Filter which RespostaEsics to update
      */
     where?: RespostaEsicWhereInput
+    /**
+     * Limit how many RespostaEsics to update.
+     */
+    limit?: number
   }
 
   /**
@@ -14264,6 +14895,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaEsic
      */
     select?: RespostaEsicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -14291,6 +14926,10 @@ export namespace Prisma {
      */
     select?: RespostaEsicSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaEsicInclude<ExtArgs> | null
@@ -14308,6 +14947,10 @@ export namespace Prisma {
      * Filter which RespostaEsics to delete
      */
     where?: RespostaEsicWhereInput
+    /**
+     * Limit how many RespostaEsics to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -14318,6 +14961,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaEsic
      */
     select?: RespostaEsicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaEsic
+     */
+    omit?: RespostaEsicOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -14535,6 +15182,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["recurso"]>
 
 
+
   export type RecursoSelectScalar = {
     id?: boolean
     pedidoId?: boolean
@@ -14544,6 +15192,7 @@ export namespace Prisma {
     criadoEm?: boolean
   }
 
+  export type RecursoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pedidoId" | "descricao" | "instancia" | "status" | "criadoEm", ExtArgs["result"]["recurso"]>
   export type RecursoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pedido?: boolean | PedidoDefaultArgs<ExtArgs>
   }
@@ -14566,12 +15215,12 @@ export namespace Prisma {
 
   type RecursoGetPayload<S extends boolean | null | undefined | RecursoDefaultArgs> = $Result.GetResult<Prisma.$RecursoPayload, S>
 
-  type RecursoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<RecursoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type RecursoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RecursoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: RecursoCountAggregateInputType | true
     }
 
-  export interface RecursoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface RecursoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Recurso'], meta: { name: 'Recurso' } }
     /**
      * Find zero or one Recurso that matches the filter.
@@ -14584,10 +15233,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends RecursoFindUniqueArgs>(args: SelectSubset<T, RecursoFindUniqueArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends RecursoFindUniqueArgs>(args: SelectSubset<T, RecursoFindUniqueArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Recurso that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Recurso that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {RecursoFindUniqueOrThrowArgs} args - Arguments to find a Recurso
      * @example
@@ -14598,7 +15247,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends RecursoFindUniqueOrThrowArgs>(args: SelectSubset<T, RecursoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends RecursoFindUniqueOrThrowArgs>(args: SelectSubset<T, RecursoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Recurso that matches the filter.
@@ -14613,7 +15262,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends RecursoFindFirstArgs>(args?: SelectSubset<T, RecursoFindFirstArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends RecursoFindFirstArgs>(args?: SelectSubset<T, RecursoFindFirstArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Recurso that matches the filter or
@@ -14629,7 +15278,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends RecursoFindFirstOrThrowArgs>(args?: SelectSubset<T, RecursoFindFirstOrThrowArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends RecursoFindFirstOrThrowArgs>(args?: SelectSubset<T, RecursoFindFirstOrThrowArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Recursos that matches the filter.
@@ -14647,7 +15296,7 @@ export namespace Prisma {
      * const recursoWithIdOnly = await prisma.recurso.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends RecursoFindManyArgs>(args?: SelectSubset<T, RecursoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends RecursoFindManyArgs>(args?: SelectSubset<T, RecursoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Recurso.
@@ -14661,7 +15310,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends RecursoCreateArgs>(args: SelectSubset<T, RecursoCreateArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends RecursoCreateArgs>(args: SelectSubset<T, RecursoCreateArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Recursos.
@@ -14689,7 +15338,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends RecursoDeleteArgs>(args: SelectSubset<T, RecursoDeleteArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends RecursoDeleteArgs>(args: SelectSubset<T, RecursoDeleteArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Recurso.
@@ -14706,7 +15355,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends RecursoUpdateArgs>(args: SelectSubset<T, RecursoUpdateArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends RecursoUpdateArgs>(args: SelectSubset<T, RecursoUpdateArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Recursos.
@@ -14758,7 +15407,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends RecursoUpsertArgs>(args: SelectSubset<T, RecursoUpsertArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends RecursoUpsertArgs>(args: SelectSubset<T, RecursoUpsertArgs<ExtArgs>>): Prisma__RecursoClient<$Result.GetResult<Prisma.$RecursoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -14898,9 +15547,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__RecursoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__RecursoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    pedido<T extends PedidoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PedidoDefaultArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    pedido<T extends PedidoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PedidoDefaultArgs<ExtArgs>>): Prisma__PedidoClient<$Result.GetResult<Prisma.$PedidoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14928,7 +15577,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Recurso model
-   */ 
+   */
   interface RecursoFieldRefs {
     readonly id: FieldRef<"Recurso", 'String'>
     readonly pedidoId: FieldRef<"Recurso", 'String'>
@@ -14949,6 +15598,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -14967,6 +15620,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -14984,6 +15641,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Recurso
      */
     select?: RecursoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -15033,6 +15694,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -15081,6 +15746,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -15124,6 +15793,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -15153,6 +15826,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -15178,6 +15855,10 @@ export namespace Prisma {
      * Filter which Recursos to update
      */
     where?: RecursoWhereInput
+    /**
+     * Limit how many Recursos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -15188,6 +15869,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Recurso
      */
     select?: RecursoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -15215,6 +15900,10 @@ export namespace Prisma {
      */
     select?: RecursoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RecursoInclude<ExtArgs> | null
@@ -15232,6 +15921,10 @@ export namespace Prisma {
      * Filter which Recursos to delete
      */
     where?: RecursoWhereInput
+    /**
+     * Limit how many Recursos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -15242,6 +15935,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Recurso
      */
     select?: RecursoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Recurso
+     */
+    omit?: RecursoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -15474,6 +16171,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["manifestacao"]>
 
 
+
   export type ManifestacaoSelectScalar = {
     id?: boolean
     clienteId?: boolean
@@ -15489,6 +16187,7 @@ export namespace Prisma {
     usuarioId?: boolean
   }
 
+  export type ManifestacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "tipo" | "descricao" | "status" | "protocolo" | "criadoEm" | "atualizadoEm" | "prazoResposta" | "prorrogado" | "justificativaProrrogacao" | "usuarioId", ExtArgs["result"]["manifestacao"]>
   export type ManifestacaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     respostas?: boolean | Manifestacao$respostasArgs<ExtArgs>
     _count?: boolean | ManifestacaoCountOutputTypeDefaultArgs<ExtArgs>
@@ -15518,12 +16217,12 @@ export namespace Prisma {
 
   type ManifestacaoGetPayload<S extends boolean | null | undefined | ManifestacaoDefaultArgs> = $Result.GetResult<Prisma.$ManifestacaoPayload, S>
 
-  type ManifestacaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ManifestacaoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ManifestacaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ManifestacaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ManifestacaoCountAggregateInputType | true
     }
 
-  export interface ManifestacaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ManifestacaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Manifestacao'], meta: { name: 'Manifestacao' } }
     /**
      * Find zero or one Manifestacao that matches the filter.
@@ -15536,10 +16235,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ManifestacaoFindUniqueArgs>(args: SelectSubset<T, ManifestacaoFindUniqueArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ManifestacaoFindUniqueArgs>(args: SelectSubset<T, ManifestacaoFindUniqueArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Manifestacao that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Manifestacao that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ManifestacaoFindUniqueOrThrowArgs} args - Arguments to find a Manifestacao
      * @example
@@ -15550,7 +16249,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ManifestacaoFindUniqueOrThrowArgs>(args: SelectSubset<T, ManifestacaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ManifestacaoFindUniqueOrThrowArgs>(args: SelectSubset<T, ManifestacaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Manifestacao that matches the filter.
@@ -15565,7 +16264,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ManifestacaoFindFirstArgs>(args?: SelectSubset<T, ManifestacaoFindFirstArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ManifestacaoFindFirstArgs>(args?: SelectSubset<T, ManifestacaoFindFirstArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Manifestacao that matches the filter or
@@ -15581,7 +16280,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ManifestacaoFindFirstOrThrowArgs>(args?: SelectSubset<T, ManifestacaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ManifestacaoFindFirstOrThrowArgs>(args?: SelectSubset<T, ManifestacaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Manifestacaos that matches the filter.
@@ -15599,7 +16298,7 @@ export namespace Prisma {
      * const manifestacaoWithIdOnly = await prisma.manifestacao.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ManifestacaoFindManyArgs>(args?: SelectSubset<T, ManifestacaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ManifestacaoFindManyArgs>(args?: SelectSubset<T, ManifestacaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Manifestacao.
@@ -15613,7 +16312,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ManifestacaoCreateArgs>(args: SelectSubset<T, ManifestacaoCreateArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ManifestacaoCreateArgs>(args: SelectSubset<T, ManifestacaoCreateArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Manifestacaos.
@@ -15641,7 +16340,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ManifestacaoDeleteArgs>(args: SelectSubset<T, ManifestacaoDeleteArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ManifestacaoDeleteArgs>(args: SelectSubset<T, ManifestacaoDeleteArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Manifestacao.
@@ -15658,7 +16357,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ManifestacaoUpdateArgs>(args: SelectSubset<T, ManifestacaoUpdateArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ManifestacaoUpdateArgs>(args: SelectSubset<T, ManifestacaoUpdateArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Manifestacaos.
@@ -15710,7 +16409,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ManifestacaoUpsertArgs>(args: SelectSubset<T, ManifestacaoUpsertArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ManifestacaoUpsertArgs>(args: SelectSubset<T, ManifestacaoUpsertArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -15850,9 +16549,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ManifestacaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ManifestacaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    respostas<T extends Manifestacao$respostasArgs<ExtArgs> = {}>(args?: Subset<T, Manifestacao$respostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findMany"> | Null>
+    respostas<T extends Manifestacao$respostasArgs<ExtArgs> = {}>(args?: Subset<T, Manifestacao$respostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15880,7 +16579,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Manifestacao model
-   */ 
+   */
   interface ManifestacaoFieldRefs {
     readonly id: FieldRef<"Manifestacao", 'String'>
     readonly clienteId: FieldRef<"Manifestacao", 'String'>
@@ -15907,6 +16606,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -15925,6 +16628,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -15942,6 +16649,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Manifestacao
      */
     select?: ManifestacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -15991,6 +16702,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -16039,6 +16754,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -16082,6 +16801,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -16111,6 +16834,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -16136,6 +16863,10 @@ export namespace Prisma {
      * Filter which Manifestacaos to update
      */
     where?: ManifestacaoWhereInput
+    /**
+     * Limit how many Manifestacaos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -16146,6 +16877,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Manifestacao
      */
     select?: ManifestacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -16173,6 +16908,10 @@ export namespace Prisma {
      */
     select?: ManifestacaoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ManifestacaoInclude<ExtArgs> | null
@@ -16190,6 +16929,10 @@ export namespace Prisma {
      * Filter which Manifestacaos to delete
      */
     where?: ManifestacaoWhereInput
+    /**
+     * Limit how many Manifestacaos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -16200,6 +16943,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaOuvidoria
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -16220,6 +16967,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Manifestacao
      */
     select?: ManifestacaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Manifestacao
+     */
+    omit?: ManifestacaoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -16419,6 +17170,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["respostaOuvidoria"]>
 
 
+
   export type RespostaOuvidoriaSelectScalar = {
     id?: boolean
     manifestacaoId?: boolean
@@ -16430,6 +17182,7 @@ export namespace Prisma {
     autorNome?: boolean
   }
 
+  export type RespostaOuvidoriaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "manifestacaoId" | "texto" | "anexoUrl" | "enviadoEm" | "autorId" | "autorPerfil" | "autorNome", ExtArgs["result"]["respostaOuvidoria"]>
   export type RespostaOuvidoriaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     manifestacao?: boolean | ManifestacaoDefaultArgs<ExtArgs>
   }
@@ -16454,12 +17207,12 @@ export namespace Prisma {
 
   type RespostaOuvidoriaGetPayload<S extends boolean | null | undefined | RespostaOuvidoriaDefaultArgs> = $Result.GetResult<Prisma.$RespostaOuvidoriaPayload, S>
 
-  type RespostaOuvidoriaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<RespostaOuvidoriaFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type RespostaOuvidoriaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RespostaOuvidoriaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: RespostaOuvidoriaCountAggregateInputType | true
     }
 
-  export interface RespostaOuvidoriaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface RespostaOuvidoriaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RespostaOuvidoria'], meta: { name: 'RespostaOuvidoria' } }
     /**
      * Find zero or one RespostaOuvidoria that matches the filter.
@@ -16472,10 +17225,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends RespostaOuvidoriaFindUniqueArgs>(args: SelectSubset<T, RespostaOuvidoriaFindUniqueArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends RespostaOuvidoriaFindUniqueArgs>(args: SelectSubset<T, RespostaOuvidoriaFindUniqueArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one RespostaOuvidoria that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one RespostaOuvidoria that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {RespostaOuvidoriaFindUniqueOrThrowArgs} args - Arguments to find a RespostaOuvidoria
      * @example
@@ -16486,7 +17239,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends RespostaOuvidoriaFindUniqueOrThrowArgs>(args: SelectSubset<T, RespostaOuvidoriaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends RespostaOuvidoriaFindUniqueOrThrowArgs>(args: SelectSubset<T, RespostaOuvidoriaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first RespostaOuvidoria that matches the filter.
@@ -16501,7 +17254,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends RespostaOuvidoriaFindFirstArgs>(args?: SelectSubset<T, RespostaOuvidoriaFindFirstArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends RespostaOuvidoriaFindFirstArgs>(args?: SelectSubset<T, RespostaOuvidoriaFindFirstArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first RespostaOuvidoria that matches the filter or
@@ -16517,7 +17270,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends RespostaOuvidoriaFindFirstOrThrowArgs>(args?: SelectSubset<T, RespostaOuvidoriaFindFirstOrThrowArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends RespostaOuvidoriaFindFirstOrThrowArgs>(args?: SelectSubset<T, RespostaOuvidoriaFindFirstOrThrowArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more RespostaOuvidorias that matches the filter.
@@ -16535,7 +17288,7 @@ export namespace Prisma {
      * const respostaOuvidoriaWithIdOnly = await prisma.respostaOuvidoria.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends RespostaOuvidoriaFindManyArgs>(args?: SelectSubset<T, RespostaOuvidoriaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends RespostaOuvidoriaFindManyArgs>(args?: SelectSubset<T, RespostaOuvidoriaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a RespostaOuvidoria.
@@ -16549,7 +17302,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends RespostaOuvidoriaCreateArgs>(args: SelectSubset<T, RespostaOuvidoriaCreateArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends RespostaOuvidoriaCreateArgs>(args: SelectSubset<T, RespostaOuvidoriaCreateArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many RespostaOuvidorias.
@@ -16577,7 +17330,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends RespostaOuvidoriaDeleteArgs>(args: SelectSubset<T, RespostaOuvidoriaDeleteArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends RespostaOuvidoriaDeleteArgs>(args: SelectSubset<T, RespostaOuvidoriaDeleteArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one RespostaOuvidoria.
@@ -16594,7 +17347,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends RespostaOuvidoriaUpdateArgs>(args: SelectSubset<T, RespostaOuvidoriaUpdateArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends RespostaOuvidoriaUpdateArgs>(args: SelectSubset<T, RespostaOuvidoriaUpdateArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more RespostaOuvidorias.
@@ -16646,7 +17399,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends RespostaOuvidoriaUpsertArgs>(args: SelectSubset<T, RespostaOuvidoriaUpsertArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends RespostaOuvidoriaUpsertArgs>(args: SelectSubset<T, RespostaOuvidoriaUpsertArgs<ExtArgs>>): Prisma__RespostaOuvidoriaClient<$Result.GetResult<Prisma.$RespostaOuvidoriaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -16786,9 +17539,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__RespostaOuvidoriaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__RespostaOuvidoriaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    manifestacao<T extends ManifestacaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ManifestacaoDefaultArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    manifestacao<T extends ManifestacaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ManifestacaoDefaultArgs<ExtArgs>>): Prisma__ManifestacaoClient<$Result.GetResult<Prisma.$ManifestacaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -16816,7 +17569,7 @@ export namespace Prisma {
 
   /**
    * Fields of the RespostaOuvidoria model
-   */ 
+   */
   interface RespostaOuvidoriaFieldRefs {
     readonly id: FieldRef<"RespostaOuvidoria", 'String'>
     readonly manifestacaoId: FieldRef<"RespostaOuvidoria", 'String'>
@@ -16839,6 +17592,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -16857,6 +17614,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -16874,6 +17635,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaOuvidoria
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -16923,6 +17688,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -16971,6 +17740,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -17014,6 +17787,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -17043,6 +17820,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -17068,6 +17849,10 @@ export namespace Prisma {
      * Filter which RespostaOuvidorias to update
      */
     where?: RespostaOuvidoriaWhereInput
+    /**
+     * Limit how many RespostaOuvidorias to update.
+     */
+    limit?: number
   }
 
   /**
@@ -17078,6 +17863,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaOuvidoria
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -17105,6 +17894,10 @@ export namespace Prisma {
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: RespostaOuvidoriaInclude<ExtArgs> | null
@@ -17122,6 +17915,10 @@ export namespace Prisma {
      * Filter which RespostaOuvidorias to delete
      */
     where?: RespostaOuvidoriaWhereInput
+    /**
+     * Limit how many RespostaOuvidorias to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -17132,6 +17929,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the RespostaOuvidoria
      */
     select?: RespostaOuvidoriaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RespostaOuvidoria
+     */
+    omit?: RespostaOuvidoriaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -17371,6 +18172,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["processo"]>
 
 
+
   export type ProcessoSelectScalar = {
     id?: boolean
     clienteId?: boolean
@@ -17386,6 +18188,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type ProcessoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "numeroProcesso" | "objeto" | "modalidade" | "criterio" | "dataAbertura" | "situacao" | "unidadeGestora" | "isSRP" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["processo"]>
   export type ProcessoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     fases?: boolean | Processo$fasesArgs<ExtArgs>
     lotes?: boolean | Processo$lotesArgs<ExtArgs>
@@ -17429,12 +18232,12 @@ export namespace Prisma {
 
   type ProcessoGetPayload<S extends boolean | null | undefined | ProcessoDefaultArgs> = $Result.GetResult<Prisma.$ProcessoPayload, S>
 
-  type ProcessoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ProcessoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ProcessoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProcessoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ProcessoCountAggregateInputType | true
     }
 
-  export interface ProcessoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ProcessoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Processo'], meta: { name: 'Processo' } }
     /**
      * Find zero or one Processo that matches the filter.
@@ -17447,10 +18250,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ProcessoFindUniqueArgs>(args: SelectSubset<T, ProcessoFindUniqueArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ProcessoFindUniqueArgs>(args: SelectSubset<T, ProcessoFindUniqueArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Processo that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Processo that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ProcessoFindUniqueOrThrowArgs} args - Arguments to find a Processo
      * @example
@@ -17461,7 +18264,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ProcessoFindUniqueOrThrowArgs>(args: SelectSubset<T, ProcessoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ProcessoFindUniqueOrThrowArgs>(args: SelectSubset<T, ProcessoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Processo that matches the filter.
@@ -17476,7 +18279,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ProcessoFindFirstArgs>(args?: SelectSubset<T, ProcessoFindFirstArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ProcessoFindFirstArgs>(args?: SelectSubset<T, ProcessoFindFirstArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Processo that matches the filter or
@@ -17492,7 +18295,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ProcessoFindFirstOrThrowArgs>(args?: SelectSubset<T, ProcessoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ProcessoFindFirstOrThrowArgs>(args?: SelectSubset<T, ProcessoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Processos that matches the filter.
@@ -17510,7 +18313,7 @@ export namespace Prisma {
      * const processoWithIdOnly = await prisma.processo.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ProcessoFindManyArgs>(args?: SelectSubset<T, ProcessoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ProcessoFindManyArgs>(args?: SelectSubset<T, ProcessoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Processo.
@@ -17524,7 +18327,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ProcessoCreateArgs>(args: SelectSubset<T, ProcessoCreateArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ProcessoCreateArgs>(args: SelectSubset<T, ProcessoCreateArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Processos.
@@ -17552,7 +18355,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ProcessoDeleteArgs>(args: SelectSubset<T, ProcessoDeleteArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ProcessoDeleteArgs>(args: SelectSubset<T, ProcessoDeleteArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Processo.
@@ -17569,7 +18372,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ProcessoUpdateArgs>(args: SelectSubset<T, ProcessoUpdateArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ProcessoUpdateArgs>(args: SelectSubset<T, ProcessoUpdateArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Processos.
@@ -17621,7 +18424,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ProcessoUpsertArgs>(args: SelectSubset<T, ProcessoUpsertArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ProcessoUpsertArgs>(args: SelectSubset<T, ProcessoUpsertArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -17761,16 +18564,16 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ProcessoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ProcessoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    fases<T extends Processo$fasesArgs<ExtArgs> = {}>(args?: Subset<T, Processo$fasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findMany"> | Null>
-    lotes<T extends Processo$lotesArgs<ExtArgs> = {}>(args?: Subset<T, Processo$lotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findMany"> | Null>
-    itens<T extends Processo$itensArgs<ExtArgs> = {}>(args?: Subset<T, Processo$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany"> | Null>
-    participantes<T extends Processo$participantesArgs<ExtArgs> = {}>(args?: Subset<T, Processo$participantesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findMany"> | Null>
-    propostas<T extends Processo$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Processo$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany"> | Null>
-    documentos<T extends Processo$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Processo$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany"> | Null>
-    ataRegistroPreco<T extends Processo$ataRegistroPrecoArgs<ExtArgs> = {}>(args?: Subset<T, Processo$ataRegistroPrecoArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    contratos<T extends Processo$contratosArgs<ExtArgs> = {}>(args?: Subset<T, Processo$contratosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany"> | Null>
+    fases<T extends Processo$fasesArgs<ExtArgs> = {}>(args?: Subset<T, Processo$fasesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    lotes<T extends Processo$lotesArgs<ExtArgs> = {}>(args?: Subset<T, Processo$lotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    itens<T extends Processo$itensArgs<ExtArgs> = {}>(args?: Subset<T, Processo$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    participantes<T extends Processo$participantesArgs<ExtArgs> = {}>(args?: Subset<T, Processo$participantesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    propostas<T extends Processo$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Processo$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentos<T extends Processo$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Processo$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ataRegistroPreco<T extends Processo$ataRegistroPrecoArgs<ExtArgs> = {}>(args?: Subset<T, Processo$ataRegistroPrecoArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    contratos<T extends Processo$contratosArgs<ExtArgs> = {}>(args?: Subset<T, Processo$contratosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17798,7 +18601,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Processo model
-   */ 
+   */
   interface ProcessoFieldRefs {
     readonly id: FieldRef<"Processo", 'String'>
     readonly clienteId: FieldRef<"Processo", 'String'>
@@ -17825,6 +18628,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -17843,6 +18650,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -17860,6 +18671,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Processo
      */
     select?: ProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -17909,6 +18724,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -17957,6 +18776,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -18000,6 +18823,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -18029,6 +18856,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -18054,6 +18885,10 @@ export namespace Prisma {
      * Filter which Processos to update
      */
     where?: ProcessoWhereInput
+    /**
+     * Limit how many Processos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -18064,6 +18899,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Processo
      */
     select?: ProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18091,6 +18930,10 @@ export namespace Prisma {
      */
     select?: ProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ProcessoInclude<ExtArgs> | null
@@ -18108,6 +18951,10 @@ export namespace Prisma {
      * Filter which Processos to delete
      */
     where?: ProcessoWhereInput
+    /**
+     * Limit how many Processos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -18118,6 +18965,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaseProcesso
      */
     select?: FaseProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18139,6 +18990,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -18158,6 +19013,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18179,6 +19038,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -18198,6 +19061,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Proposta
      */
     select?: PropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18219,6 +19086,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -18239,6 +19110,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -18253,6 +19128,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Contrato
      */
     select?: ContratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18273,6 +19152,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Processo
      */
     select?: ProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18464,6 +19347,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["faseProcesso"]>
 
 
+
   export type FaseProcessoSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -18474,6 +19358,7 @@ export namespace Prisma {
     resumo?: boolean
   }
 
+  export type FaseProcessoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "tipo" | "status" | "inicio" | "fim" | "resumo", ExtArgs["result"]["faseProcesso"]>
   export type FaseProcessoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | ProcessoDefaultArgs<ExtArgs>
   }
@@ -18497,12 +19382,12 @@ export namespace Prisma {
 
   type FaseProcessoGetPayload<S extends boolean | null | undefined | FaseProcessoDefaultArgs> = $Result.GetResult<Prisma.$FaseProcessoPayload, S>
 
-  type FaseProcessoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<FaseProcessoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type FaseProcessoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FaseProcessoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: FaseProcessoCountAggregateInputType | true
     }
 
-  export interface FaseProcessoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface FaseProcessoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FaseProcesso'], meta: { name: 'FaseProcesso' } }
     /**
      * Find zero or one FaseProcesso that matches the filter.
@@ -18515,10 +19400,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends FaseProcessoFindUniqueArgs>(args: SelectSubset<T, FaseProcessoFindUniqueArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends FaseProcessoFindUniqueArgs>(args: SelectSubset<T, FaseProcessoFindUniqueArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one FaseProcesso that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one FaseProcesso that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {FaseProcessoFindUniqueOrThrowArgs} args - Arguments to find a FaseProcesso
      * @example
@@ -18529,7 +19414,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends FaseProcessoFindUniqueOrThrowArgs>(args: SelectSubset<T, FaseProcessoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends FaseProcessoFindUniqueOrThrowArgs>(args: SelectSubset<T, FaseProcessoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first FaseProcesso that matches the filter.
@@ -18544,7 +19429,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends FaseProcessoFindFirstArgs>(args?: SelectSubset<T, FaseProcessoFindFirstArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends FaseProcessoFindFirstArgs>(args?: SelectSubset<T, FaseProcessoFindFirstArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first FaseProcesso that matches the filter or
@@ -18560,7 +19445,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends FaseProcessoFindFirstOrThrowArgs>(args?: SelectSubset<T, FaseProcessoFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends FaseProcessoFindFirstOrThrowArgs>(args?: SelectSubset<T, FaseProcessoFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more FaseProcessos that matches the filter.
@@ -18578,7 +19463,7 @@ export namespace Prisma {
      * const faseProcessoWithIdOnly = await prisma.faseProcesso.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends FaseProcessoFindManyArgs>(args?: SelectSubset<T, FaseProcessoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends FaseProcessoFindManyArgs>(args?: SelectSubset<T, FaseProcessoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a FaseProcesso.
@@ -18592,7 +19477,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends FaseProcessoCreateArgs>(args: SelectSubset<T, FaseProcessoCreateArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends FaseProcessoCreateArgs>(args: SelectSubset<T, FaseProcessoCreateArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many FaseProcessos.
@@ -18620,7 +19505,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends FaseProcessoDeleteArgs>(args: SelectSubset<T, FaseProcessoDeleteArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends FaseProcessoDeleteArgs>(args: SelectSubset<T, FaseProcessoDeleteArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one FaseProcesso.
@@ -18637,7 +19522,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends FaseProcessoUpdateArgs>(args: SelectSubset<T, FaseProcessoUpdateArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends FaseProcessoUpdateArgs>(args: SelectSubset<T, FaseProcessoUpdateArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more FaseProcessos.
@@ -18689,7 +19574,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends FaseProcessoUpsertArgs>(args: SelectSubset<T, FaseProcessoUpsertArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends FaseProcessoUpsertArgs>(args: SelectSubset<T, FaseProcessoUpsertArgs<ExtArgs>>): Prisma__FaseProcessoClient<$Result.GetResult<Prisma.$FaseProcessoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -18829,9 +19714,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__FaseProcessoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__FaseProcessoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18859,7 +19744,7 @@ export namespace Prisma {
 
   /**
    * Fields of the FaseProcesso model
-   */ 
+   */
   interface FaseProcessoFieldRefs {
     readonly id: FieldRef<"FaseProcesso", 'String'>
     readonly processoId: FieldRef<"FaseProcesso", 'String'>
@@ -18881,6 +19766,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -18899,6 +19788,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -18916,6 +19809,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaseProcesso
      */
     select?: FaseProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -18965,6 +19862,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -19013,6 +19914,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -19056,6 +19961,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -19085,6 +19994,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -19110,6 +20023,10 @@ export namespace Prisma {
      * Filter which FaseProcessos to update
      */
     where?: FaseProcessoWhereInput
+    /**
+     * Limit how many FaseProcessos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -19120,6 +20037,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaseProcesso
      */
     select?: FaseProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -19147,6 +20068,10 @@ export namespace Prisma {
      */
     select?: FaseProcessoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaseProcessoInclude<ExtArgs> | null
@@ -19164,6 +20089,10 @@ export namespace Prisma {
      * Filter which FaseProcessos to delete
      */
     where?: FaseProcessoWhereInput
+    /**
+     * Limit how many FaseProcessos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -19174,6 +20103,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaseProcesso
      */
     select?: FaseProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaseProcesso
+     */
+    omit?: FaseProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -19378,6 +20311,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["lote"]>
 
 
+
   export type LoteSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -19385,6 +20319,7 @@ export namespace Prisma {
     descricao?: boolean
   }
 
+  export type LoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "numero" | "descricao", ExtArgs["result"]["lote"]>
   export type LoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | ProcessoDefaultArgs<ExtArgs>
     itens?: boolean | Lote$itensArgs<ExtArgs>
@@ -19410,12 +20345,12 @@ export namespace Prisma {
 
   type LoteGetPayload<S extends boolean | null | undefined | LoteDefaultArgs> = $Result.GetResult<Prisma.$LotePayload, S>
 
-  type LoteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<LoteFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type LoteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LoteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: LoteCountAggregateInputType | true
     }
 
-  export interface LoteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface LoteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Lote'], meta: { name: 'Lote' } }
     /**
      * Find zero or one Lote that matches the filter.
@@ -19428,10 +20363,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends LoteFindUniqueArgs>(args: SelectSubset<T, LoteFindUniqueArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends LoteFindUniqueArgs>(args: SelectSubset<T, LoteFindUniqueArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Lote that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Lote that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {LoteFindUniqueOrThrowArgs} args - Arguments to find a Lote
      * @example
@@ -19442,7 +20377,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends LoteFindUniqueOrThrowArgs>(args: SelectSubset<T, LoteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends LoteFindUniqueOrThrowArgs>(args: SelectSubset<T, LoteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Lote that matches the filter.
@@ -19457,7 +20392,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends LoteFindFirstArgs>(args?: SelectSubset<T, LoteFindFirstArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends LoteFindFirstArgs>(args?: SelectSubset<T, LoteFindFirstArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Lote that matches the filter or
@@ -19473,7 +20408,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends LoteFindFirstOrThrowArgs>(args?: SelectSubset<T, LoteFindFirstOrThrowArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends LoteFindFirstOrThrowArgs>(args?: SelectSubset<T, LoteFindFirstOrThrowArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Lotes that matches the filter.
@@ -19491,7 +20426,7 @@ export namespace Prisma {
      * const loteWithIdOnly = await prisma.lote.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends LoteFindManyArgs>(args?: SelectSubset<T, LoteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findMany">>
+    findMany<T extends LoteFindManyArgs>(args?: SelectSubset<T, LoteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Lote.
@@ -19505,7 +20440,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends LoteCreateArgs>(args: SelectSubset<T, LoteCreateArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends LoteCreateArgs>(args: SelectSubset<T, LoteCreateArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Lotes.
@@ -19533,7 +20468,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends LoteDeleteArgs>(args: SelectSubset<T, LoteDeleteArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends LoteDeleteArgs>(args: SelectSubset<T, LoteDeleteArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Lote.
@@ -19550,7 +20485,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends LoteUpdateArgs>(args: SelectSubset<T, LoteUpdateArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends LoteUpdateArgs>(args: SelectSubset<T, LoteUpdateArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Lotes.
@@ -19602,7 +20537,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends LoteUpsertArgs>(args: SelectSubset<T, LoteUpsertArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends LoteUpsertArgs>(args: SelectSubset<T, LoteUpsertArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -19742,11 +20677,11 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__LoteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__LoteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    itens<T extends Lote$itensArgs<ExtArgs> = {}>(args?: Subset<T, Lote$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany"> | Null>
-    Proposta<T extends Lote$PropostaArgs<ExtArgs> = {}>(args?: Subset<T, Lote$PropostaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany"> | Null>
+    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    itens<T extends Lote$itensArgs<ExtArgs> = {}>(args?: Subset<T, Lote$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Proposta<T extends Lote$PropostaArgs<ExtArgs> = {}>(args?: Subset<T, Lote$PropostaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19774,7 +20709,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Lote model
-   */ 
+   */
   interface LoteFieldRefs {
     readonly id: FieldRef<"Lote", 'String'>
     readonly processoId: FieldRef<"Lote", 'String'>
@@ -19792,6 +20727,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Lote
      */
     select?: LoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -19811,6 +20750,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -19828,6 +20771,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Lote
      */
     select?: LoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -19877,6 +20824,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -19925,6 +20876,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -19968,6 +20923,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -19997,6 +20956,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -20022,6 +20985,10 @@ export namespace Prisma {
      * Filter which Lotes to update
      */
     where?: LoteWhereInput
+    /**
+     * Limit how many Lotes to update.
+     */
+    limit?: number
   }
 
   /**
@@ -20032,6 +20999,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Lote
      */
     select?: LoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -20059,6 +21030,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -20076,6 +21051,10 @@ export namespace Prisma {
      * Filter which Lotes to delete
      */
     where?: LoteWhereInput
+    /**
+     * Limit how many Lotes to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -20086,6 +21065,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -20107,6 +21090,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -20126,6 +21113,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Lote
      */
     select?: LoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -20379,6 +21370,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["item"]>
 
 
+
   export type ItemSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -20391,6 +21383,7 @@ export namespace Prisma {
     valorHomologado?: boolean
   }
 
+  export type ItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "loteId" | "codigo" | "descricao" | "unidade" | "quantidade" | "valorEstimado" | "valorHomologado", ExtArgs["result"]["item"]>
   export type ItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | ProcessoDefaultArgs<ExtArgs>
     lote?: boolean | Item$loteArgs<ExtArgs>
@@ -20423,12 +21416,12 @@ export namespace Prisma {
 
   type ItemGetPayload<S extends boolean | null | undefined | ItemDefaultArgs> = $Result.GetResult<Prisma.$ItemPayload, S>
 
-  type ItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ItemFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ItemCountAggregateInputType | true
     }
 
-  export interface ItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Item'], meta: { name: 'Item' } }
     /**
      * Find zero or one Item that matches the filter.
@@ -20441,10 +21434,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ItemFindUniqueArgs>(args: SelectSubset<T, ItemFindUniqueArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ItemFindUniqueArgs>(args: SelectSubset<T, ItemFindUniqueArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Item that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Item that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ItemFindUniqueOrThrowArgs} args - Arguments to find a Item
      * @example
@@ -20455,7 +21448,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Item that matches the filter.
@@ -20470,7 +21463,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ItemFindFirstArgs>(args?: SelectSubset<T, ItemFindFirstArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ItemFindFirstArgs>(args?: SelectSubset<T, ItemFindFirstArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Item that matches the filter or
@@ -20486,7 +21479,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Items that matches the filter.
@@ -20504,7 +21497,7 @@ export namespace Prisma {
      * const itemWithIdOnly = await prisma.item.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ItemFindManyArgs>(args?: SelectSubset<T, ItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ItemFindManyArgs>(args?: SelectSubset<T, ItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Item.
@@ -20518,7 +21511,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ItemCreateArgs>(args: SelectSubset<T, ItemCreateArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ItemCreateArgs>(args: SelectSubset<T, ItemCreateArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Items.
@@ -20546,7 +21539,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ItemDeleteArgs>(args: SelectSubset<T, ItemDeleteArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ItemDeleteArgs>(args: SelectSubset<T, ItemDeleteArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Item.
@@ -20563,7 +21556,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ItemUpdateArgs>(args: SelectSubset<T, ItemUpdateArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ItemUpdateArgs>(args: SelectSubset<T, ItemUpdateArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Items.
@@ -20615,7 +21608,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ItemUpsertArgs>(args: SelectSubset<T, ItemUpsertArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ItemUpsertArgs>(args: SelectSubset<T, ItemUpsertArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -20755,12 +21748,12 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    lote<T extends Item$loteArgs<ExtArgs> = {}>(args?: Subset<T, Item$loteArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    propostas<T extends Item$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Item$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany"> | Null>
-    ARPItem<T extends Item$ARPItemArgs<ExtArgs> = {}>(args?: Subset<T, Item$ARPItemArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findMany"> | Null>
+    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    lote<T extends Item$loteArgs<ExtArgs> = {}>(args?: Subset<T, Item$loteArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    propostas<T extends Item$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Item$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    ARPItem<T extends Item$ARPItemArgs<ExtArgs> = {}>(args?: Subset<T, Item$ARPItemArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20788,7 +21781,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Item model
-   */ 
+   */
   interface ItemFieldRefs {
     readonly id: FieldRef<"Item", 'String'>
     readonly processoId: FieldRef<"Item", 'String'>
@@ -20812,6 +21805,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -20830,6 +21827,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -20847,6 +21848,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -20896,6 +21901,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -20944,6 +21953,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -20987,6 +22000,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -21016,6 +22033,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -21041,6 +22062,10 @@ export namespace Prisma {
      * Filter which Items to update
      */
     where?: ItemWhereInput
+    /**
+     * Limit how many Items to update.
+     */
+    limit?: number
   }
 
   /**
@@ -21051,6 +22076,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -21078,6 +22107,10 @@ export namespace Prisma {
      */
     select?: ItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ItemInclude<ExtArgs> | null
@@ -21095,6 +22128,10 @@ export namespace Prisma {
      * Filter which Items to delete
      */
     where?: ItemWhereInput
+    /**
+     * Limit how many Items to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -21105,6 +22142,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Lote
      */
     select?: LoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -21120,6 +22161,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Proposta
      */
     select?: PropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -21141,6 +22186,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -21160,6 +22209,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -21337,6 +22390,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["participante"]>
 
 
+
   export type ParticipanteSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -21345,6 +22399,7 @@ export namespace Prisma {
     habilitado?: boolean
   }
 
+  export type ParticipanteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "cnpjCpf" | "razaoNome" | "habilitado", ExtArgs["result"]["participante"]>
   export type ParticipanteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | ProcessoDefaultArgs<ExtArgs>
     propostas?: boolean | Participante$propostasArgs<ExtArgs>
@@ -21369,12 +22424,12 @@ export namespace Prisma {
 
   type ParticipanteGetPayload<S extends boolean | null | undefined | ParticipanteDefaultArgs> = $Result.GetResult<Prisma.$ParticipantePayload, S>
 
-  type ParticipanteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ParticipanteFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ParticipanteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ParticipanteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ParticipanteCountAggregateInputType | true
     }
 
-  export interface ParticipanteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ParticipanteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Participante'], meta: { name: 'Participante' } }
     /**
      * Find zero or one Participante that matches the filter.
@@ -21387,10 +22442,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ParticipanteFindUniqueArgs>(args: SelectSubset<T, ParticipanteFindUniqueArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ParticipanteFindUniqueArgs>(args: SelectSubset<T, ParticipanteFindUniqueArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Participante that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Participante that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ParticipanteFindUniqueOrThrowArgs} args - Arguments to find a Participante
      * @example
@@ -21401,7 +22456,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ParticipanteFindUniqueOrThrowArgs>(args: SelectSubset<T, ParticipanteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ParticipanteFindUniqueOrThrowArgs>(args: SelectSubset<T, ParticipanteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Participante that matches the filter.
@@ -21416,7 +22471,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ParticipanteFindFirstArgs>(args?: SelectSubset<T, ParticipanteFindFirstArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ParticipanteFindFirstArgs>(args?: SelectSubset<T, ParticipanteFindFirstArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Participante that matches the filter or
@@ -21432,7 +22487,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ParticipanteFindFirstOrThrowArgs>(args?: SelectSubset<T, ParticipanteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ParticipanteFindFirstOrThrowArgs>(args?: SelectSubset<T, ParticipanteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Participantes that matches the filter.
@@ -21450,7 +22505,7 @@ export namespace Prisma {
      * const participanteWithIdOnly = await prisma.participante.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ParticipanteFindManyArgs>(args?: SelectSubset<T, ParticipanteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ParticipanteFindManyArgs>(args?: SelectSubset<T, ParticipanteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Participante.
@@ -21464,7 +22519,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ParticipanteCreateArgs>(args: SelectSubset<T, ParticipanteCreateArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ParticipanteCreateArgs>(args: SelectSubset<T, ParticipanteCreateArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Participantes.
@@ -21492,7 +22547,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ParticipanteDeleteArgs>(args: SelectSubset<T, ParticipanteDeleteArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ParticipanteDeleteArgs>(args: SelectSubset<T, ParticipanteDeleteArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Participante.
@@ -21509,7 +22564,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ParticipanteUpdateArgs>(args: SelectSubset<T, ParticipanteUpdateArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ParticipanteUpdateArgs>(args: SelectSubset<T, ParticipanteUpdateArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Participantes.
@@ -21561,7 +22616,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ParticipanteUpsertArgs>(args: SelectSubset<T, ParticipanteUpsertArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ParticipanteUpsertArgs>(args: SelectSubset<T, ParticipanteUpsertArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -21701,10 +22756,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ParticipanteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ParticipanteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    propostas<T extends Participante$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Participante$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany"> | Null>
+    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    propostas<T extends Participante$propostasArgs<ExtArgs> = {}>(args?: Subset<T, Participante$propostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21732,7 +22787,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Participante model
-   */ 
+   */
   interface ParticipanteFieldRefs {
     readonly id: FieldRef<"Participante", 'String'>
     readonly processoId: FieldRef<"Participante", 'String'>
@@ -21752,6 +22807,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -21770,6 +22829,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -21787,6 +22850,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Participante
      */
     select?: ParticipanteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -21836,6 +22903,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -21884,6 +22955,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -21927,6 +23002,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -21956,6 +23035,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -21981,6 +23064,10 @@ export namespace Prisma {
      * Filter which Participantes to update
      */
     where?: ParticipanteWhereInput
+    /**
+     * Limit how many Participantes to update.
+     */
+    limit?: number
   }
 
   /**
@@ -21991,6 +23078,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Participante
      */
     select?: ParticipanteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -22018,6 +23109,10 @@ export namespace Prisma {
      */
     select?: ParticipanteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ParticipanteInclude<ExtArgs> | null
@@ -22035,6 +23130,10 @@ export namespace Prisma {
      * Filter which Participantes to delete
      */
     where?: ParticipanteWhereInput
+    /**
+     * Limit how many Participantes to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -22045,6 +23144,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Proposta
      */
     select?: PropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -22065,6 +23168,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Participante
      */
     select?: ParticipanteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Participante
+     */
+    omit?: ParticipanteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -22293,6 +23400,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["proposta"]>
 
 
+
   export type PropostaSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -22303,6 +23411,7 @@ export namespace Prisma {
     vencedora?: boolean
   }
 
+  export type PropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "participanteId" | "itemId" | "loteId" | "valor" | "vencedora", ExtArgs["result"]["proposta"]>
   export type PropostaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | ProcessoDefaultArgs<ExtArgs>
     participante?: boolean | ParticipanteDefaultArgs<ExtArgs>
@@ -22332,12 +23441,12 @@ export namespace Prisma {
 
   type PropostaGetPayload<S extends boolean | null | undefined | PropostaDefaultArgs> = $Result.GetResult<Prisma.$PropostaPayload, S>
 
-  type PropostaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<PropostaFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type PropostaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PropostaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: PropostaCountAggregateInputType | true
     }
 
-  export interface PropostaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface PropostaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Proposta'], meta: { name: 'Proposta' } }
     /**
      * Find zero or one Proposta that matches the filter.
@@ -22350,10 +23459,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends PropostaFindUniqueArgs>(args: SelectSubset<T, PropostaFindUniqueArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends PropostaFindUniqueArgs>(args: SelectSubset<T, PropostaFindUniqueArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Proposta that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Proposta that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {PropostaFindUniqueOrThrowArgs} args - Arguments to find a Proposta
      * @example
@@ -22364,7 +23473,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PropostaFindUniqueOrThrowArgs>(args: SelectSubset<T, PropostaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends PropostaFindUniqueOrThrowArgs>(args: SelectSubset<T, PropostaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Proposta that matches the filter.
@@ -22379,7 +23488,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends PropostaFindFirstArgs>(args?: SelectSubset<T, PropostaFindFirstArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends PropostaFindFirstArgs>(args?: SelectSubset<T, PropostaFindFirstArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Proposta that matches the filter or
@@ -22395,7 +23504,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends PropostaFindFirstOrThrowArgs>(args?: SelectSubset<T, PropostaFindFirstOrThrowArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends PropostaFindFirstOrThrowArgs>(args?: SelectSubset<T, PropostaFindFirstOrThrowArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Propostas that matches the filter.
@@ -22413,7 +23522,7 @@ export namespace Prisma {
      * const propostaWithIdOnly = await prisma.proposta.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PropostaFindManyArgs>(args?: SelectSubset<T, PropostaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends PropostaFindManyArgs>(args?: SelectSubset<T, PropostaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Proposta.
@@ -22427,7 +23536,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends PropostaCreateArgs>(args: SelectSubset<T, PropostaCreateArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends PropostaCreateArgs>(args: SelectSubset<T, PropostaCreateArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Propostas.
@@ -22455,7 +23564,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends PropostaDeleteArgs>(args: SelectSubset<T, PropostaDeleteArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends PropostaDeleteArgs>(args: SelectSubset<T, PropostaDeleteArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Proposta.
@@ -22472,7 +23581,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PropostaUpdateArgs>(args: SelectSubset<T, PropostaUpdateArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends PropostaUpdateArgs>(args: SelectSubset<T, PropostaUpdateArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Propostas.
@@ -22524,7 +23633,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends PropostaUpsertArgs>(args: SelectSubset<T, PropostaUpsertArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends PropostaUpsertArgs>(args: SelectSubset<T, PropostaUpsertArgs<ExtArgs>>): Prisma__PropostaClient<$Result.GetResult<Prisma.$PropostaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -22664,12 +23773,12 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PropostaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__PropostaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    participante<T extends ParticipanteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ParticipanteDefaultArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    item<T extends Proposta$itemArgs<ExtArgs> = {}>(args?: Subset<T, Proposta$itemArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    lote<T extends Proposta$loteArgs<ExtArgs> = {}>(args?: Subset<T, Proposta$loteArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    participante<T extends ParticipanteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ParticipanteDefaultArgs<ExtArgs>>): Prisma__ParticipanteClient<$Result.GetResult<Prisma.$ParticipantePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    item<T extends Proposta$itemArgs<ExtArgs> = {}>(args?: Subset<T, Proposta$itemArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    lote<T extends Proposta$loteArgs<ExtArgs> = {}>(args?: Subset<T, Proposta$loteArgs<ExtArgs>>): Prisma__LoteClient<$Result.GetResult<Prisma.$LotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22697,7 +23806,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Proposta model
-   */ 
+   */
   interface PropostaFieldRefs {
     readonly id: FieldRef<"Proposta", 'String'>
     readonly processoId: FieldRef<"Proposta", 'String'>
@@ -22719,6 +23828,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -22737,6 +23850,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -22754,6 +23871,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Proposta
      */
     select?: PropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -22803,6 +23924,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -22851,6 +23976,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -22894,6 +24023,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -22923,6 +24056,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -22948,6 +24085,10 @@ export namespace Prisma {
      * Filter which Propostas to update
      */
     where?: PropostaWhereInput
+    /**
+     * Limit how many Propostas to update.
+     */
+    limit?: number
   }
 
   /**
@@ -22958,6 +24099,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Proposta
      */
     select?: PropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -22985,6 +24130,10 @@ export namespace Prisma {
      */
     select?: PropostaSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: PropostaInclude<ExtArgs> | null
@@ -23002,6 +24151,10 @@ export namespace Prisma {
      * Filter which Propostas to delete
      */
     where?: PropostaWhereInput
+    /**
+     * Limit how many Propostas to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -23012,6 +24165,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -23028,6 +24185,10 @@ export namespace Prisma {
      */
     select?: LoteSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Lote
+     */
+    omit?: LoteOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: LoteInclude<ExtArgs> | null
@@ -23042,6 +24203,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Proposta
      */
     select?: PropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposta
+     */
+    omit?: PropostaOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -23235,6 +24400,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["documento"]>
 
 
+
   export type DocumentoSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -23245,6 +24411,7 @@ export namespace Prisma {
     url?: boolean
   }
 
+  export type DocumentoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "contratoId" | "aditivoId" | "titulo" | "tipo" | "url", ExtArgs["result"]["documento"]>
   export type DocumentoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | Documento$processoArgs<ExtArgs>
     contrato?: boolean | Documento$contratoArgs<ExtArgs>
@@ -23272,12 +24439,12 @@ export namespace Prisma {
 
   type DocumentoGetPayload<S extends boolean | null | undefined | DocumentoDefaultArgs> = $Result.GetResult<Prisma.$DocumentoPayload, S>
 
-  type DocumentoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<DocumentoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type DocumentoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: DocumentoCountAggregateInputType | true
     }
 
-  export interface DocumentoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface DocumentoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Documento'], meta: { name: 'Documento' } }
     /**
      * Find zero or one Documento that matches the filter.
@@ -23290,10 +24457,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends DocumentoFindUniqueArgs>(args: SelectSubset<T, DocumentoFindUniqueArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends DocumentoFindUniqueArgs>(args: SelectSubset<T, DocumentoFindUniqueArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Documento that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Documento that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {DocumentoFindUniqueOrThrowArgs} args - Arguments to find a Documento
      * @example
@@ -23304,7 +24471,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends DocumentoFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends DocumentoFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Documento that matches the filter.
@@ -23319,7 +24486,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends DocumentoFindFirstArgs>(args?: SelectSubset<T, DocumentoFindFirstArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends DocumentoFindFirstArgs>(args?: SelectSubset<T, DocumentoFindFirstArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Documento that matches the filter or
@@ -23335,7 +24502,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends DocumentoFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentoFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends DocumentoFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentoFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Documentos that matches the filter.
@@ -23353,7 +24520,7 @@ export namespace Prisma {
      * const documentoWithIdOnly = await prisma.documento.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends DocumentoFindManyArgs>(args?: SelectSubset<T, DocumentoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends DocumentoFindManyArgs>(args?: SelectSubset<T, DocumentoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Documento.
@@ -23367,7 +24534,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends DocumentoCreateArgs>(args: SelectSubset<T, DocumentoCreateArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends DocumentoCreateArgs>(args: SelectSubset<T, DocumentoCreateArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Documentos.
@@ -23395,7 +24562,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends DocumentoDeleteArgs>(args: SelectSubset<T, DocumentoDeleteArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends DocumentoDeleteArgs>(args: SelectSubset<T, DocumentoDeleteArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Documento.
@@ -23412,7 +24579,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends DocumentoUpdateArgs>(args: SelectSubset<T, DocumentoUpdateArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends DocumentoUpdateArgs>(args: SelectSubset<T, DocumentoUpdateArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Documentos.
@@ -23464,7 +24631,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends DocumentoUpsertArgs>(args: SelectSubset<T, DocumentoUpsertArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends DocumentoUpsertArgs>(args: SelectSubset<T, DocumentoUpsertArgs<ExtArgs>>): Prisma__DocumentoClient<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -23604,11 +24771,11 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__DocumentoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__DocumentoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends Documento$processoArgs<ExtArgs> = {}>(args?: Subset<T, Documento$processoArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    contrato<T extends Documento$contratoArgs<ExtArgs> = {}>(args?: Subset<T, Documento$contratoArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    aditivo<T extends Documento$aditivoArgs<ExtArgs> = {}>(args?: Subset<T, Documento$aditivoArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    processo<T extends Documento$processoArgs<ExtArgs> = {}>(args?: Subset<T, Documento$processoArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    contrato<T extends Documento$contratoArgs<ExtArgs> = {}>(args?: Subset<T, Documento$contratoArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    aditivo<T extends Documento$aditivoArgs<ExtArgs> = {}>(args?: Subset<T, Documento$aditivoArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23636,7 +24803,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Documento model
-   */ 
+   */
   interface DocumentoFieldRefs {
     readonly id: FieldRef<"Documento", 'String'>
     readonly processoId: FieldRef<"Documento", 'String'>
@@ -23658,6 +24825,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23676,6 +24847,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23693,6 +24868,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Documento
      */
     select?: DocumentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -23742,6 +24921,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23790,6 +24973,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23833,6 +25020,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23862,6 +25053,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23887,6 +25082,10 @@ export namespace Prisma {
      * Filter which Documentos to update
      */
     where?: DocumentoWhereInput
+    /**
+     * Limit how many Documentos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -23897,6 +25096,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Documento
      */
     select?: DocumentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -23924,6 +25127,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -23941,6 +25148,10 @@ export namespace Prisma {
      * Filter which Documentos to delete
      */
     where?: DocumentoWhereInput
+    /**
+     * Limit how many Documentos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -23951,6 +25162,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Processo
      */
     select?: ProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -23967,6 +25182,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -23982,6 +25201,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -23996,6 +25219,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Documento
      */
     select?: DocumentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -24173,6 +25400,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["ataRegistroPreco"]>
 
 
+
   export type AtaRegistroPrecoSelectScalar = {
     id?: boolean
     processoId?: boolean
@@ -24181,6 +25409,7 @@ export namespace Prisma {
     vigenciaFim?: boolean
   }
 
+  export type AtaRegistroPrecoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "processoId" | "numero" | "vigenciaInicio" | "vigenciaFim", ExtArgs["result"]["ataRegistroPreco"]>
   export type AtaRegistroPrecoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | ProcessoDefaultArgs<ExtArgs>
     itens?: boolean | AtaRegistroPreco$itensArgs<ExtArgs>
@@ -24205,12 +25434,12 @@ export namespace Prisma {
 
   type AtaRegistroPrecoGetPayload<S extends boolean | null | undefined | AtaRegistroPrecoDefaultArgs> = $Result.GetResult<Prisma.$AtaRegistroPrecoPayload, S>
 
-  type AtaRegistroPrecoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<AtaRegistroPrecoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type AtaRegistroPrecoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AtaRegistroPrecoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: AtaRegistroPrecoCountAggregateInputType | true
     }
 
-  export interface AtaRegistroPrecoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface AtaRegistroPrecoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AtaRegistroPreco'], meta: { name: 'AtaRegistroPreco' } }
     /**
      * Find zero or one AtaRegistroPreco that matches the filter.
@@ -24223,10 +25452,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends AtaRegistroPrecoFindUniqueArgs>(args: SelectSubset<T, AtaRegistroPrecoFindUniqueArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends AtaRegistroPrecoFindUniqueArgs>(args: SelectSubset<T, AtaRegistroPrecoFindUniqueArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one AtaRegistroPreco that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one AtaRegistroPreco that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {AtaRegistroPrecoFindUniqueOrThrowArgs} args - Arguments to find a AtaRegistroPreco
      * @example
@@ -24237,7 +25466,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AtaRegistroPrecoFindUniqueOrThrowArgs>(args: SelectSubset<T, AtaRegistroPrecoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends AtaRegistroPrecoFindUniqueOrThrowArgs>(args: SelectSubset<T, AtaRegistroPrecoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first AtaRegistroPreco that matches the filter.
@@ -24252,7 +25481,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends AtaRegistroPrecoFindFirstArgs>(args?: SelectSubset<T, AtaRegistroPrecoFindFirstArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends AtaRegistroPrecoFindFirstArgs>(args?: SelectSubset<T, AtaRegistroPrecoFindFirstArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first AtaRegistroPreco that matches the filter or
@@ -24268,7 +25497,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends AtaRegistroPrecoFindFirstOrThrowArgs>(args?: SelectSubset<T, AtaRegistroPrecoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends AtaRegistroPrecoFindFirstOrThrowArgs>(args?: SelectSubset<T, AtaRegistroPrecoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more AtaRegistroPrecos that matches the filter.
@@ -24286,7 +25515,7 @@ export namespace Prisma {
      * const ataRegistroPrecoWithIdOnly = await prisma.ataRegistroPreco.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends AtaRegistroPrecoFindManyArgs>(args?: SelectSubset<T, AtaRegistroPrecoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends AtaRegistroPrecoFindManyArgs>(args?: SelectSubset<T, AtaRegistroPrecoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a AtaRegistroPreco.
@@ -24300,7 +25529,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends AtaRegistroPrecoCreateArgs>(args: SelectSubset<T, AtaRegistroPrecoCreateArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends AtaRegistroPrecoCreateArgs>(args: SelectSubset<T, AtaRegistroPrecoCreateArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many AtaRegistroPrecos.
@@ -24328,7 +25557,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends AtaRegistroPrecoDeleteArgs>(args: SelectSubset<T, AtaRegistroPrecoDeleteArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends AtaRegistroPrecoDeleteArgs>(args: SelectSubset<T, AtaRegistroPrecoDeleteArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one AtaRegistroPreco.
@@ -24345,7 +25574,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends AtaRegistroPrecoUpdateArgs>(args: SelectSubset<T, AtaRegistroPrecoUpdateArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends AtaRegistroPrecoUpdateArgs>(args: SelectSubset<T, AtaRegistroPrecoUpdateArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more AtaRegistroPrecos.
@@ -24397,7 +25626,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends AtaRegistroPrecoUpsertArgs>(args: SelectSubset<T, AtaRegistroPrecoUpsertArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends AtaRegistroPrecoUpsertArgs>(args: SelectSubset<T, AtaRegistroPrecoUpsertArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -24537,10 +25766,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AtaRegistroPrecoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__AtaRegistroPrecoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    itens<T extends AtaRegistroPreco$itensArgs<ExtArgs> = {}>(args?: Subset<T, AtaRegistroPreco$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findMany"> | Null>
+    processo<T extends ProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProcessoDefaultArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    itens<T extends AtaRegistroPreco$itensArgs<ExtArgs> = {}>(args?: Subset<T, AtaRegistroPreco$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -24568,7 +25797,7 @@ export namespace Prisma {
 
   /**
    * Fields of the AtaRegistroPreco model
-   */ 
+   */
   interface AtaRegistroPrecoFieldRefs {
     readonly id: FieldRef<"AtaRegistroPreco", 'String'>
     readonly processoId: FieldRef<"AtaRegistroPreco", 'String'>
@@ -24588,6 +25817,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24606,6 +25839,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24623,6 +25860,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the AtaRegistroPreco
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -24672,6 +25913,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24720,6 +25965,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24763,6 +26012,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24792,6 +26045,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24817,6 +26074,10 @@ export namespace Prisma {
      * Filter which AtaRegistroPrecos to update
      */
     where?: AtaRegistroPrecoWhereInput
+    /**
+     * Limit how many AtaRegistroPrecos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -24827,6 +26088,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the AtaRegistroPreco
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -24854,6 +26119,10 @@ export namespace Prisma {
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AtaRegistroPrecoInclude<ExtArgs> | null
@@ -24871,6 +26140,10 @@ export namespace Prisma {
      * Filter which AtaRegistroPrecos to delete
      */
     where?: AtaRegistroPrecoWhereInput
+    /**
+     * Limit how many AtaRegistroPrecos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -24881,6 +26154,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ARPItem
      */
     select?: ARPItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -24901,6 +26178,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the AtaRegistroPreco
      */
     select?: AtaRegistroPrecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AtaRegistroPreco
+     */
+    omit?: AtaRegistroPrecoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -25131,6 +26412,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["aRPItem"]>
 
 
+
   export type ARPItemSelectScalar = {
     id?: boolean
     ataId?: boolean
@@ -25141,6 +26423,7 @@ export namespace Prisma {
     saldo?: boolean
   }
 
+  export type ARPItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "ataId" | "itemId" | "fornecedor" | "cnpjCpf" | "valor" | "saldo", ExtArgs["result"]["aRPItem"]>
   export type ARPItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     ata?: boolean | AtaRegistroPrecoDefaultArgs<ExtArgs>
     item?: boolean | ARPItem$itemArgs<ExtArgs>
@@ -25166,12 +26449,12 @@ export namespace Prisma {
 
   type ARPItemGetPayload<S extends boolean | null | undefined | ARPItemDefaultArgs> = $Result.GetResult<Prisma.$ARPItemPayload, S>
 
-  type ARPItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ARPItemFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ARPItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ARPItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ARPItemCountAggregateInputType | true
     }
 
-  export interface ARPItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ARPItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ARPItem'], meta: { name: 'ARPItem' } }
     /**
      * Find zero or one ARPItem that matches the filter.
@@ -25184,10 +26467,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ARPItemFindUniqueArgs>(args: SelectSubset<T, ARPItemFindUniqueArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ARPItemFindUniqueArgs>(args: SelectSubset<T, ARPItemFindUniqueArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one ARPItem that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one ARPItem that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ARPItemFindUniqueOrThrowArgs} args - Arguments to find a ARPItem
      * @example
@@ -25198,7 +26481,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ARPItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ARPItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ARPItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ARPItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first ARPItem that matches the filter.
@@ -25213,7 +26496,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ARPItemFindFirstArgs>(args?: SelectSubset<T, ARPItemFindFirstArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ARPItemFindFirstArgs>(args?: SelectSubset<T, ARPItemFindFirstArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first ARPItem that matches the filter or
@@ -25229,7 +26512,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ARPItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ARPItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ARPItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ARPItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more ARPItems that matches the filter.
@@ -25247,7 +26530,7 @@ export namespace Prisma {
      * const aRPItemWithIdOnly = await prisma.aRPItem.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ARPItemFindManyArgs>(args?: SelectSubset<T, ARPItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ARPItemFindManyArgs>(args?: SelectSubset<T, ARPItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a ARPItem.
@@ -25261,7 +26544,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ARPItemCreateArgs>(args: SelectSubset<T, ARPItemCreateArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ARPItemCreateArgs>(args: SelectSubset<T, ARPItemCreateArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many ARPItems.
@@ -25289,7 +26572,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ARPItemDeleteArgs>(args: SelectSubset<T, ARPItemDeleteArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ARPItemDeleteArgs>(args: SelectSubset<T, ARPItemDeleteArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one ARPItem.
@@ -25306,7 +26589,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ARPItemUpdateArgs>(args: SelectSubset<T, ARPItemUpdateArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ARPItemUpdateArgs>(args: SelectSubset<T, ARPItemUpdateArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more ARPItems.
@@ -25358,7 +26641,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ARPItemUpsertArgs>(args: SelectSubset<T, ARPItemUpsertArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ARPItemUpsertArgs>(args: SelectSubset<T, ARPItemUpsertArgs<ExtArgs>>): Prisma__ARPItemClient<$Result.GetResult<Prisma.$ARPItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -25498,10 +26781,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ARPItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ARPItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    ata<T extends AtaRegistroPrecoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AtaRegistroPrecoDefaultArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    item<T extends ARPItem$itemArgs<ExtArgs> = {}>(args?: Subset<T, ARPItem$itemArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    ata<T extends AtaRegistroPrecoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AtaRegistroPrecoDefaultArgs<ExtArgs>>): Prisma__AtaRegistroPrecoClient<$Result.GetResult<Prisma.$AtaRegistroPrecoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    item<T extends ARPItem$itemArgs<ExtArgs> = {}>(args?: Subset<T, ARPItem$itemArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -25529,7 +26812,7 @@ export namespace Prisma {
 
   /**
    * Fields of the ARPItem model
-   */ 
+   */
   interface ARPItemFieldRefs {
     readonly id: FieldRef<"ARPItem", 'String'>
     readonly ataId: FieldRef<"ARPItem", 'String'>
@@ -25551,6 +26834,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25569,6 +26856,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25586,6 +26877,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ARPItem
      */
     select?: ARPItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -25635,6 +26930,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25683,6 +26982,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25726,6 +27029,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25755,6 +27062,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25780,6 +27091,10 @@ export namespace Prisma {
      * Filter which ARPItems to update
      */
     where?: ARPItemWhereInput
+    /**
+     * Limit how many ARPItems to update.
+     */
+    limit?: number
   }
 
   /**
@@ -25790,6 +27105,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ARPItem
      */
     select?: ARPItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -25817,6 +27136,10 @@ export namespace Prisma {
      */
     select?: ARPItemSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ARPItemInclude<ExtArgs> | null
@@ -25834,6 +27157,10 @@ export namespace Prisma {
      * Filter which ARPItems to delete
      */
     where?: ARPItemWhereInput
+    /**
+     * Limit how many ARPItems to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -25844,6 +27171,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Item
      */
     select?: ItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Item
+     */
+    omit?: ItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -25859,6 +27190,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the ARPItem
      */
     select?: ARPItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ARPItem
+     */
+    omit?: ARPItemOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -26127,6 +27462,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["contrato"]>
 
 
+
   export type ContratoSelectScalar = {
     id?: boolean
     clienteId?: boolean
@@ -26142,6 +27478,7 @@ export namespace Prisma {
     publicadoEm?: boolean
   }
 
+  export type ContratoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "processoId" | "numero" | "fornecedor" | "cnpjCpf" | "objeto" | "valorInicial" | "vigenciaInicio" | "vigenciaFim" | "status" | "publicadoEm", ExtArgs["result"]["contrato"]>
   export type ContratoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     processo?: boolean | Contrato$processoArgs<ExtArgs>
     aditivos?: boolean | Contrato$aditivosArgs<ExtArgs>
@@ -26175,12 +27512,12 @@ export namespace Prisma {
 
   type ContratoGetPayload<S extends boolean | null | undefined | ContratoDefaultArgs> = $Result.GetResult<Prisma.$ContratoPayload, S>
 
-  type ContratoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<ContratoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type ContratoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ContratoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: ContratoCountAggregateInputType | true
     }
 
-  export interface ContratoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface ContratoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Contrato'], meta: { name: 'Contrato' } }
     /**
      * Find zero or one Contrato that matches the filter.
@@ -26193,10 +27530,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends ContratoFindUniqueArgs>(args: SelectSubset<T, ContratoFindUniqueArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends ContratoFindUniqueArgs>(args: SelectSubset<T, ContratoFindUniqueArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Contrato that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Contrato that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {ContratoFindUniqueOrThrowArgs} args - Arguments to find a Contrato
      * @example
@@ -26207,7 +27544,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends ContratoFindUniqueOrThrowArgs>(args: SelectSubset<T, ContratoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends ContratoFindUniqueOrThrowArgs>(args: SelectSubset<T, ContratoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Contrato that matches the filter.
@@ -26222,7 +27559,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends ContratoFindFirstArgs>(args?: SelectSubset<T, ContratoFindFirstArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends ContratoFindFirstArgs>(args?: SelectSubset<T, ContratoFindFirstArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Contrato that matches the filter or
@@ -26238,7 +27575,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends ContratoFindFirstOrThrowArgs>(args?: SelectSubset<T, ContratoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends ContratoFindFirstOrThrowArgs>(args?: SelectSubset<T, ContratoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Contratoes that matches the filter.
@@ -26256,7 +27593,7 @@ export namespace Prisma {
      * const contratoWithIdOnly = await prisma.contrato.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends ContratoFindManyArgs>(args?: SelectSubset<T, ContratoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends ContratoFindManyArgs>(args?: SelectSubset<T, ContratoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Contrato.
@@ -26270,7 +27607,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends ContratoCreateArgs>(args: SelectSubset<T, ContratoCreateArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends ContratoCreateArgs>(args: SelectSubset<T, ContratoCreateArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Contratoes.
@@ -26298,7 +27635,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends ContratoDeleteArgs>(args: SelectSubset<T, ContratoDeleteArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends ContratoDeleteArgs>(args: SelectSubset<T, ContratoDeleteArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Contrato.
@@ -26315,7 +27652,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends ContratoUpdateArgs>(args: SelectSubset<T, ContratoUpdateArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends ContratoUpdateArgs>(args: SelectSubset<T, ContratoUpdateArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Contratoes.
@@ -26367,7 +27704,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends ContratoUpsertArgs>(args: SelectSubset<T, ContratoUpsertArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends ContratoUpsertArgs>(args: SelectSubset<T, ContratoUpsertArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -26507,11 +27844,11 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__ContratoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__ContratoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    processo<T extends Contrato$processoArgs<ExtArgs> = {}>(args?: Subset<T, Contrato$processoArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    aditivos<T extends Contrato$aditivosArgs<ExtArgs> = {}>(args?: Subset<T, Contrato$aditivosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findMany"> | Null>
-    documentos<T extends Contrato$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Contrato$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany"> | Null>
+    processo<T extends Contrato$processoArgs<ExtArgs> = {}>(args?: Subset<T, Contrato$processoArgs<ExtArgs>>): Prisma__ProcessoClient<$Result.GetResult<Prisma.$ProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    aditivos<T extends Contrato$aditivosArgs<ExtArgs> = {}>(args?: Subset<T, Contrato$aditivosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentos<T extends Contrato$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Contrato$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -26539,7 +27876,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Contrato model
-   */ 
+   */
   interface ContratoFieldRefs {
     readonly id: FieldRef<"Contrato", 'String'>
     readonly clienteId: FieldRef<"Contrato", 'String'>
@@ -26566,6 +27903,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26584,6 +27925,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26601,6 +27946,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Contrato
      */
     select?: ContratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -26650,6 +27999,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26698,6 +28051,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26741,6 +28098,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26770,6 +28131,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26795,6 +28160,10 @@ export namespace Prisma {
      * Filter which Contratoes to update
      */
     where?: ContratoWhereInput
+    /**
+     * Limit how many Contratoes to update.
+     */
+    limit?: number
   }
 
   /**
@@ -26805,6 +28174,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Contrato
      */
     select?: ContratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -26832,6 +28205,10 @@ export namespace Prisma {
      */
     select?: ContratoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: ContratoInclude<ExtArgs> | null
@@ -26849,6 +28226,10 @@ export namespace Prisma {
      * Filter which Contratoes to delete
      */
     where?: ContratoWhereInput
+    /**
+     * Limit how many Contratoes to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -26859,6 +28240,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Processo
      */
     select?: ProcessoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Processo
+     */
+    omit?: ProcessoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -26874,6 +28259,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Aditivo
      */
     select?: AditivoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -26895,6 +28284,10 @@ export namespace Prisma {
      */
     select?: DocumentoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: DocumentoInclude<ExtArgs> | null
@@ -26914,6 +28307,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Contrato
      */
     select?: ContratoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Contrato
+     */
+    omit?: ContratoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -27153,6 +28550,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["aditivo"]>
 
 
+
   export type AditivoSelectScalar = {
     id?: boolean
     contratoId?: boolean
@@ -27164,6 +28562,7 @@ export namespace Prisma {
     justificativa?: boolean
   }
 
+  export type AditivoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "contratoId" | "tipo" | "valor" | "percentual" | "dataAssinatura" | "novaVigenciaFim" | "justificativa", ExtArgs["result"]["aditivo"]>
   export type AditivoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contrato?: boolean | ContratoDefaultArgs<ExtArgs>
     documentos?: boolean | Aditivo$documentosArgs<ExtArgs>
@@ -27191,12 +28590,12 @@ export namespace Prisma {
 
   type AditivoGetPayload<S extends boolean | null | undefined | AditivoDefaultArgs> = $Result.GetResult<Prisma.$AditivoPayload, S>
 
-  type AditivoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<AditivoFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type AditivoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AditivoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: AditivoCountAggregateInputType | true
     }
 
-  export interface AditivoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface AditivoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Aditivo'], meta: { name: 'Aditivo' } }
     /**
      * Find zero or one Aditivo that matches the filter.
@@ -27209,10 +28608,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends AditivoFindUniqueArgs>(args: SelectSubset<T, AditivoFindUniqueArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends AditivoFindUniqueArgs>(args: SelectSubset<T, AditivoFindUniqueArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Aditivo that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Aditivo that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {AditivoFindUniqueOrThrowArgs} args - Arguments to find a Aditivo
      * @example
@@ -27223,7 +28622,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends AditivoFindUniqueOrThrowArgs>(args: SelectSubset<T, AditivoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends AditivoFindUniqueOrThrowArgs>(args: SelectSubset<T, AditivoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Aditivo that matches the filter.
@@ -27238,7 +28637,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends AditivoFindFirstArgs>(args?: SelectSubset<T, AditivoFindFirstArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends AditivoFindFirstArgs>(args?: SelectSubset<T, AditivoFindFirstArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Aditivo that matches the filter or
@@ -27254,7 +28653,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends AditivoFindFirstOrThrowArgs>(args?: SelectSubset<T, AditivoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends AditivoFindFirstOrThrowArgs>(args?: SelectSubset<T, AditivoFindFirstOrThrowArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Aditivos that matches the filter.
@@ -27272,7 +28671,7 @@ export namespace Prisma {
      * const aditivoWithIdOnly = await prisma.aditivo.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends AditivoFindManyArgs>(args?: SelectSubset<T, AditivoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends AditivoFindManyArgs>(args?: SelectSubset<T, AditivoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Aditivo.
@@ -27286,7 +28685,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends AditivoCreateArgs>(args: SelectSubset<T, AditivoCreateArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends AditivoCreateArgs>(args: SelectSubset<T, AditivoCreateArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Aditivos.
@@ -27314,7 +28713,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends AditivoDeleteArgs>(args: SelectSubset<T, AditivoDeleteArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends AditivoDeleteArgs>(args: SelectSubset<T, AditivoDeleteArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Aditivo.
@@ -27331,7 +28730,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends AditivoUpdateArgs>(args: SelectSubset<T, AditivoUpdateArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends AditivoUpdateArgs>(args: SelectSubset<T, AditivoUpdateArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Aditivos.
@@ -27383,7 +28782,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends AditivoUpsertArgs>(args: SelectSubset<T, AditivoUpsertArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends AditivoUpsertArgs>(args: SelectSubset<T, AditivoUpsertArgs<ExtArgs>>): Prisma__AditivoClient<$Result.GetResult<Prisma.$AditivoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -27523,10 +28922,10 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__AditivoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__AditivoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    contrato<T extends ContratoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ContratoDefaultArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    documentos<T extends Aditivo$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Aditivo$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany"> | Null>
+    contrato<T extends ContratoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ContratoDefaultArgs<ExtArgs>>): Prisma__ContratoClient<$Result.GetResult<Prisma.$ContratoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    documentos<T extends Aditivo$documentosArgs<ExtArgs> = {}>(args?: Subset<T, Aditivo$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -27554,7 +28953,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Aditivo model
-   */ 
+   */
   interface AditivoFieldRefs {
     readonly id: FieldRef<"Aditivo", 'String'>
     readonly contratoId: FieldRef<"Aditivo", 'String'>
@@ -27577,6 +28976,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27595,6 +28998,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27612,6 +29019,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Aditivo
      */
     select?: AditivoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -27661,6 +29072,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27709,6 +29124,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27752,6 +29171,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27781,6 +29204,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27806,6 +29233,10 @@ export namespace Prisma {
      * Filter which Aditivos to update
      */
     where?: AditivoWhereInput
+    /**
+     * Limit how many Aditivos to update.
+     */
+    limit?: number
   }
 
   /**
@@ -27816,6 +29247,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Aditivo
      */
     select?: AditivoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -27843,6 +29278,10 @@ export namespace Prisma {
      */
     select?: AditivoSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: AditivoInclude<ExtArgs> | null
@@ -27860,6 +29299,10 @@ export namespace Prisma {
      * Filter which Aditivos to delete
      */
     where?: AditivoWhereInput
+    /**
+     * Limit how many Aditivos to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -27870,6 +29313,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Documento
      */
     select?: DocumentoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Documento
+     */
+    omit?: DocumentoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -27890,6 +29337,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Aditivo
      */
     select?: AditivoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Aditivo
+     */
+    omit?: AditivoOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -28089,6 +29540,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["faq"]>
 
 
+
   export type FaqSelectScalar = {
     id?: boolean
     pergunta?: boolean
@@ -28100,6 +29552,7 @@ export namespace Prisma {
     excluidoEm?: boolean
   }
 
+  export type FaqOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pergunta" | "resposta" | "ativa" | "criadoPor" | "criadoEm" | "atualizadoEm" | "excluidoEm", ExtArgs["result"]["faq"]>
   export type FaqInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
@@ -28124,12 +29577,12 @@ export namespace Prisma {
 
   type FaqGetPayload<S extends boolean | null | undefined | FaqDefaultArgs> = $Result.GetResult<Prisma.$FaqPayload, S>
 
-  type FaqCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<FaqFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type FaqCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FaqFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: FaqCountAggregateInputType | true
     }
 
-  export interface FaqDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface FaqDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Faq'], meta: { name: 'Faq' } }
     /**
      * Find zero or one Faq that matches the filter.
@@ -28142,10 +29595,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends FaqFindUniqueArgs>(args: SelectSubset<T, FaqFindUniqueArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends FaqFindUniqueArgs>(args: SelectSubset<T, FaqFindUniqueArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Faq that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Faq that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {FaqFindUniqueOrThrowArgs} args - Arguments to find a Faq
      * @example
@@ -28156,7 +29609,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends FaqFindUniqueOrThrowArgs>(args: SelectSubset<T, FaqFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends FaqFindUniqueOrThrowArgs>(args: SelectSubset<T, FaqFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Faq that matches the filter.
@@ -28171,7 +29624,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends FaqFindFirstArgs>(args?: SelectSubset<T, FaqFindFirstArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends FaqFindFirstArgs>(args?: SelectSubset<T, FaqFindFirstArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Faq that matches the filter or
@@ -28187,7 +29640,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends FaqFindFirstOrThrowArgs>(args?: SelectSubset<T, FaqFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends FaqFindFirstOrThrowArgs>(args?: SelectSubset<T, FaqFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Faqs that matches the filter.
@@ -28205,7 +29658,7 @@ export namespace Prisma {
      * const faqWithIdOnly = await prisma.faq.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends FaqFindManyArgs>(args?: SelectSubset<T, FaqFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends FaqFindManyArgs>(args?: SelectSubset<T, FaqFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Faq.
@@ -28219,7 +29672,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends FaqCreateArgs>(args: SelectSubset<T, FaqCreateArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends FaqCreateArgs>(args: SelectSubset<T, FaqCreateArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Faqs.
@@ -28247,7 +29700,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends FaqDeleteArgs>(args: SelectSubset<T, FaqDeleteArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends FaqDeleteArgs>(args: SelectSubset<T, FaqDeleteArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Faq.
@@ -28264,7 +29717,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends FaqUpdateArgs>(args: SelectSubset<T, FaqUpdateArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends FaqUpdateArgs>(args: SelectSubset<T, FaqUpdateArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Faqs.
@@ -28316,7 +29769,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends FaqUpsertArgs>(args: SelectSubset<T, FaqUpsertArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends FaqUpsertArgs>(args: SelectSubset<T, FaqUpsertArgs<ExtArgs>>): Prisma__FaqClient<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -28456,9 +29909,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__FaqClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__FaqClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    Usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -28486,7 +29939,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Faq model
-   */ 
+   */
   interface FaqFieldRefs {
     readonly id: FieldRef<"Faq", 'String'>
     readonly pergunta: FieldRef<"Faq", 'String'>
@@ -28509,6 +29962,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28527,6 +29984,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28544,6 +30005,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Faq
      */
     select?: FaqSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -28593,6 +30058,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28641,6 +30110,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28684,6 +30157,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28713,6 +30190,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28738,6 +30219,10 @@ export namespace Prisma {
      * Filter which Faqs to update
      */
     where?: FaqWhereInput
+    /**
+     * Limit how many Faqs to update.
+     */
+    limit?: number
   }
 
   /**
@@ -28748,6 +30233,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Faq
      */
     select?: FaqSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -28775,6 +30264,10 @@ export namespace Prisma {
      */
     select?: FaqSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaqInclude<ExtArgs> | null
@@ -28792,6 +30285,10 @@ export namespace Prisma {
      * Filter which Faqs to delete
      */
     where?: FaqWhereInput
+    /**
+     * Limit how many Faqs to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -28802,6 +30299,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Faq
      */
     select?: FaqSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Faq
+     */
+    omit?: FaqOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -29010,6 +30511,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["faleConoscoConfig"]>
 
 
+
   export type FaleConoscoConfigSelectScalar = {
     id?: boolean
     emailDestino?: boolean
@@ -29022,6 +30524,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
+  export type FaleConoscoConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "emailDestino" | "endereco" | "mensagemAutomatica" | "horarioAtendimento" | "excluidoEm" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["faleConoscoConfig"]>
   export type FaleConoscoConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
     _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
@@ -29048,12 +30551,12 @@ export namespace Prisma {
 
   type FaleConoscoConfigGetPayload<S extends boolean | null | undefined | FaleConoscoConfigDefaultArgs> = $Result.GetResult<Prisma.$FaleConoscoConfigPayload, S>
 
-  type FaleConoscoConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<FaleConoscoConfigFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type FaleConoscoConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<FaleConoscoConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: FaleConoscoConfigCountAggregateInputType | true
     }
 
-  export interface FaleConoscoConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface FaleConoscoConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['FaleConoscoConfig'], meta: { name: 'FaleConoscoConfig' } }
     /**
      * Find zero or one FaleConoscoConfig that matches the filter.
@@ -29066,10 +30569,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends FaleConoscoConfigFindUniqueArgs>(args: SelectSubset<T, FaleConoscoConfigFindUniqueArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends FaleConoscoConfigFindUniqueArgs>(args: SelectSubset<T, FaleConoscoConfigFindUniqueArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one FaleConoscoConfig that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one FaleConoscoConfig that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {FaleConoscoConfigFindUniqueOrThrowArgs} args - Arguments to find a FaleConoscoConfig
      * @example
@@ -29080,7 +30583,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends FaleConoscoConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, FaleConoscoConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends FaleConoscoConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, FaleConoscoConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first FaleConoscoConfig that matches the filter.
@@ -29095,7 +30598,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends FaleConoscoConfigFindFirstArgs>(args?: SelectSubset<T, FaleConoscoConfigFindFirstArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends FaleConoscoConfigFindFirstArgs>(args?: SelectSubset<T, FaleConoscoConfigFindFirstArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first FaleConoscoConfig that matches the filter or
@@ -29111,7 +30614,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends FaleConoscoConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, FaleConoscoConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends FaleConoscoConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, FaleConoscoConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more FaleConoscoConfigs that matches the filter.
@@ -29129,7 +30632,7 @@ export namespace Prisma {
      * const faleConoscoConfigWithIdOnly = await prisma.faleConoscoConfig.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends FaleConoscoConfigFindManyArgs>(args?: SelectSubset<T, FaleConoscoConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany">>
+    findMany<T extends FaleConoscoConfigFindManyArgs>(args?: SelectSubset<T, FaleConoscoConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a FaleConoscoConfig.
@@ -29143,7 +30646,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends FaleConoscoConfigCreateArgs>(args: SelectSubset<T, FaleConoscoConfigCreateArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends FaleConoscoConfigCreateArgs>(args: SelectSubset<T, FaleConoscoConfigCreateArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many FaleConoscoConfigs.
@@ -29171,7 +30674,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends FaleConoscoConfigDeleteArgs>(args: SelectSubset<T, FaleConoscoConfigDeleteArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends FaleConoscoConfigDeleteArgs>(args: SelectSubset<T, FaleConoscoConfigDeleteArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one FaleConoscoConfig.
@@ -29188,7 +30691,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends FaleConoscoConfigUpdateArgs>(args: SelectSubset<T, FaleConoscoConfigUpdateArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends FaleConoscoConfigUpdateArgs>(args: SelectSubset<T, FaleConoscoConfigUpdateArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more FaleConoscoConfigs.
@@ -29240,7 +30743,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends FaleConoscoConfigUpsertArgs>(args: SelectSubset<T, FaleConoscoConfigUpsertArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends FaleConoscoConfigUpsertArgs>(args: SelectSubset<T, FaleConoscoConfigUpsertArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -29380,9 +30883,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__FaleConoscoConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__FaleConoscoConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    telefones<T extends FaleConoscoConfig$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany"> | Null>
+    telefones<T extends FaleConoscoConfig$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -29410,7 +30913,7 @@ export namespace Prisma {
 
   /**
    * Fields of the FaleConoscoConfig model
-   */ 
+   */
   interface FaleConoscoConfigFieldRefs {
     readonly id: FieldRef<"FaleConoscoConfig", 'String'>
     readonly emailDestino: FieldRef<"FaleConoscoConfig", 'String'>
@@ -29434,6 +30937,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29452,6 +30959,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29469,6 +30980,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaleConoscoConfig
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -29518,6 +31033,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29566,6 +31085,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29609,6 +31132,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29638,6 +31165,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29663,6 +31194,10 @@ export namespace Prisma {
      * Filter which FaleConoscoConfigs to update
      */
     where?: FaleConoscoConfigWhereInput
+    /**
+     * Limit how many FaleConoscoConfigs to update.
+     */
+    limit?: number
   }
 
   /**
@@ -29673,6 +31208,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaleConoscoConfig
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -29700,6 +31239,10 @@ export namespace Prisma {
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
@@ -29717,6 +31260,10 @@ export namespace Prisma {
      * Filter which FaleConoscoConfigs to delete
      */
     where?: FaleConoscoConfigWhereInput
+    /**
+     * Limit how many FaleConoscoConfigs to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -29727,6 +31274,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Telefone
      */
     select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -29747,6 +31298,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the FaleConoscoConfig
      */
     select?: FaleConoscoConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FaleConoscoConfig
+     */
+    omit?: FaleConoscoConfigOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -29930,6 +31485,7 @@ export namespace Prisma {
   }, ExtArgs["result"]["telefone"]>
 
 
+
   export type TelefoneSelectScalar = {
     id?: boolean
     numero?: boolean
@@ -29939,6 +31495,7 @@ export namespace Prisma {
     faleConoscoConfigId?: boolean
   }
 
+  export type TelefoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "numero" | "tipo" | "ativo" | "excluidoEm" | "faleConoscoConfigId", ExtArgs["result"]["telefone"]>
   export type TelefoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     faleConoscoConfig?: boolean | FaleConoscoConfigDefaultArgs<ExtArgs>
   }
@@ -29961,12 +31518,12 @@ export namespace Prisma {
 
   type TelefoneGetPayload<S extends boolean | null | undefined | TelefoneDefaultArgs> = $Result.GetResult<Prisma.$TelefonePayload, S>
 
-  type TelefoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
-    Omit<TelefoneFindManyArgs, 'select' | 'include' | 'distinct'> & {
+  type TelefoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TelefoneFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
       select?: TelefoneCountAggregateInputType | true
     }
 
-  export interface TelefoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+  export interface TelefoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
     [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Telefone'], meta: { name: 'Telefone' } }
     /**
      * Find zero or one Telefone that matches the filter.
@@ -29979,10 +31536,10 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUnique<T extends TelefoneFindUniqueArgs>(args: SelectSubset<T, TelefoneFindUniqueArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+    findUnique<T extends TelefoneFindUniqueArgs>(args: SelectSubset<T, TelefoneFindUniqueArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Telefone that matches the filter or throw an error with `error.code='P2025'` 
+     * Find one Telefone that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
      * @param {TelefoneFindUniqueOrThrowArgs} args - Arguments to find a Telefone
      * @example
@@ -29993,7 +31550,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findUniqueOrThrow<T extends TelefoneFindUniqueOrThrowArgs>(args: SelectSubset<T, TelefoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+    findUniqueOrThrow<T extends TelefoneFindUniqueOrThrowArgs>(args: SelectSubset<T, TelefoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Telefone that matches the filter.
@@ -30008,7 +31565,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirst<T extends TelefoneFindFirstArgs>(args?: SelectSubset<T, TelefoneFindFirstArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+    findFirst<T extends TelefoneFindFirstArgs>(args?: SelectSubset<T, TelefoneFindFirstArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find the first Telefone that matches the filter or
@@ -30024,7 +31581,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    findFirstOrThrow<T extends TelefoneFindFirstOrThrowArgs>(args?: SelectSubset<T, TelefoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+    findFirstOrThrow<T extends TelefoneFindFirstOrThrowArgs>(args?: SelectSubset<T, TelefoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Find zero or more Telefones that matches the filter.
@@ -30042,7 +31599,7 @@ export namespace Prisma {
      * const telefoneWithIdOnly = await prisma.telefone.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends TelefoneFindManyArgs>(args?: SelectSubset<T, TelefoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany">>
+    findMany<T extends TelefoneFindManyArgs>(args?: SelectSubset<T, TelefoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
      * Create a Telefone.
@@ -30056,7 +31613,7 @@ export namespace Prisma {
      * })
      * 
      */
-    create<T extends TelefoneCreateArgs>(args: SelectSubset<T, TelefoneCreateArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "create">, never, ExtArgs>
+    create<T extends TelefoneCreateArgs>(args: SelectSubset<T, TelefoneCreateArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Create many Telefones.
@@ -30084,7 +31641,7 @@ export namespace Prisma {
      * })
      * 
      */
-    delete<T extends TelefoneDeleteArgs>(args: SelectSubset<T, TelefoneDeleteArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+    delete<T extends TelefoneDeleteArgs>(args: SelectSubset<T, TelefoneDeleteArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Update one Telefone.
@@ -30101,7 +31658,7 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends TelefoneUpdateArgs>(args: SelectSubset<T, TelefoneUpdateArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "update">, never, ExtArgs>
+    update<T extends TelefoneUpdateArgs>(args: SelectSubset<T, TelefoneUpdateArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
      * Delete zero or more Telefones.
@@ -30153,7 +31710,7 @@ export namespace Prisma {
      *   }
      * })
      */
-    upsert<T extends TelefoneUpsertArgs>(args: SelectSubset<T, TelefoneUpsertArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+    upsert<T extends TelefoneUpsertArgs>(args: SelectSubset<T, TelefoneUpsertArgs<ExtArgs>>): Prisma__TelefoneClient<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
@@ -30293,9 +31850,9 @@ export namespace Prisma {
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__TelefoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__TelefoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    faleConoscoConfig<T extends FaleConoscoConfigDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfigDefaultArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    faleConoscoConfig<T extends FaleConoscoConfigDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfigDefaultArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -30323,7 +31880,7 @@ export namespace Prisma {
 
   /**
    * Fields of the Telefone model
-   */ 
+   */
   interface TelefoneFieldRefs {
     readonly id: FieldRef<"Telefone", 'String'>
     readonly numero: FieldRef<"Telefone", 'String'>
@@ -30344,6 +31901,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30362,6 +31923,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30379,6 +31944,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Telefone
      */
     select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -30428,6 +31997,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30476,6 +32049,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30519,6 +32096,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30548,6 +32129,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30573,6 +32158,10 @@ export namespace Prisma {
      * Filter which Telefones to update
      */
     where?: TelefoneWhereInput
+    /**
+     * Limit how many Telefones to update.
+     */
+    limit?: number
   }
 
   /**
@@ -30583,6 +32172,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Telefone
      */
     select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -30610,6 +32203,10 @@ export namespace Prisma {
      */
     select?: TelefoneSelect<ExtArgs> | null
     /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
+    /**
      * Choose, which related nodes to fetch as well
      */
     include?: TelefoneInclude<ExtArgs> | null
@@ -30627,6 +32224,10 @@ export namespace Prisma {
      * Filter which Telefones to delete
      */
     where?: TelefoneWhereInput
+    /**
+     * Limit how many Telefones to delete.
+     */
+    limit?: number
   }
 
   /**
@@ -30637,6 +32238,10 @@ export namespace Prisma {
      * Select specific fields to fetch from the Telefone
      */
     select?: TelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Telefone
+     */
+    omit?: TelefoneOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -31072,8 +32677,319 @@ export namespace Prisma {
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
+  export const UsuarioOrderByRelevanceFieldEnum: {
+    id: 'id',
+    nome: 'nome',
+    email: 'email',
+    cpf: 'cpf',
+    telefone: 'telefone',
+    senhaHash: 'senhaHash',
+    clienteId: 'clienteId'
+  };
+
+  export type UsuarioOrderByRelevanceFieldEnum = (typeof UsuarioOrderByRelevanceFieldEnum)[keyof typeof UsuarioOrderByRelevanceFieldEnum]
+
+
+  export const ClienteOrderByRelevanceFieldEnum: {
+    id: 'id',
+    nome: 'nome',
+    cnpj: 'cnpj',
+    dominio: 'dominio',
+    dominioDev: 'dominioDev',
+    logoUrl: 'logoUrl'
+  };
+
+  export type ClienteOrderByRelevanceFieldEnum = (typeof ClienteOrderByRelevanceFieldEnum)[keyof typeof ClienteOrderByRelevanceFieldEnum]
+
+
+  export const ModuloOrderByRelevanceFieldEnum: {
+    id: 'id',
+    nome: 'nome'
+  };
+
+  export type ModuloOrderByRelevanceFieldEnum = (typeof ModuloOrderByRelevanceFieldEnum)[keyof typeof ModuloOrderByRelevanceFieldEnum]
+
+
+  export const ClienteModuloOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    moduloId: 'moduloId'
+  };
+
+  export type ClienteModuloOrderByRelevanceFieldEnum = (typeof ClienteModuloOrderByRelevanceFieldEnum)[keyof typeof ClienteModuloOrderByRelevanceFieldEnum]
+
+
+  export const OrgaoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    codigo: 'codigo',
+    nome: 'nome'
+  };
+
+  export type OrgaoOrderByRelevanceFieldEnum = (typeof OrgaoOrderByRelevanceFieldEnum)[keyof typeof OrgaoOrderByRelevanceFieldEnum]
+
+
+  export const UnidadeOrcamentariaOrderByRelevanceFieldEnum: {
+    id: 'id',
+    codigo: 'codigo',
+    nome: 'nome',
+    orgaoId: 'orgaoId'
+  };
+
+  export type UnidadeOrcamentariaOrderByRelevanceFieldEnum = (typeof UnidadeOrcamentariaOrderByRelevanceFieldEnum)[keyof typeof UnidadeOrcamentariaOrderByRelevanceFieldEnum]
+
+
+  export const CredorOrderByRelevanceFieldEnum: {
+    id: 'id',
+    nome: 'nome',
+    cpfCnpj: 'cpfCnpj',
+    tipoPessoa: 'tipoPessoa'
+  };
+
+  export type CredorOrderByRelevanceFieldEnum = (typeof CredorOrderByRelevanceFieldEnum)[keyof typeof CredorOrderByRelevanceFieldEnum]
+
+
+  export const DespesaOrderByRelevanceFieldEnum: {
+    id: 'id',
+    numeroEmpenho: 'numeroEmpenho',
+    numeroLiquidacao: 'numeroLiquidacao',
+    numeroPagamento: 'numeroPagamento',
+    descricao: 'descricao',
+    orgaoSuperiorId: 'orgaoSuperiorId',
+    unidadeOrcId: 'unidadeOrcId',
+    funcao: 'funcao',
+    subfuncao: 'subfuncao',
+    programa: 'programa',
+    acao: 'acao',
+    categoriaEconomica: 'categoriaEconomica',
+    grupoDespesa: 'grupoDespesa',
+    modalidadeAplicacao: 'modalidadeAplicacao',
+    elementoDespesa: 'elementoDespesa',
+    subelemento: 'subelemento',
+    fonteRecurso: 'fonteRecurso',
+    credorId: 'credorId',
+    cpfCnpjFavorecido: 'cpfCnpjFavorecido',
+    nomeFavorecido: 'nomeFavorecido',
+    modalidadeLicitacao: 'modalidadeLicitacao',
+    numeroLicitacao: 'numeroLicitacao'
+  };
+
+  export type DespesaOrderByRelevanceFieldEnum = (typeof DespesaOrderByRelevanceFieldEnum)[keyof typeof DespesaOrderByRelevanceFieldEnum]
+
+
+  export const AtualizacaoDespesasOrderByRelevanceFieldEnum: {
+    id: 'id',
+    origemSistema: 'origemSistema'
+  };
+
+  export type AtualizacaoDespesasOrderByRelevanceFieldEnum = (typeof AtualizacaoDespesasOrderByRelevanceFieldEnum)[keyof typeof AtualizacaoDespesasOrderByRelevanceFieldEnum]
+
+
+  export const PedidoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    descricao: 'descricao',
+    protocolo: 'protocolo',
+    usuarioId: 'usuarioId'
+  };
+
+  export type PedidoOrderByRelevanceFieldEnum = (typeof PedidoOrderByRelevanceFieldEnum)[keyof typeof PedidoOrderByRelevanceFieldEnum]
+
+
+  export const RespostaEsicOrderByRelevanceFieldEnum: {
+    id: 'id',
+    pedidoId: 'pedidoId',
+    texto: 'texto',
+    anexoUrl: 'anexoUrl',
+    autorId: 'autorId',
+    autorNome: 'autorNome'
+  };
+
+  export type RespostaEsicOrderByRelevanceFieldEnum = (typeof RespostaEsicOrderByRelevanceFieldEnum)[keyof typeof RespostaEsicOrderByRelevanceFieldEnum]
+
+
+  export const RecursoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    pedidoId: 'pedidoId',
+    descricao: 'descricao',
+    status: 'status'
+  };
+
+  export type RecursoOrderByRelevanceFieldEnum = (typeof RecursoOrderByRelevanceFieldEnum)[keyof typeof RecursoOrderByRelevanceFieldEnum]
+
+
+  export const ManifestacaoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    descricao: 'descricao',
+    protocolo: 'protocolo',
+    justificativaProrrogacao: 'justificativaProrrogacao',
+    usuarioId: 'usuarioId'
+  };
+
+  export type ManifestacaoOrderByRelevanceFieldEnum = (typeof ManifestacaoOrderByRelevanceFieldEnum)[keyof typeof ManifestacaoOrderByRelevanceFieldEnum]
+
+
+  export const RespostaOuvidoriaOrderByRelevanceFieldEnum: {
+    id: 'id',
+    manifestacaoId: 'manifestacaoId',
+    texto: 'texto',
+    anexoUrl: 'anexoUrl',
+    autorId: 'autorId',
+    autorNome: 'autorNome'
+  };
+
+  export type RespostaOuvidoriaOrderByRelevanceFieldEnum = (typeof RespostaOuvidoriaOrderByRelevanceFieldEnum)[keyof typeof RespostaOuvidoriaOrderByRelevanceFieldEnum]
+
+
+  export const ProcessoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    numeroProcesso: 'numeroProcesso',
+    objeto: 'objeto',
+    unidadeGestora: 'unidadeGestora'
+  };
+
+  export type ProcessoOrderByRelevanceFieldEnum = (typeof ProcessoOrderByRelevanceFieldEnum)[keyof typeof ProcessoOrderByRelevanceFieldEnum]
+
+
+  export const FaseProcessoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    resumo: 'resumo'
+  };
+
+  export type FaseProcessoOrderByRelevanceFieldEnum = (typeof FaseProcessoOrderByRelevanceFieldEnum)[keyof typeof FaseProcessoOrderByRelevanceFieldEnum]
+
+
+  export const LoteOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    descricao: 'descricao'
+  };
+
+  export type LoteOrderByRelevanceFieldEnum = (typeof LoteOrderByRelevanceFieldEnum)[keyof typeof LoteOrderByRelevanceFieldEnum]
+
+
+  export const ItemOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    loteId: 'loteId',
+    codigo: 'codigo',
+    descricao: 'descricao',
+    unidade: 'unidade'
+  };
+
+  export type ItemOrderByRelevanceFieldEnum = (typeof ItemOrderByRelevanceFieldEnum)[keyof typeof ItemOrderByRelevanceFieldEnum]
+
+
+  export const ParticipanteOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    cnpjCpf: 'cnpjCpf',
+    razaoNome: 'razaoNome'
+  };
+
+  export type ParticipanteOrderByRelevanceFieldEnum = (typeof ParticipanteOrderByRelevanceFieldEnum)[keyof typeof ParticipanteOrderByRelevanceFieldEnum]
+
+
+  export const PropostaOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    participanteId: 'participanteId',
+    itemId: 'itemId',
+    loteId: 'loteId'
+  };
+
+  export type PropostaOrderByRelevanceFieldEnum = (typeof PropostaOrderByRelevanceFieldEnum)[keyof typeof PropostaOrderByRelevanceFieldEnum]
+
+
+  export const DocumentoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    contratoId: 'contratoId',
+    aditivoId: 'aditivoId',
+    titulo: 'titulo',
+    tipo: 'tipo',
+    url: 'url'
+  };
+
+  export type DocumentoOrderByRelevanceFieldEnum = (typeof DocumentoOrderByRelevanceFieldEnum)[keyof typeof DocumentoOrderByRelevanceFieldEnum]
+
+
+  export const AtaRegistroPrecoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    processoId: 'processoId',
+    numero: 'numero'
+  };
+
+  export type AtaRegistroPrecoOrderByRelevanceFieldEnum = (typeof AtaRegistroPrecoOrderByRelevanceFieldEnum)[keyof typeof AtaRegistroPrecoOrderByRelevanceFieldEnum]
+
+
+  export const ARPItemOrderByRelevanceFieldEnum: {
+    id: 'id',
+    ataId: 'ataId',
+    itemId: 'itemId',
+    fornecedor: 'fornecedor',
+    cnpjCpf: 'cnpjCpf'
+  };
+
+  export type ARPItemOrderByRelevanceFieldEnum = (typeof ARPItemOrderByRelevanceFieldEnum)[keyof typeof ARPItemOrderByRelevanceFieldEnum]
+
+
+  export const ContratoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    processoId: 'processoId',
+    numero: 'numero',
+    fornecedor: 'fornecedor',
+    cnpjCpf: 'cnpjCpf',
+    objeto: 'objeto'
+  };
+
+  export type ContratoOrderByRelevanceFieldEnum = (typeof ContratoOrderByRelevanceFieldEnum)[keyof typeof ContratoOrderByRelevanceFieldEnum]
+
+
+  export const AditivoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    contratoId: 'contratoId',
+    justificativa: 'justificativa'
+  };
+
+  export type AditivoOrderByRelevanceFieldEnum = (typeof AditivoOrderByRelevanceFieldEnum)[keyof typeof AditivoOrderByRelevanceFieldEnum]
+
+
+  export const FaqOrderByRelevanceFieldEnum: {
+    id: 'id',
+    pergunta: 'pergunta',
+    resposta: 'resposta',
+    criadoPor: 'criadoPor'
+  };
+
+  export type FaqOrderByRelevanceFieldEnum = (typeof FaqOrderByRelevanceFieldEnum)[keyof typeof FaqOrderByRelevanceFieldEnum]
+
+
+  export const FaleConoscoConfigOrderByRelevanceFieldEnum: {
+    id: 'id',
+    emailDestino: 'emailDestino',
+    endereco: 'endereco',
+    mensagemAutomatica: 'mensagemAutomatica',
+    horarioAtendimento: 'horarioAtendimento'
+  };
+
+  export type FaleConoscoConfigOrderByRelevanceFieldEnum = (typeof FaleConoscoConfigOrderByRelevanceFieldEnum)[keyof typeof FaleConoscoConfigOrderByRelevanceFieldEnum]
+
+
+  export const TelefoneOrderByRelevanceFieldEnum: {
+    id: 'id',
+    numero: 'numero',
+    faleConoscoConfigId: 'faleConoscoConfigId'
+  };
+
+  export type TelefoneOrderByRelevanceFieldEnum = (typeof TelefoneOrderByRelevanceFieldEnum)[keyof typeof TelefoneOrderByRelevanceFieldEnum]
+
+
   /**
-   * Field references 
+   * Field references
    */
 
 
@@ -31242,7 +33158,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Usuario"> | Date | string
     clienteId?: StringFilter<"Usuario"> | string
     faq?: FaqListRelationFilter
-    cliente?: XOR<ClienteRelationFilter, ClienteWhereInput>
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
   }
 
   export type UsuarioOrderByWithRelationInput = {
@@ -31258,6 +33174,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     faq?: FaqOrderByRelationAggregateInput
     cliente?: ClienteOrderByWithRelationInput
+    _relevance?: UsuarioOrderByRelevanceInput
   }
 
   export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -31277,7 +33194,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Usuario"> | Date | string
     clienteId?: StringFilter<"Usuario"> | string
     faq?: FaqListRelationFilter
-    cliente?: XOR<ClienteRelationFilter, ClienteWhereInput>
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
   }, "id" | "clienteId_email" | "clienteId_cpf">
 
   export type UsuarioOrderByWithAggregationInput = {
@@ -31341,6 +33258,7 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     usuarios?: UsuarioOrderByRelationAggregateInput
     modulos?: ClienteModuloOrderByRelationAggregateInput
+    _relevance?: ClienteOrderByRelevanceInput
   }
 
   export type ClienteWhereUniqueInput = Prisma.AtLeast<{
@@ -31403,6 +33321,7 @@ export namespace Prisma {
     id?: SortOrder
     nome?: SortOrder
     clientes?: ClienteModuloOrderByRelationAggregateInput
+    _relevance?: ModuloOrderByRelevanceInput
   }
 
   export type ModuloWhereUniqueInput = Prisma.AtLeast<{
@@ -31438,8 +33357,8 @@ export namespace Prisma {
     clienteId?: StringFilter<"ClienteModulo"> | string
     moduloId?: StringFilter<"ClienteModulo"> | string
     ativo?: BoolFilter<"ClienteModulo"> | boolean
-    cliente?: XOR<ClienteRelationFilter, ClienteWhereInput>
-    modulo?: XOR<ModuloRelationFilter, ModuloWhereInput>
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    modulo?: XOR<ModuloScalarRelationFilter, ModuloWhereInput>
   }
 
   export type ClienteModuloOrderByWithRelationInput = {
@@ -31449,6 +33368,7 @@ export namespace Prisma {
     ativo?: SortOrder
     cliente?: ClienteOrderByWithRelationInput
     modulo?: ModuloOrderByWithRelationInput
+    _relevance?: ClienteModuloOrderByRelevanceInput
   }
 
   export type ClienteModuloWhereUniqueInput = Prisma.AtLeast<{
@@ -31460,8 +33380,8 @@ export namespace Prisma {
     clienteId?: StringFilter<"ClienteModulo"> | string
     moduloId?: StringFilter<"ClienteModulo"> | string
     ativo?: BoolFilter<"ClienteModulo"> | boolean
-    cliente?: XOR<ClienteRelationFilter, ClienteWhereInput>
-    modulo?: XOR<ModuloRelationFilter, ModuloWhereInput>
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    modulo?: XOR<ModuloScalarRelationFilter, ModuloWhereInput>
   }, "id" | "clienteId_moduloId">
 
   export type ClienteModuloOrderByWithAggregationInput = {
@@ -31505,6 +33425,7 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     despesas?: DespesaOrderByRelationAggregateInput
     unidadesOrcamentarias?: UnidadeOrcamentariaOrderByRelationAggregateInput
+    _relevance?: OrgaoOrderByRelevanceInput
   }
 
   export type OrgaoWhereUniqueInput = Prisma.AtLeast<{
@@ -31552,7 +33473,7 @@ export namespace Prisma {
     orgaoId?: StringNullableFilter<"UnidadeOrcamentaria"> | string | null
     criadoEm?: DateTimeFilter<"UnidadeOrcamentaria"> | Date | string
     atualizadoEm?: DateTimeFilter<"UnidadeOrcamentaria"> | Date | string
-    orgao?: XOR<OrgaoNullableRelationFilter, OrgaoWhereInput> | null
+    orgao?: XOR<OrgaoNullableScalarRelationFilter, OrgaoWhereInput> | null
     despesas?: DespesaListRelationFilter
   }
 
@@ -31565,6 +33486,7 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     orgao?: OrgaoOrderByWithRelationInput
     despesas?: DespesaOrderByRelationAggregateInput
+    _relevance?: UnidadeOrcamentariaOrderByRelevanceInput
   }
 
   export type UnidadeOrcamentariaWhereUniqueInput = Prisma.AtLeast<{
@@ -31577,7 +33499,7 @@ export namespace Prisma {
     orgaoId?: StringNullableFilter<"UnidadeOrcamentaria"> | string | null
     criadoEm?: DateTimeFilter<"UnidadeOrcamentaria"> | Date | string
     atualizadoEm?: DateTimeFilter<"UnidadeOrcamentaria"> | Date | string
-    orgao?: XOR<OrgaoNullableRelationFilter, OrgaoWhereInput> | null
+    orgao?: XOR<OrgaoNullableScalarRelationFilter, OrgaoWhereInput> | null
     despesas?: DespesaListRelationFilter
   }, "id" | "codigo">
 
@@ -31626,6 +33548,7 @@ export namespace Prisma {
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     despesas?: DespesaOrderByRelationAggregateInput
+    _relevance?: CredorOrderByRelevanceInput
   }
 
   export type CredorWhereUniqueInput = Prisma.AtLeast<{
@@ -31703,9 +33626,9 @@ export namespace Prisma {
     anoLicitacao?: IntNullableFilter<"Despesa"> | number | null
     criadoEm?: DateTimeFilter<"Despesa"> | Date | string
     atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
-    orgaoSuperior?: XOR<OrgaoNullableRelationFilter, OrgaoWhereInput> | null
-    unidadeOrc?: XOR<UnidadeOrcamentariaNullableRelationFilter, UnidadeOrcamentariaWhereInput> | null
-    credor?: XOR<CredorNullableRelationFilter, CredorWhereInput> | null
+    orgaoSuperior?: XOR<OrgaoNullableScalarRelationFilter, OrgaoWhereInput> | null
+    unidadeOrc?: XOR<UnidadeOrcamentariaNullableScalarRelationFilter, UnidadeOrcamentariaWhereInput> | null
+    credor?: XOR<CredorNullableScalarRelationFilter, CredorWhereInput> | null
   }
 
   export type DespesaOrderByWithRelationInput = {
@@ -31746,6 +33669,7 @@ export namespace Prisma {
     orgaoSuperior?: OrgaoOrderByWithRelationInput
     unidadeOrc?: UnidadeOrcamentariaOrderByWithRelationInput
     credor?: CredorOrderByWithRelationInput
+    _relevance?: DespesaOrderByRelevanceInput
   }
 
   export type DespesaWhereUniqueInput = Prisma.AtLeast<{
@@ -31786,9 +33710,9 @@ export namespace Prisma {
     anoLicitacao?: IntNullableFilter<"Despesa"> | number | null
     criadoEm?: DateTimeFilter<"Despesa"> | Date | string
     atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
-    orgaoSuperior?: XOR<OrgaoNullableRelationFilter, OrgaoWhereInput> | null
-    unidadeOrc?: XOR<UnidadeOrcamentariaNullableRelationFilter, UnidadeOrcamentariaWhereInput> | null
-    credor?: XOR<CredorNullableRelationFilter, CredorWhereInput> | null
+    orgaoSuperior?: XOR<OrgaoNullableScalarRelationFilter, OrgaoWhereInput> | null
+    unidadeOrc?: XOR<UnidadeOrcamentariaNullableScalarRelationFilter, UnidadeOrcamentariaWhereInput> | null
+    credor?: XOR<CredorNullableScalarRelationFilter, CredorWhereInput> | null
   }, "id">
 
   export type DespesaOrderByWithAggregationInput = {
@@ -31888,6 +33812,7 @@ export namespace Prisma {
     dataUltimaCarga?: SortOrder
     origemSistema?: SortOrder
     criadoEm?: SortOrder
+    _relevance?: AtualizacaoDespesasOrderByRelevanceInput
   }
 
   export type AtualizacaoDespesasWhereUniqueInput = Prisma.AtLeast<{
@@ -31951,6 +33876,7 @@ export namespace Prisma {
     usuarioId?: SortOrderInput | SortOrder
     respostas?: RespostaEsicOrderByRelationAggregateInput
     recursos?: RecursoOrderByRelationAggregateInput
+    _relevance?: PedidoOrderByRelevanceInput
   }
 
   export type PedidoWhereUniqueInput = Prisma.AtLeast<{
@@ -32016,7 +33942,7 @@ export namespace Prisma {
     autorId?: StringNullableFilter<"RespostaEsic"> | string | null
     autorPerfil?: EnumPerfilSnapshotNullableFilter<"RespostaEsic"> | $Enums.PerfilSnapshot | null
     autorNome?: StringNullableFilter<"RespostaEsic"> | string | null
-    pedido?: XOR<PedidoRelationFilter, PedidoWhereInput>
+    pedido?: XOR<PedidoScalarRelationFilter, PedidoWhereInput>
   }
 
   export type RespostaEsicOrderByWithRelationInput = {
@@ -32029,6 +33955,7 @@ export namespace Prisma {
     autorPerfil?: SortOrderInput | SortOrder
     autorNome?: SortOrderInput | SortOrder
     pedido?: PedidoOrderByWithRelationInput
+    _relevance?: RespostaEsicOrderByRelevanceInput
   }
 
   export type RespostaEsicWhereUniqueInput = Prisma.AtLeast<{
@@ -32043,7 +33970,7 @@ export namespace Prisma {
     autorId?: StringNullableFilter<"RespostaEsic"> | string | null
     autorPerfil?: EnumPerfilSnapshotNullableFilter<"RespostaEsic"> | $Enums.PerfilSnapshot | null
     autorNome?: StringNullableFilter<"RespostaEsic"> | string | null
-    pedido?: XOR<PedidoRelationFilter, PedidoWhereInput>
+    pedido?: XOR<PedidoScalarRelationFilter, PedidoWhereInput>
   }, "id">
 
   export type RespostaEsicOrderByWithAggregationInput = {
@@ -32084,7 +34011,7 @@ export namespace Prisma {
     instancia?: IntFilter<"Recurso"> | number
     status?: StringFilter<"Recurso"> | string
     criadoEm?: DateTimeFilter<"Recurso"> | Date | string
-    pedido?: XOR<PedidoRelationFilter, PedidoWhereInput>
+    pedido?: XOR<PedidoScalarRelationFilter, PedidoWhereInput>
   }
 
   export type RecursoOrderByWithRelationInput = {
@@ -32095,6 +34022,7 @@ export namespace Prisma {
     status?: SortOrder
     criadoEm?: SortOrder
     pedido?: PedidoOrderByWithRelationInput
+    _relevance?: RecursoOrderByRelevanceInput
   }
 
   export type RecursoWhereUniqueInput = Prisma.AtLeast<{
@@ -32107,7 +34035,7 @@ export namespace Prisma {
     instancia?: IntFilter<"Recurso"> | number
     status?: StringFilter<"Recurso"> | string
     criadoEm?: DateTimeFilter<"Recurso"> | Date | string
-    pedido?: XOR<PedidoRelationFilter, PedidoWhereInput>
+    pedido?: XOR<PedidoScalarRelationFilter, PedidoWhereInput>
   }, "id">
 
   export type RecursoOrderByWithAggregationInput = {
@@ -32169,6 +34097,7 @@ export namespace Prisma {
     justificativaProrrogacao?: SortOrderInput | SortOrder
     usuarioId?: SortOrderInput | SortOrder
     respostas?: RespostaOuvidoriaOrderByRelationAggregateInput
+    _relevance?: ManifestacaoOrderByRelevanceInput
   }
 
   export type ManifestacaoWhereUniqueInput = Prisma.AtLeast<{
@@ -32239,7 +34168,7 @@ export namespace Prisma {
     autorId?: StringNullableFilter<"RespostaOuvidoria"> | string | null
     autorPerfil?: EnumPerfilSnapshotNullableFilter<"RespostaOuvidoria"> | $Enums.PerfilSnapshot | null
     autorNome?: StringNullableFilter<"RespostaOuvidoria"> | string | null
-    manifestacao?: XOR<ManifestacaoRelationFilter, ManifestacaoWhereInput>
+    manifestacao?: XOR<ManifestacaoScalarRelationFilter, ManifestacaoWhereInput>
   }
 
   export type RespostaOuvidoriaOrderByWithRelationInput = {
@@ -32252,6 +34181,7 @@ export namespace Prisma {
     autorPerfil?: SortOrderInput | SortOrder
     autorNome?: SortOrderInput | SortOrder
     manifestacao?: ManifestacaoOrderByWithRelationInput
+    _relevance?: RespostaOuvidoriaOrderByRelevanceInput
   }
 
   export type RespostaOuvidoriaWhereUniqueInput = Prisma.AtLeast<{
@@ -32266,7 +34196,7 @@ export namespace Prisma {
     autorId?: StringNullableFilter<"RespostaOuvidoria"> | string | null
     autorPerfil?: EnumPerfilSnapshotNullableFilter<"RespostaOuvidoria"> | $Enums.PerfilSnapshot | null
     autorNome?: StringNullableFilter<"RespostaOuvidoria"> | string | null
-    manifestacao?: XOR<ManifestacaoRelationFilter, ManifestacaoWhereInput>
+    manifestacao?: XOR<ManifestacaoScalarRelationFilter, ManifestacaoWhereInput>
   }, "id">
 
   export type RespostaOuvidoriaOrderByWithAggregationInput = {
@@ -32319,7 +34249,7 @@ export namespace Prisma {
     participantes?: ParticipanteListRelationFilter
     propostas?: PropostaListRelationFilter
     documentos?: DocumentoListRelationFilter
-    ataRegistroPreco?: XOR<AtaRegistroPrecoNullableRelationFilter, AtaRegistroPrecoWhereInput> | null
+    ataRegistroPreco?: XOR<AtaRegistroPrecoNullableScalarRelationFilter, AtaRegistroPrecoWhereInput> | null
     contratos?: ContratoListRelationFilter
   }
 
@@ -32344,6 +34274,7 @@ export namespace Prisma {
     documentos?: DocumentoOrderByRelationAggregateInput
     ataRegistroPreco?: AtaRegistroPrecoOrderByWithRelationInput
     contratos?: ContratoOrderByRelationAggregateInput
+    _relevance?: ProcessoOrderByRelevanceInput
   }
 
   export type ProcessoWhereUniqueInput = Prisma.AtLeast<{
@@ -32369,7 +34300,7 @@ export namespace Prisma {
     participantes?: ParticipanteListRelationFilter
     propostas?: PropostaListRelationFilter
     documentos?: DocumentoListRelationFilter
-    ataRegistroPreco?: XOR<AtaRegistroPrecoNullableRelationFilter, AtaRegistroPrecoWhereInput> | null
+    ataRegistroPreco?: XOR<AtaRegistroPrecoNullableScalarRelationFilter, AtaRegistroPrecoWhereInput> | null
     contratos?: ContratoListRelationFilter
   }, "id" | "clienteId_numeroProcesso">
 
@@ -32420,7 +34351,7 @@ export namespace Prisma {
     inicio?: DateTimeFilter<"FaseProcesso"> | Date | string
     fim?: DateTimeNullableFilter<"FaseProcesso"> | Date | string | null
     resumo?: StringNullableFilter<"FaseProcesso"> | string | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
   }
 
   export type FaseProcessoOrderByWithRelationInput = {
@@ -32432,6 +34363,7 @@ export namespace Prisma {
     fim?: SortOrderInput | SortOrder
     resumo?: SortOrderInput | SortOrder
     processo?: ProcessoOrderByWithRelationInput
+    _relevance?: FaseProcessoOrderByRelevanceInput
   }
 
   export type FaseProcessoWhereUniqueInput = Prisma.AtLeast<{
@@ -32445,7 +34377,7 @@ export namespace Prisma {
     inicio?: DateTimeFilter<"FaseProcesso"> | Date | string
     fim?: DateTimeNullableFilter<"FaseProcesso"> | Date | string | null
     resumo?: StringNullableFilter<"FaseProcesso"> | string | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
   }, "id">
 
   export type FaseProcessoOrderByWithAggregationInput = {
@@ -32482,7 +34414,7 @@ export namespace Prisma {
     processoId?: StringFilter<"Lote"> | string
     numero?: IntFilter<"Lote"> | number
     descricao?: StringFilter<"Lote"> | string
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
     itens?: ItemListRelationFilter
     Proposta?: PropostaListRelationFilter
   }
@@ -32495,6 +34427,7 @@ export namespace Prisma {
     processo?: ProcessoOrderByWithRelationInput
     itens?: ItemOrderByRelationAggregateInput
     Proposta?: PropostaOrderByRelationAggregateInput
+    _relevance?: LoteOrderByRelevanceInput
   }
 
   export type LoteWhereUniqueInput = Prisma.AtLeast<{
@@ -32506,7 +34439,7 @@ export namespace Prisma {
     processoId?: StringFilter<"Lote"> | string
     numero?: IntFilter<"Lote"> | number
     descricao?: StringFilter<"Lote"> | string
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
     itens?: ItemListRelationFilter
     Proposta?: PropostaListRelationFilter
   }, "id" | "processoId_numero">
@@ -32546,8 +34479,8 @@ export namespace Prisma {
     quantidade?: DecimalFilter<"Item"> | Decimal | DecimalJsLike | number | string
     valorEstimado?: DecimalNullableFilter<"Item"> | Decimal | DecimalJsLike | number | string | null
     valorHomologado?: DecimalNullableFilter<"Item"> | Decimal | DecimalJsLike | number | string | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
-    lote?: XOR<LoteNullableRelationFilter, LoteWhereInput> | null
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
+    lote?: XOR<LoteNullableScalarRelationFilter, LoteWhereInput> | null
     propostas?: PropostaListRelationFilter
     ARPItem?: ARPItemListRelationFilter
   }
@@ -32566,6 +34499,7 @@ export namespace Prisma {
     lote?: LoteOrderByWithRelationInput
     propostas?: PropostaOrderByRelationAggregateInput
     ARPItem?: ARPItemOrderByRelationAggregateInput
+    _relevance?: ItemOrderByRelevanceInput
   }
 
   export type ItemWhereUniqueInput = Prisma.AtLeast<{
@@ -32581,8 +34515,8 @@ export namespace Prisma {
     quantidade?: DecimalFilter<"Item"> | Decimal | DecimalJsLike | number | string
     valorEstimado?: DecimalNullableFilter<"Item"> | Decimal | DecimalJsLike | number | string | null
     valorHomologado?: DecimalNullableFilter<"Item"> | Decimal | DecimalJsLike | number | string | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
-    lote?: XOR<LoteNullableRelationFilter, LoteWhereInput> | null
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
+    lote?: XOR<LoteNullableScalarRelationFilter, LoteWhereInput> | null
     propostas?: PropostaListRelationFilter
     ARPItem?: ARPItemListRelationFilter
   }, "id">
@@ -32628,7 +34562,7 @@ export namespace Prisma {
     cnpjCpf?: StringFilter<"Participante"> | string
     razaoNome?: StringFilter<"Participante"> | string
     habilitado?: BoolNullableFilter<"Participante"> | boolean | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
     propostas?: PropostaListRelationFilter
   }
 
@@ -32640,6 +34574,7 @@ export namespace Prisma {
     habilitado?: SortOrderInput | SortOrder
     processo?: ProcessoOrderByWithRelationInput
     propostas?: PropostaOrderByRelationAggregateInput
+    _relevance?: ParticipanteOrderByRelevanceInput
   }
 
   export type ParticipanteWhereUniqueInput = Prisma.AtLeast<{
@@ -32651,7 +34586,7 @@ export namespace Prisma {
     cnpjCpf?: StringFilter<"Participante"> | string
     razaoNome?: StringFilter<"Participante"> | string
     habilitado?: BoolNullableFilter<"Participante"> | boolean | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
     propostas?: PropostaListRelationFilter
   }, "id">
 
@@ -32688,10 +34623,10 @@ export namespace Prisma {
     loteId?: StringNullableFilter<"Proposta"> | string | null
     valor?: DecimalFilter<"Proposta"> | Decimal | DecimalJsLike | number | string
     vencedora?: BoolNullableFilter<"Proposta"> | boolean | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
-    participante?: XOR<ParticipanteRelationFilter, ParticipanteWhereInput>
-    item?: XOR<ItemNullableRelationFilter, ItemWhereInput> | null
-    lote?: XOR<LoteNullableRelationFilter, LoteWhereInput> | null
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
+    participante?: XOR<ParticipanteScalarRelationFilter, ParticipanteWhereInput>
+    item?: XOR<ItemNullableScalarRelationFilter, ItemWhereInput> | null
+    lote?: XOR<LoteNullableScalarRelationFilter, LoteWhereInput> | null
   }
 
   export type PropostaOrderByWithRelationInput = {
@@ -32706,6 +34641,7 @@ export namespace Prisma {
     participante?: ParticipanteOrderByWithRelationInput
     item?: ItemOrderByWithRelationInput
     lote?: LoteOrderByWithRelationInput
+    _relevance?: PropostaOrderByRelevanceInput
   }
 
   export type PropostaWhereUniqueInput = Prisma.AtLeast<{
@@ -32719,10 +34655,10 @@ export namespace Prisma {
     loteId?: StringNullableFilter<"Proposta"> | string | null
     valor?: DecimalFilter<"Proposta"> | Decimal | DecimalJsLike | number | string
     vencedora?: BoolNullableFilter<"Proposta"> | boolean | null
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
-    participante?: XOR<ParticipanteRelationFilter, ParticipanteWhereInput>
-    item?: XOR<ItemNullableRelationFilter, ItemWhereInput> | null
-    lote?: XOR<LoteNullableRelationFilter, LoteWhereInput> | null
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
+    participante?: XOR<ParticipanteScalarRelationFilter, ParticipanteWhereInput>
+    item?: XOR<ItemNullableScalarRelationFilter, ItemWhereInput> | null
+    lote?: XOR<LoteNullableScalarRelationFilter, LoteWhereInput> | null
   }, "id">
 
   export type PropostaOrderByWithAggregationInput = {
@@ -32764,9 +34700,9 @@ export namespace Prisma {
     titulo?: StringFilter<"Documento"> | string
     tipo?: StringFilter<"Documento"> | string
     url?: StringFilter<"Documento"> | string
-    processo?: XOR<ProcessoNullableRelationFilter, ProcessoWhereInput> | null
-    contrato?: XOR<ContratoNullableRelationFilter, ContratoWhereInput> | null
-    aditivo?: XOR<AditivoNullableRelationFilter, AditivoWhereInput> | null
+    processo?: XOR<ProcessoNullableScalarRelationFilter, ProcessoWhereInput> | null
+    contrato?: XOR<ContratoNullableScalarRelationFilter, ContratoWhereInput> | null
+    aditivo?: XOR<AditivoNullableScalarRelationFilter, AditivoWhereInput> | null
   }
 
   export type DocumentoOrderByWithRelationInput = {
@@ -32780,6 +34716,7 @@ export namespace Prisma {
     processo?: ProcessoOrderByWithRelationInput
     contrato?: ContratoOrderByWithRelationInput
     aditivo?: AditivoOrderByWithRelationInput
+    _relevance?: DocumentoOrderByRelevanceInput
   }
 
   export type DocumentoWhereUniqueInput = Prisma.AtLeast<{
@@ -32793,9 +34730,9 @@ export namespace Prisma {
     titulo?: StringFilter<"Documento"> | string
     tipo?: StringFilter<"Documento"> | string
     url?: StringFilter<"Documento"> | string
-    processo?: XOR<ProcessoNullableRelationFilter, ProcessoWhereInput> | null
-    contrato?: XOR<ContratoNullableRelationFilter, ContratoWhereInput> | null
-    aditivo?: XOR<AditivoNullableRelationFilter, AditivoWhereInput> | null
+    processo?: XOR<ProcessoNullableScalarRelationFilter, ProcessoWhereInput> | null
+    contrato?: XOR<ContratoNullableScalarRelationFilter, ContratoWhereInput> | null
+    aditivo?: XOR<AditivoNullableScalarRelationFilter, AditivoWhereInput> | null
   }, "id">
 
   export type DocumentoOrderByWithAggregationInput = {
@@ -32833,7 +34770,7 @@ export namespace Prisma {
     numero?: StringFilter<"AtaRegistroPreco"> | string
     vigenciaInicio?: DateTimeFilter<"AtaRegistroPreco"> | Date | string
     vigenciaFim?: DateTimeFilter<"AtaRegistroPreco"> | Date | string
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
     itens?: ARPItemListRelationFilter
   }
 
@@ -32845,6 +34782,7 @@ export namespace Prisma {
     vigenciaFim?: SortOrder
     processo?: ProcessoOrderByWithRelationInput
     itens?: ARPItemOrderByRelationAggregateInput
+    _relevance?: AtaRegistroPrecoOrderByRelevanceInput
   }
 
   export type AtaRegistroPrecoWhereUniqueInput = Prisma.AtLeast<{
@@ -32856,7 +34794,7 @@ export namespace Prisma {
     numero?: StringFilter<"AtaRegistroPreco"> | string
     vigenciaInicio?: DateTimeFilter<"AtaRegistroPreco"> | Date | string
     vigenciaFim?: DateTimeFilter<"AtaRegistroPreco"> | Date | string
-    processo?: XOR<ProcessoRelationFilter, ProcessoWhereInput>
+    processo?: XOR<ProcessoScalarRelationFilter, ProcessoWhereInput>
     itens?: ARPItemListRelationFilter
   }, "id" | "processoId">
 
@@ -32893,8 +34831,8 @@ export namespace Prisma {
     cnpjCpf?: StringFilter<"ARPItem"> | string
     valor?: DecimalFilter<"ARPItem"> | Decimal | DecimalJsLike | number | string
     saldo?: DecimalNullableFilter<"ARPItem"> | Decimal | DecimalJsLike | number | string | null
-    ata?: XOR<AtaRegistroPrecoRelationFilter, AtaRegistroPrecoWhereInput>
-    item?: XOR<ItemNullableRelationFilter, ItemWhereInput> | null
+    ata?: XOR<AtaRegistroPrecoScalarRelationFilter, AtaRegistroPrecoWhereInput>
+    item?: XOR<ItemNullableScalarRelationFilter, ItemWhereInput> | null
   }
 
   export type ARPItemOrderByWithRelationInput = {
@@ -32907,6 +34845,7 @@ export namespace Prisma {
     saldo?: SortOrderInput | SortOrder
     ata?: AtaRegistroPrecoOrderByWithRelationInput
     item?: ItemOrderByWithRelationInput
+    _relevance?: ARPItemOrderByRelevanceInput
   }
 
   export type ARPItemWhereUniqueInput = Prisma.AtLeast<{
@@ -32920,8 +34859,8 @@ export namespace Prisma {
     cnpjCpf?: StringFilter<"ARPItem"> | string
     valor?: DecimalFilter<"ARPItem"> | Decimal | DecimalJsLike | number | string
     saldo?: DecimalNullableFilter<"ARPItem"> | Decimal | DecimalJsLike | number | string | null
-    ata?: XOR<AtaRegistroPrecoRelationFilter, AtaRegistroPrecoWhereInput>
-    item?: XOR<ItemNullableRelationFilter, ItemWhereInput> | null
+    ata?: XOR<AtaRegistroPrecoScalarRelationFilter, AtaRegistroPrecoWhereInput>
+    item?: XOR<ItemNullableScalarRelationFilter, ItemWhereInput> | null
   }, "id">
 
   export type ARPItemOrderByWithAggregationInput = {
@@ -32968,7 +34907,7 @@ export namespace Prisma {
     vigenciaFim?: DateTimeFilter<"Contrato"> | Date | string
     status?: EnumStatusContratoFilter<"Contrato"> | $Enums.StatusContrato
     publicadoEm?: DateTimeNullableFilter<"Contrato"> | Date | string | null
-    processo?: XOR<ProcessoNullableRelationFilter, ProcessoWhereInput> | null
+    processo?: XOR<ProcessoNullableScalarRelationFilter, ProcessoWhereInput> | null
     aditivos?: AditivoListRelationFilter
     documentos?: DocumentoListRelationFilter
   }
@@ -32989,6 +34928,7 @@ export namespace Prisma {
     processo?: ProcessoOrderByWithRelationInput
     aditivos?: AditivoOrderByRelationAggregateInput
     documentos?: DocumentoOrderByRelationAggregateInput
+    _relevance?: ContratoOrderByRelevanceInput
   }
 
   export type ContratoWhereUniqueInput = Prisma.AtLeast<{
@@ -33008,7 +34948,7 @@ export namespace Prisma {
     vigenciaFim?: DateTimeFilter<"Contrato"> | Date | string
     status?: EnumStatusContratoFilter<"Contrato"> | $Enums.StatusContrato
     publicadoEm?: DateTimeNullableFilter<"Contrato"> | Date | string | null
-    processo?: XOR<ProcessoNullableRelationFilter, ProcessoWhereInput> | null
+    processo?: XOR<ProcessoNullableScalarRelationFilter, ProcessoWhereInput> | null
     aditivos?: AditivoListRelationFilter
     documentos?: DocumentoListRelationFilter
   }, "id" | "clienteId_numero">
@@ -33063,7 +35003,7 @@ export namespace Prisma {
     dataAssinatura?: DateTimeFilter<"Aditivo"> | Date | string
     novaVigenciaFim?: DateTimeNullableFilter<"Aditivo"> | Date | string | null
     justificativa?: StringNullableFilter<"Aditivo"> | string | null
-    contrato?: XOR<ContratoRelationFilter, ContratoWhereInput>
+    contrato?: XOR<ContratoScalarRelationFilter, ContratoWhereInput>
     documentos?: DocumentoListRelationFilter
   }
 
@@ -33078,6 +35018,7 @@ export namespace Prisma {
     justificativa?: SortOrderInput | SortOrder
     contrato?: ContratoOrderByWithRelationInput
     documentos?: DocumentoOrderByRelationAggregateInput
+    _relevance?: AditivoOrderByRelevanceInput
   }
 
   export type AditivoWhereUniqueInput = Prisma.AtLeast<{
@@ -33092,7 +35033,7 @@ export namespace Prisma {
     dataAssinatura?: DateTimeFilter<"Aditivo"> | Date | string
     novaVigenciaFim?: DateTimeNullableFilter<"Aditivo"> | Date | string | null
     justificativa?: StringNullableFilter<"Aditivo"> | string | null
-    contrato?: XOR<ContratoRelationFilter, ContratoWhereInput>
+    contrato?: XOR<ContratoScalarRelationFilter, ContratoWhereInput>
     documentos?: DocumentoListRelationFilter
   }, "id">
 
@@ -33138,7 +35079,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeFilter<"Faq"> | Date | string
     excluidoEm?: DateTimeNullableFilter<"Faq"> | Date | string | null
-    Usuario?: XOR<UsuarioRelationFilter, UsuarioWhereInput>
+    Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }
 
   export type FaqOrderByWithRelationInput = {
@@ -33151,6 +35092,7 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     excluidoEm?: SortOrderInput | SortOrder
     Usuario?: UsuarioOrderByWithRelationInput
+    _relevance?: FaqOrderByRelevanceInput
   }
 
   export type FaqWhereUniqueInput = Prisma.AtLeast<{
@@ -33165,7 +35107,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"Faq"> | Date | string
     atualizadoEm?: DateTimeFilter<"Faq"> | Date | string
     excluidoEm?: DateTimeNullableFilter<"Faq"> | Date | string | null
-    Usuario?: XOR<UsuarioRelationFilter, UsuarioWhereInput>
+    Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }, "id">
 
   export type FaqOrderByWithAggregationInput = {
@@ -33223,6 +35165,7 @@ export namespace Prisma {
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     telefones?: TelefoneOrderByRelationAggregateInput
+    _relevance?: FaleConoscoConfigOrderByRelevanceInput
   }
 
   export type FaleConoscoConfigWhereUniqueInput = Prisma.AtLeast<{
@@ -33281,7 +35224,7 @@ export namespace Prisma {
     ativo?: BoolFilter<"Telefone"> | boolean
     excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
     faleConoscoConfigId?: StringFilter<"Telefone"> | string
-    faleConoscoConfig?: XOR<FaleConoscoConfigRelationFilter, FaleConoscoConfigWhereInput>
+    faleConoscoConfig?: XOR<FaleConoscoConfigScalarRelationFilter, FaleConoscoConfigWhereInput>
   }
 
   export type TelefoneOrderByWithRelationInput = {
@@ -33292,6 +35235,7 @@ export namespace Prisma {
     excluidoEm?: SortOrderInput | SortOrder
     faleConoscoConfigId?: SortOrder
     faleConoscoConfig?: FaleConoscoConfigOrderByWithRelationInput
+    _relevance?: TelefoneOrderByRelevanceInput
   }
 
   export type TelefoneWhereUniqueInput = Prisma.AtLeast<{
@@ -33304,7 +35248,7 @@ export namespace Prisma {
     ativo?: BoolFilter<"Telefone"> | boolean
     excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
     faleConoscoConfigId?: StringFilter<"Telefone"> | string
-    faleConoscoConfig?: XOR<FaleConoscoConfigRelationFilter, FaleConoscoConfigWhereInput>
+    faleConoscoConfig?: XOR<FaleConoscoConfigScalarRelationFilter, FaleConoscoConfigWhereInput>
   }, "id">
 
   export type TelefoneOrderByWithAggregationInput = {
@@ -35627,6 +37571,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
@@ -35641,6 +37586,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
@@ -35668,7 +37614,7 @@ export namespace Prisma {
     none?: FaqWhereInput
   }
 
-  export type ClienteRelationFilter = {
+  export type ClienteScalarRelationFilter = {
     is?: ClienteWhereInput
     isNot?: ClienteWhereInput
   }
@@ -35680,6 +37626,12 @@ export namespace Prisma {
 
   export type FaqOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type UsuarioOrderByRelevanceInput = {
+    fields: UsuarioOrderByRelevanceFieldEnum | UsuarioOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type UsuarioClienteIdEmailCompoundUniqueInput = {
@@ -35742,6 +37694,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -35759,6 +37712,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -35814,6 +37768,12 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ClienteOrderByRelevanceInput = {
+    fields: ClienteOrderByRelevanceFieldEnum | ClienteOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type ClienteCountOrderByAggregateInput = {
     id?: SortOrder
     nome?: SortOrder
@@ -35858,6 +37818,12 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type ModuloOrderByRelevanceInput = {
+    fields: ModuloOrderByRelevanceFieldEnum | ModuloOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type ModuloCountOrderByAggregateInput = {
     id?: SortOrder
     nome?: SortOrder
@@ -35873,9 +37839,15 @@ export namespace Prisma {
     nome?: SortOrder
   }
 
-  export type ModuloRelationFilter = {
+  export type ModuloScalarRelationFilter = {
     is?: ModuloWhereInput
     isNot?: ModuloWhereInput
+  }
+
+  export type ClienteModuloOrderByRelevanceInput = {
+    fields: ClienteModuloOrderByRelevanceFieldEnum | ClienteModuloOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type ClienteModuloClienteIdModuloIdCompoundUniqueInput = {
@@ -35924,6 +37896,12 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type OrgaoOrderByRelevanceInput = {
+    fields: OrgaoOrderByRelevanceFieldEnum | OrgaoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type OrgaoCountOrderByAggregateInput = {
     id?: SortOrder
     codigo?: SortOrder
@@ -35948,9 +37926,15 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
   }
 
-  export type OrgaoNullableRelationFilter = {
+  export type OrgaoNullableScalarRelationFilter = {
     is?: OrgaoWhereInput | null
     isNot?: OrgaoWhereInput | null
+  }
+
+  export type UnidadeOrcamentariaOrderByRelevanceInput = {
+    fields: UnidadeOrcamentariaOrderByRelevanceFieldEnum | UnidadeOrcamentariaOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type UnidadeOrcamentariaCountOrderByAggregateInput = {
@@ -35978,6 +37962,12 @@ export namespace Prisma {
     orgaoId?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+  }
+
+  export type CredorOrderByRelevanceInput = {
+    fields: CredorOrderByRelevanceFieldEnum | CredorOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type CredorCountOrderByAggregateInput = {
@@ -36058,14 +38048,20 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type UnidadeOrcamentariaNullableRelationFilter = {
+  export type UnidadeOrcamentariaNullableScalarRelationFilter = {
     is?: UnidadeOrcamentariaWhereInput | null
     isNot?: UnidadeOrcamentariaWhereInput | null
   }
 
-  export type CredorNullableRelationFilter = {
+  export type CredorNullableScalarRelationFilter = {
     is?: CredorWhereInput | null
     isNot?: CredorWhereInput | null
+  }
+
+  export type DespesaOrderByRelevanceInput = {
+    fields: DespesaOrderByRelevanceFieldEnum | DespesaOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type DespesaCountOrderByAggregateInput = {
@@ -36267,6 +38263,12 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type AtualizacaoDespesasOrderByRelevanceInput = {
+    fields: AtualizacaoDespesasOrderByRelevanceFieldEnum | AtualizacaoDespesasOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type AtualizacaoDespesasCountOrderByAggregateInput = {
     id?: SortOrder
     dataUltimaCarga?: SortOrder
@@ -36320,6 +38322,12 @@ export namespace Prisma {
 
   export type RecursoOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type PedidoOrderByRelevanceInput = {
+    fields: PedidoOrderByRelevanceFieldEnum | PedidoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type PedidoClienteIdProtocoloCompoundUniqueInput = {
@@ -36393,9 +38401,15 @@ export namespace Prisma {
     not?: NestedEnumPerfilSnapshotNullableFilter<$PrismaModel> | $Enums.PerfilSnapshot | null
   }
 
-  export type PedidoRelationFilter = {
+  export type PedidoScalarRelationFilter = {
     is?: PedidoWhereInput
     isNot?: PedidoWhereInput
+  }
+
+  export type RespostaEsicOrderByRelevanceInput = {
+    fields: RespostaEsicOrderByRelevanceFieldEnum | RespostaEsicOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type RespostaEsicCountOrderByAggregateInput = {
@@ -36439,6 +38453,12 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumPerfilSnapshotNullableFilter<$PrismaModel>
     _max?: NestedEnumPerfilSnapshotNullableFilter<$PrismaModel>
+  }
+
+  export type RecursoOrderByRelevanceInput = {
+    fields: RecursoOrderByRelevanceFieldEnum | RecursoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type RecursoCountOrderByAggregateInput = {
@@ -36498,6 +38518,12 @@ export namespace Prisma {
 
   export type RespostaOuvidoriaOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type ManifestacaoOrderByRelevanceInput = {
+    fields: ManifestacaoOrderByRelevanceFieldEnum | ManifestacaoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type ManifestacaoClienteIdProtocoloCompoundUniqueInput = {
@@ -36570,9 +38596,15 @@ export namespace Prisma {
     _max?: NestedEnumStatusManifestacaoFilter<$PrismaModel>
   }
 
-  export type ManifestacaoRelationFilter = {
+  export type ManifestacaoScalarRelationFilter = {
     is?: ManifestacaoWhereInput
     isNot?: ManifestacaoWhereInput
+  }
+
+  export type RespostaOuvidoriaOrderByRelevanceInput = {
+    fields: RespostaOuvidoriaOrderByRelevanceFieldEnum | RespostaOuvidoriaOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type RespostaOuvidoriaCountOrderByAggregateInput = {
@@ -36665,7 +38697,7 @@ export namespace Prisma {
     none?: DocumentoWhereInput
   }
 
-  export type AtaRegistroPrecoNullableRelationFilter = {
+  export type AtaRegistroPrecoNullableScalarRelationFilter = {
     is?: AtaRegistroPrecoWhereInput | null
     isNot?: AtaRegistroPrecoWhereInput | null
   }
@@ -36702,6 +38734,12 @@ export namespace Prisma {
 
   export type ContratoOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type ProcessoOrderByRelevanceInput = {
+    fields: ProcessoOrderByRelevanceFieldEnum | ProcessoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type ProcessoClienteIdNumeroProcessoCompoundUniqueInput = {
@@ -36798,9 +38836,15 @@ export namespace Prisma {
     not?: NestedEnumStatusFaseFilter<$PrismaModel> | $Enums.StatusFase
   }
 
-  export type ProcessoRelationFilter = {
+  export type ProcessoScalarRelationFilter = {
     is?: ProcessoWhereInput
     isNot?: ProcessoWhereInput
+  }
+
+  export type FaseProcessoOrderByRelevanceInput = {
+    fields: FaseProcessoOrderByRelevanceFieldEnum | FaseProcessoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type FaseProcessoCountOrderByAggregateInput = {
@@ -36853,6 +38897,12 @@ export namespace Prisma {
     _max?: NestedEnumStatusFaseFilter<$PrismaModel>
   }
 
+  export type LoteOrderByRelevanceInput = {
+    fields: LoteOrderByRelevanceFieldEnum | LoteOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type LoteProcessoIdNumeroCompoundUniqueInput = {
     processoId: string
     numero: number
@@ -36898,7 +38948,7 @@ export namespace Prisma {
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
   }
 
-  export type LoteNullableRelationFilter = {
+  export type LoteNullableScalarRelationFilter = {
     is?: LoteWhereInput | null
     isNot?: LoteWhereInput | null
   }
@@ -36911,6 +38961,12 @@ export namespace Prisma {
 
   export type ARPItemOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type ItemOrderByRelevanceInput = {
+    fields: ItemOrderByRelevanceFieldEnum | ItemOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type ItemCountOrderByAggregateInput = {
@@ -36982,6 +39038,12 @@ export namespace Prisma {
     not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
+  export type ParticipanteOrderByRelevanceInput = {
+    fields: ParticipanteOrderByRelevanceFieldEnum | ParticipanteOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type ParticipanteCountOrderByAggregateInput = {
     id?: SortOrder
     processoId?: SortOrder
@@ -37014,14 +39076,20 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
-  export type ParticipanteRelationFilter = {
+  export type ParticipanteScalarRelationFilter = {
     is?: ParticipanteWhereInput
     isNot?: ParticipanteWhereInput
   }
 
-  export type ItemNullableRelationFilter = {
+  export type ItemNullableScalarRelationFilter = {
     is?: ItemWhereInput | null
     isNot?: ItemWhereInput | null
+  }
+
+  export type PropostaOrderByRelevanceInput = {
+    fields: PropostaOrderByRelevanceFieldEnum | PropostaOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type PropostaCountOrderByAggregateInput = {
@@ -37062,19 +39130,25 @@ export namespace Prisma {
     valor?: SortOrder
   }
 
-  export type ProcessoNullableRelationFilter = {
+  export type ProcessoNullableScalarRelationFilter = {
     is?: ProcessoWhereInput | null
     isNot?: ProcessoWhereInput | null
   }
 
-  export type ContratoNullableRelationFilter = {
+  export type ContratoNullableScalarRelationFilter = {
     is?: ContratoWhereInput | null
     isNot?: ContratoWhereInput | null
   }
 
-  export type AditivoNullableRelationFilter = {
+  export type AditivoNullableScalarRelationFilter = {
     is?: AditivoWhereInput | null
     isNot?: AditivoWhereInput | null
+  }
+
+  export type DocumentoOrderByRelevanceInput = {
+    fields: DocumentoOrderByRelevanceFieldEnum | DocumentoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type DocumentoCountOrderByAggregateInput = {
@@ -37107,6 +39181,12 @@ export namespace Prisma {
     url?: SortOrder
   }
 
+  export type AtaRegistroPrecoOrderByRelevanceInput = {
+    fields: AtaRegistroPrecoOrderByRelevanceFieldEnum | AtaRegistroPrecoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type AtaRegistroPrecoCountOrderByAggregateInput = {
     id?: SortOrder
     processoId?: SortOrder
@@ -37131,9 +39211,15 @@ export namespace Prisma {
     vigenciaFim?: SortOrder
   }
 
-  export type AtaRegistroPrecoRelationFilter = {
+  export type AtaRegistroPrecoScalarRelationFilter = {
     is?: AtaRegistroPrecoWhereInput
     isNot?: AtaRegistroPrecoWhereInput
+  }
+
+  export type ARPItemOrderByRelevanceInput = {
+    fields: ARPItemOrderByRelevanceFieldEnum | ARPItemOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type ARPItemCountOrderByAggregateInput = {
@@ -37191,6 +39277,12 @@ export namespace Prisma {
 
   export type AditivoOrderByRelationAggregateInput = {
     _count?: SortOrder
+  }
+
+  export type ContratoOrderByRelevanceInput = {
+    fields: ContratoOrderByRelevanceFieldEnum | ContratoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type ContratoClienteIdNumeroCompoundUniqueInput = {
@@ -37268,9 +39360,15 @@ export namespace Prisma {
     not?: NestedEnumTipoAditivoFilter<$PrismaModel> | $Enums.TipoAditivo
   }
 
-  export type ContratoRelationFilter = {
+  export type ContratoScalarRelationFilter = {
     is?: ContratoWhereInput
     isNot?: ContratoWhereInput
+  }
+
+  export type AditivoOrderByRelevanceInput = {
+    fields: AditivoOrderByRelevanceFieldEnum | AditivoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type AditivoCountOrderByAggregateInput = {
@@ -37326,9 +39424,15 @@ export namespace Prisma {
     _max?: NestedEnumTipoAditivoFilter<$PrismaModel>
   }
 
-  export type UsuarioRelationFilter = {
+  export type UsuarioScalarRelationFilter = {
     is?: UsuarioWhereInput
     isNot?: UsuarioWhereInput
+  }
+
+  export type FaqOrderByRelevanceInput = {
+    fields: FaqOrderByRelevanceFieldEnum | FaqOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type FaqCountOrderByAggregateInput = {
@@ -37374,6 +39478,12 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type FaleConoscoConfigOrderByRelevanceInput = {
+    fields: FaleConoscoConfigOrderByRelevanceFieldEnum | FaleConoscoConfigOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
   export type FaleConoscoConfigCountOrderByAggregateInput = {
     id?: SortOrder
     emailDestino?: SortOrder
@@ -37417,9 +39527,15 @@ export namespace Prisma {
     not?: NestedEnumTipoTelefoneFilter<$PrismaModel> | $Enums.TipoTelefone
   }
 
-  export type FaleConoscoConfigRelationFilter = {
+  export type FaleConoscoConfigScalarRelationFilter = {
     is?: FaleConoscoConfigWhereInput
     isNot?: FaleConoscoConfigWhereInput
+  }
+
+  export type TelefoneOrderByRelevanceInput = {
+    fields: TelefoneOrderByRelevanceFieldEnum | TelefoneOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
   }
 
   export type TelefoneCountOrderByAggregateInput = {
@@ -39224,6 +41340,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
@@ -39238,6 +41355,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
@@ -39270,6 +41388,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -39298,6 +41417,7 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
+    search?: string
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -44947,186 +47067,6 @@ export namespace Prisma {
   }
 
 
-
-  /**
-   * Aliases for legacy arg types
-   */
-    /**
-     * @deprecated Use UsuarioCountOutputTypeDefaultArgs instead
-     */
-    export type UsuarioCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UsuarioCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ClienteCountOutputTypeDefaultArgs instead
-     */
-    export type ClienteCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClienteCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ModuloCountOutputTypeDefaultArgs instead
-     */
-    export type ModuloCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ModuloCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use OrgaoCountOutputTypeDefaultArgs instead
-     */
-    export type OrgaoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OrgaoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use UnidadeOrcamentariaCountOutputTypeDefaultArgs instead
-     */
-    export type UnidadeOrcamentariaCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UnidadeOrcamentariaCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use CredorCountOutputTypeDefaultArgs instead
-     */
-    export type CredorCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CredorCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use PedidoCountOutputTypeDefaultArgs instead
-     */
-    export type PedidoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PedidoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ManifestacaoCountOutputTypeDefaultArgs instead
-     */
-    export type ManifestacaoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ManifestacaoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ProcessoCountOutputTypeDefaultArgs instead
-     */
-    export type ProcessoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ProcessoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use LoteCountOutputTypeDefaultArgs instead
-     */
-    export type LoteCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoteCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ItemCountOutputTypeDefaultArgs instead
-     */
-    export type ItemCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ItemCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ParticipanteCountOutputTypeDefaultArgs instead
-     */
-    export type ParticipanteCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ParticipanteCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use AtaRegistroPrecoCountOutputTypeDefaultArgs instead
-     */
-    export type AtaRegistroPrecoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AtaRegistroPrecoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ContratoCountOutputTypeDefaultArgs instead
-     */
-    export type ContratoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ContratoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use AditivoCountOutputTypeDefaultArgs instead
-     */
-    export type AditivoCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AditivoCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use FaleConoscoConfigCountOutputTypeDefaultArgs instead
-     */
-    export type FaleConoscoConfigCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use UsuarioDefaultArgs instead
-     */
-    export type UsuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UsuarioDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ClienteDefaultArgs instead
-     */
-    export type ClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClienteDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ModuloDefaultArgs instead
-     */
-    export type ModuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ModuloDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ClienteModuloDefaultArgs instead
-     */
-    export type ClienteModuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClienteModuloDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use OrgaoDefaultArgs instead
-     */
-    export type OrgaoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OrgaoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use UnidadeOrcamentariaDefaultArgs instead
-     */
-    export type UnidadeOrcamentariaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = UnidadeOrcamentariaDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use CredorDefaultArgs instead
-     */
-    export type CredorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = CredorDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use DespesaDefaultArgs instead
-     */
-    export type DespesaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DespesaDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use AtualizacaoDespesasDefaultArgs instead
-     */
-    export type AtualizacaoDespesasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AtualizacaoDespesasDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use PedidoDefaultArgs instead
-     */
-    export type PedidoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PedidoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use RespostaEsicDefaultArgs instead
-     */
-    export type RespostaEsicArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RespostaEsicDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use RecursoDefaultArgs instead
-     */
-    export type RecursoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RecursoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ManifestacaoDefaultArgs instead
-     */
-    export type ManifestacaoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ManifestacaoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use RespostaOuvidoriaDefaultArgs instead
-     */
-    export type RespostaOuvidoriaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = RespostaOuvidoriaDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ProcessoDefaultArgs instead
-     */
-    export type ProcessoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ProcessoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use FaseProcessoDefaultArgs instead
-     */
-    export type FaseProcessoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaseProcessoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use LoteDefaultArgs instead
-     */
-    export type LoteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoteDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ItemDefaultArgs instead
-     */
-    export type ItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ItemDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ParticipanteDefaultArgs instead
-     */
-    export type ParticipanteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ParticipanteDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use PropostaDefaultArgs instead
-     */
-    export type PropostaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PropostaDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use DocumentoDefaultArgs instead
-     */
-    export type DocumentoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = DocumentoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use AtaRegistroPrecoDefaultArgs instead
-     */
-    export type AtaRegistroPrecoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AtaRegistroPrecoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ARPItemDefaultArgs instead
-     */
-    export type ARPItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ARPItemDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use ContratoDefaultArgs instead
-     */
-    export type ContratoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ContratoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use AditivoDefaultArgs instead
-     */
-    export type AditivoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = AditivoDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use FaqDefaultArgs instead
-     */
-    export type FaqArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaqDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use FaleConoscoConfigDefaultArgs instead
-     */
-    export type FaleConoscoConfigArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = FaleConoscoConfigDefaultArgs<ExtArgs>
-    /**
-     * @deprecated Use TelefoneDefaultArgs instead
-     */
-    export type TelefoneArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = TelefoneDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany
