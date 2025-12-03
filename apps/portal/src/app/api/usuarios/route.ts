@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import bcrypt from "bcryptjs";
-import { requireAdmin, requireSuperAdmin } from "@/src/backend/auth/permissions";
-import { safeUser } from "@/src/backend/usuarios/safeUser";
-import { usuarioCreateSchema } from "@/src/backend/usuarios/usuarioSchema";
+import { requireAdmin, requireSuperAdmin } from "@/src/core/auth/permissions";
+import { safeUser } from "@/src/core/usuarios/safeUser";
+import { usuarioCreateSchema } from "@/src/core/usuarios/usuarioSchema";
 
 export async function GET() {
   const user = await requireAdmin();

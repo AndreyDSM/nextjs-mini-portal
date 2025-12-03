@@ -1,39 +1,26 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
-import { getClienteByRequest } from "@/src/backend/tenants/getClienteByRequest";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
-export async function GET(req: Request, { params }: any) {
-  const user = await getUserFromRequest();
+export async function GET(
+  req: NextRequest,
+  context: { params: Promise<{ protocolo: string }> }
+) {
+  const { protocolo } = await context.params;
 
-  let cliente =
-    user?.cliente ??
-    (await getClienteByRequest(req as any));
-
-  if (!cliente) {
+  if (!protocolo || protocolo.trim() === "") {
     return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_NAO_ENCONTRADO" },
+      { sucesso: false, erro: "PROTOCOLO_OBRIGATORIO" },
       { status: 400 }
     );
   }
 
-  // 🔒 validar cliente no banco
-  const clienteDb = await prisma.cliente.findUnique({
-    where: { id: cliente.id },
-  });
-
-  if (!clienteDb) {
-    return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_INVALIDO" },
-      { status: 400 }
-    );
-  }
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+  const { clienteId } = tenant;
 
   const manifestacao = await prisma.manifestacao.findFirst({
-    where: {
-      clienteId: cliente.id,
-      protocolo: params.protocolo,
-    },
+    where: { clienteId, protocolo },
     include: { respostas: true },
   });
 

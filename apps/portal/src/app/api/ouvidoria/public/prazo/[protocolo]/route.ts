@@ -1,26 +1,26 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { getClienteByRequest } from "@/src/backend/tenants/getClienteByRequest";
-import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
-export async function GET(req: Request, { params }: any) {
-  const user = await getUserFromRequest();
-  const cliente =
-    user?.cliente ||
-    (await getClienteByRequest(req as any));
+export async function GET(
+  req: NextRequest,
+  context: { params: Promise<{ protocolo: string }> }
+) {
+  const { protocolo } = await context.params;
 
-  if (!cliente) {
+  if (!protocolo || protocolo.trim() === "") {
     return NextResponse.json(
-      { sucesso: false, erro: "CLIENTE_NAO_ENCONTRADO" },
+      { sucesso: false, erro: "PROTOCOLO_OBRIGATORIO" },
       { status: 400 }
     );
   }
 
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+  const { clienteId } = tenant;
+
   const dados = await prisma.manifestacao.findFirst({
-    where: {
-      clienteId: cliente.id,
-      protocolo: params.protocolo,
-    },
+    where: { clienteId, protocolo },
     select: { prazoResposta: true },
   });
 
@@ -31,5 +31,8 @@ export async function GET(req: Request, { params }: any) {
     );
   }
 
-  return NextResponse.json({ sucesso: true, prazo: dados.prazoResposta });
+  return NextResponse.json({
+    sucesso: true,
+    prazo: dados.prazoResposta,
+  });
 }

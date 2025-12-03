@@ -1,7 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/backend/auth/permissions";
+import { requireAdmin } from "@/src/core/auth/permissions";
 import { StatusManifestacao } from "@brportais/prisma";
 
 const schema = z.object({
@@ -9,7 +9,7 @@ const schema = z.object({
   anexoUrl: z.string().url().optional(),
 });
 
-export async function POST(req: Request, { params }: any) {
+export async function POST(req: NextRequest, { params }: any) {
   const admin = await requireAdmin();
   if (admin instanceof NextResponse) return admin;
 

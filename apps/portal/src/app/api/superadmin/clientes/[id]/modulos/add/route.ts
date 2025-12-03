@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { z } from "zod";
-import { TipoManifestacao, StatusManifestacao } from "@prisma/client";
-import { getUserFromRequest } from "@/src/backend/auth/getUserFromRequest";
-import { getClienteByRequest } from "@/src/backend/tenants/getClienteByRequest";
+import { TipoManifestacao, StatusManifestacao } from "@brportais/prisma";
+import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
+import { getClienteByRequest } from "@/src/core/tenants/getClienteByRequest";
 
 const schema = z.object({
   tipo: z.nativeEnum(TipoManifestacao),

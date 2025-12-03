@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireSuperAdmin } from "@/src/backend/auth/permissions";
+import { requireSuperAdmin } from "@/src/core/auth/permissions";
 
 export async function GET(
   request: NextRequest,
@@ -9,7 +9,7 @@ export async function GET(
   const user = await requireSuperAdmin();
   if (user instanceof NextResponse) return user;
 
-  const { id } = await context.params; // 👈 ESSA É A LINHA CRUCIAL
+  const { id } = await context.params;
 
   const cliente = await prisma.cliente.findUnique({
     where: { id },

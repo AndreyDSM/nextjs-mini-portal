@@ -1,4 +1,4 @@
-import { prisma } from "../lib/prisma";
+import prisma from "@brportais/prisma";
 import { validarToken } from "../lib/jwt";
 
 export async function meService(token: string) {

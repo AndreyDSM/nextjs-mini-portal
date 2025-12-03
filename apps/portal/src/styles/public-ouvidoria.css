@@ -1,0 +1,152 @@
+/* ===============================
+   OUVIDORIA - ESTILO PÚBLICO
+   =============================== */
+
+   .public-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+  
+  .public-title {
+    font-size: 2.4rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .public-subtitle {
+    text-align: center;
+    color: #555;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+  }
+  
+  /* GRID PRINCIPAL */
+  .ouvidoria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  
+  @media (max-width: 900px) {
+    .ouvidoria-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* CARDS */
+  .card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    border: 1px solid #e5e5e5;
+  }
+  
+  .card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+  
+  /* FORMULÁRIOS */
+  label {
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+    margin-bottom: 6px;
+    color: #333;
+  }
+  
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+  
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #3b82f6;
+    outline: none;
+  }
+  
+  /* BOTÕES */
+  .btn-primary {
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background: #1e4fc7;
+  }
+  
+  .btn-primary:disabled {
+    background: #a2c0ff;
+    cursor: not-allowed;
+  }
+  
+  /* PROTOCOLO GERADO */
+  .sucesso-protocolo {
+    background: #e8f7e8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    border-left: 4px solid #22c55e;
+  }
+  
+  /* CONSULTA RESULTADO */
+  .consulta-resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fafafa;
+    border-radius: 8px;
+    border: 1px solid #ececec;
+  }
+  
+  .consulta-resultado p {
+    margin: 8px 0;
+  }
+  
+  /* RESPOSTAS */
+  .respostas-bloco {
+    margin-top: 20px;
+  }
+  
+  .resposta-item {
+    margin-bottom: 20px;
+  }
+  
+  .link-anexo {
+    color: #2563eb;
+    text-decoration: underline;
+    font-weight: 600;
+    margin-top: 5px;
+    display: inline-block;
+  }
+  
+  .link-anexo:hover {
+    opacity: 0.8;
+  }
+  
+  /* HR das respostas */
+  .resposta-item hr {
+    border: none;
+    border-bottom: 1px solid #ddd;
+    margin-top: 12px;
+  }
+  

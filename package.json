@@ -7,15 +7,17 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
-    "prisma:generate": "pnpm -C packages/prisma generate",
-    "prisma:migrate": "pnpm -C packages/prisma migrate",
-    "prisma:seed": "pnpm -C packages/prisma seed"
+    "prisma:generate": "prisma generate"
+  },
+  "prisma": {
+    "schema": "packages/prisma/schema.prisma"
   },
   "devDependencies": {
     "@brportais/prisma": "workspace:*",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.10.1",
     "bcryptjs": "^3.0.3",
+    "dotenv-cli": "^11.0.0",
     "prettier": "^3.6.2",
     "ts-node": "^10.9.2",
     "turbo": "^2.6.1",

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { findTenantByDomain } from "@/src/backend/tenants/findTenantByDomain";
+import { findTenantByDomain } from "@/src/core/tenants/findTenantByDomain";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
