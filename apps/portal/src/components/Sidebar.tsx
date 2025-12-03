@@ -1,6 +1,14 @@
 "use client";
 
-import { FiHome, FiDollarSign, FiFileText, FiBook, FiMic, FiList, FiMenu } from "react-icons/fi";
+import {
+  FiHome,
+  FiDollarSign,
+  FiFileText,
+  FiBook,
+  FiMic,
+  FiList,
+  FiMenu,
+} from "react-icons/fi";
 
 export default function Sidebar({
   collapsed,
@@ -11,18 +19,21 @@ export default function Sidebar({
 }) {
   const menu = [
     { icon: <FiHome />, label: "Painel", link: "/dashboard" },
-    { icon: <FiDollarSign />, label: "Receitas", link: "/receitas" },
-    { icon: <FiFileText />, label: "Despesas", link: "/despesas" },
-    { icon: <FiList />, label: "Licitações", link: "/licitacoes" },
-    { icon: <FiBook />, label: "e-SIC", link: "/esic" },
-    { icon: <FiMic />, label: "Ouvidoria", link: "/ouvidoria" },
+    { icon: <FiDollarSign />, label: "Receitas", link: "/dashboard/receitas" },
+    { icon: <FiFileText />, label: "Despesas", link: "/dashboard/despesas" },
+    { icon: <FiList />, label: "Licitações", link: "/dashboard/licitacoes" },
+    { icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
+    { icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
   ];
 
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
       <div className="sidebar-header">
         {!collapsed && <span className="sidebar-logo">Logo</span>}
-        <button className="sidebar-toggle" onClick={() => setCollapsed(!collapsed)}>
+        <button
+          className="sidebar-toggle"
+          onClick={() => setCollapsed(!collapsed)}
+        >
           <FiMenu size={22} />
         </button>
       </div>

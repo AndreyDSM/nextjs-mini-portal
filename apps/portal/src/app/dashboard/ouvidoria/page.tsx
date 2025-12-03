@@ -2,15 +2,18 @@
 
 import "./style.css";
 import { useEffect, useState } from "react";
-import { Modal } from "@/src/components/ui/Modal"; // ⬅ MODAL GLOBAL
+import { Modal } from "@/src/components/ui/Modal";
 import { ManifestacaoRespostaModal } from "./modals/ResponderModal";
 import { ProrrogarPrazoModal } from "./modals/ProrrogarModal";
 import { VerRespostasModal } from "./modals/VerRespostasModal";
+import { useToast } from "@/src/components/ui/toast/ToastProvider";
 
 import type { Manifestacao } from "./types";
 
 export default function OuvidoriaAdminPage() {
   const [manifestacoes, setManifestacoes] = useState<Manifestacao[]>([]);
+  const { showToast } = useToast();
+
 
   // 🔹 FILTROS
   const [tipoFiltro, setTipoFiltro] = useState("");
@@ -92,6 +95,31 @@ export default function OuvidoriaAdminPage() {
     if (buscandoProtocolo) return;
     carregarLista();
   }, [statusFiltro, pagina, limite]);
+
+  async function arquivarManifestacao(id: string) {
+    try {
+      const resp = await fetch(`/api/ouvidoria/admin/${id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "ARQUIVADO" }),
+      });
+  
+      const json = await resp.json().catch(() => null);
+  
+      if (!resp.ok || !json?.sucesso) {
+        showToast("Erro ao arquivar manifestação.", "error");
+        return;
+      }
+  
+      showToast("Manifestação arquivada com sucesso!", "success");
+  
+      carregarLista();
+    } catch (error) {
+      console.error(error);
+      showToast("Falha na comunicação com o servidor.", "error");
+    }
+  }
+  
 
   return (
     <div className="ouvidoria-admin-container">
@@ -197,16 +225,11 @@ export default function OuvidoriaAdminPage() {
 
                   <button
                     className="btn-danger"
-                    onClick={() =>
-                      fetch(`/api/ouvidoria/admin/${m.id}/status`, {
-                        method: "PATCH",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ status: "ARQUIVADO" }),
-                      }).then(carregarLista)
-                    }
+                    onClick={() => arquivarManifestacao(m.id)}
                   >
                     Arquivar
                   </button>
+
                 </td>
               </tr>
             ))}

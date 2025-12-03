@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/src/components/ui/toast/ToastProvider";
 
 interface Props {
   id: string;
@@ -12,21 +13,45 @@ export function ProrrogarPrazoModal({ id, onClose, onSuccess }: Props) {
   const [dias, setDias] = useState("10");
   const [justificativa, setJustificativa] = useState("");
 
+  const { showToast } = useToast();
+
   async function enviar() {
-    const resp = await fetch(`/api/ouvidoria/admin/${id}/prorrogar`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        dias: Number(dias),
-        justificativa,
-      }),
-    });
+    if (!dias || Number(dias) <= 0) {
+      showToast("O número de dias deve ser maior que zero.", "warning");
+      return;
+    }
 
-    const json = await resp.json();
+    if (!justificativa.trim()) {
+      showToast("A justificativa é obrigatória.", "warning");
+      return;
+    }
 
-    if (json.sucesso) {
+    try {
+      const resp = await fetch(`/api/ouvidoria/admin/${id}/prorrogar`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          dias: Number(dias),
+          justificativa,
+        }),
+      });
+
+      const json = await resp.json().catch(() => null);
+
+      if (!resp.ok || !json?.sucesso) {
+        showToast("Erro ao prorrogar prazo.", "error");
+        console.error("❌ Backend error:", json);
+        return;
+      }
+
+      showToast("Prazo prorrogado com sucesso!", "success");
+
       onSuccess();
       onClose();
+
+    } catch (error) {
+      showToast("Falha na comunicação com o servidor.", "error");
+      console.error("❌ Network error:", error);
     }
   }
 

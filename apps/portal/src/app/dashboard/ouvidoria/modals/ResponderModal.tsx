@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useToast } from "@/src/components/ui/toast/ToastProvider";
 
 interface Props {
   id: string;
@@ -12,33 +13,43 @@ export function ManifestacaoRespostaModal({ id, onClose, onSuccess }: Props) {
   const [resposta, setResposta] = useState("");
   const [anexo, setAnexo] = useState("");
 
+  const { showToast } = useToast();
+
   async function enviar() {
-    const resp = await fetch(`/api/ouvidoria/admin/${id}/responder`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        texto: resposta,
-        anexoUrl: anexo || undefined,
-      }),
-    });
-  
-    let json: any = null;
-    try {
-      json = await resp.json();
-    } catch {
-      console.error("❌ JSON vazio do backend");
-    }
-  
-    if (!resp.ok || !json?.sucesso) {
-      console.error("❌ Falha ao responder:", json);
-      alert("Erro ao enviar resposta.");
+    if (!resposta.trim()) {
+      showToast("A resposta não pode estar vazia.", "warning");
       return;
     }
-  
-    onSuccess();
-    onClose();
+
+    try {
+      const resp = await fetch(`/api/ouvidoria/admin/${id}/responder`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          texto: resposta,
+          anexoUrl: anexo || undefined,
+        }),
+      });
+
+      const json = await resp.json().catch(() => null);
+
+      if (!resp.ok || !json?.sucesso) {
+        showToast("Erro ao enviar resposta.", "error");
+        console.error("❌ Backend retornou erro:", json);
+        return;
+      }
+
+      showToast("Resposta enviada com sucesso!", "success");
+
+      onSuccess();
+      onClose();
+
+    } catch (error) {
+      showToast("Falha na comunicação com o servidor.", "error");
+      console.error("❌ Erro inesperado:", error);
+    }
   }
-  
+
   return (
     <div className="modal-content">
       <h2>Responder Manifestação</h2>
