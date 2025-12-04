@@ -59,18 +59,19 @@ model Usuario {
 }
 
 model Cliente {
-  id           String   @id @default(uuid())
+  id           String          @id @default(uuid())
   nome         String
-  cnpj         String?  @unique
-  dominio      String?  @unique
+  cnpj         String?         @unique
+  dominio      String?         @unique
   dominioDev   String?
   logoUrl      String?
-  ativo        Boolean  @default(true)
-  criadoEm     DateTime @default(now())
-  atualizadoEm DateTime @updatedAt
+  ativo        Boolean         @default(true)
+  criadoEm     DateTime        @default(now())
+  atualizadoEm DateTime        @updatedAt
+  usuarios     Usuario[]
+  modulos      ClienteModulo[]
 
-  usuarios Usuario[]
-  modulos  ClienteModulo[]
+  faqs Faq[]
 
   @@map("clientes")
 }
@@ -615,8 +616,10 @@ model Faq {
   pergunta     String
   resposta     String
   ativa        Boolean   @default(true)
-  Usuario      Usuario   @relation(fields: [criadoPor], references: [id])
-  criadoPor    String
+  clienteId    String
+  cliente      Cliente   @relation(fields: [clienteId], references: [id])
+  usuarioId    String
+  usuario      Usuario   @relation(fields: [usuarioId], references: [id])
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
   excluidoEm   DateTime?

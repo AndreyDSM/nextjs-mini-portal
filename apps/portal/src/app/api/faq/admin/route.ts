@@ -1,73 +1,76 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import prisma from "@brportais/prisma";
 import { requireAdmin } from "@/src/core/auth/permissions";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 import { z } from "zod";
 
 const schema = z.object({
-  pergunta: z
-    .string("Digite uma pergunta válida")
-    .min(10, "A pergunta deve conter 10 caracteres ou mais."),
-  resposta: z
-    .string("Digite uma pergunta válida")
-    .min(20, "A resposta deve conter 20 caracteres ou mais."),
+  pergunta: z.string().min(10, "A pergunta deve conter 10 caracteres ou mais."),
+  resposta: z.string().min(20, "A resposta deve conter 20 caracteres ou mais."),
   ativa: z.boolean().optional(),
 });
 
-export async function POST(req: Request) {
-  const user = await requireAdmin();
+export async function POST(req: NextRequest) {
+  const admin = await requireAdmin();
+  if (admin instanceof NextResponse) return admin;
+
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+  const { clienteId } = tenant;
 
   const body = schema.safeParse(await req.json());
-
   if (!body.success) {
-    const msgError = body.error.issues[0].message;
     return NextResponse.json(
-      { sucesso: false, mensagem: msgError },
+      { sucesso: false, mensagem: body.error.issues[0].message },
       { status: 400 }
     );
   }
 
   const date = new Date();
+
   const faq = await prisma.faq.create({
     data: {
+      clienteId,
+      usuarioId: admin.usuarioId,
       pergunta: body.data.pergunta,
       resposta: body.data.resposta,
       ...(Object.keys(body.data).includes("ativa") && {
         ativa: body.data.ativa,
       }),
-      atualizadoEm: date,
       criadoEm: date,
-      criadoPor: user.usuarioId,
+      atualizadoEm: date,
     },
   });
 
   return NextResponse.json({ sucesso: true, faq });
 }
 
-export async function GET(req: Request) {
-  const user = await requireAdmin();
-  const { searchParams } = new URL(req.url);
+export async function GET(req: NextRequest) {
+  const admin = await requireAdmin();
+  if (admin instanceof NextResponse) return admin;
 
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+  const { clienteId } = tenant;
+
+  const { searchParams } = req.nextUrl;
   const ativa = searchParams.get("ativa") === "sim";
   const pagina = Number(searchParams.get("pagina")) || 1;
   const limite = Number(searchParams.get("limite")) || 25;
-
   const skip = (pagina - 1) * limite;
 
   const [faqs, total] = await prisma.$transaction([
     prisma.faq.findMany({
       where: {
-        criadoPor: user.usuarioId,
-        ativa: ativa,
+        clienteId,
+        ...(searchParams.has("ativa") && { ativa }),
         excluidoEm: null,
       },
-      skip: skip,
+      skip,
       take: limite,
     }),
     prisma.faq.count({
-      where: {
-        criadoPor: user.usuarioId,
-        excluidoEm: null,
-      },
+      where: { clienteId, excluidoEm: null },
     }),
   ]);
 
