@@ -692,8 +692,9 @@ model Empenho {
   Liquidacoes Liquidacao[]
   Pagamentos  Pagamento[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -712,8 +713,9 @@ model Liquidacao {
   valorLiquidado Float
   descricao      String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -733,8 +735,9 @@ model Pagamento {
   tipoPagamento String
   fonteRecurso  String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
