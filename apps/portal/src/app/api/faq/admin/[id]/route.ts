@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import prisma from "@brportais/prisma";
 import { requireAdmin } from "@/src/core/auth/permissions";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
@@ -11,7 +11,7 @@ const schema = z.object({
 });
 
 export async function GET(
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const admin = await requireAdmin();
@@ -42,9 +42,9 @@ export async function GET(
 }
 
 export async function PUT(
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-) {
+)  {
   const admin = await requireAdmin();
   if (admin instanceof NextResponse) return admin;
 
@@ -89,9 +89,9 @@ export async function PUT(
 }
 
 export async function DELETE(
-  req: Request,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-) {
+){
   const admin = await requireAdmin();
   if (admin instanceof NextResponse) return admin;
 

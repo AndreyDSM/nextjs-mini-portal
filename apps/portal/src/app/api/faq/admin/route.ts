@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import prisma from "@brportais/prisma";
 import { requireAdmin } from "@/src/core/auth/permissions";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
@@ -10,7 +10,7 @@ const schema = z.object({
   ativa: z.boolean().optional(),
 });
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   const admin = await requireAdmin();
   if (admin instanceof NextResponse) return admin;
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
   return NextResponse.json({ sucesso: true, faq });
 }
 
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   const admin = await requireAdmin();
   if (admin instanceof NextResponse) return admin;
 
@@ -53,7 +53,7 @@ export async function GET(req: Request) {
   if (tenant instanceof NextResponse) return tenant;
   const { clienteId } = tenant;
 
-  const { searchParams } = new URL(req.url);
+  const { searchParams } = req.nextUrl;
   const ativa = searchParams.get("ativa") === "sim";
   const pagina = Number(searchParams.get("pagina")) || 1;
   const limite = Number(searchParams.get("limite")) || 25;

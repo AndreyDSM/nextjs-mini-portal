@@ -6,8 +6,8 @@
   "main": "./prisma.js",
   "exports": {
     ".": {
-      "import": "./prisma.js",
-      "types": "./generated/client/index.d.ts"
+      "import": "./prisma.ts",
+      "require": "./prisma.js"
     }
   },
   "prisma": {

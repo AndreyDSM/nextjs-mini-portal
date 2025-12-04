@@ -58,3 +58,62 @@
 .modal-actions .btn-salvar:hover {
   background: #1d4ed8;
 }
+
+/* ==========================
+   OVERLAY DO MODAL
+========================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+}
+
+/* ==========================
+   CAIXA DO MODAL
+========================== */
+.modal-box {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 95%;
+  max-width: 600px;
+  animation: fadeInModal 0.25s ease;
+  position: relative;
+  box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================
+   BOTÃO FECHAR
+========================== */
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #475569;
+}
+
+.modal-close:hover {
+  color: #1e293b;
+}
+
+/* ==========================
+   ANIMAÇÃO
+========================== */
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

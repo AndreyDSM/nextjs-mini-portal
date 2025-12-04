@@ -25,7 +25,7 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     { nome: "ESIC", icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
     { nome: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
     { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
-    { nome: "FAQ", icon: <FiHelpCircle />, label: "FAQ", link: "/dashboard/faq" }
+    { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" }
 
   ];
 

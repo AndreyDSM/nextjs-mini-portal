@@ -1,10 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   const tenant = await resolveTenant(req);
   if (tenant instanceof NextResponse) return tenant;
+
   const { clienteId } = tenant;
 
   const { searchParams } = new URL(req.url);

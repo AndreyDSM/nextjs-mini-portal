@@ -1,6 +1,8 @@
-import { PrismaClient } from "./generated/client/index.js";
+import { PrismaClient } from "./generated/client";
 
-const globalForPrisma = globalThis;
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
 
 export const prisma =
   globalForPrisma.prisma ??
@@ -12,5 +14,5 @@ if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }
 
-export * from "./generated/client/index.js";
+export * from "./generated/client";
 export default prisma;
