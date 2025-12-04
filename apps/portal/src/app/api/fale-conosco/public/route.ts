@@ -1,57 +1,44 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { z } from "zod";
-import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
-const schema = z.object({
-  nome: z.string().trim().min(3, "O nome deve ter no mínimo 3 caracteres."),
-  email: z.email("Digite um email válido").trim(),
-  assunto: z.string().min(5, "O assunto deve conter no mínimo 5 caracteres."),
-  mensagem: z
-    .string()
-    .min(10, "A mensagem deve conter no mínimo 5 caracteres."),
-  telefone: z
-    .string()
-    .regex(/^(\(?\d{2}\)?\s?)?(9?\d{4})-?\d{4}$/, "Telefone inválido"),
-});
-
-export async function POST(req: NextRequest) {
+export async function GET(req: NextRequest) {
   try {
     // 🔹 Multi-tenant seguro
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 
-    const body = await req.json();
-    const dataParsed = await schema.safeParseAsync(body);
-
-    if (!dataParsed.success) {
-      const msgError = body.error.issues[0].message;
+    if (!clienteId) {
       return NextResponse.json(
-        { sucesso: false, erro: msgError },
-        { status: 400 }
+        {
+          sucesso: false,
+          mensagem: "Id do client não localizado.",
+        },
+        {
+          status: 404,
+        }
       );
     }
 
-    const user = await getUserFromRequest();
-    const usuarioId = user?.usuarioId ?? null;
-    const date = new Date();
-
-    const fale_conosco_config = await prisma.faleConoscoConfig.create({
-      data: {
-        email: dataParsed.data.email,
-        criadoEm: date,
-        atualizadoEm: date,
+    const fale_conosco_config = await prisma.faleConoscoConfig.findFirst({
+      where: {
         clienteId: clienteId,
-        usuarioId: usuarioId,
       },
     });
 
-    return NextResponse.json(
-      { sucesso: true, fale_conosco_config },
-      { status: 201 }
-    );
+    if (!fale_conosco_config) {
+      return NextResponse.json(
+        {
+          sucesso: false,
+          mensagem:
+            "Configuração de fale conosco não encontrada para esse cliente.",
+        },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ sucesso: true, fale_conosco_config });
   } catch (err: any) {
     return NextResponse.json(
       { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },

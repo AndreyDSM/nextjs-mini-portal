@@ -16,6 +16,10 @@ const schema = z.object({
 export async function POST(req: Request) {
   const user = await requireAdmin();
 
+  if (user instanceof NextResponse) {
+    return user;
+  }
+
   const body = schema.safeParse(await req.json());
 
   if (!body.success) {
@@ -46,6 +50,10 @@ export async function POST(req: Request) {
 export async function GET(req: Request) {
   const user = await requireAdmin();
   const { searchParams } = new URL(req.url);
+
+  if (user instanceof NextResponse) {
+    return user;
+  }
 
   const ativa = searchParams.get("ativa") === "sim";
   const pagina = Number(searchParams.get("pagina")) || 1;

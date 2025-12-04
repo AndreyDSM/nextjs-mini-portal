@@ -20,6 +20,10 @@ export async function GET(
   const user = await requireAdmin();
   const { id } = await params;
 
+  if (user instanceof NextResponse) {
+    return user;
+  }
+
   if (!id) {
     return NextResponse.json(
       {
@@ -62,6 +66,10 @@ export async function PUT(
 ) {
   const user = await requireAdmin();
   const { id } = await params;
+
+  if (user instanceof NextResponse) {
+    return user;
+  }
 
   if (!id) {
     return NextResponse.json(
@@ -110,6 +118,10 @@ export async function DELETE(
 ) {
   const user = await requireAdmin();
   const { id } = await params;
+
+  if (user instanceof NextResponse) {
+    return user;
+  }
 
   if (!id) {
     return NextResponse.json(
