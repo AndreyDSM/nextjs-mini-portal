@@ -1,7 +1,10 @@
+// src/app/layout.tsx
 import "../styles/tailwind.css";
+import "../styles/globals.css";
 import { cookies } from "next/headers";
 import { prisma } from "@brportais/prisma";
 import { Providers } from "./Providers";
+import VLibras from "@/src/components/VLibras";
 
 export const metadata = {
   title: "Portal Transparência",
@@ -20,10 +23,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   }
 
   return (
-    <html lang="pt-BR">
-      <body>
+    <html lang="pt-BR" suppressHydrationWarning>
+      <body className="bg-white text-gray-900">
+
+        {/* 👋 VLibras (client component) */}
+        <VLibras />
+
         <Providers>
-          {children}
+          <main id="conteudo-principal" className="min-h-screen">
+            {children}
+          </main>
         </Providers>
       </body>
     </html>

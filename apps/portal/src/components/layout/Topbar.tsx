@@ -1,17 +1,35 @@
 "use client";
 
+import AccessibilityBar from "./AccessibilityBar";
+
 export default function Topbar({ clienteId }: { clienteId: string | null }) {
   return (
     <div className="topbar">
-      <div className="topbar-logo">
-        <img src="/icons/governo.svg" width={22} height={22} />
-        <span>Portal da Transparência</span>
+      <div className="topbar-left">
+
+        {/* LINKS DE ACESSIBILIDADE */}
+        <nav className="topbar-accessibility-nav">
+        <a href="/" className="topbar-skip-link">
+            Home
+          </a>
+          <span className="separator"> | </span>
+          <a href="#conteudo-principal" className="topbar-skip-link">
+            Ir para o conteúdo principal
+          </a>
+          <span className="separator"> | </span>
+          <a href="#rodape" className="topbar-skip-link">
+            Ir para o rodapé
+          </a>
+        </nav>
+
       </div>
 
-      <div className="topbar-menu">
-        <a href="/">Início</a>
-        <a href="/ouvidoria">Ouvidoria</a>
-        <a href="/esic">e-SIC</a>
+      <div className="topbar-right">
+        <nav className="topbar-menu">
+          <a href="/acessibilidade">Acessibilidade</a>
+        </nav>
+
+        <AccessibilityBar />
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ export default function PublicHome() {
 
   return (
     <section className="public-container">
-      <h1 className="public-title">Bem-vindo ao portal de {cliente.nome}</h1>
+      <h4 className="public-title">Portal da Transparência - {cliente.nome}</h4>
       <p className="public-subtitle">Escolha abaixo um dos módulos disponíveis:</p>
 
       <div className="grid-modulos">

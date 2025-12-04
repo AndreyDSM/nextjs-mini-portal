@@ -88,7 +88,7 @@
     width: 100%;
     background-color: #f5f5f5;
     border-bottom: 1px solid #ddd;
-    padding: 0.5rem 2rem; 
+    padding: 0.5rem 1rem; 
   }
   
 
@@ -458,6 +458,171 @@ footer {
   font-size: 1.1rem;
   color: var(--text-color);
 }
+
+/* ----- LAYOUT GERAL DO TOPBAR ----- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f5f5;
+  padding: 10px 20px;
+  border-bottom: 3px solid #0b4cd1;
+}
+
+.topbar-left .topbar-logo {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* ----- CONTAINER DO MENU + ACESSIBILIDADE ----- */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px; /* espaço entre menu e acessibilidade */
+}
+
+/* ----- MENU ----- */
+.topbar-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar-menu a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.topbar-menu a:hover {
+  color: #0b4cd1;
+}
+
+/* ----- ACESSIBILIDADE ----- */
+.accessibility-container {
+  display: flex;
+  gap: 10px; /* espaçamento dos botões */
+  align-items: center;
+}
+
+.accessibility-container button {
+  background: white;
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.accessibility-container button:hover {
+  background: #eee;
+  transform: scale(1.08);
+}
+
+/* ----- CONTRASTE ----- */
+.high-contrast {
+  filter: contrast(160%) grayscale(100%);
+}
+
+/* Ajuste da coluna da logo */
+.footer-logo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-logo {
+  width: 160px; /* ajuste se precisar */
+  height: auto;
+}
+
+/* Ícones sociais */
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social img {
+  width: 26px;
+  height: 26px;
+  filter: brightness(0) invert(1); 
+  transition: 0.2s;
+}
+
+.footer-social a:hover img {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start; /* ícone fica alinhado ao topo */
+  gap: 4px; /* espaço entre ícone e texto */
+}
+
+.contact-icon img {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px; /* ajusta o alinhamento vertical do ícone */
+  filter: brightness(0) invert(1);
+}
+
+.contact-text {
+  line-height: 1.3rem;     /* evita linhas muito coladas */
+  color: #fff;             /* mantém contraste */
+  font-size: 0.95rem;
+  display: block;
+}
+
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--footer-text);
+}
+
+.contact-icon img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1); /* deixa branco no footer */
+  margin-top: 2px;
+}
+
+.contact-item span {
+  font-size: 0.9rem;
+  line-height: 1.3rem;
+}
+
+/* GRID COM 3 COLUNAS — 25% / 50% / 25% */
+.footer-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr; /* 🔥 Aqui está o 25% / 50% / 25% */
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .footer-grid-3 {
+    grid-template-columns: 1fr 1fr; /* 2 colunas */
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid-3 {
+    grid-template-columns: 1fr; /* 1 coluna */
+  }
+}
+
+
+
 
 
 

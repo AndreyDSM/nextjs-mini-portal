@@ -20,7 +20,7 @@ export default async function PublicLayout({
       <Topbar clienteId={clienteId} />
       <Header clienteId={clienteId} />
 
-      <main className="portal-container py-6">{children}</main>
+      <main className="portal-container">{children}</main>
 
       <Footer clienteId={clienteId} />
     </>
