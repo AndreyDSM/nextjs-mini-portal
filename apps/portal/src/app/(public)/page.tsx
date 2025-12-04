@@ -1,16 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-type ClienteInfo = {
-  nome: string;
-  logoUrl: string | null;
-  modulos: string[];
-};
+import { useTenant } from "@/src/hooks/useTenant";
 
 export default function PublicHome() {
-  const [cliente, setCliente] = useState<ClienteInfo | null>(null);
-  const [loading, setLoading] = useState(true);
+  const { tenant: cliente, loading } = useTenant();
 
   const todosModulos = [
     { nome: "DESPESAS", label: "Despesas", cor: "#FECACA", icone: "/icons/despesas.svg", link: "/despesas" },
@@ -19,23 +12,9 @@ export default function PublicHome() {
     { nome: "OUVIDORIA", label: "Ouvidoria", cor: "#FCE7F3", icone: "/icons/ouvidoria.svg", link: "/ouvidoria" },
     { nome: "PORTAL", label: "Portal Institucional", cor: "#E0E7FF", icone: "/icons/portal.svg", link: "/portal" },
     { nome: "TRANSPARENCIA", label: "Transparência", cor: "#D1FAE5", icone: "/icons/transparencia.svg", link: "/transparencia" },
+    { nome: "FAQ", label: "FAQ", cor: "#D1FAE5", icone: "/icons/faq.svg", link: "/faq" },
+
   ];
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const resp = await fetch("/api/tenant/me");
-        const data = await resp.json();
-
-        if (data.sucesso) setCliente(data.cliente);
-      } catch (e) {
-        console.error("Erro ao carregar cliente:", e);
-      }
-      setLoading(false);
-    }
-
-    load();
-  }, []);
 
   if (loading) return <p>Carregando...</p>;
   if (!cliente) return <p>Erro ao carregar informações.</p>;

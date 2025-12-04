@@ -1,1 +1,1 @@
-declare module "@brportais/prisma";
+export * from "./generated/client";

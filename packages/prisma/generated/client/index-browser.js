@@ -408,7 +408,8 @@ exports.Prisma.FaqScalarFieldEnum = {
   pergunta: 'pergunta',
   resposta: 'resposta',
   ativa: 'ativa',
-  criadoPor: 'criadoPor',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm',
   excluidoEm: 'excluidoEm'
@@ -656,7 +657,8 @@ exports.Prisma.FaqOrderByRelevanceFieldEnum = {
   id: 'id',
   pergunta: 'pergunta',
   resposta: 'resposta',
-  criadoPor: 'criadoPor'
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId'
 };
 
 exports.Prisma.FaleConoscoConfigOrderByRelevanceFieldEnum = {
