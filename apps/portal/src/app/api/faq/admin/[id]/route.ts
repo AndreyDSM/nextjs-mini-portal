@@ -15,13 +15,27 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const admin = await requireAdmin();
-  if (admin instanceof NextResponse) return admin;
+  if (admin instanceof NextResponse) {
+    return admin;
+  }
 
   const tenant = await resolveTenant(req);
   if (tenant instanceof NextResponse) return tenant;
   const { clienteId } = tenant;
 
   const { id } = await params;
+
+  if (!id) {
+    return NextResponse.json(
+      {
+        sucesso: false,
+        mensagem: "Id da FAQ é obrigatório.",
+      },
+      {
+        status: 400,
+      }
+    );
+  }
 
   const faq = await prisma.faq.findFirst({
     where: {
@@ -44,15 +58,29 @@ export async function GET(
 export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-)  {
+) {
   const admin = await requireAdmin();
-  if (admin instanceof NextResponse) return admin;
+  if (admin instanceof NextResponse) {
+    return admin;
+  }
 
   const tenant = await resolveTenant(req);
   if (tenant instanceof NextResponse) return tenant;
   const { clienteId } = tenant;
 
   const { id } = await params;
+
+  if (!id) {
+    return NextResponse.json(
+      {
+        sucesso: false,
+        mensagem: "Id da FAQ é obrigatório.",
+      },
+      {
+        status: 400,
+      }
+    );
+  }
 
   const body = schema.safeParse(await req.json());
   if (!body.success) {
@@ -91,9 +119,11 @@ export async function PUT(
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
-){
+) {
   const admin = await requireAdmin();
-  if (admin instanceof NextResponse) return admin;
+  if (admin instanceof NextResponse) {
+    return admin;
+  }
 
   const tenant = await resolveTenant(req);
   if (tenant instanceof NextResponse) return tenant;

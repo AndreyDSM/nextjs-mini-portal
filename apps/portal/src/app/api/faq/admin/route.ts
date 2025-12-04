@@ -12,7 +12,10 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
   const admin = await requireAdmin();
-  if (admin instanceof NextResponse) return admin;
+
+  if (admin instanceof NextResponse) {
+    return admin;
+  }
 
   const tenant = await resolveTenant(req);
   if (tenant instanceof NextResponse) return tenant;
@@ -47,7 +50,10 @@ export async function POST(req: NextRequest) {
 
 export async function GET(req: NextRequest) {
   const admin = await requireAdmin();
-  if (admin instanceof NextResponse) return admin;
+
+  if (admin instanceof NextResponse) {
+    return admin;
+  }
 
   const tenant = await resolveTenant(req);
   if (tenant instanceof NextResponse) return tenant;

@@ -417,13 +417,14 @@ exports.Prisma.FaqScalarFieldEnum = {
 
 exports.Prisma.FaleConoscoConfigScalarFieldEnum = {
   id: 'id',
-  emailDestino: 'emailDestino',
+  email: 'email',
   endereco: 'endereco',
-  mensagemAutomatica: 'mensagemAutomatica',
   horarioAtendimento: 'horarioAtendimento',
-  excluidoEm: 'excluidoEm',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
   ativo: 'ativo',
   criadoEm: 'criadoEm',
+  excluidoEm: 'excluidoEm',
   atualizadoEm: 'atualizadoEm'
 };
 
@@ -662,10 +663,11 @@ exports.Prisma.FaqOrderByRelevanceFieldEnum = {
 
 exports.Prisma.FaleConoscoConfigOrderByRelevanceFieldEnum = {
   id: 'id',
-  emailDestino: 'emailDestino',
+  email: 'email',
   endereco: 'endereco',
-  mensagemAutomatica: 'mensagemAutomatica',
-  horarioAtendimento: 'horarioAtendimento'
+  horarioAtendimento: 'horarioAtendimento',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId'
 };
 
 exports.Prisma.TelefoneOrderByRelevanceFieldEnum = {
