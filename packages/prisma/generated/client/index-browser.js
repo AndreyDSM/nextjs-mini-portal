@@ -180,6 +180,8 @@ exports.Prisma.CredorScalarFieldEnum = {
   nome: 'nome',
   cpfCnpj: 'cpfCnpj',
   tipoPessoa: 'tipoPessoa',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 };
@@ -437,6 +439,45 @@ exports.Prisma.TelefoneScalarFieldEnum = {
   faleConoscoConfigId: 'faleConoscoConfigId'
 };
 
+exports.Prisma.EmpenhoScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  numero: 'numero',
+  ano: 'ano',
+  descricao: 'descricao',
+  valorEmpenhado: 'valorEmpenhado',
+  dataEmpenho: 'dataEmpenho',
+  credorId: 'credorId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LiquidacaoScalarFieldEnum = {
+  id: 'id',
+  empenhoId: 'empenhoId',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  dataLiquidacao: 'dataLiquidacao',
+  valorLiquidado: 'valorLiquidado',
+  descricao: 'descricao',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PagamentoScalarFieldEnum = {
+  id: 'id',
+  empenhoId: 'empenhoId',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  dataPagamento: 'dataPagamento',
+  valorPago: 'valorPago',
+  tipoPagamento: 'tipoPagamento',
+  fonteRecurso: 'fonteRecurso',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -494,7 +535,9 @@ exports.Prisma.CredorOrderByRelevanceFieldEnum = {
   id: 'id',
   nome: 'nome',
   cpfCnpj: 'cpfCnpj',
-  tipoPessoa: 'tipoPessoa'
+  tipoPessoa: 'tipoPessoa',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId'
 };
 
 exports.Prisma.DespesaOrderByRelevanceFieldEnum = {
@@ -675,6 +718,32 @@ exports.Prisma.TelefoneOrderByRelevanceFieldEnum = {
   numero: 'numero',
   faleConoscoConfigId: 'faleConoscoConfigId'
 };
+
+exports.Prisma.EmpenhoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  numero: 'numero',
+  descricao: 'descricao',
+  credorId: 'credorId'
+};
+
+exports.Prisma.LiquidacaoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  empenhoId: 'empenhoId',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  descricao: 'descricao'
+};
+
+exports.Prisma.PagamentoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  empenhoId: 'empenhoId',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  tipoPagamento: 'tipoPagamento',
+  fonteRecurso: 'fonteRecurso'
+};
 exports.PerfilUsuario = exports.$Enums.PerfilUsuario = {
   SUPERADMIN: 'SUPERADMIN',
   ADMIN: 'ADMIN',
@@ -811,7 +880,10 @@ exports.Prisma.ModelName = {
   Aditivo: 'Aditivo',
   Faq: 'Faq',
   FaleConoscoConfig: 'FaleConoscoConfig',
-  Telefone: 'Telefone'
+  Telefone: 'Telefone',
+  Empenho: 'Empenho',
+  Liquidacao: 'Liquidacao',
+  Pagamento: 'Pagamento'
 };
 
 /**
