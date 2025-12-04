@@ -53,6 +53,10 @@ model Usuario {
 
   fale_conosco_config FaleConoscoConfig[]
   faq                 Faq[]
+  credores            Credor[]
+  empenhos            Empenho[]
+  pagamentos          Pagamento[]
+  liquidacores        Liquidacao[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -75,6 +79,10 @@ model Cliente {
   modulos             ClienteModulo[]
   fale_conosco_config FaleConoscoConfig[]
   faqs                Faq[]
+  credores            Credor[]
+  empenhos            Empenho[]
+  pagamentos          Pagamento[]
+  liquidacores        Liquidacao[]
 
   @@map("clientes")
 }
@@ -145,16 +153,23 @@ model UnidadeOrcamentaria {
 }
 
 model Credor {
-  id         String @id @default(uuid())
+  id         String  @id @default(uuid())
   nome       String
-  cpfCnpj    String @unique @map("cpf_cnpj")
-  tipoPessoa String @map("tipo_pessoa")
+  cpfCnpj    String  @unique @map("cpf_cnpj")
+  tipoPessoa String  @map("tipo_pessoa")
+  Cliente    Cliente @relation(fields: [clienteId], references: [id])
+  clienteId  String
+  Usuario    Usuario @relation(fields: [usuarioId], references: [id])
+  usuarioId  String
 
   despesas Despesa[]
+  Empenhos Empenho[]
 
   criadoEm     DateTime @default(now()) @map("criado_em")
   atualizadoEm DateTime @updatedAt @map("atualizado_em")
 
+  @@index([clienteId])
+  @@index([usuarioId])
   @@map("credor")
 }
 
@@ -658,4 +673,70 @@ model Telefone {
   faleConoscoConfig   FaleConoscoConfig @relation(fields: [faleConoscoConfigId], references: [id])
 
   @@map("telefones_fc")
+}
+
+model Empenho {
+  id             String   @id @default(uuid())
+  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId      String
+  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId      String
+  numero         String
+  ano            Int
+  descricao      String
+  valorEmpenhado Float
+  Credor         Credor   @relation(fields: [credorId], references: [id])
+  dataEmpenho    DateTime
+  credorId       String
+
+  Liquidacoes Liquidacao[]
+  Pagamentos  Pagamento[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("empenhos")
+}
+
+model Liquidacao {
+  id             String   @id @default(uuid())
+  Empenho        Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId      String
+  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId      String
+  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId      String
+  dataLiquidacao DateTime
+  valorLiquidado Float
+  descricao      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("liquidacoes")
+}
+
+model Pagamento {
+  id            String   @id @default(uuid())
+  Empenho       Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId     String
+  Cliente       Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId     String
+  Usuario       Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId     String
+  dataPagamento DateTime
+  valorPago     Float
+  tipoPagamento String
+  fonteRecurso  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("pagamentos")
 }
