@@ -57,6 +57,7 @@ model Usuario {
   empenhos            Empenho[]
   pagamentos          Pagamento[]
   liquidacores        Liquidacao[]
+  despesas            Despesa[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -83,6 +84,7 @@ model Cliente {
   empenhos            Empenho[]
   pagamentos          Pagamento[]
   liquidacores        Liquidacao[]
+  despesas            Despesa[]
 
   @@map("clientes")
 }
@@ -192,6 +194,11 @@ model Despesa {
   valorPago      Decimal @default(0) @map("valor_pago")
 
   descricao String
+
+  Cliente   Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId String
+  Usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+  usuarioId String?
 
   orgaoSuperiorId String? @map("orgao_superior_id")
   orgaoSuperior   Orgao?  @relation(fields: [orgaoSuperiorId], references: [id])
@@ -692,8 +699,9 @@ model Empenho {
   Liquidacoes Liquidacao[]
   Pagamentos  Pagamento[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -712,8 +720,9 @@ model Liquidacao {
   valorLiquidado Float
   descricao      String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -733,8 +742,9 @@ model Pagamento {
   tipoPagamento String
   fonteRecurso  String?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])

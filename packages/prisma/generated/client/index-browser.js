@@ -201,6 +201,8 @@ exports.Prisma.DespesaScalarFieldEnum = {
   valorLiquidado: 'valorLiquidado',
   valorPago: 'valorPago',
   descricao: 'descricao',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
   orgaoSuperiorId: 'orgaoSuperiorId',
   unidadeOrcId: 'unidadeOrcId',
   funcao: 'funcao',
@@ -449,8 +451,9 @@ exports.Prisma.EmpenhoScalarFieldEnum = {
   valorEmpenhado: 'valorEmpenhado',
   dataEmpenho: 'dataEmpenho',
   credorId: 'credorId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.LiquidacaoScalarFieldEnum = {
@@ -461,8 +464,9 @@ exports.Prisma.LiquidacaoScalarFieldEnum = {
   dataLiquidacao: 'dataLiquidacao',
   valorLiquidado: 'valorLiquidado',
   descricao: 'descricao',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.PagamentoScalarFieldEnum = {
@@ -474,8 +478,9 @@ exports.Prisma.PagamentoScalarFieldEnum = {
   valorPago: 'valorPago',
   tipoPagamento: 'tipoPagamento',
   fonteRecurso: 'fonteRecurso',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.SortOrder = {
@@ -546,6 +551,8 @@ exports.Prisma.DespesaOrderByRelevanceFieldEnum = {
   numeroLiquidacao: 'numeroLiquidacao',
   numeroPagamento: 'numeroPagamento',
   descricao: 'descricao',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
   orgaoSuperiorId: 'orgaoSuperiorId',
   unidadeOrcId: 'unidadeOrcId',
   funcao: 'funcao',
