@@ -3567,6 +3567,7 @@ export namespace Prisma {
     empenhos: number
     pagamentos: number
     liquidacores: number
+    despesas: number
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3576,6 +3577,7 @@ export namespace Prisma {
     empenhos?: boolean | UsuarioCountOutputTypeCountEmpenhosArgs
     pagamentos?: boolean | UsuarioCountOutputTypeCountPagamentosArgs
     liquidacores?: boolean | UsuarioCountOutputTypeCountLiquidacoresArgs
+    despesas?: boolean | UsuarioCountOutputTypeCountDespesasArgs
   }
 
   // Custom InputTypes
@@ -3631,6 +3633,13 @@ export namespace Prisma {
     where?: LiquidacaoWhereInput
   }
 
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountDespesasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DespesaWhereInput
+  }
+
 
   /**
    * Count Type ClienteCountOutputType
@@ -3645,6 +3654,7 @@ export namespace Prisma {
     empenhos: number
     pagamentos: number
     liquidacores: number
+    despesas: number
   }
 
   export type ClienteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3656,6 +3666,7 @@ export namespace Prisma {
     empenhos?: boolean | ClienteCountOutputTypeCountEmpenhosArgs
     pagamentos?: boolean | ClienteCountOutputTypeCountPagamentosArgs
     liquidacores?: boolean | ClienteCountOutputTypeCountLiquidacoresArgs
+    despesas?: boolean | ClienteCountOutputTypeCountDespesasArgs
   }
 
   // Custom InputTypes
@@ -3723,6 +3734,13 @@ export namespace Prisma {
    */
   export type ClienteCountOutputTypeCountLiquidacoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LiquidacaoWhereInput
+  }
+
+  /**
+   * ClienteCountOutputType without action
+   */
+  export type ClienteCountOutputTypeCountDespesasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DespesaWhereInput
   }
 
 
@@ -4523,6 +4541,7 @@ export namespace Prisma {
     empenhos?: boolean | Usuario$empenhosArgs<ExtArgs>
     pagamentos?: boolean | Usuario$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Usuario$liquidacoresArgs<ExtArgs>
+    despesas?: boolean | Usuario$despesasArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuario"]>
 
@@ -4550,6 +4569,7 @@ export namespace Prisma {
     empenhos?: boolean | Usuario$empenhosArgs<ExtArgs>
     pagamentos?: boolean | Usuario$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Usuario$liquidacoresArgs<ExtArgs>
+    despesas?: boolean | Usuario$despesasArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -4563,6 +4583,7 @@ export namespace Prisma {
       empenhos: Prisma.$EmpenhoPayload<ExtArgs>[]
       pagamentos: Prisma.$PagamentoPayload<ExtArgs>[]
       liquidacores: Prisma.$LiquidacaoPayload<ExtArgs>[]
+      despesas: Prisma.$DespesaPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4922,6 +4943,7 @@ export namespace Prisma {
     empenhos<T extends Usuario$empenhosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$empenhosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmpenhoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pagamentos<T extends Usuario$pagamentosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$pagamentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     liquidacores<T extends Usuario$liquidacoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$liquidacoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LiquidacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    despesas<T extends Usuario$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5448,6 +5470,30 @@ export namespace Prisma {
   }
 
   /**
+   * Usuario.despesas
+   */
+  export type Usuario$despesasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Despesa
+     */
+    select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DespesaInclude<ExtArgs> | null
+    where?: DespesaWhereInput
+    orderBy?: DespesaOrderByWithRelationInput | DespesaOrderByWithRelationInput[]
+    cursor?: DespesaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DespesaScalarFieldEnum | DespesaScalarFieldEnum[]
+  }
+
+  /**
    * Usuario without action
    */
   export type UsuarioDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5670,6 +5716,7 @@ export namespace Prisma {
     empenhos?: boolean | Cliente$empenhosArgs<ExtArgs>
     pagamentos?: boolean | Cliente$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Cliente$liquidacoresArgs<ExtArgs>
+    despesas?: boolean | Cliente$despesasArgs<ExtArgs>
     _count?: boolean | ClienteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cliente"]>
 
@@ -5697,6 +5744,7 @@ export namespace Prisma {
     empenhos?: boolean | Cliente$empenhosArgs<ExtArgs>
     pagamentos?: boolean | Cliente$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Cliente$liquidacoresArgs<ExtArgs>
+    despesas?: boolean | Cliente$despesasArgs<ExtArgs>
     _count?: boolean | ClienteCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -5711,6 +5759,7 @@ export namespace Prisma {
       empenhos: Prisma.$EmpenhoPayload<ExtArgs>[]
       pagamentos: Prisma.$PagamentoPayload<ExtArgs>[]
       liquidacores: Prisma.$LiquidacaoPayload<ExtArgs>[]
+      despesas: Prisma.$DespesaPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6070,6 +6119,7 @@ export namespace Prisma {
     empenhos<T extends Cliente$empenhosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$empenhosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmpenhoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pagamentos<T extends Cliente$pagamentosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$pagamentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     liquidacores<T extends Cliente$liquidacoresArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$liquidacoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LiquidacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    despesas<T extends Cliente$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6640,6 +6690,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LiquidacaoScalarFieldEnum | LiquidacaoScalarFieldEnum[]
+  }
+
+  /**
+   * Cliente.despesas
+   */
+  export type Cliente$despesasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Despesa
+     */
+    select?: DespesaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Despesa
+     */
+    omit?: DespesaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DespesaInclude<ExtArgs> | null
+    where?: DespesaWhereInput
+    orderBy?: DespesaOrderByWithRelationInput | DespesaOrderByWithRelationInput[]
+    cursor?: DespesaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DespesaScalarFieldEnum | DespesaScalarFieldEnum[]
   }
 
   /**
@@ -11544,6 +11618,8 @@ export namespace Prisma {
     valorLiquidado: Decimal | null
     valorPago: Decimal | null
     descricao: string | null
+    clienteId: string | null
+    usuarioId: string | null
     orgaoSuperiorId: string | null
     unidadeOrcId: string | null
     funcao: string | null
@@ -11581,6 +11657,8 @@ export namespace Prisma {
     valorLiquidado: Decimal | null
     valorPago: Decimal | null
     descricao: string | null
+    clienteId: string | null
+    usuarioId: string | null
     orgaoSuperiorId: string | null
     unidadeOrcId: string | null
     funcao: string | null
@@ -11618,6 +11696,8 @@ export namespace Prisma {
     valorLiquidado: number
     valorPago: number
     descricao: number
+    clienteId: number
+    usuarioId: number
     orgaoSuperiorId: number
     unidadeOrcId: number
     funcao: number
@@ -11673,6 +11753,8 @@ export namespace Prisma {
     valorLiquidado?: true
     valorPago?: true
     descricao?: true
+    clienteId?: true
+    usuarioId?: true
     orgaoSuperiorId?: true
     unidadeOrcId?: true
     funcao?: true
@@ -11710,6 +11792,8 @@ export namespace Prisma {
     valorLiquidado?: true
     valorPago?: true
     descricao?: true
+    clienteId?: true
+    usuarioId?: true
     orgaoSuperiorId?: true
     unidadeOrcId?: true
     funcao?: true
@@ -11747,6 +11831,8 @@ export namespace Prisma {
     valorLiquidado?: true
     valorPago?: true
     descricao?: true
+    clienteId?: true
+    usuarioId?: true
     orgaoSuperiorId?: true
     unidadeOrcId?: true
     funcao?: true
@@ -11871,6 +11957,8 @@ export namespace Prisma {
     valorLiquidado: Decimal
     valorPago: Decimal
     descricao: string
+    clienteId: string
+    usuarioId: string | null
     orgaoSuperiorId: string | null
     unidadeOrcId: string | null
     funcao: string | null
@@ -11927,6 +12015,8 @@ export namespace Prisma {
     valorLiquidado?: boolean
     valorPago?: boolean
     descricao?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
     orgaoSuperiorId?: boolean
     unidadeOrcId?: boolean
     funcao?: boolean
@@ -11947,6 +12037,8 @@ export namespace Prisma {
     anoLicitacao?: boolean
     criadoEm?: boolean
     atualizadoEm?: boolean
+    Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    Usuario?: boolean | Despesa$UsuarioArgs<ExtArgs>
     orgaoSuperior?: boolean | Despesa$orgaoSuperiorArgs<ExtArgs>
     unidadeOrc?: boolean | Despesa$unidadeOrcArgs<ExtArgs>
     credor?: boolean | Despesa$credorArgs<ExtArgs>
@@ -11969,6 +12061,8 @@ export namespace Prisma {
     valorLiquidado?: boolean
     valorPago?: boolean
     descricao?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
     orgaoSuperiorId?: boolean
     unidadeOrcId?: boolean
     funcao?: boolean
@@ -11991,8 +12085,10 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
-  export type DespesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exercicio" | "dataRegistro" | "dataEmpenho" | "dataLiquidacao" | "dataPagamento" | "numeroEmpenho" | "numeroLiquidacao" | "numeroPagamento" | "fase" | "valorEmpenhado" | "valorLiquidado" | "valorPago" | "descricao" | "orgaoSuperiorId" | "unidadeOrcId" | "funcao" | "subfuncao" | "programa" | "acao" | "categoriaEconomica" | "grupoDespesa" | "modalidadeAplicacao" | "elementoDespesa" | "subelemento" | "fonteRecurso" | "credorId" | "cpfCnpjFavorecido" | "nomeFavorecido" | "modalidadeLicitacao" | "numeroLicitacao" | "anoLicitacao" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["despesa"]>
+  export type DespesaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "exercicio" | "dataRegistro" | "dataEmpenho" | "dataLiquidacao" | "dataPagamento" | "numeroEmpenho" | "numeroLiquidacao" | "numeroPagamento" | "fase" | "valorEmpenhado" | "valorLiquidado" | "valorPago" | "descricao" | "clienteId" | "usuarioId" | "orgaoSuperiorId" | "unidadeOrcId" | "funcao" | "subfuncao" | "programa" | "acao" | "categoriaEconomica" | "grupoDespesa" | "modalidadeAplicacao" | "elementoDespesa" | "subelemento" | "fonteRecurso" | "credorId" | "cpfCnpjFavorecido" | "nomeFavorecido" | "modalidadeLicitacao" | "numeroLicitacao" | "anoLicitacao" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["despesa"]>
   export type DespesaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    Usuario?: boolean | Despesa$UsuarioArgs<ExtArgs>
     orgaoSuperior?: boolean | Despesa$orgaoSuperiorArgs<ExtArgs>
     unidadeOrc?: boolean | Despesa$unidadeOrcArgs<ExtArgs>
     credor?: boolean | Despesa$credorArgs<ExtArgs>
@@ -12001,6 +12097,8 @@ export namespace Prisma {
   export type $DespesaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Despesa"
     objects: {
+      Cliente: Prisma.$ClientePayload<ExtArgs>
+      Usuario: Prisma.$UsuarioPayload<ExtArgs> | null
       orgaoSuperior: Prisma.$OrgaoPayload<ExtArgs> | null
       unidadeOrc: Prisma.$UnidadeOrcamentariaPayload<ExtArgs> | null
       credor: Prisma.$CredorPayload<ExtArgs> | null
@@ -12020,6 +12118,8 @@ export namespace Prisma {
       valorLiquidado: Prisma.Decimal
       valorPago: Prisma.Decimal
       descricao: string
+      clienteId: string
+      usuarioId: string | null
       orgaoSuperiorId: string | null
       unidadeOrcId: string | null
       funcao: string | null
@@ -12380,6 +12480,8 @@ export namespace Prisma {
    */
   export interface Prisma__DespesaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    Cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    Usuario<T extends Despesa$UsuarioArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$UsuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     orgaoSuperior<T extends Despesa$orgaoSuperiorArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$orgaoSuperiorArgs<ExtArgs>>): Prisma__OrgaoClient<$Result.GetResult<Prisma.$OrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     unidadeOrc<T extends Despesa$unidadeOrcArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$unidadeOrcArgs<ExtArgs>>): Prisma__UnidadeOrcamentariaClient<$Result.GetResult<Prisma.$UnidadeOrcamentariaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     credor<T extends Despesa$credorArgs<ExtArgs> = {}>(args?: Subset<T, Despesa$credorArgs<ExtArgs>>): Prisma__CredorClient<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -12426,6 +12528,8 @@ export namespace Prisma {
     readonly valorLiquidado: FieldRef<"Despesa", 'Decimal'>
     readonly valorPago: FieldRef<"Despesa", 'Decimal'>
     readonly descricao: FieldRef<"Despesa", 'String'>
+    readonly clienteId: FieldRef<"Despesa", 'String'>
+    readonly usuarioId: FieldRef<"Despesa", 'String'>
     readonly orgaoSuperiorId: FieldRef<"Despesa", 'String'>
     readonly unidadeOrcId: FieldRef<"Despesa", 'String'>
     readonly funcao: FieldRef<"Despesa", 'String'>
@@ -12786,6 +12890,25 @@ export namespace Prisma {
      * Limit how many Despesas to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Despesa.Usuario
+   */
+  export type Despesa$UsuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
   }
 
   /**
@@ -33078,8 +33201,9 @@ export namespace Prisma {
     valorEmpenhado: number | null
     dataEmpenho: Date | null
     credorId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type EmpenhoMaxAggregateOutputType = {
@@ -33092,8 +33216,9 @@ export namespace Prisma {
     valorEmpenhado: number | null
     dataEmpenho: Date | null
     credorId: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type EmpenhoCountAggregateOutputType = {
@@ -33106,8 +33231,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: number
     credorId: number
-    createdAt: number
-    updatedAt: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
     _all: number
   }
 
@@ -33132,8 +33258,9 @@ export namespace Prisma {
     valorEmpenhado?: true
     dataEmpenho?: true
     credorId?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type EmpenhoMaxAggregateInputType = {
@@ -33146,8 +33273,9 @@ export namespace Prisma {
     valorEmpenhado?: true
     dataEmpenho?: true
     credorId?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type EmpenhoCountAggregateInputType = {
@@ -33160,8 +33288,9 @@ export namespace Prisma {
     valorEmpenhado?: true
     dataEmpenho?: true
     credorId?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
     _all?: true
   }
 
@@ -33261,8 +33390,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date
     credorId: string
-    createdAt: Date
-    updatedAt: Date
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
     _count: EmpenhoCountAggregateOutputType | null
     _avg: EmpenhoAvgAggregateOutputType | null
     _sum: EmpenhoSumAggregateOutputType | null
@@ -33294,8 +33424,9 @@ export namespace Prisma {
     valorEmpenhado?: boolean
     dataEmpenho?: boolean
     credorId?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     Credor?: boolean | CredorDefaultArgs<ExtArgs>
@@ -33316,11 +33447,12 @@ export namespace Prisma {
     valorEmpenhado?: boolean
     dataEmpenho?: boolean
     credorId?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
   }
 
-  export type EmpenhoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "numero" | "ano" | "descricao" | "valorEmpenhado" | "dataEmpenho" | "credorId" | "createdAt" | "updatedAt", ExtArgs["result"]["empenho"]>
+  export type EmpenhoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "numero" | "ano" | "descricao" | "valorEmpenhado" | "dataEmpenho" | "credorId" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["empenho"]>
   export type EmpenhoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -33349,8 +33481,9 @@ export namespace Prisma {
       valorEmpenhado: number
       dataEmpenho: Date
       credorId: string
-      createdAt: Date
-      updatedAt: Date
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
     }, ExtArgs["result"]["empenho"]>
     composites: {}
   }
@@ -33734,8 +33867,9 @@ export namespace Prisma {
     readonly valorEmpenhado: FieldRef<"Empenho", 'Float'>
     readonly dataEmpenho: FieldRef<"Empenho", 'DateTime'>
     readonly credorId: FieldRef<"Empenho", 'String'>
-    readonly createdAt: FieldRef<"Empenho", 'DateTime'>
-    readonly updatedAt: FieldRef<"Empenho", 'DateTime'>
+    readonly excluidoEm: FieldRef<"Empenho", 'DateTime'>
+    readonly criadoEm: FieldRef<"Empenho", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"Empenho", 'DateTime'>
   }
     
 
@@ -34173,8 +34307,9 @@ export namespace Prisma {
     dataLiquidacao: Date | null
     valorLiquidado: number | null
     descricao: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type LiquidacaoMaxAggregateOutputType = {
@@ -34185,8 +34320,9 @@ export namespace Prisma {
     dataLiquidacao: Date | null
     valorLiquidado: number | null
     descricao: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type LiquidacaoCountAggregateOutputType = {
@@ -34197,8 +34333,9 @@ export namespace Prisma {
     dataLiquidacao: number
     valorLiquidado: number
     descricao: number
-    createdAt: number
-    updatedAt: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
     _all: number
   }
 
@@ -34219,8 +34356,9 @@ export namespace Prisma {
     dataLiquidacao?: true
     valorLiquidado?: true
     descricao?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type LiquidacaoMaxAggregateInputType = {
@@ -34231,8 +34369,9 @@ export namespace Prisma {
     dataLiquidacao?: true
     valorLiquidado?: true
     descricao?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type LiquidacaoCountAggregateInputType = {
@@ -34243,8 +34382,9 @@ export namespace Prisma {
     dataLiquidacao?: true
     valorLiquidado?: true
     descricao?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
     _all?: true
   }
 
@@ -34342,8 +34482,9 @@ export namespace Prisma {
     dataLiquidacao: Date
     valorLiquidado: number
     descricao: string | null
-    createdAt: Date
-    updatedAt: Date
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
     _count: LiquidacaoCountAggregateOutputType | null
     _avg: LiquidacaoAvgAggregateOutputType | null
     _sum: LiquidacaoSumAggregateOutputType | null
@@ -34373,8 +34514,9 @@ export namespace Prisma {
     dataLiquidacao?: boolean
     valorLiquidado?: boolean
     descricao?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
     Empenho?: boolean | EmpenhoDefaultArgs<ExtArgs>
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -34390,11 +34532,12 @@ export namespace Prisma {
     dataLiquidacao?: boolean
     valorLiquidado?: boolean
     descricao?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
   }
 
-  export type LiquidacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empenhoId" | "clienteId" | "usuarioId" | "dataLiquidacao" | "valorLiquidado" | "descricao" | "createdAt" | "updatedAt", ExtArgs["result"]["liquidacao"]>
+  export type LiquidacaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empenhoId" | "clienteId" | "usuarioId" | "dataLiquidacao" | "valorLiquidado" | "descricao" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["liquidacao"]>
   export type LiquidacaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Empenho?: boolean | EmpenhoDefaultArgs<ExtArgs>
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
@@ -34416,8 +34559,9 @@ export namespace Prisma {
       dataLiquidacao: Date
       valorLiquidado: number
       descricao: string | null
-      createdAt: Date
-      updatedAt: Date
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
     }, ExtArgs["result"]["liquidacao"]>
     composites: {}
   }
@@ -34797,8 +34941,9 @@ export namespace Prisma {
     readonly dataLiquidacao: FieldRef<"Liquidacao", 'DateTime'>
     readonly valorLiquidado: FieldRef<"Liquidacao", 'Float'>
     readonly descricao: FieldRef<"Liquidacao", 'String'>
-    readonly createdAt: FieldRef<"Liquidacao", 'DateTime'>
-    readonly updatedAt: FieldRef<"Liquidacao", 'DateTime'>
+    readonly excluidoEm: FieldRef<"Liquidacao", 'DateTime'>
+    readonly criadoEm: FieldRef<"Liquidacao", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"Liquidacao", 'DateTime'>
   }
     
 
@@ -35189,8 +35334,9 @@ export namespace Prisma {
     valorPago: number | null
     tipoPagamento: string | null
     fonteRecurso: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type PagamentoMaxAggregateOutputType = {
@@ -35202,8 +35348,9 @@ export namespace Prisma {
     valorPago: number | null
     tipoPagamento: string | null
     fonteRecurso: string | null
-    createdAt: Date | null
-    updatedAt: Date | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type PagamentoCountAggregateOutputType = {
@@ -35215,8 +35362,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: number
     fonteRecurso: number
-    createdAt: number
-    updatedAt: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
     _all: number
   }
 
@@ -35238,8 +35386,9 @@ export namespace Prisma {
     valorPago?: true
     tipoPagamento?: true
     fonteRecurso?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type PagamentoMaxAggregateInputType = {
@@ -35251,8 +35400,9 @@ export namespace Prisma {
     valorPago?: true
     tipoPagamento?: true
     fonteRecurso?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type PagamentoCountAggregateInputType = {
@@ -35264,8 +35414,9 @@ export namespace Prisma {
     valorPago?: true
     tipoPagamento?: true
     fonteRecurso?: true
-    createdAt?: true
-    updatedAt?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
     _all?: true
   }
 
@@ -35364,8 +35515,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso: string | null
-    createdAt: Date
-    updatedAt: Date
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
     _count: PagamentoCountAggregateOutputType | null
     _avg: PagamentoAvgAggregateOutputType | null
     _sum: PagamentoSumAggregateOutputType | null
@@ -35396,8 +35548,9 @@ export namespace Prisma {
     valorPago?: boolean
     tipoPagamento?: boolean
     fonteRecurso?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
     Empenho?: boolean | EmpenhoDefaultArgs<ExtArgs>
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -35414,11 +35567,12 @@ export namespace Prisma {
     valorPago?: boolean
     tipoPagamento?: boolean
     fonteRecurso?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
   }
 
-  export type PagamentoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empenhoId" | "clienteId" | "usuarioId" | "dataPagamento" | "valorPago" | "tipoPagamento" | "fonteRecurso" | "createdAt" | "updatedAt", ExtArgs["result"]["pagamento"]>
+  export type PagamentoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "empenhoId" | "clienteId" | "usuarioId" | "dataPagamento" | "valorPago" | "tipoPagamento" | "fonteRecurso" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["pagamento"]>
   export type PagamentoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Empenho?: boolean | EmpenhoDefaultArgs<ExtArgs>
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
@@ -35441,8 +35595,9 @@ export namespace Prisma {
       valorPago: number
       tipoPagamento: string
       fonteRecurso: string | null
-      createdAt: Date
-      updatedAt: Date
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
     }, ExtArgs["result"]["pagamento"]>
     composites: {}
   }
@@ -35823,8 +35978,9 @@ export namespace Prisma {
     readonly valorPago: FieldRef<"Pagamento", 'Float'>
     readonly tipoPagamento: FieldRef<"Pagamento", 'String'>
     readonly fonteRecurso: FieldRef<"Pagamento", 'String'>
-    readonly createdAt: FieldRef<"Pagamento", 'DateTime'>
-    readonly updatedAt: FieldRef<"Pagamento", 'DateTime'>
+    readonly excluidoEm: FieldRef<"Pagamento", 'DateTime'>
+    readonly criadoEm: FieldRef<"Pagamento", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"Pagamento", 'DateTime'>
   }
     
 
@@ -36301,6 +36457,8 @@ export namespace Prisma {
     valorLiquidado: 'valorLiquidado',
     valorPago: 'valorPago',
     descricao: 'descricao',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
     orgaoSuperiorId: 'orgaoSuperiorId',
     unidadeOrcId: 'unidadeOrcId',
     funcao: 'funcao',
@@ -36612,8 +36770,9 @@ export namespace Prisma {
     valorEmpenhado: 'valorEmpenhado',
     dataEmpenho: 'dataEmpenho',
     credorId: 'credorId',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
   };
 
   export type EmpenhoScalarFieldEnum = (typeof EmpenhoScalarFieldEnum)[keyof typeof EmpenhoScalarFieldEnum]
@@ -36627,8 +36786,9 @@ export namespace Prisma {
     dataLiquidacao: 'dataLiquidacao',
     valorLiquidado: 'valorLiquidado',
     descricao: 'descricao',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
   };
 
   export type LiquidacaoScalarFieldEnum = (typeof LiquidacaoScalarFieldEnum)[keyof typeof LiquidacaoScalarFieldEnum]
@@ -36643,8 +36803,9 @@ export namespace Prisma {
     valorPago: 'valorPago',
     tipoPagamento: 'tipoPagamento',
     fonteRecurso: 'fonteRecurso',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
   };
 
   export type PagamentoScalarFieldEnum = (typeof PagamentoScalarFieldEnum)[keyof typeof PagamentoScalarFieldEnum]
@@ -36745,6 +36906,8 @@ export namespace Prisma {
     numeroLiquidacao: 'numeroLiquidacao',
     numeroPagamento: 'numeroPagamento',
     descricao: 'descricao',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
     orgaoSuperiorId: 'orgaoSuperiorId',
     unidadeOrcId: 'unidadeOrcId',
     funcao: 'funcao',
@@ -37192,6 +37355,7 @@ export namespace Prisma {
     empenhos?: EmpenhoListRelationFilter
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
+    despesas?: DespesaListRelationFilter
   }
 
   export type UsuarioOrderByWithRelationInput = {
@@ -37212,6 +37376,7 @@ export namespace Prisma {
     empenhos?: EmpenhoOrderByRelationAggregateInput
     pagamentos?: PagamentoOrderByRelationAggregateInput
     liquidacores?: LiquidacaoOrderByRelationAggregateInput
+    despesas?: DespesaOrderByRelationAggregateInput
     _relevance?: UsuarioOrderByRelevanceInput
   }
 
@@ -37238,6 +37403,7 @@ export namespace Prisma {
     empenhos?: EmpenhoListRelationFilter
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
+    despesas?: DespesaListRelationFilter
   }, "id" | "clienteId_email" | "clienteId_cpf">
 
   export type UsuarioOrderByWithAggregationInput = {
@@ -37293,6 +37459,7 @@ export namespace Prisma {
     empenhos?: EmpenhoListRelationFilter
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
+    despesas?: DespesaListRelationFilter
   }
 
   export type ClienteOrderByWithRelationInput = {
@@ -37313,6 +37480,7 @@ export namespace Prisma {
     empenhos?: EmpenhoOrderByRelationAggregateInput
     pagamentos?: PagamentoOrderByRelationAggregateInput
     liquidacores?: LiquidacaoOrderByRelationAggregateInput
+    despesas?: DespesaOrderByRelationAggregateInput
     _relevance?: ClienteOrderByRelevanceInput
   }
 
@@ -37337,6 +37505,7 @@ export namespace Prisma {
     empenhos?: EmpenhoListRelationFilter
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
+    despesas?: DespesaListRelationFilter
   }, "id" | "cnpj" | "dominio">
 
   export type ClienteOrderByWithAggregationInput = {
@@ -37686,6 +37855,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
     descricao?: StringFilter<"Despesa"> | string
+    clienteId?: StringFilter<"Despesa"> | string
+    usuarioId?: StringNullableFilter<"Despesa"> | string | null
     orgaoSuperiorId?: StringNullableFilter<"Despesa"> | string | null
     unidadeOrcId?: StringNullableFilter<"Despesa"> | string | null
     funcao?: StringNullableFilter<"Despesa"> | string | null
@@ -37706,6 +37877,8 @@ export namespace Prisma {
     anoLicitacao?: IntNullableFilter<"Despesa"> | number | null
     criadoEm?: DateTimeFilter<"Despesa"> | Date | string
     atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
+    Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    Usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
     orgaoSuperior?: XOR<OrgaoNullableScalarRelationFilter, OrgaoWhereInput> | null
     unidadeOrc?: XOR<UnidadeOrcamentariaNullableScalarRelationFilter, UnidadeOrcamentariaWhereInput> | null
     credor?: XOR<CredorNullableScalarRelationFilter, CredorWhereInput> | null
@@ -37726,6 +37899,8 @@ export namespace Prisma {
     valorLiquidado?: SortOrder
     valorPago?: SortOrder
     descricao?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
     orgaoSuperiorId?: SortOrderInput | SortOrder
     unidadeOrcId?: SortOrderInput | SortOrder
     funcao?: SortOrderInput | SortOrder
@@ -37746,6 +37921,8 @@ export namespace Prisma {
     anoLicitacao?: SortOrderInput | SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
+    Cliente?: ClienteOrderByWithRelationInput
+    Usuario?: UsuarioOrderByWithRelationInput
     orgaoSuperior?: OrgaoOrderByWithRelationInput
     unidadeOrc?: UnidadeOrcamentariaOrderByWithRelationInput
     credor?: CredorOrderByWithRelationInput
@@ -37770,6 +37947,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
     descricao?: StringFilter<"Despesa"> | string
+    clienteId?: StringFilter<"Despesa"> | string
+    usuarioId?: StringNullableFilter<"Despesa"> | string | null
     orgaoSuperiorId?: StringNullableFilter<"Despesa"> | string | null
     unidadeOrcId?: StringNullableFilter<"Despesa"> | string | null
     funcao?: StringNullableFilter<"Despesa"> | string | null
@@ -37790,6 +37969,8 @@ export namespace Prisma {
     anoLicitacao?: IntNullableFilter<"Despesa"> | number | null
     criadoEm?: DateTimeFilter<"Despesa"> | Date | string
     atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
+    Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    Usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
     orgaoSuperior?: XOR<OrgaoNullableScalarRelationFilter, OrgaoWhereInput> | null
     unidadeOrc?: XOR<UnidadeOrcamentariaNullableScalarRelationFilter, UnidadeOrcamentariaWhereInput> | null
     credor?: XOR<CredorNullableScalarRelationFilter, CredorWhereInput> | null
@@ -37810,6 +37991,8 @@ export namespace Prisma {
     valorLiquidado?: SortOrder
     valorPago?: SortOrder
     descricao?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
     orgaoSuperiorId?: SortOrderInput | SortOrder
     unidadeOrcId?: SortOrderInput | SortOrder
     funcao?: SortOrderInput | SortOrder
@@ -37855,6 +38038,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalWithAggregatesFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalWithAggregatesFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
     descricao?: StringWithAggregatesFilter<"Despesa"> | string
+    clienteId?: StringWithAggregatesFilter<"Despesa"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"Despesa"> | string | null
     orgaoSuperiorId?: StringNullableWithAggregatesFilter<"Despesa"> | string | null
     unidadeOrcId?: StringNullableWithAggregatesFilter<"Despesa"> | string | null
     funcao?: StringNullableWithAggregatesFilter<"Despesa"> | string | null
@@ -39387,8 +39572,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFilter<"Empenho"> | number
     dataEmpenho?: DateTimeFilter<"Empenho"> | Date | string
     credorId?: StringFilter<"Empenho"> | string
-    createdAt?: DateTimeFilter<"Empenho"> | Date | string
-    updatedAt?: DateTimeFilter<"Empenho"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Empenho"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Empenho"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Empenho"> | Date | string
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
     Credor?: XOR<CredorScalarRelationFilter, CredorWhereInput>
@@ -39406,8 +39592,9 @@ export namespace Prisma {
     valorEmpenhado?: SortOrder
     dataEmpenho?: SortOrder
     credorId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     Cliente?: ClienteOrderByWithRelationInput
     Usuario?: UsuarioOrderByWithRelationInput
     Credor?: CredorOrderByWithRelationInput
@@ -39429,8 +39616,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFilter<"Empenho"> | number
     dataEmpenho?: DateTimeFilter<"Empenho"> | Date | string
     credorId?: StringFilter<"Empenho"> | string
-    createdAt?: DateTimeFilter<"Empenho"> | Date | string
-    updatedAt?: DateTimeFilter<"Empenho"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Empenho"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Empenho"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Empenho"> | Date | string
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
     Credor?: XOR<CredorScalarRelationFilter, CredorWhereInput>
@@ -39448,8 +39636,9 @@ export namespace Prisma {
     valorEmpenhado?: SortOrder
     dataEmpenho?: SortOrder
     credorId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     _count?: EmpenhoCountOrderByAggregateInput
     _avg?: EmpenhoAvgOrderByAggregateInput
     _max?: EmpenhoMaxOrderByAggregateInput
@@ -39470,8 +39659,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatWithAggregatesFilter<"Empenho"> | number
     dataEmpenho?: DateTimeWithAggregatesFilter<"Empenho"> | Date | string
     credorId?: StringWithAggregatesFilter<"Empenho"> | string
-    createdAt?: DateTimeWithAggregatesFilter<"Empenho"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Empenho"> | Date | string
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Empenho"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"Empenho"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"Empenho"> | Date | string
   }
 
   export type LiquidacaoWhereInput = {
@@ -39485,8 +39675,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFilter<"Liquidacao"> | Date | string
     valorLiquidado?: FloatFilter<"Liquidacao"> | number
     descricao?: StringNullableFilter<"Liquidacao"> | string | null
-    createdAt?: DateTimeFilter<"Liquidacao"> | Date | string
-    updatedAt?: DateTimeFilter<"Liquidacao"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Liquidacao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Liquidacao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Liquidacao"> | Date | string
     Empenho?: XOR<EmpenhoScalarRelationFilter, EmpenhoWhereInput>
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
@@ -39500,8 +39691,9 @@ export namespace Prisma {
     dataLiquidacao?: SortOrder
     valorLiquidado?: SortOrder
     descricao?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     Empenho?: EmpenhoOrderByWithRelationInput
     Cliente?: ClienteOrderByWithRelationInput
     Usuario?: UsuarioOrderByWithRelationInput
@@ -39519,8 +39711,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFilter<"Liquidacao"> | Date | string
     valorLiquidado?: FloatFilter<"Liquidacao"> | number
     descricao?: StringNullableFilter<"Liquidacao"> | string | null
-    createdAt?: DateTimeFilter<"Liquidacao"> | Date | string
-    updatedAt?: DateTimeFilter<"Liquidacao"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Liquidacao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Liquidacao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Liquidacao"> | Date | string
     Empenho?: XOR<EmpenhoScalarRelationFilter, EmpenhoWhereInput>
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
@@ -39534,8 +39727,9 @@ export namespace Prisma {
     dataLiquidacao?: SortOrder
     valorLiquidado?: SortOrder
     descricao?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     _count?: LiquidacaoCountOrderByAggregateInput
     _avg?: LiquidacaoAvgOrderByAggregateInput
     _max?: LiquidacaoMaxOrderByAggregateInput
@@ -39554,8 +39748,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeWithAggregatesFilter<"Liquidacao"> | Date | string
     valorLiquidado?: FloatWithAggregatesFilter<"Liquidacao"> | number
     descricao?: StringNullableWithAggregatesFilter<"Liquidacao"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"Liquidacao"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Liquidacao"> | Date | string
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Liquidacao"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"Liquidacao"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"Liquidacao"> | Date | string
   }
 
   export type PagamentoWhereInput = {
@@ -39570,8 +39765,9 @@ export namespace Prisma {
     valorPago?: FloatFilter<"Pagamento"> | number
     tipoPagamento?: StringFilter<"Pagamento"> | string
     fonteRecurso?: StringNullableFilter<"Pagamento"> | string | null
-    createdAt?: DateTimeFilter<"Pagamento"> | Date | string
-    updatedAt?: DateTimeFilter<"Pagamento"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Pagamento"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Pagamento"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Pagamento"> | Date | string
     Empenho?: XOR<EmpenhoScalarRelationFilter, EmpenhoWhereInput>
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
@@ -39586,8 +39782,9 @@ export namespace Prisma {
     valorPago?: SortOrder
     tipoPagamento?: SortOrder
     fonteRecurso?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     Empenho?: EmpenhoOrderByWithRelationInput
     Cliente?: ClienteOrderByWithRelationInput
     Usuario?: UsuarioOrderByWithRelationInput
@@ -39606,8 +39803,9 @@ export namespace Prisma {
     valorPago?: FloatFilter<"Pagamento"> | number
     tipoPagamento?: StringFilter<"Pagamento"> | string
     fonteRecurso?: StringNullableFilter<"Pagamento"> | string | null
-    createdAt?: DateTimeFilter<"Pagamento"> | Date | string
-    updatedAt?: DateTimeFilter<"Pagamento"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Pagamento"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Pagamento"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Pagamento"> | Date | string
     Empenho?: XOR<EmpenhoScalarRelationFilter, EmpenhoWhereInput>
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
@@ -39622,8 +39820,9 @@ export namespace Prisma {
     valorPago?: SortOrder
     tipoPagamento?: SortOrder
     fonteRecurso?: SortOrderInput | SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     _count?: PagamentoCountOrderByAggregateInput
     _avg?: PagamentoAvgOrderByAggregateInput
     _max?: PagamentoMaxOrderByAggregateInput
@@ -39643,8 +39842,9 @@ export namespace Prisma {
     valorPago?: FloatWithAggregatesFilter<"Pagamento"> | number
     tipoPagamento?: StringWithAggregatesFilter<"Pagamento"> | string
     fonteRecurso?: StringNullableWithAggregatesFilter<"Pagamento"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"Pagamento"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Pagamento"> | Date | string
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Pagamento"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"Pagamento"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"Pagamento"> | Date | string
   }
 
   export type UsuarioCreateInput = {
@@ -39664,6 +39864,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateInput = {
@@ -39683,6 +39884,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUpdateInput = {
@@ -39702,6 +39904,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateInput = {
@@ -39721,6 +39924,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioCreateManyInput = {
@@ -39779,6 +39983,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateInput = {
@@ -39799,6 +40004,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUpdateInput = {
@@ -39819,6 +40025,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateInput = {
@@ -39839,6 +40046,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteCreateManyInput = {
@@ -40208,6 +40416,8 @@ export namespace Prisma {
     anoLicitacao?: number | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    Cliente: ClienteCreateNestedOneWithoutDespesasInput
+    Usuario?: UsuarioCreateNestedOneWithoutDespesasInput
     orgaoSuperior?: OrgaoCreateNestedOneWithoutDespesasInput
     unidadeOrc?: UnidadeOrcamentariaCreateNestedOneWithoutDespesasInput
     credor?: CredorCreateNestedOneWithoutDespesasInput
@@ -40228,6 +40438,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     orgaoSuperiorId?: string | null
     unidadeOrcId?: string | null
     funcao?: string | null
@@ -40282,6 +40494,8 @@ export namespace Prisma {
     anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Cliente?: ClienteUpdateOneRequiredWithoutDespesasNestedInput
+    Usuario?: UsuarioUpdateOneWithoutDespesasNestedInput
     orgaoSuperior?: OrgaoUpdateOneWithoutDespesasNestedInput
     unidadeOrc?: UnidadeOrcamentariaUpdateOneWithoutDespesasNestedInput
     credor?: CredorUpdateOneWithoutDespesasNestedInput
@@ -40302,6 +40516,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
     unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -40339,6 +40555,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     orgaoSuperiorId?: string | null
     unidadeOrcId?: string | null
     funcao?: string | null
@@ -40410,6 +40628,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
     unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -42010,8 +42230,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutEmpenhosInput
     Usuario: UsuarioCreateNestedOneWithoutEmpenhosInput
     Credor: CredorCreateNestedOneWithoutEmpenhosInput
@@ -42029,8 +42250,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Liquidacoes?: LiquidacaoUncheckedCreateNestedManyWithoutEmpenhoInput
     Pagamentos?: PagamentoUncheckedCreateNestedManyWithoutEmpenhoInput
   }
@@ -42042,8 +42264,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutEmpenhosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutEmpenhosNestedInput
     Credor?: CredorUpdateOneRequiredWithoutEmpenhosNestedInput
@@ -42061,8 +42284,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Liquidacoes?: LiquidacaoUncheckedUpdateManyWithoutEmpenhoNestedInput
     Pagamentos?: PagamentoUncheckedUpdateManyWithoutEmpenhoNestedInput
   }
@@ -42077,8 +42301,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type EmpenhoUpdateManyMutationInput = {
@@ -42088,8 +42313,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmpenhoUncheckedUpdateManyInput = {
@@ -42102,8 +42328,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoCreateInput = {
@@ -42111,8 +42338,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Empenho: EmpenhoCreateNestedOneWithoutLiquidacoesInput
     Cliente: ClienteCreateNestedOneWithoutLiquidacoresInput
     Usuario: UsuarioCreateNestedOneWithoutLiquidacoresInput
@@ -42126,8 +42354,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoUpdateInput = {
@@ -42135,8 +42364,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Empenho?: EmpenhoUpdateOneRequiredWithoutLiquidacoesNestedInput
     Cliente?: ClienteUpdateOneRequiredWithoutLiquidacoresNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutLiquidacoresNestedInput
@@ -42150,8 +42380,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoCreateManyInput = {
@@ -42162,8 +42393,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoUpdateManyMutationInput = {
@@ -42171,8 +42403,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoUncheckedUpdateManyInput = {
@@ -42183,8 +42416,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoCreateInput = {
@@ -42193,8 +42427,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Empenho: EmpenhoCreateNestedOneWithoutPagamentosInput
     Cliente: ClienteCreateNestedOneWithoutPagamentosInput
     Usuario: UsuarioCreateNestedOneWithoutPagamentosInput
@@ -42209,8 +42444,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoUpdateInput = {
@@ -42219,8 +42455,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Empenho?: EmpenhoUpdateOneRequiredWithoutPagamentosNestedInput
     Cliente?: ClienteUpdateOneRequiredWithoutPagamentosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutPagamentosNestedInput
@@ -42235,8 +42472,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoCreateManyInput = {
@@ -42248,8 +42486,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoUpdateManyMutationInput = {
@@ -42258,8 +42497,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUncheckedUpdateManyInput = {
@@ -42271,8 +42511,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -42364,6 +42605,12 @@ export namespace Prisma {
     none?: LiquidacaoWhereInput
   }
 
+  export type DespesaListRelationFilter = {
+    every?: DespesaWhereInput
+    some?: DespesaWhereInput
+    none?: DespesaWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -42390,6 +42637,10 @@ export namespace Prisma {
   }
 
   export type LiquidacaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DespesaOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -42641,20 +42892,10 @@ export namespace Prisma {
     ativo?: SortOrder
   }
 
-  export type DespesaListRelationFilter = {
-    every?: DespesaWhereInput
-    some?: DespesaWhereInput
-    none?: DespesaWhereInput
-  }
-
   export type UnidadeOrcamentariaListRelationFilter = {
     every?: UnidadeOrcamentariaWhereInput
     some?: UnidadeOrcamentariaWhereInput
     none?: UnidadeOrcamentariaWhereInput
-  }
-
-  export type DespesaOrderByRelationAggregateInput = {
-    _count?: SortOrder
   }
 
   export type UnidadeOrcamentariaOrderByRelationAggregateInput = {
@@ -42824,6 +43065,11 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type UsuarioNullableScalarRelationFilter = {
+    is?: UsuarioWhereInput | null
+    isNot?: UsuarioWhereInput | null
+  }
+
   export type UnidadeOrcamentariaNullableScalarRelationFilter = {
     is?: UnidadeOrcamentariaWhereInput | null
     isNot?: UnidadeOrcamentariaWhereInput | null
@@ -42855,6 +43101,8 @@ export namespace Prisma {
     valorLiquidado?: SortOrder
     valorPago?: SortOrder
     descricao?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     orgaoSuperiorId?: SortOrder
     unidadeOrcId?: SortOrder
     funcao?: SortOrder
@@ -42900,6 +43148,8 @@ export namespace Prisma {
     valorLiquidado?: SortOrder
     valorPago?: SortOrder
     descricao?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     orgaoSuperiorId?: SortOrder
     unidadeOrcId?: SortOrder
     funcao?: SortOrder
@@ -42937,6 +43187,8 @@ export namespace Prisma {
     valorLiquidado?: SortOrder
     valorPago?: SortOrder
     descricao?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
     orgaoSuperiorId?: SortOrder
     unidadeOrcId?: SortOrder
     funcao?: SortOrder
@@ -44384,8 +44636,9 @@ export namespace Prisma {
     valorEmpenhado?: SortOrder
     dataEmpenho?: SortOrder
     credorId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type EmpenhoAvgOrderByAggregateInput = {
@@ -44403,8 +44656,9 @@ export namespace Prisma {
     valorEmpenhado?: SortOrder
     dataEmpenho?: SortOrder
     credorId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type EmpenhoMinOrderByAggregateInput = {
@@ -44417,8 +44671,9 @@ export namespace Prisma {
     valorEmpenhado?: SortOrder
     dataEmpenho?: SortOrder
     credorId?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type EmpenhoSumOrderByAggregateInput = {
@@ -44461,8 +44716,9 @@ export namespace Prisma {
     dataLiquidacao?: SortOrder
     valorLiquidado?: SortOrder
     descricao?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type LiquidacaoAvgOrderByAggregateInput = {
@@ -44477,8 +44733,9 @@ export namespace Prisma {
     dataLiquidacao?: SortOrder
     valorLiquidado?: SortOrder
     descricao?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type LiquidacaoMinOrderByAggregateInput = {
@@ -44489,8 +44746,9 @@ export namespace Prisma {
     dataLiquidacao?: SortOrder
     valorLiquidado?: SortOrder
     descricao?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type LiquidacaoSumOrderByAggregateInput = {
@@ -44512,8 +44770,9 @@ export namespace Prisma {
     valorPago?: SortOrder
     tipoPagamento?: SortOrder
     fonteRecurso?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type PagamentoAvgOrderByAggregateInput = {
@@ -44529,8 +44788,9 @@ export namespace Prisma {
     valorPago?: SortOrder
     tipoPagamento?: SortOrder
     fonteRecurso?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type PagamentoMinOrderByAggregateInput = {
@@ -44542,8 +44802,9 @@ export namespace Prisma {
     valorPago?: SortOrder
     tipoPagamento?: SortOrder
     fonteRecurso?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type PagamentoSumOrderByAggregateInput = {
@@ -44598,6 +44859,13 @@ export namespace Prisma {
     connect?: LiquidacaoWhereUniqueInput | LiquidacaoWhereUniqueInput[]
   }
 
+  export type DespesaCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<DespesaCreateWithoutUsuarioInput, DespesaUncheckedCreateWithoutUsuarioInput> | DespesaCreateWithoutUsuarioInput[] | DespesaUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutUsuarioInput | DespesaCreateOrConnectWithoutUsuarioInput[]
+    createMany?: DespesaCreateManyUsuarioInputEnvelope
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+  }
+
   export type FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -44638,6 +44906,13 @@ export namespace Prisma {
     connectOrCreate?: LiquidacaoCreateOrConnectWithoutUsuarioInput | LiquidacaoCreateOrConnectWithoutUsuarioInput[]
     createMany?: LiquidacaoCreateManyUsuarioInputEnvelope
     connect?: LiquidacaoWhereUniqueInput | LiquidacaoWhereUniqueInput[]
+  }
+
+  export type DespesaUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<DespesaCreateWithoutUsuarioInput, DespesaUncheckedCreateWithoutUsuarioInput> | DespesaCreateWithoutUsuarioInput[] | DespesaUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutUsuarioInput | DespesaCreateOrConnectWithoutUsuarioInput[]
+    createMany?: DespesaCreateManyUsuarioInputEnvelope
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -44748,6 +45023,20 @@ export namespace Prisma {
     deleteMany?: LiquidacaoScalarWhereInput | LiquidacaoScalarWhereInput[]
   }
 
+  export type DespesaUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<DespesaCreateWithoutUsuarioInput, DespesaUncheckedCreateWithoutUsuarioInput> | DespesaCreateWithoutUsuarioInput[] | DespesaUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutUsuarioInput | DespesaCreateOrConnectWithoutUsuarioInput[]
+    upsert?: DespesaUpsertWithWhereUniqueWithoutUsuarioInput | DespesaUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: DespesaCreateManyUsuarioInputEnvelope
+    set?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    disconnect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    delete?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    update?: DespesaUpdateWithWhereUniqueWithoutUsuarioInput | DespesaUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: DespesaUpdateManyWithWhereWithoutUsuarioInput | DespesaUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
+  }
+
   export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -44832,6 +45121,20 @@ export namespace Prisma {
     deleteMany?: LiquidacaoScalarWhereInput | LiquidacaoScalarWhereInput[]
   }
 
+  export type DespesaUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<DespesaCreateWithoutUsuarioInput, DespesaUncheckedCreateWithoutUsuarioInput> | DespesaCreateWithoutUsuarioInput[] | DespesaUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutUsuarioInput | DespesaCreateOrConnectWithoutUsuarioInput[]
+    upsert?: DespesaUpsertWithWhereUniqueWithoutUsuarioInput | DespesaUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: DespesaCreateManyUsuarioInputEnvelope
+    set?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    disconnect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    delete?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    update?: DespesaUpdateWithWhereUniqueWithoutUsuarioInput | DespesaUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: DespesaUpdateManyWithWhereWithoutUsuarioInput | DespesaUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
+  }
+
   export type UsuarioCreateNestedManyWithoutClienteInput = {
     create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
@@ -44888,6 +45191,13 @@ export namespace Prisma {
     connect?: LiquidacaoWhereUniqueInput | LiquidacaoWhereUniqueInput[]
   }
 
+  export type DespesaCreateNestedManyWithoutClienteInput = {
+    create?: XOR<DespesaCreateWithoutClienteInput, DespesaUncheckedCreateWithoutClienteInput> | DespesaCreateWithoutClienteInput[] | DespesaUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutClienteInput | DespesaCreateOrConnectWithoutClienteInput[]
+    createMany?: DespesaCreateManyClienteInputEnvelope
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+  }
+
   export type UsuarioUncheckedCreateNestedManyWithoutClienteInput = {
     create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
@@ -44942,6 +45252,13 @@ export namespace Prisma {
     connectOrCreate?: LiquidacaoCreateOrConnectWithoutClienteInput | LiquidacaoCreateOrConnectWithoutClienteInput[]
     createMany?: LiquidacaoCreateManyClienteInputEnvelope
     connect?: LiquidacaoWhereUniqueInput | LiquidacaoWhereUniqueInput[]
+  }
+
+  export type DespesaUncheckedCreateNestedManyWithoutClienteInput = {
+    create?: XOR<DespesaCreateWithoutClienteInput, DespesaUncheckedCreateWithoutClienteInput> | DespesaCreateWithoutClienteInput[] | DespesaUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutClienteInput | DespesaCreateOrConnectWithoutClienteInput[]
+    createMany?: DespesaCreateManyClienteInputEnvelope
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
   }
 
   export type BoolFieldUpdateOperationsInput = {
@@ -45060,6 +45377,20 @@ export namespace Prisma {
     deleteMany?: LiquidacaoScalarWhereInput | LiquidacaoScalarWhereInput[]
   }
 
+  export type DespesaUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<DespesaCreateWithoutClienteInput, DespesaUncheckedCreateWithoutClienteInput> | DespesaCreateWithoutClienteInput[] | DespesaUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutClienteInput | DespesaCreateOrConnectWithoutClienteInput[]
+    upsert?: DespesaUpsertWithWhereUniqueWithoutClienteInput | DespesaUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: DespesaCreateManyClienteInputEnvelope
+    set?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    disconnect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    delete?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    update?: DespesaUpdateWithWhereUniqueWithoutClienteInput | DespesaUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: DespesaUpdateManyWithWhereWithoutClienteInput | DespesaUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
+  }
+
   export type UsuarioUncheckedUpdateManyWithoutClienteNestedInput = {
     create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
@@ -45170,6 +45501,20 @@ export namespace Prisma {
     update?: LiquidacaoUpdateWithWhereUniqueWithoutClienteInput | LiquidacaoUpdateWithWhereUniqueWithoutClienteInput[]
     updateMany?: LiquidacaoUpdateManyWithWhereWithoutClienteInput | LiquidacaoUpdateManyWithWhereWithoutClienteInput[]
     deleteMany?: LiquidacaoScalarWhereInput | LiquidacaoScalarWhereInput[]
+  }
+
+  export type DespesaUncheckedUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<DespesaCreateWithoutClienteInput, DespesaUncheckedCreateWithoutClienteInput> | DespesaCreateWithoutClienteInput[] | DespesaUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: DespesaCreateOrConnectWithoutClienteInput | DespesaCreateOrConnectWithoutClienteInput[]
+    upsert?: DespesaUpsertWithWhereUniqueWithoutClienteInput | DespesaUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: DespesaCreateManyClienteInputEnvelope
+    set?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    disconnect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    delete?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+    update?: DespesaUpdateWithWhereUniqueWithoutClienteInput | DespesaUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: DespesaUpdateManyWithWhereWithoutClienteInput | DespesaUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
   }
 
   export type ClienteModuloCreateNestedManyWithoutModuloInput = {
@@ -45496,6 +45841,18 @@ export namespace Prisma {
     deleteMany?: EmpenhoScalarWhereInput | EmpenhoScalarWhereInput[]
   }
 
+  export type ClienteCreateNestedOneWithoutDespesasInput = {
+    create?: XOR<ClienteCreateWithoutDespesasInput, ClienteUncheckedCreateWithoutDespesasInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutDespesasInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type UsuarioCreateNestedOneWithoutDespesasInput = {
+    create?: XOR<UsuarioCreateWithoutDespesasInput, UsuarioUncheckedCreateWithoutDespesasInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutDespesasInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
   export type OrgaoCreateNestedOneWithoutDespesasInput = {
     create?: XOR<OrgaoCreateWithoutDespesasInput, OrgaoUncheckedCreateWithoutDespesasInput>
     connectOrCreate?: OrgaoCreateOrConnectWithoutDespesasInput
@@ -45544,6 +45901,24 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type ClienteUpdateOneRequiredWithoutDespesasNestedInput = {
+    create?: XOR<ClienteCreateWithoutDespesasInput, ClienteUncheckedCreateWithoutDespesasInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutDespesasInput
+    upsert?: ClienteUpsertWithoutDespesasInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutDespesasInput, ClienteUpdateWithoutDespesasInput>, ClienteUncheckedUpdateWithoutDespesasInput>
+  }
+
+  export type UsuarioUpdateOneWithoutDespesasNestedInput = {
+    create?: XOR<UsuarioCreateWithoutDespesasInput, UsuarioUncheckedCreateWithoutDespesasInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutDespesasInput
+    upsert?: UsuarioUpsertWithoutDespesasInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutDespesasInput, UsuarioUpdateWithoutDespesasInput>, UsuarioUncheckedUpdateWithoutDespesasInput>
   }
 
   export type OrgaoUpdateOneWithoutDespesasNestedInput = {
@@ -47656,6 +48031,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutUsuariosInput = {
@@ -47675,6 +48051,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutUsuariosInput = {
@@ -47791,8 +48168,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutEmpenhosInput
     Credor: CredorCreateNestedOneWithoutEmpenhosInput
     Liquidacoes?: LiquidacaoCreateNestedManyWithoutEmpenhoInput
@@ -47808,8 +48186,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Liquidacoes?: LiquidacaoUncheckedCreateNestedManyWithoutEmpenhoInput
     Pagamentos?: PagamentoUncheckedCreateNestedManyWithoutEmpenhoInput
   }
@@ -47830,8 +48209,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Empenho: EmpenhoCreateNestedOneWithoutPagamentosInput
     Cliente: ClienteCreateNestedOneWithoutPagamentosInput
   }
@@ -47844,8 +48224,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoCreateOrConnectWithoutUsuarioInput = {
@@ -47863,8 +48244,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Empenho: EmpenhoCreateNestedOneWithoutLiquidacoesInput
     Cliente: ClienteCreateNestedOneWithoutLiquidacoresInput
   }
@@ -47876,8 +48258,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoCreateOrConnectWithoutUsuarioInput = {
@@ -47887,6 +48270,92 @@ export namespace Prisma {
 
   export type LiquidacaoCreateManyUsuarioInputEnvelope = {
     data: LiquidacaoCreateManyUsuarioInput | LiquidacaoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DespesaCreateWithoutUsuarioInput = {
+    id?: string
+    exercicio: number
+    dataRegistro: Date | string
+    dataEmpenho?: Date | string | null
+    dataLiquidacao?: Date | string | null
+    dataPagamento?: Date | string | null
+    numeroEmpenho?: string | null
+    numeroLiquidacao?: string | null
+    numeroPagamento?: string | null
+    fase: $Enums.FaseDespesa
+    valorEmpenhado?: Decimal | DecimalJsLike | number | string
+    valorLiquidado?: Decimal | DecimalJsLike | number | string
+    valorPago?: Decimal | DecimalJsLike | number | string
+    descricao: string
+    funcao?: string | null
+    subfuncao?: string | null
+    programa?: string | null
+    acao?: string | null
+    categoriaEconomica?: string | null
+    grupoDespesa?: string | null
+    modalidadeAplicacao?: string | null
+    elementoDespesa?: string | null
+    subelemento?: string | null
+    fonteRecurso?: string | null
+    cpfCnpjFavorecido?: string | null
+    nomeFavorecido?: string | null
+    modalidadeLicitacao?: string | null
+    numeroLicitacao?: string | null
+    anoLicitacao?: number | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    Cliente: ClienteCreateNestedOneWithoutDespesasInput
+    orgaoSuperior?: OrgaoCreateNestedOneWithoutDespesasInput
+    unidadeOrc?: UnidadeOrcamentariaCreateNestedOneWithoutDespesasInput
+    credor?: CredorCreateNestedOneWithoutDespesasInput
+  }
+
+  export type DespesaUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    exercicio: number
+    dataRegistro: Date | string
+    dataEmpenho?: Date | string | null
+    dataLiquidacao?: Date | string | null
+    dataPagamento?: Date | string | null
+    numeroEmpenho?: string | null
+    numeroLiquidacao?: string | null
+    numeroPagamento?: string | null
+    fase: $Enums.FaseDespesa
+    valorEmpenhado?: Decimal | DecimalJsLike | number | string
+    valorLiquidado?: Decimal | DecimalJsLike | number | string
+    valorPago?: Decimal | DecimalJsLike | number | string
+    descricao: string
+    clienteId: string
+    orgaoSuperiorId?: string | null
+    unidadeOrcId?: string | null
+    funcao?: string | null
+    subfuncao?: string | null
+    programa?: string | null
+    acao?: string | null
+    categoriaEconomica?: string | null
+    grupoDespesa?: string | null
+    modalidadeAplicacao?: string | null
+    elementoDespesa?: string | null
+    subelemento?: string | null
+    fonteRecurso?: string | null
+    credorId?: string | null
+    cpfCnpjFavorecido?: string | null
+    nomeFavorecido?: string | null
+    modalidadeLicitacao?: string | null
+    numeroLicitacao?: string | null
+    anoLicitacao?: number | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type DespesaCreateOrConnectWithoutUsuarioInput = {
+    where: DespesaWhereUniqueInput
+    create: XOR<DespesaCreateWithoutUsuarioInput, DespesaUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type DespesaCreateManyUsuarioInputEnvelope = {
+    data: DespesaCreateManyUsuarioInput | DespesaCreateManyUsuarioInput[]
     skipDuplicates?: boolean
   }
 
@@ -47918,6 +48387,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutUsuariosInput = {
@@ -47937,6 +48407,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -48061,8 +48532,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFilter<"Empenho"> | number
     dataEmpenho?: DateTimeFilter<"Empenho"> | Date | string
     credorId?: StringFilter<"Empenho"> | string
-    createdAt?: DateTimeFilter<"Empenho"> | Date | string
-    updatedAt?: DateTimeFilter<"Empenho"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Empenho"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Empenho"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Empenho"> | Date | string
   }
 
   export type PagamentoUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -48093,8 +48565,9 @@ export namespace Prisma {
     valorPago?: FloatFilter<"Pagamento"> | number
     tipoPagamento?: StringFilter<"Pagamento"> | string
     fonteRecurso?: StringNullableFilter<"Pagamento"> | string | null
-    createdAt?: DateTimeFilter<"Pagamento"> | Date | string
-    updatedAt?: DateTimeFilter<"Pagamento"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Pagamento"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Pagamento"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Pagamento"> | Date | string
   }
 
   export type LiquidacaoUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -48124,8 +48597,67 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFilter<"Liquidacao"> | Date | string
     valorLiquidado?: FloatFilter<"Liquidacao"> | number
     descricao?: StringNullableFilter<"Liquidacao"> | string | null
-    createdAt?: DateTimeFilter<"Liquidacao"> | Date | string
-    updatedAt?: DateTimeFilter<"Liquidacao"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Liquidacao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Liquidacao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Liquidacao"> | Date | string
+  }
+
+  export type DespesaUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: DespesaWhereUniqueInput
+    update: XOR<DespesaUpdateWithoutUsuarioInput, DespesaUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<DespesaCreateWithoutUsuarioInput, DespesaUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type DespesaUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: DespesaWhereUniqueInput
+    data: XOR<DespesaUpdateWithoutUsuarioInput, DespesaUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type DespesaUpdateManyWithWhereWithoutUsuarioInput = {
+    where: DespesaScalarWhereInput
+    data: XOR<DespesaUpdateManyMutationInput, DespesaUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type DespesaScalarWhereInput = {
+    AND?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
+    OR?: DespesaScalarWhereInput[]
+    NOT?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
+    id?: StringFilter<"Despesa"> | string
+    exercicio?: IntFilter<"Despesa"> | number
+    dataRegistro?: DateTimeFilter<"Despesa"> | Date | string
+    dataEmpenho?: DateTimeNullableFilter<"Despesa"> | Date | string | null
+    dataLiquidacao?: DateTimeNullableFilter<"Despesa"> | Date | string | null
+    dataPagamento?: DateTimeNullableFilter<"Despesa"> | Date | string | null
+    numeroEmpenho?: StringNullableFilter<"Despesa"> | string | null
+    numeroLiquidacao?: StringNullableFilter<"Despesa"> | string | null
+    numeroPagamento?: StringNullableFilter<"Despesa"> | string | null
+    fase?: EnumFaseDespesaFilter<"Despesa"> | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
+    descricao?: StringFilter<"Despesa"> | string
+    clienteId?: StringFilter<"Despesa"> | string
+    usuarioId?: StringNullableFilter<"Despesa"> | string | null
+    orgaoSuperiorId?: StringNullableFilter<"Despesa"> | string | null
+    unidadeOrcId?: StringNullableFilter<"Despesa"> | string | null
+    funcao?: StringNullableFilter<"Despesa"> | string | null
+    subfuncao?: StringNullableFilter<"Despesa"> | string | null
+    programa?: StringNullableFilter<"Despesa"> | string | null
+    acao?: StringNullableFilter<"Despesa"> | string | null
+    categoriaEconomica?: StringNullableFilter<"Despesa"> | string | null
+    grupoDespesa?: StringNullableFilter<"Despesa"> | string | null
+    modalidadeAplicacao?: StringNullableFilter<"Despesa"> | string | null
+    elementoDespesa?: StringNullableFilter<"Despesa"> | string | null
+    subelemento?: StringNullableFilter<"Despesa"> | string | null
+    fonteRecurso?: StringNullableFilter<"Despesa"> | string | null
+    credorId?: StringNullableFilter<"Despesa"> | string | null
+    cpfCnpjFavorecido?: StringNullableFilter<"Despesa"> | string | null
+    nomeFavorecido?: StringNullableFilter<"Despesa"> | string | null
+    modalidadeLicitacao?: StringNullableFilter<"Despesa"> | string | null
+    numeroLicitacao?: StringNullableFilter<"Despesa"> | string | null
+    anoLicitacao?: IntNullableFilter<"Despesa"> | number | null
+    criadoEm?: DateTimeFilter<"Despesa"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
   }
 
   export type UsuarioCreateWithoutClienteInput = {
@@ -48144,6 +48676,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutClienteInput = {
@@ -48162,6 +48695,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutClienteInput = {
@@ -48305,8 +48839,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Usuario: UsuarioCreateNestedOneWithoutEmpenhosInput
     Credor: CredorCreateNestedOneWithoutEmpenhosInput
     Liquidacoes?: LiquidacaoCreateNestedManyWithoutEmpenhoInput
@@ -48322,8 +48857,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Liquidacoes?: LiquidacaoUncheckedCreateNestedManyWithoutEmpenhoInput
     Pagamentos?: PagamentoUncheckedCreateNestedManyWithoutEmpenhoInput
   }
@@ -48344,8 +48880,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Empenho: EmpenhoCreateNestedOneWithoutPagamentosInput
     Usuario: UsuarioCreateNestedOneWithoutPagamentosInput
   }
@@ -48358,8 +48895,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoCreateOrConnectWithoutClienteInput = {
@@ -48377,8 +48915,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Empenho: EmpenhoCreateNestedOneWithoutLiquidacoesInput
     Usuario: UsuarioCreateNestedOneWithoutLiquidacoresInput
   }
@@ -48390,8 +48929,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoCreateOrConnectWithoutClienteInput = {
@@ -48401,6 +48941,92 @@ export namespace Prisma {
 
   export type LiquidacaoCreateManyClienteInputEnvelope = {
     data: LiquidacaoCreateManyClienteInput | LiquidacaoCreateManyClienteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DespesaCreateWithoutClienteInput = {
+    id?: string
+    exercicio: number
+    dataRegistro: Date | string
+    dataEmpenho?: Date | string | null
+    dataLiquidacao?: Date | string | null
+    dataPagamento?: Date | string | null
+    numeroEmpenho?: string | null
+    numeroLiquidacao?: string | null
+    numeroPagamento?: string | null
+    fase: $Enums.FaseDespesa
+    valorEmpenhado?: Decimal | DecimalJsLike | number | string
+    valorLiquidado?: Decimal | DecimalJsLike | number | string
+    valorPago?: Decimal | DecimalJsLike | number | string
+    descricao: string
+    funcao?: string | null
+    subfuncao?: string | null
+    programa?: string | null
+    acao?: string | null
+    categoriaEconomica?: string | null
+    grupoDespesa?: string | null
+    modalidadeAplicacao?: string | null
+    elementoDespesa?: string | null
+    subelemento?: string | null
+    fonteRecurso?: string | null
+    cpfCnpjFavorecido?: string | null
+    nomeFavorecido?: string | null
+    modalidadeLicitacao?: string | null
+    numeroLicitacao?: string | null
+    anoLicitacao?: number | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    Usuario?: UsuarioCreateNestedOneWithoutDespesasInput
+    orgaoSuperior?: OrgaoCreateNestedOneWithoutDespesasInput
+    unidadeOrc?: UnidadeOrcamentariaCreateNestedOneWithoutDespesasInput
+    credor?: CredorCreateNestedOneWithoutDespesasInput
+  }
+
+  export type DespesaUncheckedCreateWithoutClienteInput = {
+    id?: string
+    exercicio: number
+    dataRegistro: Date | string
+    dataEmpenho?: Date | string | null
+    dataLiquidacao?: Date | string | null
+    dataPagamento?: Date | string | null
+    numeroEmpenho?: string | null
+    numeroLiquidacao?: string | null
+    numeroPagamento?: string | null
+    fase: $Enums.FaseDespesa
+    valorEmpenhado?: Decimal | DecimalJsLike | number | string
+    valorLiquidado?: Decimal | DecimalJsLike | number | string
+    valorPago?: Decimal | DecimalJsLike | number | string
+    descricao: string
+    usuarioId?: string | null
+    orgaoSuperiorId?: string | null
+    unidadeOrcId?: string | null
+    funcao?: string | null
+    subfuncao?: string | null
+    programa?: string | null
+    acao?: string | null
+    categoriaEconomica?: string | null
+    grupoDespesa?: string | null
+    modalidadeAplicacao?: string | null
+    elementoDespesa?: string | null
+    subelemento?: string | null
+    fonteRecurso?: string | null
+    credorId?: string | null
+    cpfCnpjFavorecido?: string | null
+    nomeFavorecido?: string | null
+    modalidadeLicitacao?: string | null
+    numeroLicitacao?: string | null
+    anoLicitacao?: number | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type DespesaCreateOrConnectWithoutClienteInput = {
+    where: DespesaWhereUniqueInput
+    create: XOR<DespesaCreateWithoutClienteInput, DespesaUncheckedCreateWithoutClienteInput>
+  }
+
+  export type DespesaCreateManyClienteInputEnvelope = {
+    data: DespesaCreateManyClienteInput | DespesaCreateManyClienteInput[]
     skipDuplicates?: boolean
   }
 
@@ -48558,6 +49184,22 @@ export namespace Prisma {
     data: XOR<LiquidacaoUpdateManyMutationInput, LiquidacaoUncheckedUpdateManyWithoutClienteInput>
   }
 
+  export type DespesaUpsertWithWhereUniqueWithoutClienteInput = {
+    where: DespesaWhereUniqueInput
+    update: XOR<DespesaUpdateWithoutClienteInput, DespesaUncheckedUpdateWithoutClienteInput>
+    create: XOR<DespesaCreateWithoutClienteInput, DespesaUncheckedCreateWithoutClienteInput>
+  }
+
+  export type DespesaUpdateWithWhereUniqueWithoutClienteInput = {
+    where: DespesaWhereUniqueInput
+    data: XOR<DespesaUpdateWithoutClienteInput, DespesaUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type DespesaUpdateManyWithWhereWithoutClienteInput = {
+    where: DespesaScalarWhereInput
+    data: XOR<DespesaUpdateManyMutationInput, DespesaUncheckedUpdateManyWithoutClienteInput>
+  }
+
   export type ClienteModuloCreateWithoutModuloInput = {
     id?: string
     ativo?: boolean
@@ -48613,6 +49255,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutModulosInput = {
@@ -48632,6 +49275,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutModulosInput = {
@@ -48682,6 +49326,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutModulosInput = {
@@ -48701,6 +49346,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type ModuloUpsertWithoutClientesInput = {
@@ -48756,6 +49402,8 @@ export namespace Prisma {
     anoLicitacao?: number | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    Cliente: ClienteCreateNestedOneWithoutDespesasInput
+    Usuario?: UsuarioCreateNestedOneWithoutDespesasInput
     unidadeOrc?: UnidadeOrcamentariaCreateNestedOneWithoutDespesasInput
     credor?: CredorCreateNestedOneWithoutDespesasInput
   }
@@ -48775,6 +49423,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     unidadeOrcId?: string | null
     funcao?: string | null
     subfuncao?: string | null
@@ -48848,46 +49498,6 @@ export namespace Prisma {
   export type DespesaUpdateManyWithWhereWithoutOrgaoSuperiorInput = {
     where: DespesaScalarWhereInput
     data: XOR<DespesaUpdateManyMutationInput, DespesaUncheckedUpdateManyWithoutOrgaoSuperiorInput>
-  }
-
-  export type DespesaScalarWhereInput = {
-    AND?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
-    OR?: DespesaScalarWhereInput[]
-    NOT?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
-    id?: StringFilter<"Despesa"> | string
-    exercicio?: IntFilter<"Despesa"> | number
-    dataRegistro?: DateTimeFilter<"Despesa"> | Date | string
-    dataEmpenho?: DateTimeNullableFilter<"Despesa"> | Date | string | null
-    dataLiquidacao?: DateTimeNullableFilter<"Despesa"> | Date | string | null
-    dataPagamento?: DateTimeNullableFilter<"Despesa"> | Date | string | null
-    numeroEmpenho?: StringNullableFilter<"Despesa"> | string | null
-    numeroLiquidacao?: StringNullableFilter<"Despesa"> | string | null
-    numeroPagamento?: StringNullableFilter<"Despesa"> | string | null
-    fase?: EnumFaseDespesaFilter<"Despesa"> | $Enums.FaseDespesa
-    valorEmpenhado?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
-    valorLiquidado?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
-    valorPago?: DecimalFilter<"Despesa"> | Decimal | DecimalJsLike | number | string
-    descricao?: StringFilter<"Despesa"> | string
-    orgaoSuperiorId?: StringNullableFilter<"Despesa"> | string | null
-    unidadeOrcId?: StringNullableFilter<"Despesa"> | string | null
-    funcao?: StringNullableFilter<"Despesa"> | string | null
-    subfuncao?: StringNullableFilter<"Despesa"> | string | null
-    programa?: StringNullableFilter<"Despesa"> | string | null
-    acao?: StringNullableFilter<"Despesa"> | string | null
-    categoriaEconomica?: StringNullableFilter<"Despesa"> | string | null
-    grupoDespesa?: StringNullableFilter<"Despesa"> | string | null
-    modalidadeAplicacao?: StringNullableFilter<"Despesa"> | string | null
-    elementoDespesa?: StringNullableFilter<"Despesa"> | string | null
-    subelemento?: StringNullableFilter<"Despesa"> | string | null
-    fonteRecurso?: StringNullableFilter<"Despesa"> | string | null
-    credorId?: StringNullableFilter<"Despesa"> | string | null
-    cpfCnpjFavorecido?: StringNullableFilter<"Despesa"> | string | null
-    nomeFavorecido?: StringNullableFilter<"Despesa"> | string | null
-    modalidadeLicitacao?: StringNullableFilter<"Despesa"> | string | null
-    numeroLicitacao?: StringNullableFilter<"Despesa"> | string | null
-    anoLicitacao?: IntNullableFilter<"Despesa"> | number | null
-    criadoEm?: DateTimeFilter<"Despesa"> | Date | string
-    atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
   }
 
   export type UnidadeOrcamentariaUpsertWithWhereUniqueWithoutOrgaoInput = {
@@ -48973,6 +49583,8 @@ export namespace Prisma {
     anoLicitacao?: number | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    Cliente: ClienteCreateNestedOneWithoutDespesasInput
+    Usuario?: UsuarioCreateNestedOneWithoutDespesasInput
     orgaoSuperior?: OrgaoCreateNestedOneWithoutDespesasInput
     credor?: CredorCreateNestedOneWithoutDespesasInput
   }
@@ -48992,6 +49604,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     orgaoSuperiorId?: string | null
     funcao?: string | null
     subfuncao?: string | null
@@ -49085,6 +49699,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutCredoresInput = {
@@ -49104,6 +49719,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutCredoresInput = {
@@ -49127,6 +49743,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutCredoresInput = {
@@ -49145,6 +49762,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutCredoresInput = {
@@ -49184,6 +49802,8 @@ export namespace Prisma {
     anoLicitacao?: number | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    Cliente: ClienteCreateNestedOneWithoutDespesasInput
+    Usuario?: UsuarioCreateNestedOneWithoutDespesasInput
     orgaoSuperior?: OrgaoCreateNestedOneWithoutDespesasInput
     unidadeOrc?: UnidadeOrcamentariaCreateNestedOneWithoutDespesasInput
   }
@@ -49203,6 +49823,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     orgaoSuperiorId?: string | null
     unidadeOrcId?: string | null
     funcao?: string | null
@@ -49241,8 +49863,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutEmpenhosInput
     Usuario: UsuarioCreateNestedOneWithoutEmpenhosInput
     Liquidacoes?: LiquidacaoCreateNestedManyWithoutEmpenhoInput
@@ -49258,8 +49881,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Liquidacoes?: LiquidacaoUncheckedCreateNestedManyWithoutEmpenhoInput
     Pagamentos?: PagamentoUncheckedCreateNestedManyWithoutEmpenhoInput
   }
@@ -49302,6 +49926,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutCredoresInput = {
@@ -49321,6 +49946,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type UsuarioUpsertWithoutCredoresInput = {
@@ -49350,6 +49976,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutCredoresInput = {
@@ -49368,6 +49995,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type DespesaUpsertWithWhereUniqueWithoutCredorInput = {
@@ -49400,6 +50028,94 @@ export namespace Prisma {
   export type EmpenhoUpdateManyWithWhereWithoutCredorInput = {
     where: EmpenhoScalarWhereInput
     data: XOR<EmpenhoUpdateManyMutationInput, EmpenhoUncheckedUpdateManyWithoutCredorInput>
+  }
+
+  export type ClienteCreateWithoutDespesasInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    faqs?: FaqCreateNestedManyWithoutClienteInput
+    credores?: CredorCreateNestedManyWithoutClienteInput
+    empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
+    pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutDespesasInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
+    credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutDespesasInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutDespesasInput, ClienteUncheckedCreateWithoutDespesasInput>
+  }
+
+  export type UsuarioCreateWithoutDespesasInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutDespesasInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutDespesasInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutDespesasInput, UsuarioUncheckedCreateWithoutDespesasInput>
   }
 
   export type OrgaoCreateWithoutDespesasInput = {
@@ -49475,6 +50191,106 @@ export namespace Prisma {
   export type CredorCreateOrConnectWithoutDespesasInput = {
     where: CredorWhereUniqueInput
     create: XOR<CredorCreateWithoutDespesasInput, CredorUncheckedCreateWithoutDespesasInput>
+  }
+
+  export type ClienteUpsertWithoutDespesasInput = {
+    update: XOR<ClienteUpdateWithoutDespesasInput, ClienteUncheckedUpdateWithoutDespesasInput>
+    create: XOR<ClienteCreateWithoutDespesasInput, ClienteUncheckedCreateWithoutDespesasInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutDespesasInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutDespesasInput, ClienteUncheckedUpdateWithoutDespesasInput>
+  }
+
+  export type ClienteUpdateWithoutDespesasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    faqs?: FaqUpdateManyWithoutClienteNestedInput
+    credores?: CredorUpdateManyWithoutClienteNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutDespesasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type UsuarioUpsertWithoutDespesasInput = {
+    update: XOR<UsuarioUpdateWithoutDespesasInput, UsuarioUncheckedUpdateWithoutDespesasInput>
+    create: XOR<UsuarioCreateWithoutDespesasInput, UsuarioUncheckedCreateWithoutDespesasInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutDespesasInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutDespesasInput, UsuarioUncheckedUpdateWithoutDespesasInput>
+  }
+
+  export type UsuarioUpdateWithoutDespesasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutDespesasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrgaoUpsertWithoutDespesasInput = {
@@ -52263,6 +53079,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutFaqsInput = {
@@ -52282,6 +53099,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutFaqsInput = {
@@ -52305,6 +53123,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFaqInput = {
@@ -52323,6 +53142,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFaqInput = {
@@ -52358,6 +53178,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutFaqsInput = {
@@ -52377,6 +53198,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type UsuarioUpsertWithoutFaqInput = {
@@ -52406,6 +53228,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFaqInput = {
@@ -52424,6 +53247,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type TelefoneCreateWithoutFaleConoscoConfigInput = {
@@ -52469,6 +53293,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutFale_conosco_configInput = {
@@ -52488,6 +53313,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutFale_conosco_configInput = {
@@ -52511,6 +53337,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFale_conosco_configInput = {
@@ -52529,6 +53356,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFale_conosco_configInput = {
@@ -52592,6 +53420,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutFale_conosco_configInput = {
@@ -52611,6 +53440,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type UsuarioUpsertWithoutFale_conosco_configInput = {
@@ -52640,6 +53470,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFale_conosco_configInput = {
@@ -52658,6 +53489,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type FaleConoscoConfigCreateWithoutTelefonesInput = {
@@ -52745,6 +53577,7 @@ export namespace Prisma {
     credores?: CredorCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutEmpenhosInput = {
@@ -52764,6 +53597,7 @@ export namespace Prisma {
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutEmpenhosInput = {
@@ -52787,6 +53621,7 @@ export namespace Prisma {
     credores?: CredorCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutEmpenhosInput = {
@@ -52805,6 +53640,7 @@ export namespace Prisma {
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutEmpenhosInput = {
@@ -52846,8 +53682,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutLiquidacoresInput
     Usuario: UsuarioCreateNestedOneWithoutLiquidacoresInput
   }
@@ -52859,8 +53696,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoCreateOrConnectWithoutEmpenhoInput = {
@@ -52879,8 +53717,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutPagamentosInput
     Usuario: UsuarioCreateNestedOneWithoutPagamentosInput
   }
@@ -52893,8 +53732,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoCreateOrConnectWithoutEmpenhoInput = {
@@ -52935,6 +53775,7 @@ export namespace Prisma {
     credores?: CredorUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutEmpenhosInput = {
@@ -52954,6 +53795,7 @@ export namespace Prisma {
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type UsuarioUpsertWithoutEmpenhosInput = {
@@ -52983,6 +53825,7 @@ export namespace Prisma {
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutEmpenhosInput = {
@@ -53001,6 +53844,7 @@ export namespace Prisma {
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type CredorUpsertWithoutEmpenhosInput = {
@@ -53077,8 +53921,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutEmpenhosInput
     Usuario: UsuarioCreateNestedOneWithoutEmpenhosInput
     Credor: CredorCreateNestedOneWithoutEmpenhosInput
@@ -53095,8 +53940,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Pagamentos?: PagamentoUncheckedCreateNestedManyWithoutEmpenhoInput
   }
 
@@ -53122,6 +53968,7 @@ export namespace Prisma {
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutLiquidacoresInput = {
@@ -53141,6 +53988,7 @@ export namespace Prisma {
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutLiquidacoresInput = {
@@ -53164,6 +54012,7 @@ export namespace Prisma {
     credores?: CredorCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutLiquidacoresInput = {
@@ -53182,6 +54031,7 @@ export namespace Prisma {
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutLiquidacoresInput = {
@@ -53207,8 +54057,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutEmpenhosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutEmpenhosNestedInput
     Credor?: CredorUpdateOneRequiredWithoutEmpenhosNestedInput
@@ -53225,8 +54076,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Pagamentos?: PagamentoUncheckedUpdateManyWithoutEmpenhoNestedInput
   }
 
@@ -53258,6 +54110,7 @@ export namespace Prisma {
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutLiquidacoresInput = {
@@ -53277,6 +54130,7 @@ export namespace Prisma {
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type UsuarioUpsertWithoutLiquidacoresInput = {
@@ -53306,6 +54160,7 @@ export namespace Prisma {
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutLiquidacoresInput = {
@@ -53324,6 +54179,7 @@ export namespace Prisma {
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type EmpenhoCreateWithoutPagamentosInput = {
@@ -53333,8 +54189,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutEmpenhosInput
     Usuario: UsuarioCreateNestedOneWithoutEmpenhosInput
     Credor: CredorCreateNestedOneWithoutEmpenhosInput
@@ -53351,8 +54208,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     Liquidacoes?: LiquidacaoUncheckedCreateNestedManyWithoutEmpenhoInput
   }
 
@@ -53378,6 +54236,7 @@ export namespace Prisma {
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutPagamentosInput = {
@@ -53397,6 +54256,7 @@ export namespace Prisma {
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutPagamentosInput = {
@@ -53420,6 +54280,7 @@ export namespace Prisma {
     credores?: CredorCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutPagamentosInput = {
@@ -53438,6 +54299,7 @@ export namespace Prisma {
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutPagamentosInput = {
@@ -53463,8 +54325,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutEmpenhosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutEmpenhosNestedInput
     Credor?: CredorUpdateOneRequiredWithoutEmpenhosNestedInput
@@ -53481,8 +54344,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Liquidacoes?: LiquidacaoUncheckedUpdateManyWithoutEmpenhoNestedInput
   }
 
@@ -53514,6 +54378,7 @@ export namespace Prisma {
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutPagamentosInput = {
@@ -53533,6 +54398,7 @@ export namespace Prisma {
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type UsuarioUpsertWithoutPagamentosInput = {
@@ -53562,6 +54428,7 @@ export namespace Prisma {
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutPagamentosInput = {
@@ -53580,6 +54447,7 @@ export namespace Prisma {
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type FaleConoscoConfigCreateManyUsuarioInput = {
@@ -53624,8 +54492,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoCreateManyUsuarioInput = {
@@ -53636,8 +54505,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoCreateManyUsuarioInput = {
@@ -53647,8 +54517,47 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type DespesaCreateManyUsuarioInput = {
+    id?: string
+    exercicio: number
+    dataRegistro: Date | string
+    dataEmpenho?: Date | string | null
+    dataLiquidacao?: Date | string | null
+    dataPagamento?: Date | string | null
+    numeroEmpenho?: string | null
+    numeroLiquidacao?: string | null
+    numeroPagamento?: string | null
+    fase: $Enums.FaseDespesa
+    valorEmpenhado?: Decimal | DecimalJsLike | number | string
+    valorLiquidado?: Decimal | DecimalJsLike | number | string
+    valorPago?: Decimal | DecimalJsLike | number | string
+    descricao: string
+    clienteId: string
+    orgaoSuperiorId?: string | null
+    unidadeOrcId?: string | null
+    funcao?: string | null
+    subfuncao?: string | null
+    programa?: string | null
+    acao?: string | null
+    categoriaEconomica?: string | null
+    grupoDespesa?: string | null
+    modalidadeAplicacao?: string | null
+    elementoDespesa?: string | null
+    subelemento?: string | null
+    fonteRecurso?: string | null
+    credorId?: string | null
+    cpfCnpjFavorecido?: string | null
+    nomeFavorecido?: string | null
+    modalidadeLicitacao?: string | null
+    numeroLicitacao?: string | null
+    anoLicitacao?: number | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type FaleConoscoConfigUpdateWithoutUsuarioInput = {
@@ -53763,8 +54672,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutEmpenhosNestedInput
     Credor?: CredorUpdateOneRequiredWithoutEmpenhosNestedInput
     Liquidacoes?: LiquidacaoUpdateManyWithoutEmpenhoNestedInput
@@ -53780,8 +54690,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Liquidacoes?: LiquidacaoUncheckedUpdateManyWithoutEmpenhoNestedInput
     Pagamentos?: PagamentoUncheckedUpdateManyWithoutEmpenhoNestedInput
   }
@@ -53795,8 +54706,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUpdateWithoutUsuarioInput = {
@@ -53805,8 +54717,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Empenho?: EmpenhoUpdateOneRequiredWithoutPagamentosNestedInput
     Cliente?: ClienteUpdateOneRequiredWithoutPagamentosNestedInput
   }
@@ -53819,8 +54732,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -53831,8 +54745,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoUpdateWithoutUsuarioInput = {
@@ -53840,8 +54755,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Empenho?: EmpenhoUpdateOneRequiredWithoutLiquidacoesNestedInput
     Cliente?: ClienteUpdateOneRequiredWithoutLiquidacoresNestedInput
   }
@@ -53853,8 +54769,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -53864,8 +54781,123 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DespesaUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    exercicio?: IntFieldUpdateOperationsInput | number
+    dataRegistro?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataEmpenho?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataLiquidacao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    numeroEmpenho?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLiquidacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroPagamento?: NullableStringFieldUpdateOperationsInput | string | null
+    fase?: EnumFaseDespesaFieldUpdateOperationsInput | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    funcao?: NullableStringFieldUpdateOperationsInput | string | null
+    subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
+    programa?: NullableStringFieldUpdateOperationsInput | string | null
+    acao?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriaEconomica?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeAplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    elementoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    subelemento?: NullableStringFieldUpdateOperationsInput | string | null
+    fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
+    cpfCnpjFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    nomeFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Cliente?: ClienteUpdateOneRequiredWithoutDespesasNestedInput
+    orgaoSuperior?: OrgaoUpdateOneWithoutDespesasNestedInput
+    unidadeOrc?: UnidadeOrcamentariaUpdateOneWithoutDespesasNestedInput
+    credor?: CredorUpdateOneWithoutDespesasNestedInput
+  }
+
+  export type DespesaUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    exercicio?: IntFieldUpdateOperationsInput | number
+    dataRegistro?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataEmpenho?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataLiquidacao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    numeroEmpenho?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLiquidacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroPagamento?: NullableStringFieldUpdateOperationsInput | string | null
+    fase?: EnumFaseDespesaFieldUpdateOperationsInput | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
+    unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
+    funcao?: NullableStringFieldUpdateOperationsInput | string | null
+    subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
+    programa?: NullableStringFieldUpdateOperationsInput | string | null
+    acao?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriaEconomica?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeAplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    elementoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    subelemento?: NullableStringFieldUpdateOperationsInput | string | null
+    fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
+    credorId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpfCnpjFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    nomeFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DespesaUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    exercicio?: IntFieldUpdateOperationsInput | number
+    dataRegistro?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataEmpenho?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataLiquidacao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    numeroEmpenho?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLiquidacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroPagamento?: NullableStringFieldUpdateOperationsInput | string | null
+    fase?: EnumFaseDespesaFieldUpdateOperationsInput | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
+    unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
+    funcao?: NullableStringFieldUpdateOperationsInput | string | null
+    subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
+    programa?: NullableStringFieldUpdateOperationsInput | string | null
+    acao?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriaEconomica?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeAplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    elementoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    subelemento?: NullableStringFieldUpdateOperationsInput | string | null
+    fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
+    credorId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpfCnpjFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    nomeFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UsuarioCreateManyClienteInput = {
@@ -53928,8 +54960,9 @@ export namespace Prisma {
     valorEmpenhado: number
     dataEmpenho: Date | string
     credorId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoCreateManyClienteInput = {
@@ -53940,8 +54973,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoCreateManyClienteInput = {
@@ -53951,8 +54985,47 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type DespesaCreateManyClienteInput = {
+    id?: string
+    exercicio: number
+    dataRegistro: Date | string
+    dataEmpenho?: Date | string | null
+    dataLiquidacao?: Date | string | null
+    dataPagamento?: Date | string | null
+    numeroEmpenho?: string | null
+    numeroLiquidacao?: string | null
+    numeroPagamento?: string | null
+    fase: $Enums.FaseDespesa
+    valorEmpenhado?: Decimal | DecimalJsLike | number | string
+    valorLiquidado?: Decimal | DecimalJsLike | number | string
+    valorPago?: Decimal | DecimalJsLike | number | string
+    descricao: string
+    usuarioId?: string | null
+    orgaoSuperiorId?: string | null
+    unidadeOrcId?: string | null
+    funcao?: string | null
+    subfuncao?: string | null
+    programa?: string | null
+    acao?: string | null
+    categoriaEconomica?: string | null
+    grupoDespesa?: string | null
+    modalidadeAplicacao?: string | null
+    elementoDespesa?: string | null
+    subelemento?: string | null
+    fonteRecurso?: string | null
+    credorId?: string | null
+    cpfCnpjFavorecido?: string | null
+    nomeFavorecido?: string | null
+    modalidadeLicitacao?: string | null
+    numeroLicitacao?: string | null
+    anoLicitacao?: number | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type UsuarioUpdateWithoutClienteInput = {
@@ -53971,6 +55044,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutClienteInput = {
@@ -53989,6 +55063,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateManyWithoutClienteInput = {
@@ -54133,8 +55208,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Usuario?: UsuarioUpdateOneRequiredWithoutEmpenhosNestedInput
     Credor?: CredorUpdateOneRequiredWithoutEmpenhosNestedInput
     Liquidacoes?: LiquidacaoUpdateManyWithoutEmpenhoNestedInput
@@ -54150,8 +55226,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Liquidacoes?: LiquidacaoUncheckedUpdateManyWithoutEmpenhoNestedInput
     Pagamentos?: PagamentoUncheckedUpdateManyWithoutEmpenhoNestedInput
   }
@@ -54165,8 +55242,9 @@ export namespace Prisma {
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
     credorId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUpdateWithoutClienteInput = {
@@ -54175,8 +55253,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Empenho?: EmpenhoUpdateOneRequiredWithoutPagamentosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutPagamentosNestedInput
   }
@@ -54189,8 +55268,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUncheckedUpdateManyWithoutClienteInput = {
@@ -54201,8 +55281,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoUpdateWithoutClienteInput = {
@@ -54210,8 +55291,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Empenho?: EmpenhoUpdateOneRequiredWithoutLiquidacoesNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutLiquidacoresNestedInput
   }
@@ -54223,8 +55305,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoUncheckedUpdateManyWithoutClienteInput = {
@@ -54234,8 +55317,123 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DespesaUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    exercicio?: IntFieldUpdateOperationsInput | number
+    dataRegistro?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataEmpenho?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataLiquidacao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    numeroEmpenho?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLiquidacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroPagamento?: NullableStringFieldUpdateOperationsInput | string | null
+    fase?: EnumFaseDespesaFieldUpdateOperationsInput | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    funcao?: NullableStringFieldUpdateOperationsInput | string | null
+    subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
+    programa?: NullableStringFieldUpdateOperationsInput | string | null
+    acao?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriaEconomica?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeAplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    elementoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    subelemento?: NullableStringFieldUpdateOperationsInput | string | null
+    fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
+    cpfCnpjFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    nomeFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Usuario?: UsuarioUpdateOneWithoutDespesasNestedInput
+    orgaoSuperior?: OrgaoUpdateOneWithoutDespesasNestedInput
+    unidadeOrc?: UnidadeOrcamentariaUpdateOneWithoutDespesasNestedInput
+    credor?: CredorUpdateOneWithoutDespesasNestedInput
+  }
+
+  export type DespesaUncheckedUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    exercicio?: IntFieldUpdateOperationsInput | number
+    dataRegistro?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataEmpenho?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataLiquidacao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    numeroEmpenho?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLiquidacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroPagamento?: NullableStringFieldUpdateOperationsInput | string | null
+    fase?: EnumFaseDespesaFieldUpdateOperationsInput | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
+    unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
+    funcao?: NullableStringFieldUpdateOperationsInput | string | null
+    subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
+    programa?: NullableStringFieldUpdateOperationsInput | string | null
+    acao?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriaEconomica?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeAplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    elementoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    subelemento?: NullableStringFieldUpdateOperationsInput | string | null
+    fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
+    credorId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpfCnpjFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    nomeFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DespesaUncheckedUpdateManyWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    exercicio?: IntFieldUpdateOperationsInput | number
+    dataRegistro?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataEmpenho?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataLiquidacao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPagamento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    numeroEmpenho?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLiquidacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroPagamento?: NullableStringFieldUpdateOperationsInput | string | null
+    fase?: EnumFaseDespesaFieldUpdateOperationsInput | $Enums.FaseDespesa
+    valorEmpenhado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
+    unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
+    funcao?: NullableStringFieldUpdateOperationsInput | string | null
+    subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
+    programa?: NullableStringFieldUpdateOperationsInput | string | null
+    acao?: NullableStringFieldUpdateOperationsInput | string | null
+    categoriaEconomica?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeAplicacao?: NullableStringFieldUpdateOperationsInput | string | null
+    elementoDespesa?: NullableStringFieldUpdateOperationsInput | string | null
+    subelemento?: NullableStringFieldUpdateOperationsInput | string | null
+    fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
+    credorId?: NullableStringFieldUpdateOperationsInput | string | null
+    cpfCnpjFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    nomeFavorecido?: NullableStringFieldUpdateOperationsInput | string | null
+    modalidadeLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    numeroLicitacao?: NullableStringFieldUpdateOperationsInput | string | null
+    anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClienteModuloCreateManyModuloInput = {
@@ -54277,6 +55475,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     unidadeOrcId?: string | null
     funcao?: string | null
     subfuncao?: string | null
@@ -54338,6 +55538,8 @@ export namespace Prisma {
     anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Cliente?: ClienteUpdateOneRequiredWithoutDespesasNestedInput
+    Usuario?: UsuarioUpdateOneWithoutDespesasNestedInput
     unidadeOrc?: UnidadeOrcamentariaUpdateOneWithoutDespesasNestedInput
     credor?: CredorUpdateOneWithoutDespesasNestedInput
   }
@@ -54357,6 +55559,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
     subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54393,6 +55597,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
     subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54455,6 +55661,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     orgaoSuperiorId?: string | null
     funcao?: string | null
     subfuncao?: string | null
@@ -54508,6 +55716,8 @@ export namespace Prisma {
     anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Cliente?: ClienteUpdateOneRequiredWithoutDespesasNestedInput
+    Usuario?: UsuarioUpdateOneWithoutDespesasNestedInput
     orgaoSuperior?: OrgaoUpdateOneWithoutDespesasNestedInput
     credor?: CredorUpdateOneWithoutDespesasNestedInput
   }
@@ -54527,6 +55737,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
     subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54563,6 +55775,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
     subfuncao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54599,6 +55813,8 @@ export namespace Prisma {
     valorLiquidado?: Decimal | DecimalJsLike | number | string
     valorPago?: Decimal | DecimalJsLike | number | string
     descricao: string
+    clienteId: string
+    usuarioId?: string | null
     orgaoSuperiorId?: string | null
     unidadeOrcId?: string | null
     funcao?: string | null
@@ -54629,8 +55845,9 @@ export namespace Prisma {
     descricao: string
     valorEmpenhado: number
     dataEmpenho: Date | string
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type DespesaUpdateWithoutCredorInput = {
@@ -54665,6 +55882,8 @@ export namespace Prisma {
     anoLicitacao?: NullableIntFieldUpdateOperationsInput | number | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Cliente?: ClienteUpdateOneRequiredWithoutDespesasNestedInput
+    Usuario?: UsuarioUpdateOneWithoutDespesasNestedInput
     orgaoSuperior?: OrgaoUpdateOneWithoutDespesasNestedInput
     unidadeOrc?: UnidadeOrcamentariaUpdateOneWithoutDespesasNestedInput
   }
@@ -54684,6 +55903,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
     unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54720,6 +55941,8 @@ export namespace Prisma {
     valorLiquidado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     valorPago?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     descricao?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     orgaoSuperiorId?: NullableStringFieldUpdateOperationsInput | string | null
     unidadeOrcId?: NullableStringFieldUpdateOperationsInput | string | null
     funcao?: NullableStringFieldUpdateOperationsInput | string | null
@@ -54748,8 +55971,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutEmpenhosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutEmpenhosNestedInput
     Liquidacoes?: LiquidacaoUpdateManyWithoutEmpenhoNestedInput
@@ -54765,8 +55989,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Liquidacoes?: LiquidacaoUncheckedUpdateManyWithoutEmpenhoNestedInput
     Pagamentos?: PagamentoUncheckedUpdateManyWithoutEmpenhoNestedInput
   }
@@ -54780,8 +56005,9 @@ export namespace Prisma {
     descricao?: StringFieldUpdateOperationsInput | string
     valorEmpenhado?: FloatFieldUpdateOperationsInput | number
     dataEmpenho?: DateTimeFieldUpdateOperationsInput | Date | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RespostaEsicCreateManyPedidoInput = {
@@ -55551,8 +56777,9 @@ export namespace Prisma {
     dataLiquidacao: Date | string
     valorLiquidado: number
     descricao?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type PagamentoCreateManyEmpenhoInput = {
@@ -55563,8 +56790,9 @@ export namespace Prisma {
     valorPago: number
     tipoPagamento: string
     fonteRecurso?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type LiquidacaoUpdateWithoutEmpenhoInput = {
@@ -55572,8 +56800,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutLiquidacoresNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutLiquidacoresNestedInput
   }
@@ -55585,8 +56814,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoUncheckedUpdateManyWithoutEmpenhoInput = {
@@ -55596,8 +56826,9 @@ export namespace Prisma {
     dataLiquidacao?: DateTimeFieldUpdateOperationsInput | Date | string
     valorLiquidado?: FloatFieldUpdateOperationsInput | number
     descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUpdateWithoutEmpenhoInput = {
@@ -55606,8 +56837,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutPagamentosNestedInput
     Usuario?: UsuarioUpdateOneRequiredWithoutPagamentosNestedInput
   }
@@ -55620,8 +56852,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PagamentoUncheckedUpdateManyWithoutEmpenhoInput = {
@@ -55632,8 +56865,9 @@ export namespace Prisma {
     valorPago?: FloatFieldUpdateOperationsInput | number
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
