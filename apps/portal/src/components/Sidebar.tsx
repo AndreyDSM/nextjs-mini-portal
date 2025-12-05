@@ -7,7 +7,8 @@ import {
   FiMic,
   FiList,
   FiMenu,
-  FiHelpCircle
+  FiHelpCircle,
+  FiSettings
 } from "react-icons/fi";
 import { useTenant } from "@/src/hooks/useTenant";
 
@@ -65,6 +66,13 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
       </nav>
 
       <div className="sidebar-separator"></div>
+
+      <nav className="sidebar-nav">
+        <a href="/dashboard/configuracoes" className="sidebar-item">
+          <FiSettings />
+          {!collapsed && <span>Configurações</span>}
+        </a>
+      </nav>
 
       <div className="sidebar-footer">
         <div className="sidebar-user">N</div>
