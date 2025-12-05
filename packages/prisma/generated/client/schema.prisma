@@ -200,16 +200,14 @@ model Despesa {
   Usuario   Usuario? @relation(fields: [usuarioId], references: [id])
   usuarioId String?
 
-  orgaoSuperiorId String? @map("orgao_superior_id")
-  orgaoSuperior   Orgao?  @relation(fields: [orgaoSuperiorId], references: [id])
-
-  unidadeOrcId String?              @map("unidade_orc_id")
-  unidadeOrc   UnidadeOrcamentaria? @relation(fields: [unidadeOrcId], references: [id])
-
-  funcao    String?
-  subfuncao String?
-  programa  String?
-  acao      String?
+  orgaoSuperiorId String?              @map("orgao_superior_id")
+  orgaoSuperior   Orgao?               @relation(fields: [orgaoSuperiorId], references: [id])
+  unidadeOrcId    String?              @map("unidade_orc_id")
+  unidadeOrc      UnidadeOrcamentaria? @relation(fields: [unidadeOrcId], references: [id])
+  funcao          String?
+  subfuncao       String?
+  programa        String?
+  acao            String?
 
   categoriaEconomica  String? @map("categoria_economica")
   grupoDespesa        String? @map("grupo_despesa")
