@@ -146,6 +146,21 @@ exports.Prisma.ClienteScalarFieldEnum = {
   atualizadoEm: 'atualizadoEm'
 };
 
+exports.Prisma.EnderecoOrgaoScalarFieldEnum = {
+  id: 'id',
+  logradouro: 'logradouro',
+  numero: 'numero',
+  complemento: 'complemento',
+  bairro: 'bairro',
+  cidade: 'cidade',
+  estado: 'estado',
+  cep: 'cep',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
 exports.Prisma.ModuloScalarFieldEnum = {
   id: 'id',
   nome: 'nome'
@@ -420,7 +435,6 @@ exports.Prisma.FaqScalarFieldEnum = {
 exports.Prisma.FaleConoscoConfigScalarFieldEnum = {
   id: 'id',
   email: 'email',
-  endereco: 'endereco',
   horarioAtendimento: 'horarioAtendimento',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
@@ -436,7 +450,9 @@ exports.Prisma.TelefoneScalarFieldEnum = {
   tipo: 'tipo',
   ativo: 'ativo',
   excluidoEm: 'excluidoEm',
-  faleConoscoConfigId: 'faleConoscoConfigId'
+  faleConoscoConfigId: 'faleConoscoConfigId',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.EmpenhoScalarFieldEnum = {
@@ -449,8 +465,9 @@ exports.Prisma.EmpenhoScalarFieldEnum = {
   valorEmpenhado: 'valorEmpenhado',
   dataEmpenho: 'dataEmpenho',
   credorId: 'credorId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.LiquidacaoScalarFieldEnum = {
@@ -461,8 +478,9 @@ exports.Prisma.LiquidacaoScalarFieldEnum = {
   dataLiquidacao: 'dataLiquidacao',
   valorLiquidado: 'valorLiquidado',
   descricao: 'descricao',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.PagamentoScalarFieldEnum = {
@@ -474,8 +492,9 @@ exports.Prisma.PagamentoScalarFieldEnum = {
   valorPago: 'valorPago',
   tipoPagamento: 'tipoPagamento',
   fonteRecurso: 'fonteRecurso',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.SortOrder = {
@@ -505,6 +524,19 @@ exports.Prisma.ClienteOrderByRelevanceFieldEnum = {
   dominio: 'dominio',
   dominioDev: 'dominioDev',
   logoUrl: 'logoUrl'
+};
+
+exports.Prisma.EnderecoOrgaoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  logradouro: 'logradouro',
+  numero: 'numero',
+  complemento: 'complemento',
+  bairro: 'bairro',
+  cidade: 'cidade',
+  estado: 'estado',
+  cep: 'cep',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId'
 };
 
 exports.Prisma.ModuloOrderByRelevanceFieldEnum = {
@@ -707,7 +739,6 @@ exports.Prisma.FaqOrderByRelevanceFieldEnum = {
 exports.Prisma.FaleConoscoConfigOrderByRelevanceFieldEnum = {
   id: 'id',
   email: 'email',
-  endereco: 'endereco',
   horarioAtendimento: 'horarioAtendimento',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId'
@@ -855,6 +886,7 @@ exports.TipoTelefone = exports.$Enums.TipoTelefone = {
 exports.Prisma.ModelName = {
   Usuario: 'Usuario',
   Cliente: 'Cliente',
+  EnderecoOrgao: 'EnderecoOrgao',
   Modulo: 'Modulo',
   ClienteModulo: 'ClienteModulo',
   Orgao: 'Orgao',
