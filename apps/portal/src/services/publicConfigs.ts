@@ -1,0 +1,40 @@
+async function safeJson(res: Response) {
+  try {
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
+  } catch {
+    return null;
+  }
+}
+
+function getBaseUrl() {
+  return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+}
+
+/* ========================== */
+/*       ENDEREÇO PUBLIC      */
+/* ========================== */
+export async function getPublicEndereco(clienteId: string | null) {
+  const base = getBaseUrl();
+
+  const res = await fetch(`${base}/api/endereco/public`, {
+    headers: clienteId ? { "x-cliente-id": clienteId } : {},
+    cache: "no-store",
+  });
+
+  return safeJson(res);
+}
+
+/* ========================== */
+/*     FALE CONOSCO PUBLIC    */
+/* ========================== */
+export async function getPublicFaleConosco(clienteId: string | null) {
+  const base = getBaseUrl();
+
+  const res = await fetch(`${base}/api/fale-conosco/public`, {
+    headers: clienteId ? { "x-cliente-id": clienteId } : {},
+    cache: "no-store",
+  });
+
+  return safeJson(res);
+}

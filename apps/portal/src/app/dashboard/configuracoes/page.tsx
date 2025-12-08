@@ -18,16 +18,63 @@ export default function ConfiguracoesPage() {
       </div>
 
       {/* Tabs */}
-      <Tabs defaultValue="visual" className="w-full">
-        
+      <Tabs defaultValue="institucional" className="w-full">
+
         {/* Menu de abas */}
-        <TabsList className="flex flex-wrap gap-2 mb-4 bg-transparent p-0 h-auto border-b">
-          <TabsTrigger value="institucional">Dados Institucionais</TabsTrigger>
-          <TabsTrigger value="visual">Identidade Visual</TabsTrigger>
-          <TabsTrigger value="acessibilidade">Acessibilidade</TabsTrigger>
-          <TabsTrigger value="portal">Portal Público</TabsTrigger>
-          <TabsTrigger value="faleconosco">Fale Conosco</TabsTrigger>
+        <TabsList className="flex gap-2 border-b border-gray-300 pb-2 bg-transparent">
+
+          <TabsTrigger
+            value="institucional"
+            className="px-3 py-1.5 text-sm font-medium text-gray-700 rounded-md 
+             data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700 
+             data-[state=active]:font-semibold data-[state=active]:shadow-sm
+             hover:bg-gray-100 transition"
+          >
+            Dados Institucionais
+          </TabsTrigger>
+          |
+          <TabsTrigger
+            value="visual"
+            className="px-3 py-1.5 text-sm font-medium text-gray-700 rounded-md 
+             data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700 
+             data-[state=active]:font-semibold data-[state=active]:shadow-sm
+             hover:bg-gray-100 transition"
+          >
+            Identidade Visual
+          </TabsTrigger>
+          |
+          <TabsTrigger
+            value="acessibilidade"
+            className="px-3 py-1.5 text-sm font-medium text-gray-700 rounded-md 
+             data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700 
+             data-[state=active]:font-semibold data-[state=active]:shadow-sm
+             hover:bg-gray-100 transition"
+          >
+            Acessibilidade
+          </TabsTrigger>
+          |
+          <TabsTrigger
+            value="portal"
+            className="px-3 py-1.5 text-sm font-medium text-gray-700 rounded-md 
+             data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700 
+             data-[state=active]:font-semibold data-[state=active]:shadow-sm
+             hover:bg-gray-100 transition"
+          >
+            Portal Público
+          </TabsTrigger>
+          |
+          <TabsTrigger
+            value="faleconosco"
+            className="px-3 py-1.5 text-sm font-medium text-gray-700 rounded-md 
+             data-[state=active]:bg-blue-100 data-[state=active]:text-blue-700 
+             data-[state=active]:font-semibold data-[state=active]:shadow-sm
+             hover:bg-gray-100 transition"
+          >
+            Fale Conosco
+          </TabsTrigger>
+
         </TabsList>
+
 
         {/* Conteúdos das ABAS */}
         <TabsContent value="visual">

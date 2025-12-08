@@ -73,10 +73,6 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
           {!collapsed && <span>Configurações</span>}
         </a>
       </nav>
-
-      <div className="sidebar-footer">
-        <div className="sidebar-user">N</div>
-      </div>
     </aside>
   );
 }

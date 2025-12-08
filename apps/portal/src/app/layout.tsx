@@ -1,6 +1,8 @@
-// src/app/layout.tsx
 import "../styles/tailwind.css";
-import "../styles/globals.css";
+import "../styles/base.css";
+import "../styles/theme.css";
+import "../styles/dashboard.css";
+
 import { cookies } from "next/headers";
 import { prisma } from "@brportais/prisma";
 import { Providers } from "./Providers";
@@ -9,7 +11,6 @@ import VLibras from "@/src/components/VLibras";
 export const metadata = {
   title: "Portal Transparência",
 };
-
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
   const clienteId = cookieStore.get("clienteId")?.value;
