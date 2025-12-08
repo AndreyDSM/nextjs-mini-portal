@@ -3,46 +3,25 @@ import prisma from "@brportais/prisma";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
 export async function GET(req: NextRequest) {
-  try {
-    // 🔹 Multi-tenant seguro
-    const tenant = await resolveTenant(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
 
-    if (!clienteId) {
-      return NextResponse.json(
-        {
-          sucesso: false,
-          mensagem: "Id do client não localizado.",
-        },
-        {
-          status: 404,
-        }
-      );
-    }
+  const { clienteId } = tenant;
 
-    const fale_conosco_config = await prisma.faleConoscoConfig.findFirst({
-      where: {
-        clienteId: clienteId,
-      },
-    });
+  const config = await prisma.faleConoscoConfig.findFirst({
+    where: { clienteId },
+    include: { telefones: true },
+  });
 
-    if (!fale_conosco_config) {
-      return NextResponse.json(
-        {
-          sucesso: false,
-          mensagem:
-            "Configuração de fale conosco não encontrada para esse cliente.",
-        },
-        { status: 404 }
-      );
-    }
-
-    return NextResponse.json({ sucesso: true, fale_conosco_config });
-  } catch (err: any) {
+  if (!config) {
     return NextResponse.json(
-      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
-      { status: 500 }
+      {
+        sucesso: false,
+        mensagem: "Configuração de Fale Conosco não encontrada.",
+      },
+      { status: 404 }
     );
   }
+
+  return NextResponse.json({ sucesso: true, config });
 }
