@@ -15,7 +15,6 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    // 🔹 Obter tenant via header x-cliente-id
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
 
@@ -23,10 +22,8 @@ export async function POST(req: NextRequest) {
 
     const body = schema.parse(await req.json());
 
-    // 🔹 Gerar protocolo único
     const protocolo = `ESIC-${Date.now()}-${Math.floor(Math.random() * 9999)}`;
 
-    // 🔹 Definir prazo inicial (20 dias)
     const prazoResposta = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
 
     const pedido = await prisma.esicPedido.create({
