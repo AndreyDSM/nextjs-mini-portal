@@ -1,3 +1,4 @@
+// src/app/api/fale-conosco/admin/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { z } from "zod";
@@ -6,65 +7,155 @@ import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 import { requireAdmin } from "@/src/core/auth/permissions";
 
 const schema = z.object({
-  nome: z.string().trim().min(3, "O nome deve ter no mínimo 3 caracteres."),
-  email: z.email("Digite um email válido").trim(),
-  assunto: z.string().min(5, "O assunto deve conter no mínimo 5 caracteres."),
-  mensagem: z
-    .string()
-    .min(10, "A mensagem deve conter no mínimo 5 caracteres."),
-  endereco: z.string().min(1, "Endereço é obrigatório."),
-  telefone: z
-    .string()
-    .regex(/^(\(?\d{2}\)?\s?)?(9?\d{4})-?\d{4}$/, "Telefone inválido"),
+  email: z.string().email().trim(),
+  telefones: z.array(
+    z.object({
+      numero: z
+        .string()
+        .regex(/^(\(?\d{2}\)?\s?)?(9?\d{4})-?\d{4}$/, "Telefone inválido"),
+      tipo: z.enum(["CELULAR", "FIXO"]),
+    })
+  ).min(1),
+  horarioAtendimento: z.string().optional(),
 });
 
+/* =========================
+   📌 GET – retorna dados existentes
+========================= */
+export async function GET(req: NextRequest) {
+  const admin = await requireAdmin();
+  if (admin instanceof NextResponse) return admin;
+
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+
+  const existente = await prisma.faleConoscoConfig.findUnique({
+    where: { clienteId: tenant.clienteId },
+    include: { telefones: true },
+  });
+
+  return NextResponse.json({ sucesso: true, config: existente }, { status: 200 });
+}
+
+/* =========================
+   📌 POST – cria configuração (1ª vez)
+========================= */
 export async function POST(req: NextRequest) {
   try {
-    const adminUser = await requireAdmin();
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
 
-    if (adminUser instanceof NextResponse) {
-      return adminUser;
-    }
-
-    // 🔹 Multi-tenant seguro
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 
     const body = await req.json();
-    const dataParsed = await schema.safeParseAsync(body);
+    const parsed = schema.safeParse(body);
 
-    if (!dataParsed.success) {
-      const msgError = body.error.issues[0].message;
+    if (!parsed.success) {
       return NextResponse.json(
-        { sucesso: false, erro: msgError },
+        { sucesso: false, erro: parsed.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+
+    const existente = await prisma.faleConoscoConfig.findUnique({
+      where: { clienteId },
+    });
+
+    if (existente) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Configuração já existe. Use PUT para editar." },
         { status: 400 }
       );
     }
 
     const user = await getUserFromRequest();
-    const usuarioId = user?.usuarioId ?? null;
-    const date = new Date();
 
-    const fale_conosco_config = await prisma.faleConoscoConfig.create({
+    const config = await prisma.faleConoscoConfig.create({
       data: {
-        email: dataParsed.data.email,
-        endereco: dataParsed.data.endereco,
-        clienteId: clienteId,
-        usuarioId: usuarioId,
-        criadoEm: date,
-        atualizadoEm: date,
+        clienteId,
+        usuarioId: user!.usuarioId,
+        email: parsed.data.email,
+        horarioAtendimento: parsed.data.horarioAtendimento ?? null,
       },
     });
 
-    return NextResponse.json(
-      { sucesso: true, fale_conosco_config },
-      { status: 201 }
-    );
+    await prisma.telefone.createMany({
+      data: parsed.data.telefones.map((t) => ({
+        numero: t.numero,
+        tipo: t.tipo,
+        faleConoscoConfigId: config.id,
+      })),
+    });
+
+    return NextResponse.json({ sucesso: true, config }, { status: 201 });
   } catch (err: any) {
-    console.log(err?.message);
     return NextResponse.json(
-      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
+      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
+      { status: 500 }
+    );
+  }
+}
+
+/* =========================
+   📌 PUT – atualiza configuração existente
+========================= */
+export async function PUT(req: NextRequest) {
+  try {
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
+
+    const tenant = await resolveTenant(req);
+    if (tenant instanceof NextResponse) return tenant;
+    const { clienteId } = tenant;
+
+    const body = await req.json();
+    const parsed = schema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { sucesso: false, erro: parsed.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+
+    const existente = await prisma.faleConoscoConfig.findUnique({
+      where: { clienteId },
+    });
+
+    if (!existente) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Nenhuma configuração encontrada para editar." },
+        { status: 404 }
+      );
+    }
+
+    const updated = await prisma.faleConoscoConfig.update({
+      where: { clienteId },
+      data: {
+        email: parsed.data.email,
+        horarioAtendimento: parsed.data.horarioAtendimento ?? null,
+      },
+    });
+
+    // Remove telefones antigos e recria
+    await prisma.telefone.deleteMany({
+      where: { faleConoscoConfigId: existente.id },
+    });
+
+    await prisma.telefone.createMany({
+      data: parsed.data.telefones.map((t) => ({
+        numero: t.numero,
+        tipo: t.tipo,
+        faleConoscoConfigId: existente.id,
+      })),
+    });
+
+    return NextResponse.json({ sucesso: true, config: updated }, { status: 200 });
+  } catch (err: any) {
+    return NextResponse.json(
+      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
       { status: 500 }
     );
   }

@@ -7,83 +7,8 @@
     width: 100%;
     background: #f3f7fb;
   }
-  
-  /* ================================
-     SIDEBAR
-  ================================ */
-  .sidebar {
-    width: 260px;
-    background: #003f8c;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    transition: width 0.25s ease-in-out;
-  }
-  
-  .sidebar.collapsed {
-    width: 80px;
-  }
-  
-  .sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-  }
-  
-  .sidebar-toggle {
-    font-size: 22px;
-    color: white;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-  }
-  
-  .sidebar-logo {
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-  
-  .sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    margin-top: 1rem;
-  }
-  
-  .sidebar-nav a {
-    color: white;
-    padding: 0.8rem 0.6rem;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    transition: background 0.2s;
-  }
-  
-  .sidebar-nav a:hover {
-    background: rgba(255, 255, 255, 0.15);
-  }
-  
-  .sidebar-footer {
-    margin-top: auto;
-    display: flex;
-    justify-content: center;
-  }
-  
-  .sidebar-user {
-    background: rgba(0, 0, 0, 0.2);
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+
+
   
   /* ================================
      MAIN CONTENT
@@ -102,7 +27,7 @@
   }
   
   .dashboard-content {
-    padding: 3rem;
+    padding: 1rem;
   }
   
   /* ================================
@@ -194,7 +119,6 @@
   
   /* Itens do menu */
   .sidebar-nav {
-    margin-top: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -204,8 +128,6 @@
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    padding: 0.8rem 0.8rem;
-    border-radius: 8px;
     color: #f0f4ff;
     font-size: 1rem;
     transition: background 0.15s, padding-left 0.2s;
@@ -228,7 +150,6 @@
     width: 100%;
     height: 1px;
     background: rgba(255,255,255,0.25);
-    margin: 1.5rem 0;
   }
   
   /* Usuário */

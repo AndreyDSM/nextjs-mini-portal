@@ -1,0 +1,91 @@
+/*******************************************
+ * ACESSIBILIDADE — eMAG / WCAG
+ *******************************************/
+
+/* Skip link (acessibilidade teclado) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 12px 20px;
+    z-index: 10000;
+    transition: top 0.3s ease;
+  }
+  
+  .skip-link:focus {
+    top: 0;
+  }
+  
+  /*******************************************
+   * MODOS ESPECIAIS DE ACESSIBILIDADE
+   *******************************************/
+  
+  /* Alto contraste */
+  .high-contrast {
+    filter: invert(100%) contrast(120%) !important;
+    background-color: #000 !important;
+  }
+  
+  /* Tons de cinza */
+  .grayscale {
+    filter: grayscale(100%) !important;
+  }
+  
+  /* Modos de leitura — remove elementos visuais */
+  .reading-mode img,
+  .reading-mode video,
+  .reading-mode iframe {
+    display: none !important;
+  }
+  
+  .reading-mode {
+    background: #f5f5f5 !important;
+    color: #111 !important;
+  }
+  
+  /*******************************************
+   * ESTILOS TIPOGRÁFICOS OPCIONAIS
+   *******************************************/
+  
+  /* Força texto sublinhado global */
+  .underline-links a {
+    text-decoration: underline !important;
+  }
+  
+  /* Aumenta espaçamento para acessibilidade */
+  .large-spacing * {
+    line-height: 1.7 !important;
+    letter-spacing: 0.08em !important;
+  }
+  
+  /*******************************************
+   * CURSOR ACESSÍVEL
+   *******************************************/
+  .large-cursor {
+    cursor: url("/cursor-large.svg") 0 0, auto !important;
+  }
+  
+  /*******************************************
+   * CONTAINER DA BARRA DE ACESSIBILIDADE
+   *******************************************/
+  .accessibility-container {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .accessibility-container button {
+    padding: 6px;
+    background: #f1f1f1;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .accessibility-container button:hover {
+    background: #e7e7e7;
+  }
+  

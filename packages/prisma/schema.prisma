@@ -59,11 +59,14 @@ model Usuario {
   liquidacores        Liquidacao[]
   despesas            Despesa[]
 
+  enderecoOrgaos EnderecoOrgao[]
+
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
   @@index([clienteId])
   @@map("usuarios")
 }
+
 
 model Cliente {
   id           String   @id @default(uuid())
@@ -76,18 +79,47 @@ model Cliente {
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
-  usuarios            Usuario[]
-  modulos             ClienteModulo[]
-  fale_conosco_config FaleConoscoConfig[]
-  faqs                Faq[]
-  credores            Credor[]
-  empenhos            Empenho[]
-  pagamentos          Pagamento[]
-  liquidacores        Liquidacao[]
-  despesas            Despesa[]
+  usuarios Usuario[]
+
+  modulos ClienteModulo[]
+
+  fale_conosco_config FaleConoscoConfig?
+
+  enderecoOrgao EnderecoOrgao?
+
+  faqs         Faq[]
+  credores     Credor[]
+  empenhos     Empenho[]
+  pagamentos   Pagamento[]
+  liquidacores Liquidacao[]
 
   @@map("clientes")
 }
+
+
+model EnderecoOrgao {
+  id          String   @id @default(uuid())
+  logradouro  String
+  numero      String?
+  complemento String?
+  bairro      String
+  cidade      String
+  estado      String
+  cep         String?
+
+  clienteId String   @unique
+  cliente   Cliente  @relation(fields: [clienteId], references: [id])
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("enderecos_orgao")
+}
+
+
 
 model Modulo {
   id       String          @id @default(uuid())
@@ -692,18 +724,18 @@ model Faq {
 model FaleConoscoConfig {
   id                 String     @id @default(uuid())
   email              String
-  telefones          Telefone[]
-  endereco           String?
   horarioAtendimento String?
   Cliente            Cliente    @relation(fields: [clienteId], references: [id])
   clienteId          String
-  Usuario            Usuario?   @relation(fields: [usuarioId], references: [id])
-  usuarioId          String?
+  Usuario            Usuario    @relation(fields: [usuarioId], references: [id])
+  usuarioId          String
+  telefones          Telefone[]
   ativo              Boolean    @default(true)
   criadoEm           DateTime   @default(now())
   excluidoEm         DateTime?
   atualizadoEm       DateTime   @updatedAt
 
+  @@unique([clienteId]) // garante 1 configuração por cliente
   @@map("fale_conosco_config")
 }
 
@@ -715,6 +747,9 @@ model Telefone {
   excluidoEm          DateTime?
   faleConoscoConfigId String
   faleConoscoConfig   FaleConoscoConfig @relation(fields: [faleConoscoConfigId], references: [id])
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
 
   @@map("telefones_fc")
 }
