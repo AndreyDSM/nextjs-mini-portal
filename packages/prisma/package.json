@@ -12,12 +12,12 @@
   },
   "prisma": {
     "schema": "./schema.prisma",
-    "seed": "ts-node ./seed.ts"
+    "seed": "node --loader ts-node/esm ./seed.ts"
   },
   "scripts": {
     "generate": "prisma generate --schema=./schema.prisma",
     "migrate": "prisma migrate dev --schema=./schema.prisma",
-    "seed": "ts-node ./seed.ts"
+    "seed": "node --loader ts-node/esm ./seed.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",
