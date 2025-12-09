@@ -57,9 +57,11 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ sucesso: true, despesa }, { status: 201 });
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
+
     return NextResponse.json(
-      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
+      { sucesso: false, erro: msgError },
       { status: 500 }
     );
   }
