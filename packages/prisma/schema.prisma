@@ -93,6 +93,8 @@ model Cliente {
   pagamentos   Pagamento[]
   liquidacores Liquidacao[]
 
+  despesas Despesa[] @relation("ClienteDespesas")
+
   @@map("clientes")
 }
 
@@ -227,7 +229,7 @@ model Despesa {
 
   descricao String
 
-  Cliente   Cliente  @relation(fields: [clienteId], references: [id])
+  Cliente   Cliente  @relation("ClienteDespesas", fields: [clienteId], references: [id])
   clienteId String
   Usuario   Usuario? @relation(fields: [usuarioId], references: [id])
   usuarioId String?
@@ -282,72 +284,131 @@ model AtualizacaoDespesas {
 // ===========================================================
 //
 
-enum StatusPedido {
-  ABERTO
+model EsicPedido {
+  id                String   @id @default(uuid())
+  protocolo         String   @unique
+
+  clienteId         String  
+
+  assunto           String
+  descricao         String
+  anexosSolicitante Json?
+
+  nome              String?
+  email             String?
+  telefone          String?
+  anonimo           Boolean  @default(false)
+  ipSolicitante     String?
+
+  canalEntrada      String   @default("internet")
+
+  // Datas e prazos (LAI)
+  dataCriacao       DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  prazoResposta     DateTime
+  dataResposta      DateTime?
+  dataEncerramento  DateTime?
+
+  // Prorrogação de prazo
+  prorrogado               Boolean  @default(false)
+  justificativaProrrogacao String?
+
+  // Negativa fundamentada (LAI)
+  negado                Boolean  @default(false)
+  justificativaNegativa String?
+  baseLegalNegativa     String?
+
+  // Resposta final (pode existir sem EsicResposta se for resposta simples)
+  resposta        String?
+  anexosResposta  Json?
+
+  // Status oficial LAI
+  status          EsicStatus @default(RECEBIDO)
+
+  // Relacionamentos
+  respostas       EsicResposta[]
+  recursos        EsicRecurso[]
+  mensagens         EsicMensagem[]
+
+  @@index([clienteId])
+  @@map("esic_pedidos")
+}
+
+enum EsicStatus {
+  RECEBIDO
   EM_ANALISE
   RESPONDIDO
-  DEFERIDO
-  INDEFERIDO
-  ARQUIVADO
+  RECURSO_1
+  RECURSO_2
+  ENCERRADO
 }
 
-enum FormaResposta {
-  EMAIL
-  PORTAL
-  CORREIO
-  PRESENCIAL
-}
-
-model Pedido {
-  id            String        @id @default(uuid())
-  clienteId     String
-  descricao     String
-  formaResposta FormaResposta
-  status        StatusPedido
-  protocolo     String
-  prazoFinal    DateTime
-  criadoEm      DateTime      @default(now())
-  atualizadoEm  DateTime      @updatedAt
-  usuarioId     String?
-
-  respostas RespostaEsic[]
-  recursos  Recurso[]
-
-  @@unique([clienteId, protocolo])
-  @@index([clienteId, status])
-  @@index([clienteId, criadoEm])
-  @@map("pedidos")
-}
-
-model RespostaEsic {
-  id          String          @id @default(uuid())
+model EsicResposta {
+  id          String   @id @default(uuid())
   pedidoId    String
   texto       String
-  anexoUrl    String?
-  enviadoEm   DateTime        @default(now())
-  autorId     String?
-  autorPerfil PerfilSnapshot?
-  autorNome   String?
+  anexos      Json?
+  enviadoEm   DateTime @default(now())
 
-  pedido Pedido @relation(fields: [pedidoId], references: [id])
+  // usuário interno (servidor público)
+  usuarioId   String?
 
-  @@index([pedidoId])
-  @@map("respostas_esic")
-}
-
-model Recurso {
-  id        String   @id @default(uuid())
-  pedidoId  String
-  descricao String
-  instancia Int
-  status    String
-  criadoEm  DateTime @default(now())
-
-  pedido Pedido @relation(fields: [pedidoId], references: [id])
+  pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
   @@index([pedidoId])
-  @@map("recursos")
+  @@map("esic_respostas")
 }
+
+model EsicRecurso {
+  id              String   @id @default(uuid())
+  pedidoId        String
+
+  // 1 = primeira instância, 2 = segunda instância
+  nivel           Int
+
+  // Dados do recurso
+  justificativa   String
+  resposta        String?
+  usuarioId       String?  // usuário interno que respondeu o recurso
+
+  solicitanteNome  String?
+  solicitanteEmail String?
+
+  dataCriacao     DateTime @default(now())
+  dataResposta    DateTime?
+  status          EsicRecursoStatus @default(ENVIADO)
+
+  pedido EsicPedido @relation(fields: [pedidoId], references: [id])
+
+  @@index([pedidoId])
+  @@map("esic_recursos")
+}
+
+enum EsicRecursoStatus {
+  ENVIADO
+  EM_ANALISE
+  RESPONDIDO
+}
+
+model EsicMensagem {
+  id          String   @id @default(uuid())
+  pedidoId    String
+  texto       String
+  tipo        EsicMensagemTipo
+  dataCriacao DateTime @default(now())
+
+  pedido EsicPedido @relation(fields: [pedidoId], references: [id])
+
+  @@index([pedidoId])
+  @@map("esic_mensagens")
+}
+
+enum EsicMensagemTipo {
+  PUBLICO
+  ADMIN
+}
+
+
 
 //
 // ===========================================================

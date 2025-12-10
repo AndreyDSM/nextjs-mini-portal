@@ -1,0 +1,31 @@
+.textarea-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  
+  .textarea-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .textarea-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 110px;
+    background: #fff;
+    transition: border-color 0.2s ease;
+  }
+  
+  .textarea-input:focus {
+    outline: none;
+    border-color: #2563eb; /* azul igual ao input */
+  }
+  

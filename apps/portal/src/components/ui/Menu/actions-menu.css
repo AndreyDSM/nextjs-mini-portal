@@ -1,0 +1,57 @@
+.actions-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actions-dropdown-portal {
+  background: white;
+  padding: 6px 0;
+  border-radius: 8px;
+  box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.15);
+  width: 160px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.actions-dropdown-portal button {
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  border: none;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+}
+
+.actions-dropdown-portal button:hover {
+  background: #eef2ff;
+}
+
+.actions-dropdown-portal button.danger {
+  color: #dc2626;
+}
+
+.actions-dropdown-portal button.danger:hover {
+  background: #fee2e2;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
