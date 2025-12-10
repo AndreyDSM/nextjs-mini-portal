@@ -17,39 +17,58 @@ export async function POST(req: NextRequest) {
   try {
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
-
     const { clienteId } = tenant;
 
-    const body = schema.parse(await req.json());
+    const body = await req.json();
+    const { nome, email, telefone, assunto, descricao, anonimo } = body;
 
-    const protocolo = `ESIC-${Date.now()}-${Math.floor(Math.random() * 9999)}`;
+    // 🔹 Validação mínima
+    if (!assunto || assunto.trim() === "") {
+      return NextResponse.json(
+        { sucesso: false, erro: "O campo 'assunto' é obrigatório." },
+        { status: 400 }
+      );
+    }
 
-    const prazoResposta = new Date(Date.now() + 20 * 24 * 60 * 60 * 1000);
+    if (!descricao || descricao.trim() === "") {
+      return NextResponse.json(
+        { sucesso: false, erro: "O campo 'descricao' é obrigatório." },
+        { status: 400 }
+      );
+    }
 
+    // 🔹 Gerar protocolo único
+    const random = Math.random().toString(36).substring(2, 7).toUpperCase();
+    const protocolo = `ESIC-${new Date().getFullYear()}-${random}`;
+
+    // 🔹 Definir prazo (20 dias corridos)
+    const prazoResposta = new Date();
+    prazoResposta.setDate(prazoResposta.getDate() + 20);
+
+    // 🔹 Criar o pedido no banco
     const pedido = await prisma.esicPedido.create({
       data: {
         clienteId,
         protocolo,
-        assunto: body.assunto,
-        descricao: body.descricao,
-        anexosSolicitante: body.anexosSolicitante ?? null,
-        nome: body.anonimo ? null : body.nome,
-        email: body.anonimo ? null : body.email,
-        telefone: body.anonimo ? null : body.telefone,
-        anonimo: body.anonimo,
-        canalEntrada: "internet",
-        ipSolicitante: req.headers.get("x-real-ip") ?? null,
+        assunto,
+        descricao,
+        anonimo: Boolean(anonimo),
+        nome: anonimo ? null : nome,
+        email: anonimo ? null : email,
+        telefone: anonimo ? null : telefone,
         prazoResposta,
       },
     });
 
-    return NextResponse.json(
-      { sucesso: true, protocolo, pedidoId: pedido.id },
-      { status: 201 }
-    );
+    return NextResponse.json({
+      sucesso: true,
+      protocolo: pedido.protocolo,
+      pedido,
+    });
   } catch (err: any) {
+    console.error("ERRO AO CRIAR PEDIDO PUBLIC:", err);
     return NextResponse.json(
-      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
+      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
       { status: 500 }
     );
   }

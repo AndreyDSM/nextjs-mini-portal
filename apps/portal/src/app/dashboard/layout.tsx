@@ -2,7 +2,7 @@
 
 import "../../styles/dashboard.css";
 import { useState } from "react";
-import Sidebar from "../../components/Sidebar";
+import Sidebar from "../../components/layout/Sidebar";
 import AdminTopbar from "../../components/layout/AdminTopbar";
 
 export default function DashboardLayout({

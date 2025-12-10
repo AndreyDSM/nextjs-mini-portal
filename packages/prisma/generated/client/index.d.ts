@@ -24,6 +24,11 @@ export type Usuario = $Result.DefaultSelection<Prisma.$UsuarioPayload>
  */
 export type Cliente = $Result.DefaultSelection<Prisma.$ClientePayload>
 /**
+ * Model EnderecoOrgao
+ * 
+ */
+export type EnderecoOrgao = $Result.DefaultSelection<Prisma.$EnderecoOrgaoPayload>
+/**
  * Model Modulo
  * 
  */
@@ -73,6 +78,11 @@ export type EsicResposta = $Result.DefaultSelection<Prisma.$EsicRespostaPayload>
  * 
  */
 export type EsicRecurso = $Result.DefaultSelection<Prisma.$EsicRecursoPayload>
+/**
+ * Model EsicMensagem
+ * 
+ */
+export type EsicMensagem = $Result.DefaultSelection<Prisma.$EsicMensagemPayload>
 /**
  * Model Manifestacao
  * 
@@ -229,6 +239,14 @@ export const EsicRecursoStatus: {
 export type EsicRecursoStatus = (typeof EsicRecursoStatus)[keyof typeof EsicRecursoStatus]
 
 
+export const EsicMensagemTipo: {
+  PUBLICO: 'PUBLICO',
+  ADMIN: 'ADMIN'
+};
+
+export type EsicMensagemTipo = (typeof EsicMensagemTipo)[keyof typeof EsicMensagemTipo]
+
+
 export const StatusManifestacao: {
   ABERTO: 'ABERTO',
   EM_ANALISE: 'EM_ANALISE',
@@ -349,6 +367,10 @@ export const EsicStatus: typeof $Enums.EsicStatus
 export type EsicRecursoStatus = $Enums.EsicRecursoStatus
 
 export const EsicRecursoStatus: typeof $Enums.EsicRecursoStatus
+
+export type EsicMensagemTipo = $Enums.EsicMensagemTipo
+
+export const EsicMensagemTipo: typeof $Enums.EsicMensagemTipo
 
 export type StatusManifestacao = $Enums.StatusManifestacao
 
@@ -525,6 +547,16 @@ export class PrismaClient<
   get cliente(): Prisma.ClienteDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.enderecoOrgao`: Exposes CRUD operations for the **EnderecoOrgao** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EnderecoOrgaos
+    * const enderecoOrgaos = await prisma.enderecoOrgao.findMany()
+    * ```
+    */
+  get enderecoOrgao(): Prisma.EnderecoOrgaoDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.modulo`: Exposes CRUD operations for the **Modulo** model.
     * Example usage:
     * ```ts
@@ -623,6 +655,16 @@ export class PrismaClient<
     * ```
     */
   get esicRecurso(): Prisma.EsicRecursoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.esicMensagem`: Exposes CRUD operations for the **EsicMensagem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EsicMensagems
+    * const esicMensagems = await prisma.esicMensagem.findMany()
+    * ```
+    */
+  get esicMensagem(): Prisma.EsicMensagemDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.manifestacao`: Exposes CRUD operations for the **Manifestacao** model.
@@ -1256,6 +1298,7 @@ export namespace Prisma {
   export const ModelName: {
     Usuario: 'Usuario',
     Cliente: 'Cliente',
+    EnderecoOrgao: 'EnderecoOrgao',
     Modulo: 'Modulo',
     ClienteModulo: 'ClienteModulo',
     Orgao: 'Orgao',
@@ -1266,6 +1309,7 @@ export namespace Prisma {
     EsicPedido: 'EsicPedido',
     EsicResposta: 'EsicResposta',
     EsicRecurso: 'EsicRecurso',
+    EsicMensagem: 'EsicMensagem',
     Manifestacao: 'Manifestacao',
     RespostaOuvidoria: 'RespostaOuvidoria',
     Processo: 'Processo',
@@ -1303,7 +1347,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "usuario" | "cliente" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento"
+      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1436,6 +1480,72 @@ export namespace Prisma {
           count: {
             args: Prisma.ClienteCountArgs<ExtArgs>
             result: $Utils.Optional<ClienteCountAggregateOutputType> | number
+          }
+        }
+      }
+      EnderecoOrgao: {
+        payload: Prisma.$EnderecoOrgaoPayload<ExtArgs>
+        fields: Prisma.EnderecoOrgaoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EnderecoOrgaoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EnderecoOrgaoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>
+          }
+          findFirst: {
+            args: Prisma.EnderecoOrgaoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EnderecoOrgaoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>
+          }
+          findMany: {
+            args: Prisma.EnderecoOrgaoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>[]
+          }
+          create: {
+            args: Prisma.EnderecoOrgaoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>
+          }
+          createMany: {
+            args: Prisma.EnderecoOrgaoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.EnderecoOrgaoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>
+          }
+          update: {
+            args: Prisma.EnderecoOrgaoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>
+          }
+          deleteMany: {
+            args: Prisma.EnderecoOrgaoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EnderecoOrgaoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.EnderecoOrgaoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EnderecoOrgaoPayload>
+          }
+          aggregate: {
+            args: Prisma.EnderecoOrgaoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEnderecoOrgao>
+          }
+          groupBy: {
+            args: Prisma.EnderecoOrgaoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EnderecoOrgaoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EnderecoOrgaoCountArgs<ExtArgs>
+            result: $Utils.Optional<EnderecoOrgaoCountAggregateOutputType> | number
           }
         }
       }
@@ -2096,6 +2206,72 @@ export namespace Prisma {
           count: {
             args: Prisma.EsicRecursoCountArgs<ExtArgs>
             result: $Utils.Optional<EsicRecursoCountAggregateOutputType> | number
+          }
+        }
+      }
+      EsicMensagem: {
+        payload: Prisma.$EsicMensagemPayload<ExtArgs>
+        fields: Prisma.EsicMensagemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EsicMensagemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EsicMensagemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>
+          }
+          findFirst: {
+            args: Prisma.EsicMensagemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EsicMensagemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>
+          }
+          findMany: {
+            args: Prisma.EsicMensagemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>[]
+          }
+          create: {
+            args: Prisma.EsicMensagemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>
+          }
+          createMany: {
+            args: Prisma.EsicMensagemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.EsicMensagemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>
+          }
+          update: {
+            args: Prisma.EsicMensagemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>
+          }
+          deleteMany: {
+            args: Prisma.EsicMensagemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EsicMensagemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.EsicMensagemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EsicMensagemPayload>
+          }
+          aggregate: {
+            args: Prisma.EsicMensagemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEsicMensagem>
+          }
+          groupBy: {
+            args: Prisma.EsicMensagemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EsicMensagemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EsicMensagemCountArgs<ExtArgs>
+            result: $Utils.Optional<EsicMensagemCountAggregateOutputType> | number
           }
         }
       }
@@ -3451,6 +3627,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     usuario?: UsuarioOmit
     cliente?: ClienteOmit
+    enderecoOrgao?: EnderecoOrgaoOmit
     modulo?: ModuloOmit
     clienteModulo?: ClienteModuloOmit
     orgao?: OrgaoOmit
@@ -3461,6 +3638,7 @@ export namespace Prisma {
     esicPedido?: EsicPedidoOmit
     esicResposta?: EsicRespostaOmit
     esicRecurso?: EsicRecursoOmit
+    esicMensagem?: EsicMensagemOmit
     manifestacao?: ManifestacaoOmit
     respostaOuvidoria?: RespostaOuvidoriaOmit
     processo?: ProcessoOmit
@@ -3567,6 +3745,7 @@ export namespace Prisma {
     pagamentos: number
     liquidacores: number
     despesas: number
+    enderecoOrgaos: number
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3577,6 +3756,7 @@ export namespace Prisma {
     pagamentos?: boolean | UsuarioCountOutputTypeCountPagamentosArgs
     liquidacores?: boolean | UsuarioCountOutputTypeCountLiquidacoresArgs
     despesas?: boolean | UsuarioCountOutputTypeCountDespesasArgs
+    enderecoOrgaos?: boolean | UsuarioCountOutputTypeCountEnderecoOrgaosArgs
   }
 
   // Custom InputTypes
@@ -3639,6 +3819,13 @@ export namespace Prisma {
     where?: DespesaWhereInput
   }
 
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountEnderecoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EnderecoOrgaoWhereInput
+  }
+
 
   /**
    * Count Type ClienteCountOutputType
@@ -3647,7 +3834,6 @@ export namespace Prisma {
   export type ClienteCountOutputType = {
     usuarios: number
     modulos: number
-    fale_conosco_config: number
     faqs: number
     credores: number
     empenhos: number
@@ -3659,7 +3845,6 @@ export namespace Prisma {
   export type ClienteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuarios?: boolean | ClienteCountOutputTypeCountUsuariosArgs
     modulos?: boolean | ClienteCountOutputTypeCountModulosArgs
-    fale_conosco_config?: boolean | ClienteCountOutputTypeCountFale_conosco_configArgs
     faqs?: boolean | ClienteCountOutputTypeCountFaqsArgs
     credores?: boolean | ClienteCountOutputTypeCountCredoresArgs
     empenhos?: boolean | ClienteCountOutputTypeCountEmpenhosArgs
@@ -3691,13 +3876,6 @@ export namespace Prisma {
    */
   export type ClienteCountOutputTypeCountModulosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClienteModuloWhereInput
-  }
-
-  /**
-   * ClienteCountOutputType without action
-   */
-  export type ClienteCountOutputTypeCountFale_conosco_configArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: FaleConoscoConfigWhereInput
   }
 
   /**
@@ -3892,11 +4070,13 @@ export namespace Prisma {
   export type EsicPedidoCountOutputType = {
     respostas: number
     recursos: number
+    mensagens: number
   }
 
   export type EsicPedidoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     respostas?: boolean | EsicPedidoCountOutputTypeCountRespostasArgs
     recursos?: boolean | EsicPedidoCountOutputTypeCountRecursosArgs
+    mensagens?: boolean | EsicPedidoCountOutputTypeCountMensagensArgs
   }
 
   // Custom InputTypes
@@ -3922,6 +4102,13 @@ export namespace Prisma {
    */
   export type EsicPedidoCountOutputTypeCountRecursosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EsicRecursoWhereInput
+  }
+
+  /**
+   * EsicPedidoCountOutputType without action
+   */
+  export type EsicPedidoCountOutputTypeCountMensagensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EsicMensagemWhereInput
   }
 
 
@@ -4541,6 +4728,7 @@ export namespace Prisma {
     pagamentos?: boolean | Usuario$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Usuario$liquidacoresArgs<ExtArgs>
     despesas?: boolean | Usuario$despesasArgs<ExtArgs>
+    enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuario"]>
 
@@ -4569,6 +4757,7 @@ export namespace Prisma {
     pagamentos?: boolean | Usuario$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Usuario$liquidacoresArgs<ExtArgs>
     despesas?: boolean | Usuario$despesasArgs<ExtArgs>
+    enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -4583,6 +4772,7 @@ export namespace Prisma {
       pagamentos: Prisma.$PagamentoPayload<ExtArgs>[]
       liquidacores: Prisma.$LiquidacaoPayload<ExtArgs>[]
       despesas: Prisma.$DespesaPayload<ExtArgs>[]
+      enderecoOrgaos: Prisma.$EnderecoOrgaoPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4943,6 +5133,7 @@ export namespace Prisma {
     pagamentos<T extends Usuario$pagamentosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$pagamentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     liquidacores<T extends Usuario$liquidacoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$liquidacoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LiquidacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     despesas<T extends Usuario$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    enderecoOrgaos<T extends Usuario$enderecoOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$enderecoOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5493,6 +5684,30 @@ export namespace Prisma {
   }
 
   /**
+   * Usuario.enderecoOrgaos
+   */
+  export type Usuario$enderecoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    where?: EnderecoOrgaoWhereInput
+    orderBy?: EnderecoOrgaoOrderByWithRelationInput | EnderecoOrgaoOrderByWithRelationInput[]
+    cursor?: EnderecoOrgaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EnderecoOrgaoScalarFieldEnum | EnderecoOrgaoScalarFieldEnum[]
+  }
+
+  /**
    * Usuario without action
    */
   export type UsuarioDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5710,6 +5925,7 @@ export namespace Prisma {
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
     modulos?: boolean | Cliente$modulosArgs<ExtArgs>
     fale_conosco_config?: boolean | Cliente$fale_conosco_configArgs<ExtArgs>
+    enderecoOrgao?: boolean | Cliente$enderecoOrgaoArgs<ExtArgs>
     faqs?: boolean | Cliente$faqsArgs<ExtArgs>
     credores?: boolean | Cliente$credoresArgs<ExtArgs>
     empenhos?: boolean | Cliente$empenhosArgs<ExtArgs>
@@ -5738,6 +5954,7 @@ export namespace Prisma {
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
     modulos?: boolean | Cliente$modulosArgs<ExtArgs>
     fale_conosco_config?: boolean | Cliente$fale_conosco_configArgs<ExtArgs>
+    enderecoOrgao?: boolean | Cliente$enderecoOrgaoArgs<ExtArgs>
     faqs?: boolean | Cliente$faqsArgs<ExtArgs>
     credores?: boolean | Cliente$credoresArgs<ExtArgs>
     empenhos?: boolean | Cliente$empenhosArgs<ExtArgs>
@@ -5752,7 +5969,8 @@ export namespace Prisma {
     objects: {
       usuarios: Prisma.$UsuarioPayload<ExtArgs>[]
       modulos: Prisma.$ClienteModuloPayload<ExtArgs>[]
-      fale_conosco_config: Prisma.$FaleConoscoConfigPayload<ExtArgs>[]
+      fale_conosco_config: Prisma.$FaleConoscoConfigPayload<ExtArgs> | null
+      enderecoOrgao: Prisma.$EnderecoOrgaoPayload<ExtArgs> | null
       faqs: Prisma.$FaqPayload<ExtArgs>[]
       credores: Prisma.$CredorPayload<ExtArgs>[]
       empenhos: Prisma.$EmpenhoPayload<ExtArgs>[]
@@ -6112,7 +6330,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuarios<T extends Cliente$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     modulos<T extends Cliente$modulosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$modulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClienteModuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    fale_conosco_config<T extends Cliente$fale_conosco_configArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$fale_conosco_configArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    fale_conosco_config<T extends Cliente$fale_conosco_configArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$fale_conosco_configArgs<ExtArgs>>): Prisma__FaleConoscoConfigClient<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    enderecoOrgao<T extends Cliente$enderecoOrgaoArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$enderecoOrgaoArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     faqs<T extends Cliente$faqsArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$faqsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     credores<T extends Cliente$credoresArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$credoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     empenhos<T extends Cliente$empenhosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$empenhosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmpenhoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6564,11 +6783,25 @@ export namespace Prisma {
      */
     include?: FaleConoscoConfigInclude<ExtArgs> | null
     where?: FaleConoscoConfigWhereInput
-    orderBy?: FaleConoscoConfigOrderByWithRelationInput | FaleConoscoConfigOrderByWithRelationInput[]
-    cursor?: FaleConoscoConfigWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: FaleConoscoConfigScalarFieldEnum | FaleConoscoConfigScalarFieldEnum[]
+  }
+
+  /**
+   * Cliente.enderecoOrgao
+   */
+  export type Cliente$enderecoOrgaoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    where?: EnderecoOrgaoWhereInput
   }
 
   /**
@@ -6731,6 +6964,1035 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EnderecoOrgao
+   */
+
+  export type AggregateEnderecoOrgao = {
+    _count: EnderecoOrgaoCountAggregateOutputType | null
+    _min: EnderecoOrgaoMinAggregateOutputType | null
+    _max: EnderecoOrgaoMaxAggregateOutputType | null
+  }
+
+  export type EnderecoOrgaoMinAggregateOutputType = {
+    id: string | null
+    logradouro: string | null
+    numero: string | null
+    complemento: string | null
+    bairro: string | null
+    cidade: string | null
+    estado: string | null
+    cep: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type EnderecoOrgaoMaxAggregateOutputType = {
+    id: string | null
+    logradouro: string | null
+    numero: string | null
+    complemento: string | null
+    bairro: string | null
+    cidade: string | null
+    estado: string | null
+    cep: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type EnderecoOrgaoCountAggregateOutputType = {
+    id: number
+    logradouro: number
+    numero: number
+    complemento: number
+    bairro: number
+    cidade: number
+    estado: number
+    cep: number
+    clienteId: number
+    usuarioId: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type EnderecoOrgaoMinAggregateInputType = {
+    id?: true
+    logradouro?: true
+    numero?: true
+    complemento?: true
+    bairro?: true
+    cidade?: true
+    estado?: true
+    cep?: true
+    clienteId?: true
+    usuarioId?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type EnderecoOrgaoMaxAggregateInputType = {
+    id?: true
+    logradouro?: true
+    numero?: true
+    complemento?: true
+    bairro?: true
+    cidade?: true
+    estado?: true
+    cep?: true
+    clienteId?: true
+    usuarioId?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type EnderecoOrgaoCountAggregateInputType = {
+    id?: true
+    logradouro?: true
+    numero?: true
+    complemento?: true
+    bairro?: true
+    cidade?: true
+    estado?: true
+    cep?: true
+    clienteId?: true
+    usuarioId?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type EnderecoOrgaoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EnderecoOrgao to aggregate.
+     */
+    where?: EnderecoOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnderecoOrgaos to fetch.
+     */
+    orderBy?: EnderecoOrgaoOrderByWithRelationInput | EnderecoOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EnderecoOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnderecoOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnderecoOrgaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EnderecoOrgaos
+    **/
+    _count?: true | EnderecoOrgaoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EnderecoOrgaoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EnderecoOrgaoMaxAggregateInputType
+  }
+
+  export type GetEnderecoOrgaoAggregateType<T extends EnderecoOrgaoAggregateArgs> = {
+        [P in keyof T & keyof AggregateEnderecoOrgao]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEnderecoOrgao[P]>
+      : GetScalarType<T[P], AggregateEnderecoOrgao[P]>
+  }
+
+
+
+
+  export type EnderecoOrgaoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EnderecoOrgaoWhereInput
+    orderBy?: EnderecoOrgaoOrderByWithAggregationInput | EnderecoOrgaoOrderByWithAggregationInput[]
+    by: EnderecoOrgaoScalarFieldEnum[] | EnderecoOrgaoScalarFieldEnum
+    having?: EnderecoOrgaoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EnderecoOrgaoCountAggregateInputType | true
+    _min?: EnderecoOrgaoMinAggregateInputType
+    _max?: EnderecoOrgaoMaxAggregateInputType
+  }
+
+  export type EnderecoOrgaoGroupByOutputType = {
+    id: string
+    logradouro: string
+    numero: string | null
+    complemento: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep: string | null
+    clienteId: string
+    usuarioId: string | null
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: EnderecoOrgaoCountAggregateOutputType | null
+    _min: EnderecoOrgaoMinAggregateOutputType | null
+    _max: EnderecoOrgaoMaxAggregateOutputType | null
+  }
+
+  type GetEnderecoOrgaoGroupByPayload<T extends EnderecoOrgaoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EnderecoOrgaoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EnderecoOrgaoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EnderecoOrgaoGroupByOutputType[P]>
+            : GetScalarType<T[P], EnderecoOrgaoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EnderecoOrgaoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    logradouro?: boolean
+    numero?: boolean
+    complemento?: boolean
+    bairro?: boolean
+    cidade?: boolean
+    estado?: boolean
+    cep?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | EnderecoOrgao$usuarioArgs<ExtArgs>
+  }, ExtArgs["result"]["enderecoOrgao"]>
+
+
+
+  export type EnderecoOrgaoSelectScalar = {
+    id?: boolean
+    logradouro?: boolean
+    numero?: boolean
+    complemento?: boolean
+    bairro?: boolean
+    cidade?: boolean
+    estado?: boolean
+    cep?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type EnderecoOrgaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "logradouro" | "numero" | "complemento" | "bairro" | "cidade" | "estado" | "cep" | "clienteId" | "usuarioId" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["enderecoOrgao"]>
+  export type EnderecoOrgaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | EnderecoOrgao$usuarioArgs<ExtArgs>
+  }
+
+  export type $EnderecoOrgaoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EnderecoOrgao"
+    objects: {
+      cliente: Prisma.$ClientePayload<ExtArgs>
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      logradouro: string
+      numero: string | null
+      complemento: string | null
+      bairro: string
+      cidade: string
+      estado: string
+      cep: string | null
+      clienteId: string
+      usuarioId: string | null
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["enderecoOrgao"]>
+    composites: {}
+  }
+
+  type EnderecoOrgaoGetPayload<S extends boolean | null | undefined | EnderecoOrgaoDefaultArgs> = $Result.GetResult<Prisma.$EnderecoOrgaoPayload, S>
+
+  type EnderecoOrgaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EnderecoOrgaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EnderecoOrgaoCountAggregateInputType | true
+    }
+
+  export interface EnderecoOrgaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EnderecoOrgao'], meta: { name: 'EnderecoOrgao' } }
+    /**
+     * Find zero or one EnderecoOrgao that matches the filter.
+     * @param {EnderecoOrgaoFindUniqueArgs} args - Arguments to find a EnderecoOrgao
+     * @example
+     * // Get one EnderecoOrgao
+     * const enderecoOrgao = await prisma.enderecoOrgao.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EnderecoOrgaoFindUniqueArgs>(args: SelectSubset<T, EnderecoOrgaoFindUniqueArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EnderecoOrgao that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EnderecoOrgaoFindUniqueOrThrowArgs} args - Arguments to find a EnderecoOrgao
+     * @example
+     * // Get one EnderecoOrgao
+     * const enderecoOrgao = await prisma.enderecoOrgao.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EnderecoOrgaoFindUniqueOrThrowArgs>(args: SelectSubset<T, EnderecoOrgaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EnderecoOrgao that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoFindFirstArgs} args - Arguments to find a EnderecoOrgao
+     * @example
+     * // Get one EnderecoOrgao
+     * const enderecoOrgao = await prisma.enderecoOrgao.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EnderecoOrgaoFindFirstArgs>(args?: SelectSubset<T, EnderecoOrgaoFindFirstArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EnderecoOrgao that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoFindFirstOrThrowArgs} args - Arguments to find a EnderecoOrgao
+     * @example
+     * // Get one EnderecoOrgao
+     * const enderecoOrgao = await prisma.enderecoOrgao.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EnderecoOrgaoFindFirstOrThrowArgs>(args?: SelectSubset<T, EnderecoOrgaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EnderecoOrgaos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EnderecoOrgaos
+     * const enderecoOrgaos = await prisma.enderecoOrgao.findMany()
+     * 
+     * // Get first 10 EnderecoOrgaos
+     * const enderecoOrgaos = await prisma.enderecoOrgao.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const enderecoOrgaoWithIdOnly = await prisma.enderecoOrgao.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EnderecoOrgaoFindManyArgs>(args?: SelectSubset<T, EnderecoOrgaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EnderecoOrgao.
+     * @param {EnderecoOrgaoCreateArgs} args - Arguments to create a EnderecoOrgao.
+     * @example
+     * // Create one EnderecoOrgao
+     * const EnderecoOrgao = await prisma.enderecoOrgao.create({
+     *   data: {
+     *     // ... data to create a EnderecoOrgao
+     *   }
+     * })
+     * 
+     */
+    create<T extends EnderecoOrgaoCreateArgs>(args: SelectSubset<T, EnderecoOrgaoCreateArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EnderecoOrgaos.
+     * @param {EnderecoOrgaoCreateManyArgs} args - Arguments to create many EnderecoOrgaos.
+     * @example
+     * // Create many EnderecoOrgaos
+     * const enderecoOrgao = await prisma.enderecoOrgao.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EnderecoOrgaoCreateManyArgs>(args?: SelectSubset<T, EnderecoOrgaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a EnderecoOrgao.
+     * @param {EnderecoOrgaoDeleteArgs} args - Arguments to delete one EnderecoOrgao.
+     * @example
+     * // Delete one EnderecoOrgao
+     * const EnderecoOrgao = await prisma.enderecoOrgao.delete({
+     *   where: {
+     *     // ... filter to delete one EnderecoOrgao
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EnderecoOrgaoDeleteArgs>(args: SelectSubset<T, EnderecoOrgaoDeleteArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EnderecoOrgao.
+     * @param {EnderecoOrgaoUpdateArgs} args - Arguments to update one EnderecoOrgao.
+     * @example
+     * // Update one EnderecoOrgao
+     * const enderecoOrgao = await prisma.enderecoOrgao.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EnderecoOrgaoUpdateArgs>(args: SelectSubset<T, EnderecoOrgaoUpdateArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EnderecoOrgaos.
+     * @param {EnderecoOrgaoDeleteManyArgs} args - Arguments to filter EnderecoOrgaos to delete.
+     * @example
+     * // Delete a few EnderecoOrgaos
+     * const { count } = await prisma.enderecoOrgao.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EnderecoOrgaoDeleteManyArgs>(args?: SelectSubset<T, EnderecoOrgaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EnderecoOrgaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EnderecoOrgaos
+     * const enderecoOrgao = await prisma.enderecoOrgao.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EnderecoOrgaoUpdateManyArgs>(args: SelectSubset<T, EnderecoOrgaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one EnderecoOrgao.
+     * @param {EnderecoOrgaoUpsertArgs} args - Arguments to update or create a EnderecoOrgao.
+     * @example
+     * // Update or create a EnderecoOrgao
+     * const enderecoOrgao = await prisma.enderecoOrgao.upsert({
+     *   create: {
+     *     // ... data to create a EnderecoOrgao
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EnderecoOrgao we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EnderecoOrgaoUpsertArgs>(args: SelectSubset<T, EnderecoOrgaoUpsertArgs<ExtArgs>>): Prisma__EnderecoOrgaoClient<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EnderecoOrgaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoCountArgs} args - Arguments to filter EnderecoOrgaos to count.
+     * @example
+     * // Count the number of EnderecoOrgaos
+     * const count = await prisma.enderecoOrgao.count({
+     *   where: {
+     *     // ... the filter for the EnderecoOrgaos we want to count
+     *   }
+     * })
+    **/
+    count<T extends EnderecoOrgaoCountArgs>(
+      args?: Subset<T, EnderecoOrgaoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EnderecoOrgaoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EnderecoOrgao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EnderecoOrgaoAggregateArgs>(args: Subset<T, EnderecoOrgaoAggregateArgs>): Prisma.PrismaPromise<GetEnderecoOrgaoAggregateType<T>>
+
+    /**
+     * Group by EnderecoOrgao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EnderecoOrgaoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EnderecoOrgaoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EnderecoOrgaoGroupByArgs['orderBy'] }
+        : { orderBy?: EnderecoOrgaoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EnderecoOrgaoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEnderecoOrgaoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EnderecoOrgao model
+   */
+  readonly fields: EnderecoOrgaoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EnderecoOrgao.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EnderecoOrgaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    usuario<T extends EnderecoOrgao$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, EnderecoOrgao$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EnderecoOrgao model
+   */
+  interface EnderecoOrgaoFieldRefs {
+    readonly id: FieldRef<"EnderecoOrgao", 'String'>
+    readonly logradouro: FieldRef<"EnderecoOrgao", 'String'>
+    readonly numero: FieldRef<"EnderecoOrgao", 'String'>
+    readonly complemento: FieldRef<"EnderecoOrgao", 'String'>
+    readonly bairro: FieldRef<"EnderecoOrgao", 'String'>
+    readonly cidade: FieldRef<"EnderecoOrgao", 'String'>
+    readonly estado: FieldRef<"EnderecoOrgao", 'String'>
+    readonly cep: FieldRef<"EnderecoOrgao", 'String'>
+    readonly clienteId: FieldRef<"EnderecoOrgao", 'String'>
+    readonly usuarioId: FieldRef<"EnderecoOrgao", 'String'>
+    readonly criadoEm: FieldRef<"EnderecoOrgao", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"EnderecoOrgao", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EnderecoOrgao findUnique
+   */
+  export type EnderecoOrgaoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which EnderecoOrgao to fetch.
+     */
+    where: EnderecoOrgaoWhereUniqueInput
+  }
+
+  /**
+   * EnderecoOrgao findUniqueOrThrow
+   */
+  export type EnderecoOrgaoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which EnderecoOrgao to fetch.
+     */
+    where: EnderecoOrgaoWhereUniqueInput
+  }
+
+  /**
+   * EnderecoOrgao findFirst
+   */
+  export type EnderecoOrgaoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which EnderecoOrgao to fetch.
+     */
+    where?: EnderecoOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnderecoOrgaos to fetch.
+     */
+    orderBy?: EnderecoOrgaoOrderByWithRelationInput | EnderecoOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EnderecoOrgaos.
+     */
+    cursor?: EnderecoOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnderecoOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnderecoOrgaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EnderecoOrgaos.
+     */
+    distinct?: EnderecoOrgaoScalarFieldEnum | EnderecoOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * EnderecoOrgao findFirstOrThrow
+   */
+  export type EnderecoOrgaoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which EnderecoOrgao to fetch.
+     */
+    where?: EnderecoOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnderecoOrgaos to fetch.
+     */
+    orderBy?: EnderecoOrgaoOrderByWithRelationInput | EnderecoOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EnderecoOrgaos.
+     */
+    cursor?: EnderecoOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnderecoOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnderecoOrgaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EnderecoOrgaos.
+     */
+    distinct?: EnderecoOrgaoScalarFieldEnum | EnderecoOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * EnderecoOrgao findMany
+   */
+  export type EnderecoOrgaoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which EnderecoOrgaos to fetch.
+     */
+    where?: EnderecoOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EnderecoOrgaos to fetch.
+     */
+    orderBy?: EnderecoOrgaoOrderByWithRelationInput | EnderecoOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EnderecoOrgaos.
+     */
+    cursor?: EnderecoOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EnderecoOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EnderecoOrgaos.
+     */
+    skip?: number
+    distinct?: EnderecoOrgaoScalarFieldEnum | EnderecoOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * EnderecoOrgao create
+   */
+  export type EnderecoOrgaoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EnderecoOrgao.
+     */
+    data: XOR<EnderecoOrgaoCreateInput, EnderecoOrgaoUncheckedCreateInput>
+  }
+
+  /**
+   * EnderecoOrgao createMany
+   */
+  export type EnderecoOrgaoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EnderecoOrgaos.
+     */
+    data: EnderecoOrgaoCreateManyInput | EnderecoOrgaoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EnderecoOrgao update
+   */
+  export type EnderecoOrgaoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EnderecoOrgao.
+     */
+    data: XOR<EnderecoOrgaoUpdateInput, EnderecoOrgaoUncheckedUpdateInput>
+    /**
+     * Choose, which EnderecoOrgao to update.
+     */
+    where: EnderecoOrgaoWhereUniqueInput
+  }
+
+  /**
+   * EnderecoOrgao updateMany
+   */
+  export type EnderecoOrgaoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EnderecoOrgaos.
+     */
+    data: XOR<EnderecoOrgaoUpdateManyMutationInput, EnderecoOrgaoUncheckedUpdateManyInput>
+    /**
+     * Filter which EnderecoOrgaos to update
+     */
+    where?: EnderecoOrgaoWhereInput
+    /**
+     * Limit how many EnderecoOrgaos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EnderecoOrgao upsert
+   */
+  export type EnderecoOrgaoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EnderecoOrgao to update in case it exists.
+     */
+    where: EnderecoOrgaoWhereUniqueInput
+    /**
+     * In case the EnderecoOrgao found by the `where` argument doesn't exist, create a new EnderecoOrgao with this data.
+     */
+    create: XOR<EnderecoOrgaoCreateInput, EnderecoOrgaoUncheckedCreateInput>
+    /**
+     * In case the EnderecoOrgao was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EnderecoOrgaoUpdateInput, EnderecoOrgaoUncheckedUpdateInput>
+  }
+
+  /**
+   * EnderecoOrgao delete
+   */
+  export type EnderecoOrgaoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter which EnderecoOrgao to delete.
+     */
+    where: EnderecoOrgaoWhereUniqueInput
+  }
+
+  /**
+   * EnderecoOrgao deleteMany
+   */
+  export type EnderecoOrgaoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EnderecoOrgaos to delete
+     */
+    where?: EnderecoOrgaoWhereInput
+    /**
+     * Limit how many EnderecoOrgaos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EnderecoOrgao.usuario
+   */
+  export type EnderecoOrgao$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * EnderecoOrgao without action
+   */
+  export type EnderecoOrgaoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EnderecoOrgao
+     */
+    select?: EnderecoOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EnderecoOrgao
+     */
+    omit?: EnderecoOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EnderecoOrgaoInclude<ExtArgs> | null
   }
 
 
@@ -14175,6 +15437,7 @@ export namespace Prisma {
     status?: boolean
     respostas?: boolean | EsicPedido$respostasArgs<ExtArgs>
     recursos?: boolean | EsicPedido$recursosArgs<ExtArgs>
+    mensagens?: boolean | EsicPedido$mensagensArgs<ExtArgs>
     _count?: boolean | EsicPedidoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["esicPedido"]>
 
@@ -14212,6 +15475,7 @@ export namespace Prisma {
   export type EsicPedidoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     respostas?: boolean | EsicPedido$respostasArgs<ExtArgs>
     recursos?: boolean | EsicPedido$recursosArgs<ExtArgs>
+    mensagens?: boolean | EsicPedido$mensagensArgs<ExtArgs>
     _count?: boolean | EsicPedidoCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -14220,6 +15484,7 @@ export namespace Prisma {
     objects: {
       respostas: Prisma.$EsicRespostaPayload<ExtArgs>[]
       recursos: Prisma.$EsicRecursoPayload<ExtArgs>[]
+      mensagens: Prisma.$EsicMensagemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14589,6 +15854,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     respostas<T extends EsicPedido$respostasArgs<ExtArgs> = {}>(args?: Subset<T, EsicPedido$respostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EsicRespostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     recursos<T extends EsicPedido$recursosArgs<ExtArgs> = {}>(args?: Subset<T, EsicPedido$recursosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EsicRecursoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    mensagens<T extends EsicPedido$mensagensArgs<ExtArgs> = {}>(args?: Subset<T, EsicPedido$mensagensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15031,6 +16297,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EsicRecursoScalarFieldEnum | EsicRecursoScalarFieldEnum[]
+  }
+
+  /**
+   * EsicPedido.mensagens
+   */
+  export type EsicPedido$mensagensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    where?: EsicMensagemWhereInput
+    orderBy?: EsicMensagemOrderByWithRelationInput | EsicMensagemOrderByWithRelationInput[]
+    cursor?: EsicMensagemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EsicMensagemScalarFieldEnum | EsicMensagemScalarFieldEnum[]
   }
 
   /**
@@ -17014,6 +18304,935 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: EsicRecursoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EsicMensagem
+   */
+
+  export type AggregateEsicMensagem = {
+    _count: EsicMensagemCountAggregateOutputType | null
+    _min: EsicMensagemMinAggregateOutputType | null
+    _max: EsicMensagemMaxAggregateOutputType | null
+  }
+
+  export type EsicMensagemMinAggregateOutputType = {
+    id: string | null
+    pedidoId: string | null
+    texto: string | null
+    tipo: $Enums.EsicMensagemTipo | null
+    dataCriacao: Date | null
+  }
+
+  export type EsicMensagemMaxAggregateOutputType = {
+    id: string | null
+    pedidoId: string | null
+    texto: string | null
+    tipo: $Enums.EsicMensagemTipo | null
+    dataCriacao: Date | null
+  }
+
+  export type EsicMensagemCountAggregateOutputType = {
+    id: number
+    pedidoId: number
+    texto: number
+    tipo: number
+    dataCriacao: number
+    _all: number
+  }
+
+
+  export type EsicMensagemMinAggregateInputType = {
+    id?: true
+    pedidoId?: true
+    texto?: true
+    tipo?: true
+    dataCriacao?: true
+  }
+
+  export type EsicMensagemMaxAggregateInputType = {
+    id?: true
+    pedidoId?: true
+    texto?: true
+    tipo?: true
+    dataCriacao?: true
+  }
+
+  export type EsicMensagemCountAggregateInputType = {
+    id?: true
+    pedidoId?: true
+    texto?: true
+    tipo?: true
+    dataCriacao?: true
+    _all?: true
+  }
+
+  export type EsicMensagemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EsicMensagem to aggregate.
+     */
+    where?: EsicMensagemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EsicMensagems to fetch.
+     */
+    orderBy?: EsicMensagemOrderByWithRelationInput | EsicMensagemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EsicMensagemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EsicMensagems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EsicMensagems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EsicMensagems
+    **/
+    _count?: true | EsicMensagemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EsicMensagemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EsicMensagemMaxAggregateInputType
+  }
+
+  export type GetEsicMensagemAggregateType<T extends EsicMensagemAggregateArgs> = {
+        [P in keyof T & keyof AggregateEsicMensagem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEsicMensagem[P]>
+      : GetScalarType<T[P], AggregateEsicMensagem[P]>
+  }
+
+
+
+
+  export type EsicMensagemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EsicMensagemWhereInput
+    orderBy?: EsicMensagemOrderByWithAggregationInput | EsicMensagemOrderByWithAggregationInput[]
+    by: EsicMensagemScalarFieldEnum[] | EsicMensagemScalarFieldEnum
+    having?: EsicMensagemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EsicMensagemCountAggregateInputType | true
+    _min?: EsicMensagemMinAggregateInputType
+    _max?: EsicMensagemMaxAggregateInputType
+  }
+
+  export type EsicMensagemGroupByOutputType = {
+    id: string
+    pedidoId: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao: Date
+    _count: EsicMensagemCountAggregateOutputType | null
+    _min: EsicMensagemMinAggregateOutputType | null
+    _max: EsicMensagemMaxAggregateOutputType | null
+  }
+
+  type GetEsicMensagemGroupByPayload<T extends EsicMensagemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EsicMensagemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EsicMensagemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EsicMensagemGroupByOutputType[P]>
+            : GetScalarType<T[P], EsicMensagemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EsicMensagemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    pedidoId?: boolean
+    texto?: boolean
+    tipo?: boolean
+    dataCriacao?: boolean
+    pedido?: boolean | EsicPedidoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["esicMensagem"]>
+
+
+
+  export type EsicMensagemSelectScalar = {
+    id?: boolean
+    pedidoId?: boolean
+    texto?: boolean
+    tipo?: boolean
+    dataCriacao?: boolean
+  }
+
+  export type EsicMensagemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pedidoId" | "texto" | "tipo" | "dataCriacao", ExtArgs["result"]["esicMensagem"]>
+  export type EsicMensagemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pedido?: boolean | EsicPedidoDefaultArgs<ExtArgs>
+  }
+
+  export type $EsicMensagemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EsicMensagem"
+    objects: {
+      pedido: Prisma.$EsicPedidoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      pedidoId: string
+      texto: string
+      tipo: $Enums.EsicMensagemTipo
+      dataCriacao: Date
+    }, ExtArgs["result"]["esicMensagem"]>
+    composites: {}
+  }
+
+  type EsicMensagemGetPayload<S extends boolean | null | undefined | EsicMensagemDefaultArgs> = $Result.GetResult<Prisma.$EsicMensagemPayload, S>
+
+  type EsicMensagemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EsicMensagemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EsicMensagemCountAggregateInputType | true
+    }
+
+  export interface EsicMensagemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EsicMensagem'], meta: { name: 'EsicMensagem' } }
+    /**
+     * Find zero or one EsicMensagem that matches the filter.
+     * @param {EsicMensagemFindUniqueArgs} args - Arguments to find a EsicMensagem
+     * @example
+     * // Get one EsicMensagem
+     * const esicMensagem = await prisma.esicMensagem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EsicMensagemFindUniqueArgs>(args: SelectSubset<T, EsicMensagemFindUniqueArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EsicMensagem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EsicMensagemFindUniqueOrThrowArgs} args - Arguments to find a EsicMensagem
+     * @example
+     * // Get one EsicMensagem
+     * const esicMensagem = await prisma.esicMensagem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EsicMensagemFindUniqueOrThrowArgs>(args: SelectSubset<T, EsicMensagemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EsicMensagem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemFindFirstArgs} args - Arguments to find a EsicMensagem
+     * @example
+     * // Get one EsicMensagem
+     * const esicMensagem = await prisma.esicMensagem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EsicMensagemFindFirstArgs>(args?: SelectSubset<T, EsicMensagemFindFirstArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EsicMensagem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemFindFirstOrThrowArgs} args - Arguments to find a EsicMensagem
+     * @example
+     * // Get one EsicMensagem
+     * const esicMensagem = await prisma.esicMensagem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EsicMensagemFindFirstOrThrowArgs>(args?: SelectSubset<T, EsicMensagemFindFirstOrThrowArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EsicMensagems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EsicMensagems
+     * const esicMensagems = await prisma.esicMensagem.findMany()
+     * 
+     * // Get first 10 EsicMensagems
+     * const esicMensagems = await prisma.esicMensagem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const esicMensagemWithIdOnly = await prisma.esicMensagem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EsicMensagemFindManyArgs>(args?: SelectSubset<T, EsicMensagemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EsicMensagem.
+     * @param {EsicMensagemCreateArgs} args - Arguments to create a EsicMensagem.
+     * @example
+     * // Create one EsicMensagem
+     * const EsicMensagem = await prisma.esicMensagem.create({
+     *   data: {
+     *     // ... data to create a EsicMensagem
+     *   }
+     * })
+     * 
+     */
+    create<T extends EsicMensagemCreateArgs>(args: SelectSubset<T, EsicMensagemCreateArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EsicMensagems.
+     * @param {EsicMensagemCreateManyArgs} args - Arguments to create many EsicMensagems.
+     * @example
+     * // Create many EsicMensagems
+     * const esicMensagem = await prisma.esicMensagem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EsicMensagemCreateManyArgs>(args?: SelectSubset<T, EsicMensagemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a EsicMensagem.
+     * @param {EsicMensagemDeleteArgs} args - Arguments to delete one EsicMensagem.
+     * @example
+     * // Delete one EsicMensagem
+     * const EsicMensagem = await prisma.esicMensagem.delete({
+     *   where: {
+     *     // ... filter to delete one EsicMensagem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EsicMensagemDeleteArgs>(args: SelectSubset<T, EsicMensagemDeleteArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EsicMensagem.
+     * @param {EsicMensagemUpdateArgs} args - Arguments to update one EsicMensagem.
+     * @example
+     * // Update one EsicMensagem
+     * const esicMensagem = await prisma.esicMensagem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EsicMensagemUpdateArgs>(args: SelectSubset<T, EsicMensagemUpdateArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EsicMensagems.
+     * @param {EsicMensagemDeleteManyArgs} args - Arguments to filter EsicMensagems to delete.
+     * @example
+     * // Delete a few EsicMensagems
+     * const { count } = await prisma.esicMensagem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EsicMensagemDeleteManyArgs>(args?: SelectSubset<T, EsicMensagemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EsicMensagems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EsicMensagems
+     * const esicMensagem = await prisma.esicMensagem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EsicMensagemUpdateManyArgs>(args: SelectSubset<T, EsicMensagemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one EsicMensagem.
+     * @param {EsicMensagemUpsertArgs} args - Arguments to update or create a EsicMensagem.
+     * @example
+     * // Update or create a EsicMensagem
+     * const esicMensagem = await prisma.esicMensagem.upsert({
+     *   create: {
+     *     // ... data to create a EsicMensagem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EsicMensagem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EsicMensagemUpsertArgs>(args: SelectSubset<T, EsicMensagemUpsertArgs<ExtArgs>>): Prisma__EsicMensagemClient<$Result.GetResult<Prisma.$EsicMensagemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EsicMensagems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemCountArgs} args - Arguments to filter EsicMensagems to count.
+     * @example
+     * // Count the number of EsicMensagems
+     * const count = await prisma.esicMensagem.count({
+     *   where: {
+     *     // ... the filter for the EsicMensagems we want to count
+     *   }
+     * })
+    **/
+    count<T extends EsicMensagemCountArgs>(
+      args?: Subset<T, EsicMensagemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EsicMensagemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EsicMensagem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EsicMensagemAggregateArgs>(args: Subset<T, EsicMensagemAggregateArgs>): Prisma.PrismaPromise<GetEsicMensagemAggregateType<T>>
+
+    /**
+     * Group by EsicMensagem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EsicMensagemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EsicMensagemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EsicMensagemGroupByArgs['orderBy'] }
+        : { orderBy?: EsicMensagemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EsicMensagemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEsicMensagemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EsicMensagem model
+   */
+  readonly fields: EsicMensagemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EsicMensagem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EsicMensagemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    pedido<T extends EsicPedidoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EsicPedidoDefaultArgs<ExtArgs>>): Prisma__EsicPedidoClient<$Result.GetResult<Prisma.$EsicPedidoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EsicMensagem model
+   */
+  interface EsicMensagemFieldRefs {
+    readonly id: FieldRef<"EsicMensagem", 'String'>
+    readonly pedidoId: FieldRef<"EsicMensagem", 'String'>
+    readonly texto: FieldRef<"EsicMensagem", 'String'>
+    readonly tipo: FieldRef<"EsicMensagem", 'EsicMensagemTipo'>
+    readonly dataCriacao: FieldRef<"EsicMensagem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EsicMensagem findUnique
+   */
+  export type EsicMensagemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * Filter, which EsicMensagem to fetch.
+     */
+    where: EsicMensagemWhereUniqueInput
+  }
+
+  /**
+   * EsicMensagem findUniqueOrThrow
+   */
+  export type EsicMensagemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * Filter, which EsicMensagem to fetch.
+     */
+    where: EsicMensagemWhereUniqueInput
+  }
+
+  /**
+   * EsicMensagem findFirst
+   */
+  export type EsicMensagemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * Filter, which EsicMensagem to fetch.
+     */
+    where?: EsicMensagemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EsicMensagems to fetch.
+     */
+    orderBy?: EsicMensagemOrderByWithRelationInput | EsicMensagemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EsicMensagems.
+     */
+    cursor?: EsicMensagemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EsicMensagems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EsicMensagems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EsicMensagems.
+     */
+    distinct?: EsicMensagemScalarFieldEnum | EsicMensagemScalarFieldEnum[]
+  }
+
+  /**
+   * EsicMensagem findFirstOrThrow
+   */
+  export type EsicMensagemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * Filter, which EsicMensagem to fetch.
+     */
+    where?: EsicMensagemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EsicMensagems to fetch.
+     */
+    orderBy?: EsicMensagemOrderByWithRelationInput | EsicMensagemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EsicMensagems.
+     */
+    cursor?: EsicMensagemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EsicMensagems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EsicMensagems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EsicMensagems.
+     */
+    distinct?: EsicMensagemScalarFieldEnum | EsicMensagemScalarFieldEnum[]
+  }
+
+  /**
+   * EsicMensagem findMany
+   */
+  export type EsicMensagemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * Filter, which EsicMensagems to fetch.
+     */
+    where?: EsicMensagemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EsicMensagems to fetch.
+     */
+    orderBy?: EsicMensagemOrderByWithRelationInput | EsicMensagemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EsicMensagems.
+     */
+    cursor?: EsicMensagemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EsicMensagems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EsicMensagems.
+     */
+    skip?: number
+    distinct?: EsicMensagemScalarFieldEnum | EsicMensagemScalarFieldEnum[]
+  }
+
+  /**
+   * EsicMensagem create
+   */
+  export type EsicMensagemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EsicMensagem.
+     */
+    data: XOR<EsicMensagemCreateInput, EsicMensagemUncheckedCreateInput>
+  }
+
+  /**
+   * EsicMensagem createMany
+   */
+  export type EsicMensagemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EsicMensagems.
+     */
+    data: EsicMensagemCreateManyInput | EsicMensagemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EsicMensagem update
+   */
+  export type EsicMensagemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EsicMensagem.
+     */
+    data: XOR<EsicMensagemUpdateInput, EsicMensagemUncheckedUpdateInput>
+    /**
+     * Choose, which EsicMensagem to update.
+     */
+    where: EsicMensagemWhereUniqueInput
+  }
+
+  /**
+   * EsicMensagem updateMany
+   */
+  export type EsicMensagemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EsicMensagems.
+     */
+    data: XOR<EsicMensagemUpdateManyMutationInput, EsicMensagemUncheckedUpdateManyInput>
+    /**
+     * Filter which EsicMensagems to update
+     */
+    where?: EsicMensagemWhereInput
+    /**
+     * Limit how many EsicMensagems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EsicMensagem upsert
+   */
+  export type EsicMensagemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EsicMensagem to update in case it exists.
+     */
+    where: EsicMensagemWhereUniqueInput
+    /**
+     * In case the EsicMensagem found by the `where` argument doesn't exist, create a new EsicMensagem with this data.
+     */
+    create: XOR<EsicMensagemCreateInput, EsicMensagemUncheckedCreateInput>
+    /**
+     * In case the EsicMensagem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EsicMensagemUpdateInput, EsicMensagemUncheckedUpdateInput>
+  }
+
+  /**
+   * EsicMensagem delete
+   */
+  export type EsicMensagemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
+    /**
+     * Filter which EsicMensagem to delete.
+     */
+    where: EsicMensagemWhereUniqueInput
+  }
+
+  /**
+   * EsicMensagem deleteMany
+   */
+  export type EsicMensagemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EsicMensagems to delete
+     */
+    where?: EsicMensagemWhereInput
+    /**
+     * Limit how many EsicMensagems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EsicMensagem without action
+   */
+  export type EsicMensagemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EsicMensagem
+     */
+    select?: EsicMensagemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EsicMensagem
+     */
+    omit?: EsicMensagemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EsicMensagemInclude<ExtArgs> | null
   }
 
 
@@ -31409,7 +33628,6 @@ export namespace Prisma {
   export type FaleConoscoConfigMinAggregateOutputType = {
     id: string | null
     email: string | null
-    endereco: string | null
     horarioAtendimento: string | null
     clienteId: string | null
     usuarioId: string | null
@@ -31422,7 +33640,6 @@ export namespace Prisma {
   export type FaleConoscoConfigMaxAggregateOutputType = {
     id: string | null
     email: string | null
-    endereco: string | null
     horarioAtendimento: string | null
     clienteId: string | null
     usuarioId: string | null
@@ -31435,7 +33652,6 @@ export namespace Prisma {
   export type FaleConoscoConfigCountAggregateOutputType = {
     id: number
     email: number
-    endereco: number
     horarioAtendimento: number
     clienteId: number
     usuarioId: number
@@ -31450,7 +33666,6 @@ export namespace Prisma {
   export type FaleConoscoConfigMinAggregateInputType = {
     id?: true
     email?: true
-    endereco?: true
     horarioAtendimento?: true
     clienteId?: true
     usuarioId?: true
@@ -31463,7 +33678,6 @@ export namespace Prisma {
   export type FaleConoscoConfigMaxAggregateInputType = {
     id?: true
     email?: true
-    endereco?: true
     horarioAtendimento?: true
     clienteId?: true
     usuarioId?: true
@@ -31476,7 +33690,6 @@ export namespace Prisma {
   export type FaleConoscoConfigCountAggregateInputType = {
     id?: true
     email?: true
-    endereco?: true
     horarioAtendimento?: true
     clienteId?: true
     usuarioId?: true
@@ -31562,10 +33775,9 @@ export namespace Prisma {
   export type FaleConoscoConfigGroupByOutputType = {
     id: string
     email: string
-    endereco: string | null
     horarioAtendimento: string | null
     clienteId: string
-    usuarioId: string | null
+    usuarioId: string
     ativo: boolean
     criadoEm: Date
     excluidoEm: Date | null
@@ -31592,7 +33804,6 @@ export namespace Prisma {
   export type FaleConoscoConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     email?: boolean
-    endereco?: boolean
     horarioAtendimento?: boolean
     clienteId?: boolean
     usuarioId?: boolean
@@ -31600,9 +33811,9 @@ export namespace Prisma {
     criadoEm?: boolean
     excluidoEm?: boolean
     atualizadoEm?: boolean
-    telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
-    Usuario?: boolean | FaleConoscoConfig$UsuarioArgs<ExtArgs>
+    Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
+    telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
     _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["faleConoscoConfig"]>
 
@@ -31611,7 +33822,6 @@ export namespace Prisma {
   export type FaleConoscoConfigSelectScalar = {
     id?: boolean
     email?: boolean
-    endereco?: boolean
     horarioAtendimento?: boolean
     clienteId?: boolean
     usuarioId?: boolean
@@ -31621,28 +33831,27 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
-  export type FaleConoscoConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "endereco" | "horarioAtendimento" | "clienteId" | "usuarioId" | "ativo" | "criadoEm" | "excluidoEm" | "atualizadoEm", ExtArgs["result"]["faleConoscoConfig"]>
+  export type FaleConoscoConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "horarioAtendimento" | "clienteId" | "usuarioId" | "ativo" | "criadoEm" | "excluidoEm" | "atualizadoEm", ExtArgs["result"]["faleConoscoConfig"]>
   export type FaleConoscoConfigInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
     Cliente?: boolean | ClienteDefaultArgs<ExtArgs>
-    Usuario?: boolean | FaleConoscoConfig$UsuarioArgs<ExtArgs>
+    Usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
+    telefones?: boolean | FaleConoscoConfig$telefonesArgs<ExtArgs>
     _count?: boolean | FaleConoscoConfigCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $FaleConoscoConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "FaleConoscoConfig"
     objects: {
-      telefones: Prisma.$TelefonePayload<ExtArgs>[]
       Cliente: Prisma.$ClientePayload<ExtArgs>
-      Usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      Usuario: Prisma.$UsuarioPayload<ExtArgs>
+      telefones: Prisma.$TelefonePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       email: string
-      endereco: string | null
       horarioAtendimento: string | null
       clienteId: string
-      usuarioId: string | null
+      usuarioId: string
       ativo: boolean
       criadoEm: Date
       excluidoEm: Date | null
@@ -31987,9 +34196,9 @@ export namespace Prisma {
    */
   export interface Prisma__FaleConoscoConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    telefones<T extends FaleConoscoConfig$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    Usuario<T extends FaleConoscoConfig$UsuarioArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$UsuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    Usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    telefones<T extends FaleConoscoConfig$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, FaleConoscoConfig$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32021,7 +34230,6 @@ export namespace Prisma {
   interface FaleConoscoConfigFieldRefs {
     readonly id: FieldRef<"FaleConoscoConfig", 'String'>
     readonly email: FieldRef<"FaleConoscoConfig", 'String'>
-    readonly endereco: FieldRef<"FaleConoscoConfig", 'String'>
     readonly horarioAtendimento: FieldRef<"FaleConoscoConfig", 'String'>
     readonly clienteId: FieldRef<"FaleConoscoConfig", 'String'>
     readonly usuarioId: FieldRef<"FaleConoscoConfig", 'String'>
@@ -32396,25 +34604,6 @@ export namespace Prisma {
   }
 
   /**
-   * FaleConoscoConfig.Usuario
-   */
-  export type FaleConoscoConfig$UsuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    where?: UsuarioWhereInput
-  }
-
-  /**
    * FaleConoscoConfig without action
    */
   export type FaleConoscoConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -32450,6 +34639,8 @@ export namespace Prisma {
     ativo: boolean | null
     excluidoEm: Date | null
     faleConoscoConfigId: string | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type TelefoneMaxAggregateOutputType = {
@@ -32459,6 +34650,8 @@ export namespace Prisma {
     ativo: boolean | null
     excluidoEm: Date | null
     faleConoscoConfigId: string | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
   }
 
   export type TelefoneCountAggregateOutputType = {
@@ -32468,6 +34661,8 @@ export namespace Prisma {
     ativo: number
     excluidoEm: number
     faleConoscoConfigId: number
+    criadoEm: number
+    atualizadoEm: number
     _all: number
   }
 
@@ -32479,6 +34674,8 @@ export namespace Prisma {
     ativo?: true
     excluidoEm?: true
     faleConoscoConfigId?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type TelefoneMaxAggregateInputType = {
@@ -32488,6 +34685,8 @@ export namespace Prisma {
     ativo?: true
     excluidoEm?: true
     faleConoscoConfigId?: true
+    criadoEm?: true
+    atualizadoEm?: true
   }
 
   export type TelefoneCountAggregateInputType = {
@@ -32497,6 +34696,8 @@ export namespace Prisma {
     ativo?: true
     excluidoEm?: true
     faleConoscoConfigId?: true
+    criadoEm?: true
+    atualizadoEm?: true
     _all?: true
   }
 
@@ -32579,6 +34780,8 @@ export namespace Prisma {
     ativo: boolean
     excluidoEm: Date | null
     faleConoscoConfigId: string
+    criadoEm: Date
+    atualizadoEm: Date
     _count: TelefoneCountAggregateOutputType | null
     _min: TelefoneMinAggregateOutputType | null
     _max: TelefoneMaxAggregateOutputType | null
@@ -32605,6 +34808,8 @@ export namespace Prisma {
     ativo?: boolean
     excluidoEm?: boolean
     faleConoscoConfigId?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
     faleConoscoConfig?: boolean | FaleConoscoConfigDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["telefone"]>
 
@@ -32617,9 +34822,11 @@ export namespace Prisma {
     ativo?: boolean
     excluidoEm?: boolean
     faleConoscoConfigId?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
   }
 
-  export type TelefoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "numero" | "tipo" | "ativo" | "excluidoEm" | "faleConoscoConfigId", ExtArgs["result"]["telefone"]>
+  export type TelefoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "numero" | "tipo" | "ativo" | "excluidoEm" | "faleConoscoConfigId" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["telefone"]>
   export type TelefoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     faleConoscoConfig?: boolean | FaleConoscoConfigDefaultArgs<ExtArgs>
   }
@@ -32636,6 +34843,8 @@ export namespace Prisma {
       ativo: boolean
       excluidoEm: Date | null
       faleConoscoConfigId: string
+      criadoEm: Date
+      atualizadoEm: Date
     }, ExtArgs["result"]["telefone"]>
     composites: {}
   }
@@ -33012,6 +35221,8 @@ export namespace Prisma {
     readonly ativo: FieldRef<"Telefone", 'Boolean'>
     readonly excluidoEm: FieldRef<"Telefone", 'DateTime'>
     readonly faleConoscoConfigId: FieldRef<"Telefone", 'String'>
+    readonly criadoEm: FieldRef<"Telefone", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"Telefone", 'DateTime'>
   }
     
 
@@ -36591,6 +38802,24 @@ export namespace Prisma {
   export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]
 
 
+  export const EnderecoOrgaoScalarFieldEnum: {
+    id: 'id',
+    logradouro: 'logradouro',
+    numero: 'numero',
+    complemento: 'complemento',
+    bairro: 'bairro',
+    cidade: 'cidade',
+    estado: 'estado',
+    cep: 'cep',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type EnderecoOrgaoScalarFieldEnum = (typeof EnderecoOrgaoScalarFieldEnum)[keyof typeof EnderecoOrgaoScalarFieldEnum]
+
+
   export const ModuloScalarFieldEnum: {
     id: 'id',
     nome: 'nome'
@@ -36756,6 +38985,17 @@ export namespace Prisma {
   };
 
   export type EsicRecursoScalarFieldEnum = (typeof EsicRecursoScalarFieldEnum)[keyof typeof EsicRecursoScalarFieldEnum]
+
+
+  export const EsicMensagemScalarFieldEnum: {
+    id: 'id',
+    pedidoId: 'pedidoId',
+    texto: 'texto',
+    tipo: 'tipo',
+    dataCriacao: 'dataCriacao'
+  };
+
+  export type EsicMensagemScalarFieldEnum = (typeof EsicMensagemScalarFieldEnum)[keyof typeof EsicMensagemScalarFieldEnum]
 
 
   export const ManifestacaoScalarFieldEnum: {
@@ -36957,7 +39197,6 @@ export namespace Prisma {
   export const FaleConoscoConfigScalarFieldEnum: {
     id: 'id',
     email: 'email',
-    endereco: 'endereco',
     horarioAtendimento: 'horarioAtendimento',
     clienteId: 'clienteId',
     usuarioId: 'usuarioId',
@@ -36976,7 +39215,9 @@ export namespace Prisma {
     tipo: 'tipo',
     ativo: 'ativo',
     excluidoEm: 'excluidoEm',
-    faleConoscoConfigId: 'faleConoscoConfigId'
+    faleConoscoConfigId: 'faleConoscoConfigId',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
   };
 
   export type TelefoneScalarFieldEnum = (typeof TelefoneScalarFieldEnum)[keyof typeof TelefoneScalarFieldEnum]
@@ -37080,6 +39321,22 @@ export namespace Prisma {
   };
 
   export type ClienteOrderByRelevanceFieldEnum = (typeof ClienteOrderByRelevanceFieldEnum)[keyof typeof ClienteOrderByRelevanceFieldEnum]
+
+
+  export const EnderecoOrgaoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    logradouro: 'logradouro',
+    numero: 'numero',
+    complemento: 'complemento',
+    bairro: 'bairro',
+    cidade: 'cidade',
+    estado: 'estado',
+    cep: 'cep',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId'
+  };
+
+  export type EnderecoOrgaoOrderByRelevanceFieldEnum = (typeof EnderecoOrgaoOrderByRelevanceFieldEnum)[keyof typeof EnderecoOrgaoOrderByRelevanceFieldEnum]
 
 
   export const ModuloOrderByRelevanceFieldEnum: {
@@ -37226,6 +39483,15 @@ export namespace Prisma {
   };
 
   export type EsicRecursoOrderByRelevanceFieldEnum = (typeof EsicRecursoOrderByRelevanceFieldEnum)[keyof typeof EsicRecursoOrderByRelevanceFieldEnum]
+
+
+  export const EsicMensagemOrderByRelevanceFieldEnum: {
+    id: 'id',
+    pedidoId: 'pedidoId',
+    texto: 'texto'
+  };
+
+  export type EsicMensagemOrderByRelevanceFieldEnum = (typeof EsicMensagemOrderByRelevanceFieldEnum)[keyof typeof EsicMensagemOrderByRelevanceFieldEnum]
 
 
   export const ManifestacaoOrderByRelevanceFieldEnum: {
@@ -37383,7 +39649,6 @@ export namespace Prisma {
   export const FaleConoscoConfigOrderByRelevanceFieldEnum: {
     id: 'id',
     email: 'email',
-    endereco: 'endereco',
     horarioAtendimento: 'horarioAtendimento',
     clienteId: 'clienteId',
     usuarioId: 'usuarioId'
@@ -37519,6 +39784,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'EsicMensagemTipo'
+   */
+  export type EnumEsicMensagemTipoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EsicMensagemTipo'>
+    
+
+
+  /**
    * Reference to a field of type 'TipoManifestacao'
    */
   export type EnumTipoManifestacaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoManifestacao'>
@@ -37627,6 +39899,7 @@ export namespace Prisma {
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
     despesas?: DespesaListRelationFilter
+    enderecoOrgaos?: EnderecoOrgaoListRelationFilter
   }
 
   export type UsuarioOrderByWithRelationInput = {
@@ -37648,6 +39921,7 @@ export namespace Prisma {
     pagamentos?: PagamentoOrderByRelationAggregateInput
     liquidacores?: LiquidacaoOrderByRelationAggregateInput
     despesas?: DespesaOrderByRelationAggregateInput
+    enderecoOrgaos?: EnderecoOrgaoOrderByRelationAggregateInput
     _relevance?: UsuarioOrderByRelevanceInput
   }
 
@@ -37675,6 +39949,7 @@ export namespace Prisma {
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
     despesas?: DespesaListRelationFilter
+    enderecoOrgaos?: EnderecoOrgaoListRelationFilter
   }, "id" | "clienteId_email" | "clienteId_cpf">
 
   export type UsuarioOrderByWithAggregationInput = {
@@ -37724,7 +39999,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Cliente"> | Date | string
     usuarios?: UsuarioListRelationFilter
     modulos?: ClienteModuloListRelationFilter
-    fale_conosco_config?: FaleConoscoConfigListRelationFilter
+    fale_conosco_config?: XOR<FaleConoscoConfigNullableScalarRelationFilter, FaleConoscoConfigWhereInput> | null
+    enderecoOrgao?: XOR<EnderecoOrgaoNullableScalarRelationFilter, EnderecoOrgaoWhereInput> | null
     faqs?: FaqListRelationFilter
     credores?: CredorListRelationFilter
     empenhos?: EmpenhoListRelationFilter
@@ -37745,7 +40021,8 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     usuarios?: UsuarioOrderByRelationAggregateInput
     modulos?: ClienteModuloOrderByRelationAggregateInput
-    fale_conosco_config?: FaleConoscoConfigOrderByRelationAggregateInput
+    fale_conosco_config?: FaleConoscoConfigOrderByWithRelationInput
+    enderecoOrgao?: EnderecoOrgaoOrderByWithRelationInput
     faqs?: FaqOrderByRelationAggregateInput
     credores?: CredorOrderByRelationAggregateInput
     empenhos?: EmpenhoOrderByRelationAggregateInput
@@ -37770,7 +40047,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Cliente"> | Date | string
     usuarios?: UsuarioListRelationFilter
     modulos?: ClienteModuloListRelationFilter
-    fale_conosco_config?: FaleConoscoConfigListRelationFilter
+    fale_conosco_config?: XOR<FaleConoscoConfigNullableScalarRelationFilter, FaleConoscoConfigWhereInput> | null
+    enderecoOrgao?: XOR<EnderecoOrgaoNullableScalarRelationFilter, EnderecoOrgaoWhereInput> | null
     faqs?: FaqListRelationFilter
     credores?: CredorListRelationFilter
     empenhos?: EmpenhoListRelationFilter
@@ -37807,6 +40085,100 @@ export namespace Prisma {
     ativo?: BoolWithAggregatesFilter<"Cliente"> | boolean
     criadoEm?: DateTimeWithAggregatesFilter<"Cliente"> | Date | string
     atualizadoEm?: DateTimeWithAggregatesFilter<"Cliente"> | Date | string
+  }
+
+  export type EnderecoOrgaoWhereInput = {
+    AND?: EnderecoOrgaoWhereInput | EnderecoOrgaoWhereInput[]
+    OR?: EnderecoOrgaoWhereInput[]
+    NOT?: EnderecoOrgaoWhereInput | EnderecoOrgaoWhereInput[]
+    id?: StringFilter<"EnderecoOrgao"> | string
+    logradouro?: StringFilter<"EnderecoOrgao"> | string
+    numero?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    complemento?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    bairro?: StringFilter<"EnderecoOrgao"> | string
+    cidade?: StringFilter<"EnderecoOrgao"> | string
+    estado?: StringFilter<"EnderecoOrgao"> | string
+    cep?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    clienteId?: StringFilter<"EnderecoOrgao"> | string
+    usuarioId?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    criadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+  }
+
+  export type EnderecoOrgaoOrderByWithRelationInput = {
+    id?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrderInput | SortOrder
+    complemento?: SortOrderInput | SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrderInput | SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    cliente?: ClienteOrderByWithRelationInput
+    usuario?: UsuarioOrderByWithRelationInput
+    _relevance?: EnderecoOrgaoOrderByRelevanceInput
+  }
+
+  export type EnderecoOrgaoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    clienteId?: string
+    AND?: EnderecoOrgaoWhereInput | EnderecoOrgaoWhereInput[]
+    OR?: EnderecoOrgaoWhereInput[]
+    NOT?: EnderecoOrgaoWhereInput | EnderecoOrgaoWhereInput[]
+    logradouro?: StringFilter<"EnderecoOrgao"> | string
+    numero?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    complemento?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    bairro?: StringFilter<"EnderecoOrgao"> | string
+    cidade?: StringFilter<"EnderecoOrgao"> | string
+    estado?: StringFilter<"EnderecoOrgao"> | string
+    cep?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    usuarioId?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    criadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+  }, "id" | "clienteId">
+
+  export type EnderecoOrgaoOrderByWithAggregationInput = {
+    id?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrderInput | SortOrder
+    complemento?: SortOrderInput | SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrderInput | SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: EnderecoOrgaoCountOrderByAggregateInput
+    _max?: EnderecoOrgaoMaxOrderByAggregateInput
+    _min?: EnderecoOrgaoMinOrderByAggregateInput
+  }
+
+  export type EnderecoOrgaoScalarWhereWithAggregatesInput = {
+    AND?: EnderecoOrgaoScalarWhereWithAggregatesInput | EnderecoOrgaoScalarWhereWithAggregatesInput[]
+    OR?: EnderecoOrgaoScalarWhereWithAggregatesInput[]
+    NOT?: EnderecoOrgaoScalarWhereWithAggregatesInput | EnderecoOrgaoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EnderecoOrgao"> | string
+    logradouro?: StringWithAggregatesFilter<"EnderecoOrgao"> | string
+    numero?: StringNullableWithAggregatesFilter<"EnderecoOrgao"> | string | null
+    complemento?: StringNullableWithAggregatesFilter<"EnderecoOrgao"> | string | null
+    bairro?: StringWithAggregatesFilter<"EnderecoOrgao"> | string
+    cidade?: StringWithAggregatesFilter<"EnderecoOrgao"> | string
+    estado?: StringWithAggregatesFilter<"EnderecoOrgao"> | string
+    cep?: StringNullableWithAggregatesFilter<"EnderecoOrgao"> | string | null
+    clienteId?: StringWithAggregatesFilter<"EnderecoOrgao"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"EnderecoOrgao"> | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"EnderecoOrgao"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"EnderecoOrgao"> | Date | string
   }
 
   export type ModuloWhereInput = {
@@ -38412,6 +40784,7 @@ export namespace Prisma {
     status?: EnumEsicStatusFilter<"EsicPedido"> | $Enums.EsicStatus
     respostas?: EsicRespostaListRelationFilter
     recursos?: EsicRecursoListRelationFilter
+    mensagens?: EsicMensagemListRelationFilter
   }
 
   export type EsicPedidoOrderByWithRelationInput = {
@@ -38442,6 +40815,7 @@ export namespace Prisma {
     status?: SortOrder
     respostas?: EsicRespostaOrderByRelationAggregateInput
     recursos?: EsicRecursoOrderByRelationAggregateInput
+    mensagens?: EsicMensagemOrderByRelationAggregateInput
     _relevance?: EsicPedidoOrderByRelevanceInput
   }
 
@@ -38476,6 +40850,7 @@ export namespace Prisma {
     status?: EnumEsicStatusFilter<"EsicPedido"> | $Enums.EsicStatus
     respostas?: EsicRespostaListRelationFilter
     recursos?: EsicRecursoListRelationFilter
+    mensagens?: EsicMensagemListRelationFilter
   }, "id" | "protocolo">
 
   export type EsicPedidoOrderByWithAggregationInput = {
@@ -38687,6 +41062,62 @@ export namespace Prisma {
     dataCriacao?: DateTimeWithAggregatesFilter<"EsicRecurso"> | Date | string
     dataResposta?: DateTimeNullableWithAggregatesFilter<"EsicRecurso"> | Date | string | null
     status?: EnumEsicRecursoStatusWithAggregatesFilter<"EsicRecurso"> | $Enums.EsicRecursoStatus
+  }
+
+  export type EsicMensagemWhereInput = {
+    AND?: EsicMensagemWhereInput | EsicMensagemWhereInput[]
+    OR?: EsicMensagemWhereInput[]
+    NOT?: EsicMensagemWhereInput | EsicMensagemWhereInput[]
+    id?: StringFilter<"EsicMensagem"> | string
+    pedidoId?: StringFilter<"EsicMensagem"> | string
+    texto?: StringFilter<"EsicMensagem"> | string
+    tipo?: EnumEsicMensagemTipoFilter<"EsicMensagem"> | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFilter<"EsicMensagem"> | Date | string
+    pedido?: XOR<EsicPedidoScalarRelationFilter, EsicPedidoWhereInput>
+  }
+
+  export type EsicMensagemOrderByWithRelationInput = {
+    id?: SortOrder
+    pedidoId?: SortOrder
+    texto?: SortOrder
+    tipo?: SortOrder
+    dataCriacao?: SortOrder
+    pedido?: EsicPedidoOrderByWithRelationInput
+    _relevance?: EsicMensagemOrderByRelevanceInput
+  }
+
+  export type EsicMensagemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EsicMensagemWhereInput | EsicMensagemWhereInput[]
+    OR?: EsicMensagemWhereInput[]
+    NOT?: EsicMensagemWhereInput | EsicMensagemWhereInput[]
+    pedidoId?: StringFilter<"EsicMensagem"> | string
+    texto?: StringFilter<"EsicMensagem"> | string
+    tipo?: EnumEsicMensagemTipoFilter<"EsicMensagem"> | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFilter<"EsicMensagem"> | Date | string
+    pedido?: XOR<EsicPedidoScalarRelationFilter, EsicPedidoWhereInput>
+  }, "id">
+
+  export type EsicMensagemOrderByWithAggregationInput = {
+    id?: SortOrder
+    pedidoId?: SortOrder
+    texto?: SortOrder
+    tipo?: SortOrder
+    dataCriacao?: SortOrder
+    _count?: EsicMensagemCountOrderByAggregateInput
+    _max?: EsicMensagemMaxOrderByAggregateInput
+    _min?: EsicMensagemMinOrderByAggregateInput
+  }
+
+  export type EsicMensagemScalarWhereWithAggregatesInput = {
+    AND?: EsicMensagemScalarWhereWithAggregatesInput | EsicMensagemScalarWhereWithAggregatesInput[]
+    OR?: EsicMensagemScalarWhereWithAggregatesInput[]
+    NOT?: EsicMensagemScalarWhereWithAggregatesInput | EsicMensagemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EsicMensagem"> | string
+    pedidoId?: StringWithAggregatesFilter<"EsicMensagem"> | string
+    texto?: StringWithAggregatesFilter<"EsicMensagem"> | string
+    tipo?: EnumEsicMensagemTipoWithAggregatesFilter<"EsicMensagem"> | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeWithAggregatesFilter<"EsicMensagem"> | Date | string
   }
 
   export type ManifestacaoWhereInput = {
@@ -39777,62 +42208,58 @@ export namespace Prisma {
     NOT?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
     id?: StringFilter<"FaleConoscoConfig"> | string
     email?: StringFilter<"FaleConoscoConfig"> | string
-    endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     clienteId?: StringFilter<"FaleConoscoConfig"> | string
-    usuarioId?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    usuarioId?: StringFilter<"FaleConoscoConfig"> | string
     ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
     excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
     atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
-    telefones?: TelefoneListRelationFilter
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
-    Usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    telefones?: TelefoneListRelationFilter
   }
 
   export type FaleConoscoConfigOrderByWithRelationInput = {
     id?: SortOrder
     email?: SortOrder
-    endereco?: SortOrderInput | SortOrder
     horarioAtendimento?: SortOrderInput | SortOrder
     clienteId?: SortOrder
-    usuarioId?: SortOrderInput | SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
     excluidoEm?: SortOrderInput | SortOrder
     atualizadoEm?: SortOrder
-    telefones?: TelefoneOrderByRelationAggregateInput
     Cliente?: ClienteOrderByWithRelationInput
     Usuario?: UsuarioOrderByWithRelationInput
+    telefones?: TelefoneOrderByRelationAggregateInput
     _relevance?: FaleConoscoConfigOrderByRelevanceInput
   }
 
   export type FaleConoscoConfigWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    clienteId?: string
     AND?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
     OR?: FaleConoscoConfigWhereInput[]
     NOT?: FaleConoscoConfigWhereInput | FaleConoscoConfigWhereInput[]
     email?: StringFilter<"FaleConoscoConfig"> | string
-    endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
-    clienteId?: StringFilter<"FaleConoscoConfig"> | string
-    usuarioId?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    usuarioId?: StringFilter<"FaleConoscoConfig"> | string
     ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
     excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
     atualizadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
-    telefones?: TelefoneListRelationFilter
     Cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
-    Usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
-  }, "id">
+    Usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    telefones?: TelefoneListRelationFilter
+  }, "id" | "clienteId">
 
   export type FaleConoscoConfigOrderByWithAggregationInput = {
     id?: SortOrder
     email?: SortOrder
-    endereco?: SortOrderInput | SortOrder
     horarioAtendimento?: SortOrderInput | SortOrder
     clienteId?: SortOrder
-    usuarioId?: SortOrderInput | SortOrder
+    usuarioId?: SortOrder
     ativo?: SortOrder
     criadoEm?: SortOrder
     excluidoEm?: SortOrderInput | SortOrder
@@ -39848,10 +42275,9 @@ export namespace Prisma {
     NOT?: FaleConoscoConfigScalarWhereWithAggregatesInput | FaleConoscoConfigScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
     email?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
-    endereco?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
     clienteId?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
-    usuarioId?: StringNullableWithAggregatesFilter<"FaleConoscoConfig"> | string | null
+    usuarioId?: StringWithAggregatesFilter<"FaleConoscoConfig"> | string
     ativo?: BoolWithAggregatesFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeWithAggregatesFilter<"FaleConoscoConfig"> | Date | string
     excluidoEm?: DateTimeNullableWithAggregatesFilter<"FaleConoscoConfig"> | Date | string | null
@@ -39868,6 +42294,8 @@ export namespace Prisma {
     ativo?: BoolFilter<"Telefone"> | boolean
     excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
     faleConoscoConfigId?: StringFilter<"Telefone"> | string
+    criadoEm?: DateTimeFilter<"Telefone"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Telefone"> | Date | string
     faleConoscoConfig?: XOR<FaleConoscoConfigScalarRelationFilter, FaleConoscoConfigWhereInput>
   }
 
@@ -39878,6 +42306,8 @@ export namespace Prisma {
     ativo?: SortOrder
     excluidoEm?: SortOrderInput | SortOrder
     faleConoscoConfigId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     faleConoscoConfig?: FaleConoscoConfigOrderByWithRelationInput
     _relevance?: TelefoneOrderByRelevanceInput
   }
@@ -39892,6 +42322,8 @@ export namespace Prisma {
     ativo?: BoolFilter<"Telefone"> | boolean
     excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
     faleConoscoConfigId?: StringFilter<"Telefone"> | string
+    criadoEm?: DateTimeFilter<"Telefone"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Telefone"> | Date | string
     faleConoscoConfig?: XOR<FaleConoscoConfigScalarRelationFilter, FaleConoscoConfigWhereInput>
   }, "id">
 
@@ -39902,6 +42334,8 @@ export namespace Prisma {
     ativo?: SortOrder
     excluidoEm?: SortOrderInput | SortOrder
     faleConoscoConfigId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
     _count?: TelefoneCountOrderByAggregateInput
     _max?: TelefoneMaxOrderByAggregateInput
     _min?: TelefoneMinOrderByAggregateInput
@@ -39917,6 +42351,8 @@ export namespace Prisma {
     ativo?: BoolWithAggregatesFilter<"Telefone"> | boolean
     excluidoEm?: DateTimeNullableWithAggregatesFilter<"Telefone"> | Date | string | null
     faleConoscoConfigId?: StringWithAggregatesFilter<"Telefone"> | string
+    criadoEm?: DateTimeWithAggregatesFilter<"Telefone"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"Telefone"> | Date | string
   }
 
   export type EmpenhoWhereInput = {
@@ -40225,6 +42661,7 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateInput = {
@@ -40245,6 +42682,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUpdateInput = {
@@ -40265,6 +42703,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateInput = {
@@ -40285,6 +42724,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioCreateManyInput = {
@@ -40337,7 +42777,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -40358,7 +42799,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -40379,7 +42821,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -40400,7 +42843,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -40441,6 +42885,109 @@ export namespace Prisma {
     dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
     logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EnderecoOrgaoCreateInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEnderecoOrgaoInput
+    usuario?: UsuarioCreateNestedOneWithoutEnderecoOrgaosInput
+  }
+
+  export type EnderecoOrgaoUncheckedCreateInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    clienteId: string
+    usuarioId?: string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type EnderecoOrgaoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEnderecoOrgaoNestedInput
+    usuario?: UsuarioUpdateOneWithoutEnderecoOrgaosNestedInput
+  }
+
+  export type EnderecoOrgaoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EnderecoOrgaoCreateManyInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    clienteId: string
+    usuarioId?: string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type EnderecoOrgaoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EnderecoOrgaoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -41089,6 +43636,7 @@ export namespace Prisma {
     status?: $Enums.EsicStatus
     respostas?: EsicRespostaCreateNestedManyWithoutPedidoInput
     recursos?: EsicRecursoCreateNestedManyWithoutPedidoInput
+    mensagens?: EsicMensagemCreateNestedManyWithoutPedidoInput
   }
 
   export type EsicPedidoUncheckedCreateInput = {
@@ -41119,6 +43667,7 @@ export namespace Prisma {
     status?: $Enums.EsicStatus
     respostas?: EsicRespostaUncheckedCreateNestedManyWithoutPedidoInput
     recursos?: EsicRecursoUncheckedCreateNestedManyWithoutPedidoInput
+    mensagens?: EsicMensagemUncheckedCreateNestedManyWithoutPedidoInput
   }
 
   export type EsicPedidoUpdateInput = {
@@ -41149,6 +43698,7 @@ export namespace Prisma {
     status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
     respostas?: EsicRespostaUpdateManyWithoutPedidoNestedInput
     recursos?: EsicRecursoUpdateManyWithoutPedidoNestedInput
+    mensagens?: EsicMensagemUpdateManyWithoutPedidoNestedInput
   }
 
   export type EsicPedidoUncheckedUpdateInput = {
@@ -41179,6 +43729,7 @@ export namespace Prisma {
     status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
     respostas?: EsicRespostaUncheckedUpdateManyWithoutPedidoNestedInput
     recursos?: EsicRecursoUncheckedUpdateManyWithoutPedidoNestedInput
+    mensagens?: EsicMensagemUncheckedUpdateManyWithoutPedidoNestedInput
   }
 
   export type EsicPedidoCreateManyInput = {
@@ -41422,6 +43973,61 @@ export namespace Prisma {
     dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
     dataResposta?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEsicRecursoStatusFieldUpdateOperationsInput | $Enums.EsicRecursoStatus
+  }
+
+  export type EsicMensagemCreateInput = {
+    id?: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao?: Date | string
+    pedido: EsicPedidoCreateNestedOneWithoutMensagensInput
+  }
+
+  export type EsicMensagemUncheckedCreateInput = {
+    id?: string
+    pedidoId: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao?: Date | string
+  }
+
+  export type EsicMensagemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+    pedido?: EsicPedidoUpdateOneRequiredWithoutMensagensNestedInput
+  }
+
+  export type EsicMensagemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pedidoId?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EsicMensagemCreateManyInput = {
+    id?: string
+    pedidoId: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao?: Date | string
+  }
+
+  export type EsicMensagemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EsicMensagemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pedidoId?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ManifestacaoCreateInput = {
@@ -42557,24 +45163,22 @@ export namespace Prisma {
   export type FaleConoscoConfigCreateInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
-    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
     Cliente: ClienteCreateNestedOneWithoutFale_conosco_configInput
-    Usuario?: UsuarioCreateNestedOneWithoutFale_conosco_configInput
+    Usuario: UsuarioCreateNestedOneWithoutFale_conosco_configInput
+    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
   }
 
   export type FaleConoscoConfigUncheckedCreateInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     clienteId: string
-    usuarioId?: string | null
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
@@ -42585,24 +45189,22 @@ export namespace Prisma {
   export type FaleConoscoConfigUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
     Cliente?: ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput
-    Usuario?: UsuarioUpdateOneWithoutFale_conosco_configNestedInput
+    Usuario?: UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput
+    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
   }
 
   export type FaleConoscoConfigUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     clienteId?: StringFieldUpdateOperationsInput | string
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42613,10 +45215,9 @@ export namespace Prisma {
   export type FaleConoscoConfigCreateManyInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     clienteId: string
-    usuarioId?: string | null
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
@@ -42626,7 +45227,6 @@ export namespace Prisma {
   export type FaleConoscoConfigUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -42637,10 +45237,9 @@ export namespace Prisma {
   export type FaleConoscoConfigUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     clienteId?: StringFieldUpdateOperationsInput | string
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42653,6 +45252,8 @@ export namespace Prisma {
     tipo: $Enums.TipoTelefone
     ativo?: boolean
     excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
     faleConoscoConfig: FaleConoscoConfigCreateNestedOneWithoutTelefonesInput
   }
 
@@ -42663,6 +45264,8 @@ export namespace Prisma {
     ativo?: boolean
     excluidoEm?: Date | string | null
     faleConoscoConfigId: string
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type TelefoneUpdateInput = {
@@ -42671,6 +45274,8 @@ export namespace Prisma {
     tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     faleConoscoConfig?: FaleConoscoConfigUpdateOneRequiredWithoutTelefonesNestedInput
   }
 
@@ -42681,6 +45286,8 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     faleConoscoConfigId?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TelefoneCreateManyInput = {
@@ -42690,6 +45297,8 @@ export namespace Prisma {
     ativo?: boolean
     excluidoEm?: Date | string | null
     faleConoscoConfigId: string
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type TelefoneUpdateManyMutationInput = {
@@ -42698,6 +45307,8 @@ export namespace Prisma {
     tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TelefoneUncheckedUpdateManyInput = {
@@ -42707,6 +45318,8 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     faleConoscoConfigId?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmpenhoCreateInput = {
@@ -43097,6 +45710,12 @@ export namespace Prisma {
     none?: DespesaWhereInput
   }
 
+  export type EnderecoOrgaoListRelationFilter = {
+    every?: EnderecoOrgaoWhereInput
+    some?: EnderecoOrgaoWhereInput
+    none?: EnderecoOrgaoWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -43127,6 +45746,10 @@ export namespace Prisma {
   }
 
   export type DespesaOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EnderecoOrgaoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43262,6 +45885,16 @@ export namespace Prisma {
     none?: ClienteModuloWhereInput
   }
 
+  export type FaleConoscoConfigNullableScalarRelationFilter = {
+    is?: FaleConoscoConfigWhereInput | null
+    isNot?: FaleConoscoConfigWhereInput | null
+  }
+
+  export type EnderecoOrgaoNullableScalarRelationFilter = {
+    is?: EnderecoOrgaoWhereInput | null
+    isNot?: EnderecoOrgaoWhereInput | null
+  }
+
   export type UsuarioOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -43318,6 +45951,62 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type UsuarioNullableScalarRelationFilter = {
+    is?: UsuarioWhereInput | null
+    isNot?: UsuarioWhereInput | null
+  }
+
+  export type EnderecoOrgaoOrderByRelevanceInput = {
+    fields: EnderecoOrgaoOrderByRelevanceFieldEnum | EnderecoOrgaoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type EnderecoOrgaoCountOrderByAggregateInput = {
+    id?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrder
+    complemento?: SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type EnderecoOrgaoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrder
+    complemento?: SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type EnderecoOrgaoMinOrderByAggregateInput = {
+    id?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrder
+    complemento?: SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type ModuloOrderByRelevanceInput = {
@@ -43549,11 +46238,6 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type UsuarioNullableScalarRelationFilter = {
-    is?: UsuarioWhereInput | null
-    isNot?: UsuarioWhereInput | null
   }
 
   export type UnidadeOrcamentariaNullableScalarRelationFilter = {
@@ -43846,11 +46530,21 @@ export namespace Prisma {
     none?: EsicRecursoWhereInput
   }
 
+  export type EsicMensagemListRelationFilter = {
+    every?: EsicMensagemWhereInput
+    some?: EsicMensagemWhereInput
+    none?: EsicMensagemWhereInput
+  }
+
   export type EsicRespostaOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type EsicRecursoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EsicMensagemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -44083,6 +46777,53 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEsicRecursoStatusFilter<$PrismaModel>
     _max?: NestedEnumEsicRecursoStatusFilter<$PrismaModel>
+  }
+
+  export type EnumEsicMensagemTipoFilter<$PrismaModel = never> = {
+    equals?: $Enums.EsicMensagemTipo | EnumEsicMensagemTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.EsicMensagemTipo[]
+    notIn?: $Enums.EsicMensagemTipo[]
+    not?: NestedEnumEsicMensagemTipoFilter<$PrismaModel> | $Enums.EsicMensagemTipo
+  }
+
+  export type EsicMensagemOrderByRelevanceInput = {
+    fields: EsicMensagemOrderByRelevanceFieldEnum | EsicMensagemOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type EsicMensagemCountOrderByAggregateInput = {
+    id?: SortOrder
+    pedidoId?: SortOrder
+    texto?: SortOrder
+    tipo?: SortOrder
+    dataCriacao?: SortOrder
+  }
+
+  export type EsicMensagemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    pedidoId?: SortOrder
+    texto?: SortOrder
+    tipo?: SortOrder
+    dataCriacao?: SortOrder
+  }
+
+  export type EsicMensagemMinOrderByAggregateInput = {
+    id?: SortOrder
+    pedidoId?: SortOrder
+    texto?: SortOrder
+    tipo?: SortOrder
+    dataCriacao?: SortOrder
+  }
+
+  export type EnumEsicMensagemTipoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EsicMensagemTipo | EnumEsicMensagemTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.EsicMensagemTipo[]
+    notIn?: $Enums.EsicMensagemTipo[]
+    not?: NestedEnumEsicMensagemTipoWithAggregatesFilter<$PrismaModel> | $Enums.EsicMensagemTipo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEsicMensagemTipoFilter<$PrismaModel>
+    _max?: NestedEnumEsicMensagemTipoFilter<$PrismaModel>
   }
 
   export type EnumTipoManifestacaoFilter<$PrismaModel = never> = {
@@ -45091,7 +47832,6 @@ export namespace Prisma {
   export type FaleConoscoConfigCountOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
-    endereco?: SortOrder
     horarioAtendimento?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
@@ -45104,7 +47844,6 @@ export namespace Prisma {
   export type FaleConoscoConfigMaxOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
-    endereco?: SortOrder
     horarioAtendimento?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
@@ -45117,7 +47856,6 @@ export namespace Prisma {
   export type FaleConoscoConfigMinOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
-    endereco?: SortOrder
     horarioAtendimento?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
@@ -45152,6 +47890,8 @@ export namespace Prisma {
     ativo?: SortOrder
     excluidoEm?: SortOrder
     faleConoscoConfigId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type TelefoneMaxOrderByAggregateInput = {
@@ -45161,6 +47901,8 @@ export namespace Prisma {
     ativo?: SortOrder
     excluidoEm?: SortOrder
     faleConoscoConfigId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type TelefoneMinOrderByAggregateInput = {
@@ -45170,6 +47912,8 @@ export namespace Prisma {
     ativo?: SortOrder
     excluidoEm?: SortOrder
     faleConoscoConfigId?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
   }
 
   export type EnumTipoTelefoneWithAggregatesFilter<$PrismaModel = never> = {
@@ -45444,6 +48188,13 @@ export namespace Prisma {
     connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
   }
 
+  export type EnderecoOrgaoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
+    connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+  }
+
   export type FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -45491,6 +48242,13 @@ export namespace Prisma {
     connectOrCreate?: DespesaCreateOrConnectWithoutUsuarioInput | DespesaCreateOrConnectWithoutUsuarioInput[]
     createMany?: DespesaCreateManyUsuarioInputEnvelope
     connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
+  }
+
+  export type EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
+    connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -45615,6 +48373,20 @@ export namespace Prisma {
     deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
   }
 
+  export type EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
+    set?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    disconnect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    delete?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    update?: EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput | EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+  }
+
   export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -45713,6 +48485,20 @@ export namespace Prisma {
     deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
   }
 
+  export type EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
+    set?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    disconnect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    delete?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+    update?: EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput | EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+  }
+
   export type UsuarioCreateNestedManyWithoutClienteInput = {
     create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
@@ -45727,11 +48513,16 @@ export namespace Prisma {
     connect?: ClienteModuloWhereUniqueInput | ClienteModuloWhereUniqueInput[]
   }
 
-  export type FaleConoscoConfigCreateNestedManyWithoutClienteInput = {
-    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
-    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
-    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+  export type FaleConoscoConfigCreateNestedOneWithoutClienteInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput
+    connect?: FaleConoscoConfigWhereUniqueInput
+  }
+
+  export type EnderecoOrgaoCreateNestedOneWithoutClienteInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutClienteInput, EnderecoOrgaoUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutClienteInput
+    connect?: EnderecoOrgaoWhereUniqueInput
   }
 
   export type FaqCreateNestedManyWithoutClienteInput = {
@@ -45790,11 +48581,16 @@ export namespace Prisma {
     connect?: ClienteModuloWhereUniqueInput | ClienteModuloWhereUniqueInput[]
   }
 
-  export type FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput = {
-    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
-    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
-    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
+  export type FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput
+    connect?: FaleConoscoConfigWhereUniqueInput
+  }
+
+  export type EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutClienteInput, EnderecoOrgaoUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutClienteInput
+    connect?: EnderecoOrgaoWhereUniqueInput
   }
 
   export type FaqUncheckedCreateNestedManyWithoutClienteInput = {
@@ -45871,18 +48667,24 @@ export namespace Prisma {
     deleteMany?: ClienteModuloScalarWhereInput | ClienteModuloScalarWhereInput[]
   }
 
-  export type FaleConoscoConfigUpdateManyWithoutClienteNestedInput = {
-    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
-    upsert?: FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput[]
-    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
-    set?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    disconnect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    delete?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    update?: FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput[]
-    updateMany?: FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput | FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput[]
-    deleteMany?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
+  export type FaleConoscoConfigUpdateOneWithoutClienteNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput
+    upsert?: FaleConoscoConfigUpsertWithoutClienteInput
+    disconnect?: FaleConoscoConfigWhereInput | boolean
+    delete?: FaleConoscoConfigWhereInput | boolean
+    connect?: FaleConoscoConfigWhereUniqueInput
+    update?: XOR<XOR<FaleConoscoConfigUpdateToOneWithWhereWithoutClienteInput, FaleConoscoConfigUpdateWithoutClienteInput>, FaleConoscoConfigUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type EnderecoOrgaoUpdateOneWithoutClienteNestedInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutClienteInput, EnderecoOrgaoUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutClienteInput
+    upsert?: EnderecoOrgaoUpsertWithoutClienteInput
+    disconnect?: EnderecoOrgaoWhereInput | boolean
+    delete?: EnderecoOrgaoWhereInput | boolean
+    connect?: EnderecoOrgaoWhereUniqueInput
+    update?: XOR<XOR<EnderecoOrgaoUpdateToOneWithWhereWithoutClienteInput, EnderecoOrgaoUpdateWithoutClienteInput>, EnderecoOrgaoUncheckedUpdateWithoutClienteInput>
   }
 
   export type FaqUpdateManyWithoutClienteNestedInput = {
@@ -45997,18 +48799,24 @@ export namespace Prisma {
     deleteMany?: ClienteModuloScalarWhereInput | ClienteModuloScalarWhereInput[]
   }
 
-  export type FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput = {
-    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput> | FaleConoscoConfigCreateWithoutClienteInput[] | FaleConoscoConfigUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput | FaleConoscoConfigCreateOrConnectWithoutClienteInput[]
-    upsert?: FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput[]
-    createMany?: FaleConoscoConfigCreateManyClienteInputEnvelope
-    set?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    disconnect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    delete?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    connect?: FaleConoscoConfigWhereUniqueInput | FaleConoscoConfigWhereUniqueInput[]
-    update?: FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput | FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput[]
-    updateMany?: FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput | FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput[]
-    deleteMany?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
+  export type FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput = {
+    create?: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutClienteInput
+    upsert?: FaleConoscoConfigUpsertWithoutClienteInput
+    disconnect?: FaleConoscoConfigWhereInput | boolean
+    delete?: FaleConoscoConfigWhereInput | boolean
+    connect?: FaleConoscoConfigWhereUniqueInput
+    update?: XOR<XOR<FaleConoscoConfigUpdateToOneWithWhereWithoutClienteInput, FaleConoscoConfigUpdateWithoutClienteInput>, FaleConoscoConfigUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput = {
+    create?: XOR<EnderecoOrgaoCreateWithoutClienteInput, EnderecoOrgaoUncheckedCreateWithoutClienteInput>
+    connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutClienteInput
+    upsert?: EnderecoOrgaoUpsertWithoutClienteInput
+    disconnect?: EnderecoOrgaoWhereInput | boolean
+    delete?: EnderecoOrgaoWhereInput | boolean
+    connect?: EnderecoOrgaoWhereUniqueInput
+    update?: XOR<XOR<EnderecoOrgaoUpdateToOneWithWhereWithoutClienteInput, EnderecoOrgaoUpdateWithoutClienteInput>, EnderecoOrgaoUncheckedUpdateWithoutClienteInput>
   }
 
   export type FaqUncheckedUpdateManyWithoutClienteNestedInput = {
@@ -46093,6 +48901,36 @@ export namespace Prisma {
     update?: DespesaUpdateWithWhereUniqueWithoutClienteInput | DespesaUpdateWithWhereUniqueWithoutClienteInput[]
     updateMany?: DespesaUpdateManyWithWhereWithoutClienteInput | DespesaUpdateManyWithWhereWithoutClienteInput[]
     deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
+  }
+
+  export type ClienteCreateNestedOneWithoutEnderecoOrgaoInput = {
+    create?: XOR<ClienteCreateWithoutEnderecoOrgaoInput, ClienteUncheckedCreateWithoutEnderecoOrgaoInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutEnderecoOrgaoInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type UsuarioCreateNestedOneWithoutEnderecoOrgaosInput = {
+    create?: XOR<UsuarioCreateWithoutEnderecoOrgaosInput, UsuarioUncheckedCreateWithoutEnderecoOrgaosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutEnderecoOrgaosInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type ClienteUpdateOneRequiredWithoutEnderecoOrgaoNestedInput = {
+    create?: XOR<ClienteCreateWithoutEnderecoOrgaoInput, ClienteUncheckedCreateWithoutEnderecoOrgaoInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutEnderecoOrgaoInput
+    upsert?: ClienteUpsertWithoutEnderecoOrgaoInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutEnderecoOrgaoInput, ClienteUpdateWithoutEnderecoOrgaoInput>, ClienteUncheckedUpdateWithoutEnderecoOrgaoInput>
+  }
+
+  export type UsuarioUpdateOneWithoutEnderecoOrgaosNestedInput = {
+    create?: XOR<UsuarioCreateWithoutEnderecoOrgaosInput, UsuarioUncheckedCreateWithoutEnderecoOrgaosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutEnderecoOrgaosInput
+    upsert?: UsuarioUpsertWithoutEnderecoOrgaosInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutEnderecoOrgaosInput, UsuarioUpdateWithoutEnderecoOrgaosInput>, UsuarioUncheckedUpdateWithoutEnderecoOrgaosInput>
   }
 
   export type ClienteModuloCreateNestedManyWithoutModuloInput = {
@@ -46543,6 +49381,13 @@ export namespace Prisma {
     connect?: EsicRecursoWhereUniqueInput | EsicRecursoWhereUniqueInput[]
   }
 
+  export type EsicMensagemCreateNestedManyWithoutPedidoInput = {
+    create?: XOR<EsicMensagemCreateWithoutPedidoInput, EsicMensagemUncheckedCreateWithoutPedidoInput> | EsicMensagemCreateWithoutPedidoInput[] | EsicMensagemUncheckedCreateWithoutPedidoInput[]
+    connectOrCreate?: EsicMensagemCreateOrConnectWithoutPedidoInput | EsicMensagemCreateOrConnectWithoutPedidoInput[]
+    createMany?: EsicMensagemCreateManyPedidoInputEnvelope
+    connect?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+  }
+
   export type EsicRespostaUncheckedCreateNestedManyWithoutPedidoInput = {
     create?: XOR<EsicRespostaCreateWithoutPedidoInput, EsicRespostaUncheckedCreateWithoutPedidoInput> | EsicRespostaCreateWithoutPedidoInput[] | EsicRespostaUncheckedCreateWithoutPedidoInput[]
     connectOrCreate?: EsicRespostaCreateOrConnectWithoutPedidoInput | EsicRespostaCreateOrConnectWithoutPedidoInput[]
@@ -46555,6 +49400,13 @@ export namespace Prisma {
     connectOrCreate?: EsicRecursoCreateOrConnectWithoutPedidoInput | EsicRecursoCreateOrConnectWithoutPedidoInput[]
     createMany?: EsicRecursoCreateManyPedidoInputEnvelope
     connect?: EsicRecursoWhereUniqueInput | EsicRecursoWhereUniqueInput[]
+  }
+
+  export type EsicMensagemUncheckedCreateNestedManyWithoutPedidoInput = {
+    create?: XOR<EsicMensagemCreateWithoutPedidoInput, EsicMensagemUncheckedCreateWithoutPedidoInput> | EsicMensagemCreateWithoutPedidoInput[] | EsicMensagemUncheckedCreateWithoutPedidoInput[]
+    connectOrCreate?: EsicMensagemCreateOrConnectWithoutPedidoInput | EsicMensagemCreateOrConnectWithoutPedidoInput[]
+    createMany?: EsicMensagemCreateManyPedidoInputEnvelope
+    connect?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
   }
 
   export type EnumEsicStatusFieldUpdateOperationsInput = {
@@ -46589,6 +49441,20 @@ export namespace Prisma {
     deleteMany?: EsicRecursoScalarWhereInput | EsicRecursoScalarWhereInput[]
   }
 
+  export type EsicMensagemUpdateManyWithoutPedidoNestedInput = {
+    create?: XOR<EsicMensagemCreateWithoutPedidoInput, EsicMensagemUncheckedCreateWithoutPedidoInput> | EsicMensagemCreateWithoutPedidoInput[] | EsicMensagemUncheckedCreateWithoutPedidoInput[]
+    connectOrCreate?: EsicMensagemCreateOrConnectWithoutPedidoInput | EsicMensagemCreateOrConnectWithoutPedidoInput[]
+    upsert?: EsicMensagemUpsertWithWhereUniqueWithoutPedidoInput | EsicMensagemUpsertWithWhereUniqueWithoutPedidoInput[]
+    createMany?: EsicMensagemCreateManyPedidoInputEnvelope
+    set?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    disconnect?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    delete?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    connect?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    update?: EsicMensagemUpdateWithWhereUniqueWithoutPedidoInput | EsicMensagemUpdateWithWhereUniqueWithoutPedidoInput[]
+    updateMany?: EsicMensagemUpdateManyWithWhereWithoutPedidoInput | EsicMensagemUpdateManyWithWhereWithoutPedidoInput[]
+    deleteMany?: EsicMensagemScalarWhereInput | EsicMensagemScalarWhereInput[]
+  }
+
   export type EsicRespostaUncheckedUpdateManyWithoutPedidoNestedInput = {
     create?: XOR<EsicRespostaCreateWithoutPedidoInput, EsicRespostaUncheckedCreateWithoutPedidoInput> | EsicRespostaCreateWithoutPedidoInput[] | EsicRespostaUncheckedCreateWithoutPedidoInput[]
     connectOrCreate?: EsicRespostaCreateOrConnectWithoutPedidoInput | EsicRespostaCreateOrConnectWithoutPedidoInput[]
@@ -46615,6 +49481,20 @@ export namespace Prisma {
     update?: EsicRecursoUpdateWithWhereUniqueWithoutPedidoInput | EsicRecursoUpdateWithWhereUniqueWithoutPedidoInput[]
     updateMany?: EsicRecursoUpdateManyWithWhereWithoutPedidoInput | EsicRecursoUpdateManyWithWhereWithoutPedidoInput[]
     deleteMany?: EsicRecursoScalarWhereInput | EsicRecursoScalarWhereInput[]
+  }
+
+  export type EsicMensagemUncheckedUpdateManyWithoutPedidoNestedInput = {
+    create?: XOR<EsicMensagemCreateWithoutPedidoInput, EsicMensagemUncheckedCreateWithoutPedidoInput> | EsicMensagemCreateWithoutPedidoInput[] | EsicMensagemUncheckedCreateWithoutPedidoInput[]
+    connectOrCreate?: EsicMensagemCreateOrConnectWithoutPedidoInput | EsicMensagemCreateOrConnectWithoutPedidoInput[]
+    upsert?: EsicMensagemUpsertWithWhereUniqueWithoutPedidoInput | EsicMensagemUpsertWithWhereUniqueWithoutPedidoInput[]
+    createMany?: EsicMensagemCreateManyPedidoInputEnvelope
+    set?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    disconnect?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    delete?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    connect?: EsicMensagemWhereUniqueInput | EsicMensagemWhereUniqueInput[]
+    update?: EsicMensagemUpdateWithWhereUniqueWithoutPedidoInput | EsicMensagemUpdateWithWhereUniqueWithoutPedidoInput[]
+    updateMany?: EsicMensagemUpdateManyWithWhereWithoutPedidoInput | EsicMensagemUpdateManyWithWhereWithoutPedidoInput[]
+    deleteMany?: EsicMensagemScalarWhereInput | EsicMensagemScalarWhereInput[]
   }
 
   export type EsicPedidoCreateNestedOneWithoutRespostasInput = {
@@ -46647,6 +49527,24 @@ export namespace Prisma {
     upsert?: EsicPedidoUpsertWithoutRecursosInput
     connect?: EsicPedidoWhereUniqueInput
     update?: XOR<XOR<EsicPedidoUpdateToOneWithWhereWithoutRecursosInput, EsicPedidoUpdateWithoutRecursosInput>, EsicPedidoUncheckedUpdateWithoutRecursosInput>
+  }
+
+  export type EsicPedidoCreateNestedOneWithoutMensagensInput = {
+    create?: XOR<EsicPedidoCreateWithoutMensagensInput, EsicPedidoUncheckedCreateWithoutMensagensInput>
+    connectOrCreate?: EsicPedidoCreateOrConnectWithoutMensagensInput
+    connect?: EsicPedidoWhereUniqueInput
+  }
+
+  export type EnumEsicMensagemTipoFieldUpdateOperationsInput = {
+    set?: $Enums.EsicMensagemTipo
+  }
+
+  export type EsicPedidoUpdateOneRequiredWithoutMensagensNestedInput = {
+    create?: XOR<EsicPedidoCreateWithoutMensagensInput, EsicPedidoUncheckedCreateWithoutMensagensInput>
+    connectOrCreate?: EsicPedidoCreateOrConnectWithoutMensagensInput
+    upsert?: EsicPedidoUpsertWithoutMensagensInput
+    connect?: EsicPedidoWhereUniqueInput
+    update?: XOR<XOR<EsicPedidoUpdateToOneWithWhereWithoutMensagensInput, EsicPedidoUpdateWithoutMensagensInput>, EsicPedidoUncheckedUpdateWithoutMensagensInput>
   }
 
   export type RespostaOuvidoriaCreateNestedManyWithoutManifestacaoInput = {
@@ -47743,13 +50641,6 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutFaqInput, UsuarioUpdateWithoutFaqInput>, UsuarioUncheckedUpdateWithoutFaqInput>
   }
 
-  export type TelefoneCreateNestedManyWithoutFaleConoscoConfigInput = {
-    create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
-    connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
-    createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
-    connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
-  }
-
   export type ClienteCreateNestedOneWithoutFale_conosco_configInput = {
     create?: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
     connectOrCreate?: ClienteCreateOrConnectWithoutFale_conosco_configInput
@@ -47762,11 +50653,34 @@ export namespace Prisma {
     connect?: UsuarioWhereUniqueInput
   }
 
+  export type TelefoneCreateNestedManyWithoutFaleConoscoConfigInput = {
+    create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
+    connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
+    createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
+    connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+  }
+
   export type TelefoneUncheckedCreateNestedManyWithoutFaleConoscoConfigInput = {
     create?: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput> | TelefoneCreateWithoutFaleConoscoConfigInput[] | TelefoneUncheckedCreateWithoutFaleConoscoConfigInput[]
     connectOrCreate?: TelefoneCreateOrConnectWithoutFaleConoscoConfigInput | TelefoneCreateOrConnectWithoutFaleConoscoConfigInput[]
     createMany?: TelefoneCreateManyFaleConoscoConfigInputEnvelope
     connect?: TelefoneWhereUniqueInput | TelefoneWhereUniqueInput[]
+  }
+
+  export type ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput = {
+    create?: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutFale_conosco_configInput
+    upsert?: ClienteUpsertWithoutFale_conosco_configInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutFale_conosco_configInput, ClienteUpdateWithoutFale_conosco_configInput>, ClienteUncheckedUpdateWithoutFale_conosco_configInput>
+  }
+
+  export type UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput = {
+    create?: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutFale_conosco_configInput
+    upsert?: UsuarioUpsertWithoutFale_conosco_configInput
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutFale_conosco_configInput, UsuarioUpdateWithoutFale_conosco_configInput>, UsuarioUncheckedUpdateWithoutFale_conosco_configInput>
   }
 
   export type TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput = {
@@ -47781,24 +50695,6 @@ export namespace Prisma {
     update?: TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput | TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput[]
     updateMany?: TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput | TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput[]
     deleteMany?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
-  }
-
-  export type ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput = {
-    create?: XOR<ClienteCreateWithoutFale_conosco_configInput, ClienteUncheckedCreateWithoutFale_conosco_configInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutFale_conosco_configInput
-    upsert?: ClienteUpsertWithoutFale_conosco_configInput
-    connect?: ClienteWhereUniqueInput
-    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutFale_conosco_configInput, ClienteUpdateWithoutFale_conosco_configInput>, ClienteUncheckedUpdateWithoutFale_conosco_configInput>
-  }
-
-  export type UsuarioUpdateOneWithoutFale_conosco_configNestedInput = {
-    create?: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutFale_conosco_configInput
-    upsert?: UsuarioUpsertWithoutFale_conosco_configInput
-    disconnect?: UsuarioWhereInput | boolean
-    delete?: UsuarioWhereInput | boolean
-    connect?: UsuarioWhereUniqueInput
-    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutFale_conosco_configInput, UsuarioUpdateWithoutFale_conosco_configInput>, UsuarioUncheckedUpdateWithoutFale_conosco_configInput>
   }
 
   export type TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput = {
@@ -48374,6 +51270,23 @@ export namespace Prisma {
     _max?: NestedEnumEsicRecursoStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumEsicMensagemTipoFilter<$PrismaModel = never> = {
+    equals?: $Enums.EsicMensagemTipo | EnumEsicMensagemTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.EsicMensagemTipo[]
+    notIn?: $Enums.EsicMensagemTipo[]
+    not?: NestedEnumEsicMensagemTipoFilter<$PrismaModel> | $Enums.EsicMensagemTipo
+  }
+
+  export type NestedEnumEsicMensagemTipoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EsicMensagemTipo | EnumEsicMensagemTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.EsicMensagemTipo[]
+    notIn?: $Enums.EsicMensagemTipo[]
+    not?: NestedEnumEsicMensagemTipoWithAggregatesFilter<$PrismaModel> | $Enums.EsicMensagemTipo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEsicMensagemTipoFilter<$PrismaModel>
+    _max?: NestedEnumEsicMensagemTipoFilter<$PrismaModel>
+  }
+
   export type NestedEnumTipoManifestacaoFilter<$PrismaModel = never> = {
     equals?: $Enums.TipoManifestacao | EnumTipoManifestacaoFieldRefInput<$PrismaModel>
     in?: $Enums.TipoManifestacao[]
@@ -48628,7 +51541,8 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -48648,7 +51562,8 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -48665,20 +51580,18 @@ export namespace Prisma {
   export type FaleConoscoConfigCreateWithoutUsuarioInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
-    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
     Cliente: ClienteCreateNestedOneWithoutFale_conosco_configInput
+    telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
   }
 
   export type FaleConoscoConfigUncheckedCreateWithoutUsuarioInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     clienteId: string
     ativo?: boolean
@@ -48962,6 +51875,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EnderecoOrgaoCreateWithoutUsuarioInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEnderecoOrgaoInput
+  }
+
+  export type EnderecoOrgaoUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    clienteId: string
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type EnderecoOrgaoCreateOrConnectWithoutUsuarioInput = {
+    where: EnderecoOrgaoWhereUniqueInput
+    create: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type EnderecoOrgaoCreateManyUsuarioInputEnvelope = {
+    data: EnderecoOrgaoCreateManyUsuarioInput | EnderecoOrgaoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClienteUpsertWithoutUsuariosInput = {
     update: XOR<ClienteUpdateWithoutUsuariosInput, ClienteUncheckedUpdateWithoutUsuariosInput>
     create: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
@@ -48984,7 +51935,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -49004,7 +51956,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -49035,10 +51988,9 @@ export namespace Prisma {
     NOT?: FaleConoscoConfigScalarWhereInput | FaleConoscoConfigScalarWhereInput[]
     id?: StringFilter<"FaleConoscoConfig"> | string
     email?: StringFilter<"FaleConoscoConfig"> | string
-    endereco?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     horarioAtendimento?: StringNullableFilter<"FaleConoscoConfig"> | string | null
     clienteId?: StringFilter<"FaleConoscoConfig"> | string
-    usuarioId?: StringNullableFilter<"FaleConoscoConfig"> | string | null
+    usuarioId?: StringFilter<"FaleConoscoConfig"> | string
     ativo?: BoolFilter<"FaleConoscoConfig"> | boolean
     criadoEm?: DateTimeFilter<"FaleConoscoConfig"> | Date | string
     excluidoEm?: DateTimeNullableFilter<"FaleConoscoConfig"> | Date | string | null
@@ -49263,6 +52215,40 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
   }
 
+  export type EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: EnderecoOrgaoWhereUniqueInput
+    update: XOR<EnderecoOrgaoUpdateWithoutUsuarioInput, EnderecoOrgaoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: EnderecoOrgaoWhereUniqueInput
+    data: XOR<EnderecoOrgaoUpdateWithoutUsuarioInput, EnderecoOrgaoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: EnderecoOrgaoScalarWhereInput
+    data: XOR<EnderecoOrgaoUpdateManyMutationInput, EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type EnderecoOrgaoScalarWhereInput = {
+    AND?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+    OR?: EnderecoOrgaoScalarWhereInput[]
+    NOT?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+    id?: StringFilter<"EnderecoOrgao"> | string
+    logradouro?: StringFilter<"EnderecoOrgao"> | string
+    numero?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    complemento?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    bairro?: StringFilter<"EnderecoOrgao"> | string
+    cidade?: StringFilter<"EnderecoOrgao"> | string
+    estado?: StringFilter<"EnderecoOrgao"> | string
+    cep?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    clienteId?: StringFilter<"EnderecoOrgao"> | string
+    usuarioId?: StringNullableFilter<"EnderecoOrgao"> | string | null
+    criadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
+  }
+
   export type UsuarioCreateWithoutClienteInput = {
     id?: string
     nome?: string | null
@@ -49280,6 +52266,7 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutClienteInput = {
@@ -49299,6 +52286,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutClienteInput = {
@@ -49336,22 +52324,20 @@ export namespace Prisma {
   export type FaleConoscoConfigCreateWithoutClienteInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
+    Usuario: UsuarioCreateNestedOneWithoutFale_conosco_configInput
     telefones?: TelefoneCreateNestedManyWithoutFaleConoscoConfigInput
-    Usuario?: UsuarioCreateNestedOneWithoutFale_conosco_configInput
   }
 
   export type FaleConoscoConfigUncheckedCreateWithoutClienteInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
-    usuarioId?: string | null
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
@@ -49364,9 +52350,37 @@ export namespace Prisma {
     create: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
   }
 
-  export type FaleConoscoConfigCreateManyClienteInputEnvelope = {
-    data: FaleConoscoConfigCreateManyClienteInput | FaleConoscoConfigCreateManyClienteInput[]
-    skipDuplicates?: boolean
+  export type EnderecoOrgaoCreateWithoutClienteInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutEnderecoOrgaosInput
+  }
+
+  export type EnderecoOrgaoUncheckedCreateWithoutClienteInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    usuarioId?: string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type EnderecoOrgaoCreateOrConnectWithoutClienteInput = {
+    where: EnderecoOrgaoWhereUniqueInput
+    create: XOR<EnderecoOrgaoCreateWithoutClienteInput, EnderecoOrgaoUncheckedCreateWithoutClienteInput>
   }
 
   export type FaqCreateWithoutClienteInput = {
@@ -49691,20 +52705,78 @@ export namespace Prisma {
     ativo?: BoolFilter<"ClienteModulo"> | boolean
   }
 
-  export type FaleConoscoConfigUpsertWithWhereUniqueWithoutClienteInput = {
-    where: FaleConoscoConfigWhereUniqueInput
+  export type FaleConoscoConfigUpsertWithoutClienteInput = {
     update: XOR<FaleConoscoConfigUpdateWithoutClienteInput, FaleConoscoConfigUncheckedUpdateWithoutClienteInput>
     create: XOR<FaleConoscoConfigCreateWithoutClienteInput, FaleConoscoConfigUncheckedCreateWithoutClienteInput>
+    where?: FaleConoscoConfigWhereInput
   }
 
-  export type FaleConoscoConfigUpdateWithWhereUniqueWithoutClienteInput = {
-    where: FaleConoscoConfigWhereUniqueInput
+  export type FaleConoscoConfigUpdateToOneWithWhereWithoutClienteInput = {
+    where?: FaleConoscoConfigWhereInput
     data: XOR<FaleConoscoConfigUpdateWithoutClienteInput, FaleConoscoConfigUncheckedUpdateWithoutClienteInput>
   }
 
-  export type FaleConoscoConfigUpdateManyWithWhereWithoutClienteInput = {
-    where: FaleConoscoConfigScalarWhereInput
-    data: XOR<FaleConoscoConfigUpdateManyMutationInput, FaleConoscoConfigUncheckedUpdateManyWithoutClienteInput>
+  export type FaleConoscoConfigUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    Usuario?: UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput
+    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
+  }
+
+  export type FaleConoscoConfigUncheckedUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    telefones?: TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput
+  }
+
+  export type EnderecoOrgaoUpsertWithoutClienteInput = {
+    update: XOR<EnderecoOrgaoUpdateWithoutClienteInput, EnderecoOrgaoUncheckedUpdateWithoutClienteInput>
+    create: XOR<EnderecoOrgaoCreateWithoutClienteInput, EnderecoOrgaoUncheckedCreateWithoutClienteInput>
+    where?: EnderecoOrgaoWhereInput
+  }
+
+  export type EnderecoOrgaoUpdateToOneWithWhereWithoutClienteInput = {
+    where?: EnderecoOrgaoWhereInput
+    data: XOR<EnderecoOrgaoUpdateWithoutClienteInput, EnderecoOrgaoUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type EnderecoOrgaoUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutEnderecoOrgaosNestedInput
+  }
+
+  export type EnderecoOrgaoUncheckedUpdateWithoutClienteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FaqUpsertWithWhereUniqueWithoutClienteInput = {
@@ -49803,6 +52875,202 @@ export namespace Prisma {
     data: XOR<DespesaUpdateManyMutationInput, DespesaUncheckedUpdateManyWithoutClienteInput>
   }
 
+  export type ClienteCreateWithoutEnderecoOrgaoInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    faqs?: FaqCreateNestedManyWithoutClienteInput
+    credores?: CredorCreateNestedManyWithoutClienteInput
+    empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
+    pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutClienteInput
+    despesas?: DespesaCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutEnderecoOrgaoInput = {
+    id?: string
+    nome: string
+    cnpj?: string | null
+    dominio?: string | null
+    dominioDev?: string | null
+    logoUrl?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
+    credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutClienteInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutEnderecoOrgaoInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutEnderecoOrgaoInput, ClienteUncheckedCreateWithoutEnderecoOrgaoInput>
+  }
+
+  export type UsuarioCreateWithoutEnderecoOrgaosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutEnderecoOrgaosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutEnderecoOrgaosInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutEnderecoOrgaosInput, UsuarioUncheckedCreateWithoutEnderecoOrgaosInput>
+  }
+
+  export type ClienteUpsertWithoutEnderecoOrgaoInput = {
+    update: XOR<ClienteUpdateWithoutEnderecoOrgaoInput, ClienteUncheckedUpdateWithoutEnderecoOrgaoInput>
+    create: XOR<ClienteCreateWithoutEnderecoOrgaoInput, ClienteUncheckedCreateWithoutEnderecoOrgaoInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutEnderecoOrgaoInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutEnderecoOrgaoInput, ClienteUncheckedUpdateWithoutEnderecoOrgaoInput>
+  }
+
+  export type ClienteUpdateWithoutEnderecoOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    faqs?: FaqUpdateManyWithoutClienteNestedInput
+    credores?: CredorUpdateManyWithoutClienteNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutEnderecoOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cnpj?: NullableStringFieldUpdateOperationsInput | string | null
+    dominio?: NullableStringFieldUpdateOperationsInput | string | null
+    dominioDev?: NullableStringFieldUpdateOperationsInput | string | null
+    logoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type UsuarioUpsertWithoutEnderecoOrgaosInput = {
+    update: XOR<UsuarioUpdateWithoutEnderecoOrgaosInput, UsuarioUncheckedUpdateWithoutEnderecoOrgaosInput>
+    create: XOR<UsuarioCreateWithoutEnderecoOrgaosInput, UsuarioUncheckedCreateWithoutEnderecoOrgaosInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutEnderecoOrgaosInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutEnderecoOrgaosInput, UsuarioUncheckedUpdateWithoutEnderecoOrgaosInput>
+  }
+
+  export type UsuarioUpdateWithoutEnderecoOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutEnderecoOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
   export type ClienteModuloCreateWithoutModuloInput = {
     id?: string
     ativo?: boolean
@@ -49852,7 +53120,8 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -49872,7 +53141,8 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -49923,7 +53193,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -49943,7 +53214,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -50297,7 +53569,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
@@ -50317,7 +53590,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
@@ -50347,6 +53621,7 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutCredoresInput = {
@@ -50366,6 +53641,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutCredoresInput = {
@@ -50524,7 +53800,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
@@ -50544,7 +53821,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
@@ -50580,6 +53858,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutCredoresInput = {
@@ -50599,6 +53878,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type DespesaUpsertWithWhereUniqueWithoutCredorInput = {
@@ -50645,7 +53925,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -50665,7 +53946,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -50695,6 +53977,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutDespesasInput = {
@@ -50714,6 +53997,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutDespesasInput = {
@@ -50819,7 +54103,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -50839,7 +54124,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -50875,6 +54161,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutDespesasInput = {
@@ -50894,6 +54181,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrgaoUpsertWithoutDespesasInput = {
@@ -51051,6 +54339,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EsicMensagemCreateWithoutPedidoInput = {
+    id?: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao?: Date | string
+  }
+
+  export type EsicMensagemUncheckedCreateWithoutPedidoInput = {
+    id?: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao?: Date | string
+  }
+
+  export type EsicMensagemCreateOrConnectWithoutPedidoInput = {
+    where: EsicMensagemWhereUniqueInput
+    create: XOR<EsicMensagemCreateWithoutPedidoInput, EsicMensagemUncheckedCreateWithoutPedidoInput>
+  }
+
+  export type EsicMensagemCreateManyPedidoInputEnvelope = {
+    data: EsicMensagemCreateManyPedidoInput | EsicMensagemCreateManyPedidoInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EsicRespostaUpsertWithWhereUniqueWithoutPedidoInput = {
     where: EsicRespostaWhereUniqueInput
     update: XOR<EsicRespostaUpdateWithoutPedidoInput, EsicRespostaUncheckedUpdateWithoutPedidoInput>
@@ -51112,6 +54424,33 @@ export namespace Prisma {
     status?: EnumEsicRecursoStatusFilter<"EsicRecurso"> | $Enums.EsicRecursoStatus
   }
 
+  export type EsicMensagemUpsertWithWhereUniqueWithoutPedidoInput = {
+    where: EsicMensagemWhereUniqueInput
+    update: XOR<EsicMensagemUpdateWithoutPedidoInput, EsicMensagemUncheckedUpdateWithoutPedidoInput>
+    create: XOR<EsicMensagemCreateWithoutPedidoInput, EsicMensagemUncheckedCreateWithoutPedidoInput>
+  }
+
+  export type EsicMensagemUpdateWithWhereUniqueWithoutPedidoInput = {
+    where: EsicMensagemWhereUniqueInput
+    data: XOR<EsicMensagemUpdateWithoutPedidoInput, EsicMensagemUncheckedUpdateWithoutPedidoInput>
+  }
+
+  export type EsicMensagemUpdateManyWithWhereWithoutPedidoInput = {
+    where: EsicMensagemScalarWhereInput
+    data: XOR<EsicMensagemUpdateManyMutationInput, EsicMensagemUncheckedUpdateManyWithoutPedidoInput>
+  }
+
+  export type EsicMensagemScalarWhereInput = {
+    AND?: EsicMensagemScalarWhereInput | EsicMensagemScalarWhereInput[]
+    OR?: EsicMensagemScalarWhereInput[]
+    NOT?: EsicMensagemScalarWhereInput | EsicMensagemScalarWhereInput[]
+    id?: StringFilter<"EsicMensagem"> | string
+    pedidoId?: StringFilter<"EsicMensagem"> | string
+    texto?: StringFilter<"EsicMensagem"> | string
+    tipo?: EnumEsicMensagemTipoFilter<"EsicMensagem"> | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFilter<"EsicMensagem"> | Date | string
+  }
+
   export type EsicPedidoCreateWithoutRespostasInput = {
     id?: string
     protocolo: string
@@ -51139,6 +54478,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.EsicStatus
     recursos?: EsicRecursoCreateNestedManyWithoutPedidoInput
+    mensagens?: EsicMensagemCreateNestedManyWithoutPedidoInput
   }
 
   export type EsicPedidoUncheckedCreateWithoutRespostasInput = {
@@ -51168,6 +54508,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.EsicStatus
     recursos?: EsicRecursoUncheckedCreateNestedManyWithoutPedidoInput
+    mensagens?: EsicMensagemUncheckedCreateNestedManyWithoutPedidoInput
   }
 
   export type EsicPedidoCreateOrConnectWithoutRespostasInput = {
@@ -51213,6 +54554,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
     recursos?: EsicRecursoUpdateManyWithoutPedidoNestedInput
+    mensagens?: EsicMensagemUpdateManyWithoutPedidoNestedInput
   }
 
   export type EsicPedidoUncheckedUpdateWithoutRespostasInput = {
@@ -51242,6 +54584,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
     recursos?: EsicRecursoUncheckedUpdateManyWithoutPedidoNestedInput
+    mensagens?: EsicMensagemUncheckedUpdateManyWithoutPedidoNestedInput
   }
 
   export type EsicPedidoCreateWithoutRecursosInput = {
@@ -51271,6 +54614,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.EsicStatus
     respostas?: EsicRespostaCreateNestedManyWithoutPedidoInput
+    mensagens?: EsicMensagemCreateNestedManyWithoutPedidoInput
   }
 
   export type EsicPedidoUncheckedCreateWithoutRecursosInput = {
@@ -51300,6 +54644,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: $Enums.EsicStatus
     respostas?: EsicRespostaUncheckedCreateNestedManyWithoutPedidoInput
+    mensagens?: EsicMensagemUncheckedCreateNestedManyWithoutPedidoInput
   }
 
   export type EsicPedidoCreateOrConnectWithoutRecursosInput = {
@@ -51345,6 +54690,7 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
     respostas?: EsicRespostaUpdateManyWithoutPedidoNestedInput
+    mensagens?: EsicMensagemUpdateManyWithoutPedidoNestedInput
   }
 
   export type EsicPedidoUncheckedUpdateWithoutRecursosInput = {
@@ -51374,6 +54720,143 @@ export namespace Prisma {
     anexosResposta?: NullableJsonNullValueInput | InputJsonValue
     status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
     respostas?: EsicRespostaUncheckedUpdateManyWithoutPedidoNestedInput
+    mensagens?: EsicMensagemUncheckedUpdateManyWithoutPedidoNestedInput
+  }
+
+  export type EsicPedidoCreateWithoutMensagensInput = {
+    id?: string
+    protocolo: string
+    clienteId: string
+    assunto: string
+    descricao: string
+    anexosSolicitante?: NullableJsonNullValueInput | InputJsonValue
+    nome?: string | null
+    email?: string | null
+    telefone?: string | null
+    anonimo?: boolean
+    ipSolicitante?: string | null
+    canalEntrada?: string
+    dataCriacao?: Date | string
+    updatedAt?: Date | string
+    prazoResposta: Date | string
+    dataResposta?: Date | string | null
+    dataEncerramento?: Date | string | null
+    prorrogado?: boolean
+    justificativaProrrogacao?: string | null
+    negado?: boolean
+    justificativaNegativa?: string | null
+    baseLegalNegativa?: string | null
+    resposta?: string | null
+    anexosResposta?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.EsicStatus
+    respostas?: EsicRespostaCreateNestedManyWithoutPedidoInput
+    recursos?: EsicRecursoCreateNestedManyWithoutPedidoInput
+  }
+
+  export type EsicPedidoUncheckedCreateWithoutMensagensInput = {
+    id?: string
+    protocolo: string
+    clienteId: string
+    assunto: string
+    descricao: string
+    anexosSolicitante?: NullableJsonNullValueInput | InputJsonValue
+    nome?: string | null
+    email?: string | null
+    telefone?: string | null
+    anonimo?: boolean
+    ipSolicitante?: string | null
+    canalEntrada?: string
+    dataCriacao?: Date | string
+    updatedAt?: Date | string
+    prazoResposta: Date | string
+    dataResposta?: Date | string | null
+    dataEncerramento?: Date | string | null
+    prorrogado?: boolean
+    justificativaProrrogacao?: string | null
+    negado?: boolean
+    justificativaNegativa?: string | null
+    baseLegalNegativa?: string | null
+    resposta?: string | null
+    anexosResposta?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.EsicStatus
+    respostas?: EsicRespostaUncheckedCreateNestedManyWithoutPedidoInput
+    recursos?: EsicRecursoUncheckedCreateNestedManyWithoutPedidoInput
+  }
+
+  export type EsicPedidoCreateOrConnectWithoutMensagensInput = {
+    where: EsicPedidoWhereUniqueInput
+    create: XOR<EsicPedidoCreateWithoutMensagensInput, EsicPedidoUncheckedCreateWithoutMensagensInput>
+  }
+
+  export type EsicPedidoUpsertWithoutMensagensInput = {
+    update: XOR<EsicPedidoUpdateWithoutMensagensInput, EsicPedidoUncheckedUpdateWithoutMensagensInput>
+    create: XOR<EsicPedidoCreateWithoutMensagensInput, EsicPedidoUncheckedCreateWithoutMensagensInput>
+    where?: EsicPedidoWhereInput
+  }
+
+  export type EsicPedidoUpdateToOneWithWhereWithoutMensagensInput = {
+    where?: EsicPedidoWhereInput
+    data: XOR<EsicPedidoUpdateWithoutMensagensInput, EsicPedidoUncheckedUpdateWithoutMensagensInput>
+  }
+
+  export type EsicPedidoUpdateWithoutMensagensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    protocolo?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    assunto?: StringFieldUpdateOperationsInput | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    anexosSolicitante?: NullableJsonNullValueInput | InputJsonValue
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    anonimo?: BoolFieldUpdateOperationsInput | boolean
+    ipSolicitante?: NullableStringFieldUpdateOperationsInput | string | null
+    canalEntrada?: StringFieldUpdateOperationsInput | string
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    prazoResposta?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataResposta?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataEncerramento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    prorrogado?: BoolFieldUpdateOperationsInput | boolean
+    justificativaProrrogacao?: NullableStringFieldUpdateOperationsInput | string | null
+    negado?: BoolFieldUpdateOperationsInput | boolean
+    justificativaNegativa?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegalNegativa?: NullableStringFieldUpdateOperationsInput | string | null
+    resposta?: NullableStringFieldUpdateOperationsInput | string | null
+    anexosResposta?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
+    respostas?: EsicRespostaUpdateManyWithoutPedidoNestedInput
+    recursos?: EsicRecursoUpdateManyWithoutPedidoNestedInput
+  }
+
+  export type EsicPedidoUncheckedUpdateWithoutMensagensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    protocolo?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    assunto?: StringFieldUpdateOperationsInput | string
+    descricao?: StringFieldUpdateOperationsInput | string
+    anexosSolicitante?: NullableJsonNullValueInput | InputJsonValue
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    anonimo?: BoolFieldUpdateOperationsInput | boolean
+    ipSolicitante?: NullableStringFieldUpdateOperationsInput | string | null
+    canalEntrada?: StringFieldUpdateOperationsInput | string
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    prazoResposta?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataResposta?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataEncerramento?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    prorrogado?: BoolFieldUpdateOperationsInput | boolean
+    justificativaProrrogacao?: NullableStringFieldUpdateOperationsInput | string | null
+    negado?: BoolFieldUpdateOperationsInput | boolean
+    justificativaNegativa?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegalNegativa?: NullableStringFieldUpdateOperationsInput | string | null
+    resposta?: NullableStringFieldUpdateOperationsInput | string | null
+    anexosResposta?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumEsicStatusFieldUpdateOperationsInput | $Enums.EsicStatus
+    respostas?: EsicRespostaUncheckedUpdateManyWithoutPedidoNestedInput
+    recursos?: EsicRecursoUncheckedUpdateManyWithoutPedidoNestedInput
   }
 
   export type RespostaOuvidoriaCreateWithoutManifestacaoInput = {
@@ -53806,7 +57289,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
@@ -53826,7 +57310,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
@@ -53856,6 +57341,7 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFaqInput = {
@@ -53875,6 +57361,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFaqInput = {
@@ -53905,7 +57392,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
@@ -53925,7 +57413,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
@@ -53961,6 +57450,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFaqInput = {
@@ -53980,32 +57470,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
-  }
-
-  export type TelefoneCreateWithoutFaleConoscoConfigInput = {
-    id?: string
-    numero: string
-    tipo: $Enums.TipoTelefone
-    ativo?: boolean
-    excluidoEm?: Date | string | null
-  }
-
-  export type TelefoneUncheckedCreateWithoutFaleConoscoConfigInput = {
-    id?: string
-    numero: string
-    tipo: $Enums.TipoTelefone
-    ativo?: boolean
-    excluidoEm?: Date | string | null
-  }
-
-  export type TelefoneCreateOrConnectWithoutFaleConoscoConfigInput = {
-    where: TelefoneWhereUniqueInput
-    create: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput>
-  }
-
-  export type TelefoneCreateManyFaleConoscoConfigInputEnvelope = {
-    data: TelefoneCreateManyFaleConoscoConfigInput | TelefoneCreateManyFaleConoscoConfigInput[]
-    skipDuplicates?: boolean
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type ClienteCreateWithoutFale_conosco_configInput = {
@@ -54020,6 +57485,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -54040,6 +57506,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -54070,6 +57537,7 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFale_conosco_configInput = {
@@ -54089,6 +57557,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFale_conosco_configInput = {
@@ -54096,32 +57565,34 @@ export namespace Prisma {
     create: XOR<UsuarioCreateWithoutFale_conosco_configInput, UsuarioUncheckedCreateWithoutFale_conosco_configInput>
   }
 
-  export type TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput = {
+  export type TelefoneCreateWithoutFaleConoscoConfigInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type TelefoneUncheckedCreateWithoutFaleConoscoConfigInput = {
+    id?: string
+    numero: string
+    tipo: $Enums.TipoTelefone
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type TelefoneCreateOrConnectWithoutFaleConoscoConfigInput = {
     where: TelefoneWhereUniqueInput
-    update: XOR<TelefoneUpdateWithoutFaleConoscoConfigInput, TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput>
     create: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput>
   }
 
-  export type TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput = {
-    where: TelefoneWhereUniqueInput
-    data: XOR<TelefoneUpdateWithoutFaleConoscoConfigInput, TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput>
-  }
-
-  export type TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput = {
-    where: TelefoneScalarWhereInput
-    data: XOR<TelefoneUpdateManyMutationInput, TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigInput>
-  }
-
-  export type TelefoneScalarWhereInput = {
-    AND?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
-    OR?: TelefoneScalarWhereInput[]
-    NOT?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
-    id?: StringFilter<"Telefone"> | string
-    numero?: StringFilter<"Telefone"> | string
-    tipo?: EnumTipoTelefoneFilter<"Telefone"> | $Enums.TipoTelefone
-    ativo?: BoolFilter<"Telefone"> | boolean
-    excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
-    faleConoscoConfigId?: StringFilter<"Telefone"> | string
+  export type TelefoneCreateManyFaleConoscoConfigInputEnvelope = {
+    data: TelefoneCreateManyFaleConoscoConfigInput | TelefoneCreateManyFaleConoscoConfigInput[]
+    skipDuplicates?: boolean
   }
 
   export type ClienteUpsertWithoutFale_conosco_configInput = {
@@ -54147,6 +57618,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -54167,6 +57639,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -54203,6 +57676,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFale_conosco_configInput = {
@@ -54222,28 +57696,57 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput = {
+    where: TelefoneWhereUniqueInput
+    update: XOR<TelefoneUpdateWithoutFaleConoscoConfigInput, TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput>
+    create: XOR<TelefoneCreateWithoutFaleConoscoConfigInput, TelefoneUncheckedCreateWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneUpdateWithWhereUniqueWithoutFaleConoscoConfigInput = {
+    where: TelefoneWhereUniqueInput
+    data: XOR<TelefoneUpdateWithoutFaleConoscoConfigInput, TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneUpdateManyWithWhereWithoutFaleConoscoConfigInput = {
+    where: TelefoneScalarWhereInput
+    data: XOR<TelefoneUpdateManyMutationInput, TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigInput>
+  }
+
+  export type TelefoneScalarWhereInput = {
+    AND?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+    OR?: TelefoneScalarWhereInput[]
+    NOT?: TelefoneScalarWhereInput | TelefoneScalarWhereInput[]
+    id?: StringFilter<"Telefone"> | string
+    numero?: StringFilter<"Telefone"> | string
+    tipo?: EnumTipoTelefoneFilter<"Telefone"> | $Enums.TipoTelefone
+    ativo?: BoolFilter<"Telefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Telefone"> | Date | string | null
+    faleConoscoConfigId?: StringFilter<"Telefone"> | string
+    criadoEm?: DateTimeFilter<"Telefone"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Telefone"> | Date | string
   }
 
   export type FaleConoscoConfigCreateWithoutTelefonesInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
     atualizadoEm?: Date | string
     Cliente: ClienteCreateNestedOneWithoutFale_conosco_configInput
-    Usuario?: UsuarioCreateNestedOneWithoutFale_conosco_configInput
+    Usuario: UsuarioCreateNestedOneWithoutFale_conosco_configInput
   }
 
   export type FaleConoscoConfigUncheckedCreateWithoutTelefonesInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     clienteId: string
-    usuarioId?: string | null
+    usuarioId: string
     ativo?: boolean
     criadoEm?: Date | string
     excluidoEm?: Date | string | null
@@ -54269,23 +57772,21 @@ export namespace Prisma {
   export type FaleConoscoConfigUpdateWithoutTelefonesInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     Cliente?: ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput
-    Usuario?: UsuarioUpdateOneWithoutFale_conosco_configNestedInput
+    Usuario?: UsuarioUpdateOneRequiredWithoutFale_conosco_configNestedInput
   }
 
   export type FaleConoscoConfigUncheckedUpdateWithoutTelefonesInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     clienteId?: StringFieldUpdateOperationsInput | string
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    usuarioId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -54304,7 +57805,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoCreateNestedManyWithoutClienteInput
@@ -54324,7 +57826,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutClienteInput
@@ -54354,6 +57857,7 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutEmpenhosInput = {
@@ -54373,6 +57877,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutEmpenhosInput = {
@@ -54502,7 +58007,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUpdateManyWithoutClienteNestedInput
@@ -54522,7 +58028,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
@@ -54558,6 +58065,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutEmpenhosInput = {
@@ -54577,6 +58085,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type CredorUpsertWithoutEmpenhosInput = {
@@ -54695,7 +58204,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -54715,7 +58225,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -54745,6 +58256,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutLiquidacoresInput = {
@@ -54764,6 +58276,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutLiquidacoresInput = {
@@ -54837,7 +58350,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -54857,7 +58371,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -54893,6 +58408,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutLiquidacoresInput = {
@@ -54912,6 +58428,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type EmpenhoCreateWithoutPagamentosInput = {
@@ -54963,7 +58480,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoCreateNestedOneWithoutClienteInput
     faqs?: FaqCreateNestedManyWithoutClienteInput
     credores?: CredorCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoCreateNestedManyWithoutClienteInput
@@ -54983,7 +58501,8 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
     modulos?: ClienteModuloUncheckedCreateNestedManyWithoutClienteInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutClienteInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedOneWithoutClienteInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedCreateNestedOneWithoutClienteInput
     faqs?: FaqUncheckedCreateNestedManyWithoutClienteInput
     credores?: CredorUncheckedCreateNestedManyWithoutClienteInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutClienteInput
@@ -55013,6 +58532,7 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutPagamentosInput = {
@@ -55032,6 +58552,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutPagamentosInput = {
@@ -55105,7 +58626,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUpdateOneWithoutClienteNestedInput
     faqs?: FaqUpdateManyWithoutClienteNestedInput
     credores?: CredorUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUpdateManyWithoutClienteNestedInput
@@ -55125,7 +58647,8 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
     modulos?: ClienteModuloUncheckedUpdateManyWithoutClienteNestedInput
-    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutClienteNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateOneWithoutClienteNestedInput
+    enderecoOrgao?: EnderecoOrgaoUncheckedUpdateOneWithoutClienteNestedInput
     faqs?: FaqUncheckedUpdateManyWithoutClienteNestedInput
     credores?: CredorUncheckedUpdateManyWithoutClienteNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutClienteNestedInput
@@ -55161,6 +58684,7 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutPagamentosInput = {
@@ -55180,12 +58704,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type FaleConoscoConfigCreateManyUsuarioInput = {
     id?: string
     email: string
-    endereco?: string | null
     horarioAtendimento?: string | null
     clienteId: string
     ativo?: boolean
@@ -55292,23 +58816,35 @@ export namespace Prisma {
     atualizadoEm?: Date | string
   }
 
+  export type EnderecoOrgaoCreateManyUsuarioInput = {
+    id?: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    clienteId: string
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
   export type FaleConoscoConfigUpdateWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
     Cliente?: ClienteUpdateOneRequiredWithoutFale_conosco_configNestedInput
+    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
   }
 
   export type FaleConoscoConfigUncheckedUpdateWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
@@ -55321,7 +58857,6 @@ export namespace Prisma {
   export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
     horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
@@ -55632,6 +59167,48 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EnderecoOrgaoUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEnderecoOrgaoNestedInput
+  }
+
+  export type EnderecoOrgaoUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    clienteId?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UsuarioCreateManyClienteInput = {
     id?: string
     nome?: string | null
@@ -55648,18 +59225,6 @@ export namespace Prisma {
     id?: string
     moduloId: string
     ativo?: boolean
-  }
-
-  export type FaleConoscoConfigCreateManyClienteInput = {
-    id?: string
-    email: string
-    endereco?: string | null
-    horarioAtendimento?: string | null
-    usuarioId?: string | null
-    ativo?: boolean
-    criadoEm?: Date | string
-    excluidoEm?: Date | string | null
-    atualizadoEm?: Date | string
   }
 
   export type FaqCreateManyClienteInput = {
@@ -55777,6 +59342,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutClienteInput = {
@@ -55796,6 +59362,7 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateManyWithoutClienteInput = {
@@ -55826,44 +59393,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     moduloId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
-  }
-
-  export type FaleConoscoConfigUpdateWithoutClienteInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    telefones?: TelefoneUpdateManyWithoutFaleConoscoConfigNestedInput
-    Usuario?: UsuarioUpdateOneWithoutFale_conosco_configNestedInput
-  }
-
-  export type FaleConoscoConfigUncheckedUpdateWithoutClienteInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    telefones?: TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigNestedInput
-  }
-
-  export type FaleConoscoConfigUncheckedUpdateManyWithoutClienteInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    endereco?: NullableStringFieldUpdateOperationsInput | string | null
-    horarioAtendimento?: NullableStringFieldUpdateOperationsInput | string | null
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FaqUpdateWithoutClienteInput = {
@@ -56763,6 +60292,13 @@ export namespace Prisma {
     status?: $Enums.EsicRecursoStatus
   }
 
+  export type EsicMensagemCreateManyPedidoInput = {
+    id?: string
+    texto: string
+    tipo: $Enums.EsicMensagemTipo
+    dataCriacao?: Date | string
+  }
+
   export type EsicRespostaUpdateWithoutPedidoInput = {
     id?: StringFieldUpdateOperationsInput | string
     texto?: StringFieldUpdateOperationsInput | string
@@ -56824,6 +60360,27 @@ export namespace Prisma {
     dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
     dataResposta?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumEsicRecursoStatusFieldUpdateOperationsInput | $Enums.EsicRecursoStatus
+  }
+
+  export type EsicMensagemUpdateWithoutPedidoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EsicMensagemUncheckedUpdateWithoutPedidoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EsicMensagemUncheckedUpdateManyWithoutPedidoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    texto?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumEsicMensagemTipoFieldUpdateOperationsInput | $Enums.EsicMensagemTipo
+    dataCriacao?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RespostaOuvidoriaCreateManyManifestacaoInput = {
@@ -57488,6 +61045,8 @@ export namespace Prisma {
     tipo: $Enums.TipoTelefone
     ativo?: boolean
     excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type TelefoneUpdateWithoutFaleConoscoConfigInput = {
@@ -57496,6 +61055,8 @@ export namespace Prisma {
     tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TelefoneUncheckedUpdateWithoutFaleConoscoConfigInput = {
@@ -57504,6 +61065,8 @@ export namespace Prisma {
     tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TelefoneUncheckedUpdateManyWithoutFaleConoscoConfigInput = {
@@ -57512,6 +61075,8 @@ export namespace Prisma {
     tipo?: EnumTipoTelefoneFieldUpdateOperationsInput | $Enums.TipoTelefone
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LiquidacaoCreateManyEmpenhoInput = {

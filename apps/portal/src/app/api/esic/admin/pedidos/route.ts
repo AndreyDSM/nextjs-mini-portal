@@ -13,34 +13,66 @@ export async function GET(req: NextRequest) {
     const { clienteId } = tenant;
 
     const url = new URL(req.url);
-    const status = url.searchParams.get("status") ?? undefined;
-    const search = url.searchParams.get("search") ?? undefined;
 
-    const pedidos = await prisma.esicPedido.findMany({
-      where: {
-        clienteId,
-        status: status as any,
-        OR: search
-          ? [
+    const pagina = parseInt(url.searchParams.get("pagina") || "1", 10);
+    const limite = parseInt(url.searchParams.get("limite") || "10", 10);
+    const status = url.searchParams.get("status") || undefined;
+    const search = url.searchParams.get("search") || undefined;
+
+    const skip = (pagina - 1) * limite;
+
+    const where: any = {
+      clienteId,
+      ...(status ? { status } : {}),
+      ...(search
+        ? {
+            OR: [
               { protocolo: { contains: search } },
               { assunto: { contains: search } },
               { nome: { contains: search } },
-            ]
-          : undefined,
-      },
+            ],
+          }
+        : {}),
+    };
+
+    // ========================
+    // TOTAL DE REGISTROS
+    // ========================
+    const total = await prisma.esicPedido.count({ where });
+
+    // ========================
+    // LISTAGEM PAGINADA
+    // ========================
+    const pedidos = await prisma.esicPedido.findMany({
+      where,
       orderBy: { dataCriacao: "desc" },
+      skip,
+      take: limite,
       select: {
         id: true,
         protocolo: true,
         assunto: true,
         nome: true,
+        email: true,
+        telefone: true,
+        descricao: true,
         status: true,
         prazoResposta: true,
         dataCriacao: true,
+        anonimo: true,
       },
-    });
+    });    
 
-    return NextResponse.json({ sucesso: true, pedidos });
+    const totalPaginas = Math.ceil(total / limite);
+
+    return NextResponse.json({
+      sucesso: true,
+      pedidos,
+      pagina,
+      limite,
+      total,
+      totalPaginas,
+    });
   } catch (err: any) {
     return NextResponse.json(
       { sucesso: false, erro: err.message },

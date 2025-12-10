@@ -146,6 +146,21 @@ exports.Prisma.ClienteScalarFieldEnum = {
   atualizadoEm: 'atualizadoEm'
 };
 
+exports.Prisma.EnderecoOrgaoScalarFieldEnum = {
+  id: 'id',
+  logradouro: 'logradouro',
+  numero: 'numero',
+  complemento: 'complemento',
+  bairro: 'bairro',
+  cidade: 'cidade',
+  estado: 'estado',
+  cep: 'cep',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
 exports.Prisma.ModuloScalarFieldEnum = {
   id: 'id',
   nome: 'nome'
@@ -281,6 +296,14 @@ exports.Prisma.EsicRecursoScalarFieldEnum = {
   dataCriacao: 'dataCriacao',
   dataResposta: 'dataResposta',
   status: 'status'
+};
+
+exports.Prisma.EsicMensagemScalarFieldEnum = {
+  id: 'id',
+  pedidoId: 'pedidoId',
+  texto: 'texto',
+  tipo: 'tipo',
+  dataCriacao: 'dataCriacao'
 };
 
 exports.Prisma.ManifestacaoScalarFieldEnum = {
@@ -440,7 +463,6 @@ exports.Prisma.FaqScalarFieldEnum = {
 exports.Prisma.FaleConoscoConfigScalarFieldEnum = {
   id: 'id',
   email: 'email',
-  endereco: 'endereco',
   horarioAtendimento: 'horarioAtendimento',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
@@ -456,7 +478,9 @@ exports.Prisma.TelefoneScalarFieldEnum = {
   tipo: 'tipo',
   ativo: 'ativo',
   excluidoEm: 'excluidoEm',
-  faleConoscoConfigId: 'faleConoscoConfigId'
+  faleConoscoConfigId: 'faleConoscoConfigId',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
 };
 
 exports.Prisma.EmpenhoScalarFieldEnum = {
@@ -533,6 +557,19 @@ exports.Prisma.ClienteOrderByRelevanceFieldEnum = {
   dominio: 'dominio',
   dominioDev: 'dominioDev',
   logoUrl: 'logoUrl'
+};
+
+exports.Prisma.EnderecoOrgaoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  logradouro: 'logradouro',
+  numero: 'numero',
+  complemento: 'complemento',
+  bairro: 'bairro',
+  cidade: 'cidade',
+  estado: 'estado',
+  cep: 'cep',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId'
 };
 
 exports.Prisma.ModuloOrderByRelevanceFieldEnum = {
@@ -643,6 +680,12 @@ exports.Prisma.EsicRecursoOrderByRelevanceFieldEnum = {
   usuarioId: 'usuarioId',
   solicitanteNome: 'solicitanteNome',
   solicitanteEmail: 'solicitanteEmail'
+};
+
+exports.Prisma.EsicMensagemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  pedidoId: 'pedidoId',
+  texto: 'texto'
 };
 
 exports.Prisma.ManifestacaoOrderByRelevanceFieldEnum = {
@@ -758,7 +801,6 @@ exports.Prisma.FaqOrderByRelevanceFieldEnum = {
 exports.Prisma.FaleConoscoConfigOrderByRelevanceFieldEnum = {
   id: 'id',
   email: 'email',
-  endereco: 'endereco',
   horarioAtendimento: 'horarioAtendimento',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId'
@@ -820,6 +862,11 @@ exports.EsicRecursoStatus = exports.$Enums.EsicRecursoStatus = {
   ENVIADO: 'ENVIADO',
   EM_ANALISE: 'EM_ANALISE',
   RESPONDIDO: 'RESPONDIDO'
+};
+
+exports.EsicMensagemTipo = exports.$Enums.EsicMensagemTipo = {
+  PUBLICO: 'PUBLICO',
+  ADMIN: 'ADMIN'
 };
 
 exports.TipoManifestacao = exports.$Enums.TipoManifestacao = {
@@ -905,6 +952,7 @@ exports.TipoTelefone = exports.$Enums.TipoTelefone = {
 exports.Prisma.ModelName = {
   Usuario: 'Usuario',
   Cliente: 'Cliente',
+  EnderecoOrgao: 'EnderecoOrgao',
   Modulo: 'Modulo',
   ClienteModulo: 'ClienteModulo',
   Orgao: 'Orgao',
@@ -915,6 +963,7 @@ exports.Prisma.ModelName = {
   EsicPedido: 'EsicPedido',
   EsicResposta: 'EsicResposta',
   EsicRecurso: 'EsicRecurso',
+  EsicMensagem: 'EsicMensagem',
   Manifestacao: 'Manifestacao',
   RespostaOuvidoria: 'RespostaOuvidoria',
   Processo: 'Processo',

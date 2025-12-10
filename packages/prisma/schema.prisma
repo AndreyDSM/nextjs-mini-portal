@@ -93,6 +93,8 @@ model Cliente {
   pagamentos   Pagamento[]
   liquidacores Liquidacao[]
 
+  despesas Despesa[] @relation("ClienteDespesas")
+
   @@map("clientes")
 }
 
@@ -227,7 +229,7 @@ model Despesa {
 
   descricao String
 
-  Cliente   Cliente  @relation(fields: [clienteId], references: [id])
+  Cliente   Cliente  @relation("ClienteDespesas", fields: [clienteId], references: [id])
   clienteId String
   Usuario   Usuario? @relation(fields: [usuarioId], references: [id])
   usuarioId String?
@@ -326,6 +328,7 @@ model EsicPedido {
   // Relacionamentos
   respostas       EsicResposta[]
   recursos        EsicRecurso[]
+  mensagens         EsicMensagem[]
 
   @@index([clienteId])
   @@map("esic_pedidos")
@@ -386,6 +389,25 @@ enum EsicRecursoStatus {
   EM_ANALISE
   RESPONDIDO
 }
+
+model EsicMensagem {
+  id          String   @id @default(uuid())
+  pedidoId    String
+  texto       String
+  tipo        EsicMensagemTipo
+  dataCriacao DateTime @default(now())
+
+  pedido EsicPedido @relation(fields: [pedidoId], references: [id])
+
+  @@index([pedidoId])
+  @@map("esic_mensagens")
+}
+
+enum EsicMensagemTipo {
+  PUBLICO
+  ADMIN
+}
+
 
 
 //

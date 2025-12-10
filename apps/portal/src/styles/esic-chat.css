@@ -1,0 +1,70 @@
+.chat-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #f7f7f7;
+    padding: 20px;
+    border-radius: 8px;
+    max-height: 450px;
+    overflow-y: auto;
+  }
+  
+  /* Alinhamento */
+  .msg-row {
+    display: flex;
+    width: 100%;
+  }
+  
+  .msg-publico {
+    justify-content: flex-end; /* direita */
+  }
+  
+  .msg-admin {
+    justify-content: flex-start; /* esquerda */
+  }
+  
+  /* Balões */
+  .msg-bubble {
+    max-width: 75%;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+  }
+  
+  /* Cores diferentes */
+  .msg-publico .msg-bubble {
+    background: #e8f6ff;
+    border-color: #b7e1ff;
+  }
+  
+  .msg-admin .msg-bubble {
+    background: #fff6d7;
+    border-color: #f3d98b;
+  }
+  
+  /* Conteúdo */
+  .msg-author {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #444;
+  }
+  
+  .msg-text {
+    margin-bottom: 6px;
+    white-space: pre-wrap;
+  }
+  
+  .msg-legal {
+    font-size: 0.9rem;
+    color: #6a5d00;
+    margin-bottom: 6px;
+  }
+  
+  .msg-date {
+    font-size: 0.8rem;
+    color: #777;
+    margin-top: 4px;
+    text-align: right;
+  }
+  

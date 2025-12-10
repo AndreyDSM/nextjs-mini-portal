@@ -8,8 +8,8 @@ import {
   getEndereco,
 } from "@/src/services/configs";
 import { buscaCep } from "@/src/services/cep";
-import { useToast } from "@/src/components/ui/toast/ToastProvider";
-import { Input } from "@/src/components/ui/input";
+import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { Input } from "@/src/components/ui/Input/input";
 
 export default function DadosInstitucionaisTab() {
   const { showToast } = useToast();

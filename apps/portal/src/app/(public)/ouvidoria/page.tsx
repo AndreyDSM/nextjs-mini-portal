@@ -23,7 +23,7 @@ export default function OuvidoriaPublicPage() {
     setCriando(true);
     setProtocoloGerado(null);
 
-    const resp = await fetch(`/api/ouvidoria/public/criar`, {
+    const resp = await fetch(`/api/ouvidoria/public/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

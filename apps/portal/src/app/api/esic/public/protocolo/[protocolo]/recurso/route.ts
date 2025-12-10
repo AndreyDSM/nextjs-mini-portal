@@ -1,22 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+
 
 export async function POST(
   req: NextRequest,
   { params }: { params: { protocolo: string } }
 ) {
   try {
-    const clienteId = req.headers.get("x-cliente-id");
-    if (!clienteId) {
-      return NextResponse.json(
-        { sucesso: false, erro: "Cliente não identificado." },
-        { status: 400 }
-      );
-    }
-
+    const tenant = await resolveTenant(req);
+    if (tenant instanceof NextResponse) return tenant;
+    const { clienteId } = tenant;
     const protocolo = params.protocolo;
 
-    // Busca o pedido pelo protocolo
     const pedido = await prisma.esicPedido.findFirst({
       where: { protocolo, clienteId },
       include: { recursos: true }

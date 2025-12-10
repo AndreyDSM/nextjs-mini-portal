@@ -6,7 +6,7 @@ import "../styles/dashboard.css";
 import { cookies } from "next/headers";
 import { prisma } from "@brportais/prisma";
 import { Providers } from "./Providers";
-import VLibras from "@/src/components/VLibras";
+import VLibras from "@/src/components/layout/VLibras";
 
 export const metadata = {
   title: "Portal Transparência",
