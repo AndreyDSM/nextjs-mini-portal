@@ -1,11 +1,9 @@
-import "./../../styles/base.css";
 import "./../../styles/public-home.css";
-import "./../../styles/tailwind.css";
 
 import { cookies } from "next/headers";
 import Topbar from "@/src/components/layout/Topbar";
 import Header from "@/src/components/layout/Header";
-import Footer from "@/src/components/layout/Footer";
+import Breadcrumbs from "@/src/components/layout/Breadcrumbs";
 
 export default async function PublicLayout({
   children,
@@ -20,9 +18,14 @@ export default async function PublicLayout({
       <Topbar clienteId={clienteId} />
       <Header clienteId={clienteId} />
 
-      <main className="portal-container">{children}</main>
+      {/* 🔽 Breadcrumb logo abaixo do header */}
+      <div className="portal-breadcrumb-wrapper">
+        <div className="portal-container">
+          <Breadcrumbs />
+        </div>
+      </div>
 
-      <Footer clienteId={clienteId} />
+      <main className="portal-container">{children}</main>
     </>
   );
 }

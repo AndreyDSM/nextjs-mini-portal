@@ -474,17 +474,24 @@ footer {
 
 /* ----- LAYOUT GERAL DO TOPBAR ----- */
 .topbar {
+  background: #f5f5f5;
+  border-bottom: 3px solid #0b4cd1;
+  font-size: 14px;
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #f5f5f5;
-  padding: 10px 20px;
-  border-bottom: 3px solid #0b4cd1;
 }
+
 
 .topbar-left .topbar-logo {
   font-weight: 600;
-  font-size: 18px;
 }
 
 /* ----- CONTAINER DO MENU + ACESSIBILIDADE ----- */

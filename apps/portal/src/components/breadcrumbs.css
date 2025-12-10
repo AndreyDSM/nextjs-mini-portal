@@ -1,0 +1,39 @@
+.breadcrumb {
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  
+  .breadcrumb-list {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .breadcrumb-item {
+    position: relative;
+  }
+  
+  .breadcrumb-item::after {
+    content: "/";
+    margin-left: 8px;
+    color: #666;
+  }
+  
+  .breadcrumb-item:last-child::after {
+    content: "";
+  }
+  
+  .breadcrumb-item a {
+    text-decoration: underline;
+    color: #0055aa;
+  }
+  
+  .breadcrumb-item.active span {
+    font-weight: bold;
+    color: #000;
+    text-decoration: none;
+  }
+  

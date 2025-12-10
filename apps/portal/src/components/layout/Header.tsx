@@ -13,9 +13,16 @@ export default function Header({ clienteId }: { clienteId: string | null }) {
           </div>
   
           <nav>
-            <a href="/despesas">Despesas</a>
-            <a href="/licitacoes">Licitações</a>
-            <a href="/transparencia">Transparência</a>
+          <div className="footer-col footer-logo-col">
+          <div className="footer-social">
+          <a href="/esic" className="btn-esic">
+                Acessar e-SIC
+              </a>
+            <a href="#"><img src="/icons/redes_sociais/facebook.svg" /></a>
+            <a href="#"><img src="/icons/redes_sociais/instagram.svg" /></a>
+            <a href="#"><img src="/icons/redes_sociais/x.svg" /></a>
+          </div>
+        </div>
           </nav>
         </div>
       </header>

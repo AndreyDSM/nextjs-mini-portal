@@ -1,117 +1,111 @@
-import { getPublicEndereco, getPublicFaleConosco } from "@/src/services/publicConfigs";
-import { ReactElement, JSXElementConstructor, ReactNode, ReactPortal, Key } from "react";
+import {
+  getPublicEndereco,
+  getPublicFaleConosco,
+} from "@/src/services/publicConfigs";
 
-export default async function Footer({ clienteId }: { clienteId: string | null }) {
-  let endereco = null;
-  let fale = null;
+export default async function Footer({ tenant }: { tenant: any }) {
+  const clienteId = tenant?.id ?? null;
 
-  if (clienteId) {
-    const resEnd = await getPublicEndereco(clienteId);
-    const resFale = await getPublicFaleConosco(clienteId);
+  const modulos = tenant?.modulos?.map((m: any) => m.modulo.nome) ?? [];
+  const possuiESIC = modulos.includes("ESIC");
 
-    endereco = resEnd?.endereco ?? null;
-    fale = resFale?.config ?? null;
-  }
+
+  const endereco = clienteId
+    ? (await getPublicEndereco(clienteId))?.endereco ?? null
+    : null;
+
+  const fale = clienteId
+    ? (await getPublicFaleConosco(clienteId))?.config ?? null
+    : null;
 
   return (
     <footer id="rodape">
       <div className="footer-top footer-grid-3">
 
-        {/* COLUNA 1 — LOGO + REDES */}
+        {/* COLUNA 1 — LOGO */}
         <div className="footer-col footer-logo-col">
-          <a href="/"><img
-            src="/prefeitura_imperatriz_branco.png"
-            alt="Prefeitura Municipal"
-            className="footer-logo"
-          />
+          <a href="/">
+            <img
+              src="/prefeitura_imperatriz_branco.png"
+              alt="Prefeitura Municipal"
+              className="footer-logo"
+            />
           </a>
 
-
           <div className="footer-social">
-            <a href="#" aria-label="Facebook">
-              <img src="icons/redes_sociais/facebook.svg" alt="Facebook" />
-            </a>
-            <a href="#" aria-label="Instagram">
-              <img src="icons/redes_sociais/instagram.svg" alt="Instagram" />
-            </a>
-            <a href="#" aria-label="Twitter/X">
-              <img src="icons/redes_sociais/x.svg" alt="Twitter" />
-            </a>
+            <a href="#"><img src="/icons/redes_sociais/facebook.svg" /></a>
+            <a href="#"><img src="/icons/redes_sociais/instagram.svg" /></a>
+            <a href="#"><img src="/icons/redes_sociais/x.svg" /></a>
           </div>
         </div>
 
-        {/* COLUNA 2 — Fale Conosco */}
+        {/* COLUNA 2 — Contatos */}
         <div className="footer-col footer-contact-col">
           <div className="footer-contact">
 
             {/* ENDEREÇO */}
             <div className="contact-item">
-              <span className="contact-icon">
-                <img src="/icons/fale_conosco/location.svg" alt="Endereço" />
-              </span>
-              <span className="contact-text">
+              <img src="/icons/fale_conosco/location.svg" />
+              <span>
                 {endereco
                   ? `${endereco.logradouro}, ${endereco.numero} - ${endereco.bairro} — ${endereco.cidade}/${endereco.estado}`
                   : "Endereço não informado"}
               </span>
             </div>
 
-            {/* TELEFONE */}
+            {/* TELEFONES */}
             {fale?.telefones?.length ? (
-              fale.telefones.map((tel: { numero: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; tipo: string; }, i: Key | null | undefined) => (
+              fale.telefones.map((tel: any, i: number) => (
                 <div key={i} className="contact-item">
-                  <span className="contact-icon">
-                    <img src="/icons/fale_conosco/phone.svg" alt="Telefone" />
-                  </span>
-                  <span className="contact-text">
-                    {tel.numero}
-                  </span>
+                  <img src="/icons/fale_conosco/phone.svg" />
+                  <span>{tel.numero}</span>
                 </div>
               ))
             ) : (
               <div className="contact-item">
-                <span className="contact-icon">
-                  <img src="/icons/fale_conosco/phone.svg" alt="Telefone" />
-                </span>
-                <span className="contact-text">Telefone não informado</span>
+                <img src="/icons/fale_conosco/phone.svg" />
+                <span>Telefone não informado</span>
               </div>
             )}
 
-
             {/* EMAIL */}
             <div className="contact-item">
-              <span className="contact-icon">
-                <img src="/icons/fale_conosco/mail.svg" alt="E-mail" />
-              </span>
-              <span className="contact-text">
-                {fale?.email || "E-mail não informado"}
-              </span>
+              <img src="/icons/fale_conosco/mail.svg" />
+              <span>{fale?.email || "E-mail não informado"}</span>
             </div>
 
             {/* HORÁRIO */}
             <div className="contact-item">
-              <span className="contact-icon">
-                <img src="/icons/fale_conosco/clock.svg" alt="Horário" />
-              </span>
-              <span className="contact-text">
-                {fale?.horarioAtendimento || "Horário não informado"}
-              </span>
+              <img src="/icons/fale_conosco/clock.svg" />
+              <span>{fale?.horarioAtendimento || "Horário não informado"}</span>
             </div>
-
           </div>
         </div>
 
-
-        {/* COLUNA 3 — Links Gerais */}
+        {/* COLUNA 3 — Links / ESIC */}
         <div className="footer-col">
-          <h4>Links Principais</h4>
-          <ul>
-            <li><a href="/despesas">Despesas</a></li>
-            <li><a href="/licitacoes">Licitações</a></li>
-            <li><a href="/transparencia">Transparência</a></li>
-            <li><a href="/ouvidoria">Ouvidoria</a></li>
-            <li><a href="/esic">e-SIC</a></li>
-          </ul>
+          {possuiESIC ? (
+            <>
+              <h4>Serviço ao Cidadão</h4>
+              <span>
+                Acompanhe pedidos de informação, envie novas solicitações e veja respostas.
+              </span>
+
+              <a href="/esic" className="btn-esic">
+                Acessar e-SIC
+              </a>
+            </>
+          ) : (
+            <>
+              <h4>Links Principais</h4>
+              <ul>
+                <li><a href="/despesas">Despesas</a></li>
+                <li><a href="/licitacoes">Licitações</a></li>
+                <li><a href="/transparencia">Transparência</a></li>
+                <li><a href="/ouvidoria">Ouvidoria</a></li>
+              </ul>
+            </>
+          )}
         </div>
 
       </div>

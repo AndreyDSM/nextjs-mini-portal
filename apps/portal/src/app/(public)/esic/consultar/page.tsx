@@ -25,7 +25,7 @@ export default function ConsultarEsicPage() {
           onChange={(e) => setProtocolo(e.target.value)}
           placeholder="Ex: ESIC-2025-AB12"
         />
-
+        <br></br>
         <button className="btn-primary" onClick={buscar}>
           Consultar
         </button>
