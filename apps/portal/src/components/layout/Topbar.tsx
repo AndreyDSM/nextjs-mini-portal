@@ -6,10 +6,8 @@ export default function Topbar({ clienteId }: { clienteId: string | null }) {
   return (
     <div className="topbar">
       <div className="topbar-left">
-
-        {/* LINKS DE ACESSIBILIDADE */}
-        <nav className="topbar-accessibility-nav">
-        <a href="/" className="topbar-skip-link">
+       
+        <a href="/">
             Home
           </a>
           <span className="separator"> | </span>
@@ -20,7 +18,6 @@ export default function Topbar({ clienteId }: { clienteId: string | null }) {
           <a href="#rodape" className="topbar-skip-link">
             Ir para o rodapé
           </a>
-        </nav>
 
       </div>
 

@@ -164,3 +164,57 @@
          
   
   
+  /* =========================================================
+   ESTILO DO BLOCO ESIC NO FOOTER
+   ========================================================= */
+
+.footer-esic {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.footer-esic h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.footer-esic p {
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.4;
+  max-width: 280px;
+}
+
+/* BOTÃO E-SIC */
+.btn-esic {
+  display: inline-block;
+  margin-top: 8px;
+  background: #1ea0ff;
+  color: #ffffff !important;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  width: fit-content;
+}
+
+.btn-esic:hover {
+  background: #0b84dd;
+  transform: translateY(-2px);
+}
+
+/* Para manter consistência no mobile */
+@media (max-width: 768px) {
+  .footer-esic {
+    text-align: left;
+  }
+
+  .footer-esic p {
+    max-width: 100%;
+  }
+}

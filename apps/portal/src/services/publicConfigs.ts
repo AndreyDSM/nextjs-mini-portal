@@ -1,3 +1,7 @@
+/* ========================== */
+/*         UTILIDADES         */
+/* ========================== */
+
 async function safeJson(res: Response) {
   try {
     const text = await res.text();
@@ -12,8 +16,28 @@ function getBaseUrl() {
 }
 
 /* ========================== */
+/*         TENANT / ME        */
+/* ========================== */
+
+export async function getTenantMe() {
+  const base = getBaseUrl();
+
+  try {
+    const res = await fetch(`${base}/api/tenant/me`, {
+      cache: "no-store",
+    });
+
+    return await safeJson(res);
+  } catch (err) {
+    console.error("Erro ao carregar tenant/me:", err);
+    return null;
+  }
+}
+
+/* ========================== */
 /*       ENDEREÇO PUBLIC      */
 /* ========================== */
+
 export async function getPublicEndereco(clienteId: string | null) {
   const base = getBaseUrl();
 
@@ -28,6 +52,7 @@ export async function getPublicEndereco(clienteId: string | null) {
 /* ========================== */
 /*     FALE CONOSCO PUBLIC    */
 /* ========================== */
+
 export async function getPublicFaleConosco(clienteId: string | null) {
   const base = getBaseUrl();
 
