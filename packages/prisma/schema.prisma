@@ -51,13 +51,17 @@ model Usuario {
   clienteId String
   cliente   Cliente @relation(fields: [clienteId], references: [id])
 
-  fale_conosco_config FaleConoscoConfig[]
-  faq                 Faq[]
-  credores            Credor[]
-  empenhos            Empenho[]
-  pagamentos          Pagamento[]
-  liquidacores        Liquidacao[]
-  despesas            Despesa[]
+  fale_conosco_config     FaleConoscoConfig[]
+  faq                     Faq[]
+  credores                Credor[]
+  empenhos                Empenho[]
+  pagamentos              Pagamento[]
+  liquidacores            Liquidacao[]
+  despesas                Despesa[]
+  organizacionalOrgaos    OrganizacionalOrgao[]
+  organizacionalGestores  OrganizacionalGestor[]
+  organizacionalEnderecos OrganizacionalEndereco[]
+  organizacionalTelefones OrganizacionalTelefone[]
 
   enderecoOrgaos EnderecoOrgao[]
 
@@ -66,7 +70,6 @@ model Usuario {
   @@index([clienteId])
   @@map("usuarios")
 }
-
 
 model Cliente {
   id           String   @id @default(uuid())
@@ -98,9 +101,8 @@ model Cliente {
   @@map("clientes")
 }
 
-
 model EnderecoOrgao {
-  id          String   @id @default(uuid())
+  id          String  @id @default(uuid())
   logradouro  String
   numero      String?
   complemento String?
@@ -109,8 +111,8 @@ model EnderecoOrgao {
   estado      String
   cep         String?
 
-  clienteId String   @unique
-  cliente   Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId String  @unique
+  cliente   Cliente @relation(fields: [clienteId], references: [id])
 
   usuarioId String?
   usuario   Usuario? @relation(fields: [usuarioId], references: [id])
@@ -120,8 +122,6 @@ model EnderecoOrgao {
 
   @@map("enderecos_orgao")
 }
-
-
 
 model Modulo {
   id       String          @id @default(uuid())
@@ -285,50 +285,50 @@ model AtualizacaoDespesas {
 //
 
 model EsicPedido {
-  id                String   @id @default(uuid())
-  protocolo         String   @unique
+  id        String @id @default(uuid())
+  protocolo String @unique
 
-  clienteId         String  
+  clienteId String
 
   assunto           String
   descricao         String
   anexosSolicitante Json?
 
-  nome              String?
-  email             String?
-  telefone          String?
-  anonimo           Boolean  @default(false)
-  ipSolicitante     String?
+  nome          String?
+  email         String?
+  telefone      String?
+  anonimo       Boolean @default(false)
+  ipSolicitante String?
 
-  canalEntrada      String   @default("internet")
+  canalEntrada String @default("internet")
 
   // Datas e prazos (LAI)
-  dataCriacao       DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-  prazoResposta     DateTime
-  dataResposta      DateTime?
-  dataEncerramento  DateTime?
+  dataCriacao      DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  prazoResposta    DateTime
+  dataResposta     DateTime?
+  dataEncerramento DateTime?
 
   // Prorrogação de prazo
-  prorrogado               Boolean  @default(false)
+  prorrogado               Boolean @default(false)
   justificativaProrrogacao String?
 
   // Negativa fundamentada (LAI)
-  negado                Boolean  @default(false)
+  negado                Boolean @default(false)
   justificativaNegativa String?
   baseLegalNegativa     String?
 
   // Resposta final (pode existir sem EsicResposta se for resposta simples)
-  resposta        String?
-  anexosResposta  Json?
+  resposta       String?
+  anexosResposta Json?
 
   // Status oficial LAI
-  status          EsicStatus @default(RECEBIDO)
+  status EsicStatus @default(RECEBIDO)
 
   // Relacionamentos
-  respostas       EsicResposta[]
-  recursos        EsicRecurso[]
-  mensagens         EsicMensagem[]
+  respostas EsicResposta[]
+  recursos  EsicRecurso[]
+  mensagens EsicMensagem[]
 
   @@index([clienteId])
   @@map("esic_pedidos")
@@ -344,14 +344,14 @@ enum EsicStatus {
 }
 
 model EsicResposta {
-  id          String   @id @default(uuid())
-  pedidoId    String
-  texto       String
-  anexos      Json?
-  enviadoEm   DateTime @default(now())
+  id        String   @id @default(uuid())
+  pedidoId  String
+  texto     String
+  anexos    Json?
+  enviadoEm DateTime @default(now())
 
   // usuário interno (servidor público)
-  usuarioId   String?
+  usuarioId String?
 
   pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
@@ -360,23 +360,23 @@ model EsicResposta {
 }
 
 model EsicRecurso {
-  id              String   @id @default(uuid())
-  pedidoId        String
+  id       String @id @default(uuid())
+  pedidoId String
 
   // 1 = primeira instância, 2 = segunda instância
-  nivel           Int
+  nivel Int
 
   // Dados do recurso
-  justificativa   String
-  resposta        String?
-  usuarioId       String?  // usuário interno que respondeu o recurso
+  justificativa String
+  resposta      String?
+  usuarioId     String? // usuário interno que respondeu o recurso
 
   solicitanteNome  String?
   solicitanteEmail String?
 
-  dataCriacao     DateTime @default(now())
-  dataResposta    DateTime?
-  status          EsicRecursoStatus @default(ENVIADO)
+  dataCriacao  DateTime          @default(now())
+  dataResposta DateTime?
+  status       EsicRecursoStatus @default(ENVIADO)
 
   pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
@@ -391,11 +391,11 @@ enum EsicRecursoStatus {
 }
 
 model EsicMensagem {
-  id          String   @id @default(uuid())
+  id          String           @id @default(uuid())
   pedidoId    String
   texto       String
   tipo        EsicMensagemTipo
-  dataCriacao DateTime @default(now())
+  dataCriacao DateTime         @default(now())
 
   pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
@@ -407,8 +407,6 @@ enum EsicMensagemTipo {
   PUBLICO
   ADMIN
 }
-
-
 
 //
 // ===========================================================
@@ -843,4 +841,138 @@ model Pagamento {
   @@index([clienteId])
   @@index([usuarioId])
   @@map("pagamentos")
+}
+
+//
+// ===========================================================
+// ESTRUTURA ORGANIZACIONAL
+// ===========================================================
+//
+
+enum OrganizacionalTipo {
+  PREFEITURA
+  SECRETARIA
+  CAMARA
+  FUNDO
+  AUTARQUIA
+  DEPARTAMENTO
+  SETOR
+}
+
+model OrganizacionalOrgao {
+  id        String   @id @default(uuid())
+  clienteId String
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  nome         String
+  sigla        String?
+  descricao    String?
+  competencias String?
+  baseLegal    String?
+  tipo         OrganizacionalTipo
+
+  orgaoPaiId String?
+  orgaoPai   OrganizacionalOrgao?  @relation("OrgaoHierarquia", fields: [orgaoPaiId], references: [id])
+  subOrgaos  OrganizacionalOrgao[] @relation("OrgaoHierarquia")
+
+  gestorAtualId String?               @unique
+  gestorAtual   OrganizacionalGestor? @relation(fields: [gestorAtualId], references: [id])
+
+  enderecos OrganizacionalEndereco[]
+  telefones OrganizacionalTelefone[]
+
+  gestores OrganizacionalGestor[] @relation("GestoresHistorico")
+  
+  ativo         Boolean   @default(true)
+  excluidoEm    DateTime?
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_orgao")
+}
+
+model OrganizacionalGestor {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  nome     String
+  cargo    String
+  email    String?
+  telefone String?
+  fotoUrl  String?
+
+  inicioGestao DateTime?
+  fimGestao    DateTime?
+
+  historicoOrgaos OrganizacionalOrgao[] @relation("GestoresHistorico")
+
+  ativo         Boolean   @default(true)
+  excluidoEm    DateTime?
+  criadoEm            DateTime             @default(now())
+  atualizadoEm        DateTime             @updatedAt
+  organizacionalOrgao OrganizacionalOrgao?
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_gestor")
+}
+
+model OrganizacionalEndereco {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  logradouro  String
+  numero      String?
+  complemento String?
+  bairro      String
+  cidade      String
+  estado      String
+  cep         String?
+  referencia  String?
+
+  ativo         Boolean   @default(true)
+  excluidoEm    DateTime?
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([orgaoId])
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_endereco")
+}
+
+model OrganizacionalTelefone {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  telefone String
+  tipo     String?
+
+  ativo         Boolean   @default(true)
+  excluidoEm    DateTime?
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([orgaoId])
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_telefone")
 }

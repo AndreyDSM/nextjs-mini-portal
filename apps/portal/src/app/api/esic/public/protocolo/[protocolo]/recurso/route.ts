@@ -2,20 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
-
 export async function POST(
   req: NextRequest,
-  { params }: { params: { protocolo: string } }
+  context: { params: Promise<{ protocolo: string }> }
 ) {
   try {
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
-    const protocolo = params.protocolo;
+
+    const { protocolo } = await context.params;
 
     const pedido = await prisma.esicPedido.findFirst({
       where: { protocolo, clienteId },
-      include: { recursos: true }
+      include: { recursos: true },
     });
 
     if (!pedido) {
@@ -38,25 +38,19 @@ export async function POST(
       );
     }
 
-    // Próximo nível
     const nivel = pedido.recursos.length + 1;
 
-    // Cria o recurso corretamente
     const recurso = await prisma.esicRecurso.create({
       data: {
-        pedidoId: pedido.id, // <-- ESSENCIAL
+        pedidoId: pedido.id,
         nivel,
         justificativa,
         solicitanteNome: nome,
-        solicitanteEmail: email
-      }
+        solicitanteEmail: email,
+      },
     });
 
-    return NextResponse.json(
-      { sucesso: true, recurso },
-      { status: 201 }
-    );
-
+    return NextResponse.json({ sucesso: true, recurso }, { status: 201 });
   } catch (erro: any) {
     return NextResponse.json(
       { sucesso: false, erro: erro.message },

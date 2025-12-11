@@ -13,7 +13,7 @@ export default function PublicHome() {
     { nome: "PORTAL", label: "Portal Institucional", cor: "#E0E7FF", icone: "/icons/portal.svg", link: "/portal" },
     { nome: "TRANSPARENCIA", label: "Transparência", cor: "#D1FAE5", icone: "/icons/transparencia.svg", link: "/transparencia" },
     { nome: "FAQ", label: "FAQ", cor: "#D1FAE5", icone: "/icons/faq.svg", link: "/faq" },
-
+    { nome: "ESTRUTURA_ORGANIZACIONAL", label: "Estrutura Organizacional", cor: "#D1FAE5", icone: "/icons/estrutura.svg", link: "/estrutura_organizacional" },
   ];
 
   if (loading) return <p>Carregando...</p>;
