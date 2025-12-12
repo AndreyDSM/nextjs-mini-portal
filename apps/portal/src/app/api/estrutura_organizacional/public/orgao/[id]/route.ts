@@ -17,7 +17,7 @@ export async function GET(
       where: { id, clienteId },
       include: {
         gestorAtual: true,
-        gestores: true, // histórico completo
+        gestores: true,
         subOrgaos: true,
         enderecos: true,
         telefones: true,

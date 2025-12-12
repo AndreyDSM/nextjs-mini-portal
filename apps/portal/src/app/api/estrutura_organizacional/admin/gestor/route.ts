@@ -2,17 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma, { PerfilUsuario } from "@brportais/prisma";
 import { requireAdmin } from "@/src/core/auth/permissions";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-import { z } from "zod";
+import { uploadFile } from "@/src/core/storage/uploadFile";
+import { validateFile, allowedImageTypes } from "@/src/core/storage/fileValidation";
 
-const schemaCriar = z.object({
-  nome: z.string().min(3),
-  cargo: z.string().min(3),
-  email: z.string().email().optional(),
-  telefone: z.string().optional(),
-  fotoUrl: z.string().optional(),
-  inicioGestao: z.string().optional(),
-  fimGestao: z.string().optional(),
-});
 
 export async function GET(req: NextRequest) {
   try {
@@ -48,19 +40,43 @@ export async function POST(req: NextRequest) {
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;
-    const body = schemaCriar.parse(await req.json());
+
+    const form = await req.formData();
+
+    const nome = form.get("nome")?.toString();
+    const cargo = form.get("cargo")?.toString();
+    const email = form.get("email")?.toString() || null;
+    const telefone = form.get("telefone")?.toString() || null;
+    const inicioGestao = form.get("inicioGestao")?.toString();
+    const fimGestao = form.get("fimGestao")?.toString();
+
+    const foto = form.get("foto") as File | null;
+
+    let fotoUrl = null;
+
+    if (foto) {
+      validateFile(foto, 5, allowedImageTypes);
+
+      const uploaded = await uploadFile({
+        file: foto,
+        bucket: process.env.MAGALU_PUBLIC_BUCKET!,
+        folder: `gestores/${clienteId}`,
+      });
+
+      fotoUrl = uploaded.url;
+    }
 
     const gestor = await prisma.organizacionalGestor.create({
       data: {
         clienteId,
         usuarioId,
-        nome: body.nome,
-        cargo: body.cargo,
-        email: body.email,
-        telefone: body.telefone,
-        fotoUrl: body.fotoUrl,
-        inicioGestao: body.inicioGestao ? new Date(body.inicioGestao) : undefined,
-        fimGestao: body.fimGestao ? new Date(body.fimGestao) : undefined,
+        nome: nome!,
+        cargo: cargo!,
+        email,
+        telefone,
+        fotoUrl,
+        inicioGestao: inicioGestao ? new Date(inicioGestao) : undefined,
+        fimGestao: fimGestao ? new Date(fimGestao) : undefined,
       },
     });
 

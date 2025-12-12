@@ -27,9 +27,26 @@ export async function PUT(
 
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
+    const { clienteId } = tenant;
 
     const { eid } = await context.params;
     const data = schema.parse(await req.json());
+
+    // VERIFICA SE O ENDEREÇO EXISTE E É DO TENANT
+    const existente = await prisma.organizacionalEndereco.findFirst({
+      where: {
+        id: eid,
+        clienteId,
+        ativo: true,
+      },
+    });
+
+    if (!existente) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Endereço não encontrado ou já removido." },
+        { status: 404 }
+      );
+    }
 
     const endereco = await prisma.organizacionalEndereco.update({
       where: { id: eid },
@@ -45,6 +62,7 @@ export async function PUT(
   }
 }
 
+
 export async function DELETE(
   req: NextRequest,
   context: { params: Promise<{ id: string; eid: string }> }
@@ -55,8 +73,25 @@ export async function DELETE(
 
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
+    const { clienteId } = tenant;
 
     const { eid } = await context.params;
+
+    // VALIDA SE O REGISTRO EXISTE E ESTÁ ATIVO
+    const existente = await prisma.organizacionalEndereco.findFirst({
+      where: {
+        id: eid,
+        clienteId,
+        ativo: true,
+      },
+    });
+
+    if (!existente) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Endereço não encontrado ou já removido." },
+        { status: 404 }
+      );
+    }
 
     await prisma.organizacionalEndereco.update({
       where: { id: eid },
@@ -64,7 +99,7 @@ export async function DELETE(
         ativo: false,
         excluidoEm: new Date(),
       }
-    })
+    });
 
     return NextResponse.json({ sucesso: true });
   } catch (err: any) {

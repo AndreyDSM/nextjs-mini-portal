@@ -9,6 +9,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.948.0",
     "@brportais/prisma": "workspace:*",
     "@radix-ui/react-tabs": "^1.1.13",
     "bcryptjs": "^3.0.3",

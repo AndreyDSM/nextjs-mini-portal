@@ -17,7 +17,6 @@ export async function GET(req: NextRequest, context: { params: Promise<{ id: str
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
 
-    const { clienteId } = tenant;
     const { id } = await context.params;
 
     const telefones = await prisma.organizacionalTelefone.findMany({
