@@ -66,7 +66,7 @@ export default function FaqAdminPage() {
   async function handleSubmit() {
     try {
       let result;
-  
+
       if (editing) {
         const res = await updateFaq(editing.id, form);
         result = res;
@@ -74,28 +74,27 @@ export default function FaqAdminPage() {
         const res = await createFaq(form);
         result = res;
       }
-  
+
       // ❌ Se o backend retornar sucesso: false → mostrar erro
       if (!result.sucesso) {
         showToast(result.mensagem || "Erro ao salvar FAQ.", "error");
         return;
       }
-  
+
       // ✅ Sucesso real
       showToast(
         editing ? "FAQ atualizada com sucesso!" : "FAQ criada com sucesso!",
         "success"
       );
-  
+
       setModalOpen(false);
       loadFaqs();
-  
     } catch (err) {
       console.error(err);
       showToast("Erro inesperado ao salvar FAQ.", "error");
     }
   }
-  
+
   // --- Modal Delete ---
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleteName, setDeleteName] = useState("");
