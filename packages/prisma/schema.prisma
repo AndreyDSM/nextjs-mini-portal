@@ -67,7 +67,6 @@ model Usuario {
   @@map("usuarios")
 }
 
-
 model Cliente {
   id           String   @id @default(uuid())
   nome         String
@@ -98,9 +97,8 @@ model Cliente {
   @@map("clientes")
 }
 
-
 model EnderecoOrgao {
-  id          String   @id @default(uuid())
+  id          String  @id @default(uuid())
   logradouro  String
   numero      String?
   complemento String?
@@ -109,8 +107,8 @@ model EnderecoOrgao {
   estado      String
   cep         String?
 
-  clienteId String   @unique
-  cliente   Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId String  @unique
+  cliente   Cliente @relation(fields: [clienteId], references: [id])
 
   usuarioId String?
   usuario   Usuario? @relation(fields: [usuarioId], references: [id])
@@ -120,8 +118,6 @@ model EnderecoOrgao {
 
   @@map("enderecos_orgao")
 }
-
-
 
 model Modulo {
   id       String          @id @default(uuid())
@@ -253,6 +249,8 @@ model Despesa {
   credorId String? @map("credor_id")
   credor   Credor? @relation(fields: [credorId], references: [id])
 
+  empenhos Empenho[]
+
   cpfCnpjFavorecido String? @map("cpf_cnpj_favorecido")
   nomeFavorecido    String? @map("nome_favorecido")
 
@@ -270,10 +268,11 @@ model Despesa {
 }
 
 model AtualizacaoDespesas {
-  id              String   @id @default(uuid())
-  dataUltimaCarga DateTime @map("data_ultima_carga")
-  origemSistema   String   @map("origem_sistema")
-  criadoEm        DateTime @default(now()) @map("criado_em")
+  id              String    @id @default(uuid())
+  dataUltimaCarga DateTime  @map("data_ultima_carga")
+  origemSistema   String    @map("origem_sistema")
+  criadoEm        DateTime  @default(now()) @map("criado_em")
+  excluidoEm      DateTime?
 
   @@map("atualizacao_despesas")
 }
@@ -285,50 +284,50 @@ model AtualizacaoDespesas {
 //
 
 model EsicPedido {
-  id                String   @id @default(uuid())
-  protocolo         String   @unique
+  id        String @id @default(uuid())
+  protocolo String @unique
 
-  clienteId         String  
+  clienteId String
 
   assunto           String
   descricao         String
   anexosSolicitante Json?
 
-  nome              String?
-  email             String?
-  telefone          String?
-  anonimo           Boolean  @default(false)
-  ipSolicitante     String?
+  nome          String?
+  email         String?
+  telefone      String?
+  anonimo       Boolean @default(false)
+  ipSolicitante String?
 
-  canalEntrada      String   @default("internet")
+  canalEntrada String @default("internet")
 
   // Datas e prazos (LAI)
-  dataCriacao       DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-  prazoResposta     DateTime
-  dataResposta      DateTime?
-  dataEncerramento  DateTime?
+  dataCriacao      DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  prazoResposta    DateTime
+  dataResposta     DateTime?
+  dataEncerramento DateTime?
 
   // Prorrogação de prazo
-  prorrogado               Boolean  @default(false)
+  prorrogado               Boolean @default(false)
   justificativaProrrogacao String?
 
   // Negativa fundamentada (LAI)
-  negado                Boolean  @default(false)
+  negado                Boolean @default(false)
   justificativaNegativa String?
   baseLegalNegativa     String?
 
   // Resposta final (pode existir sem EsicResposta se for resposta simples)
-  resposta        String?
-  anexosResposta  Json?
+  resposta       String?
+  anexosResposta Json?
 
   // Status oficial LAI
-  status          EsicStatus @default(RECEBIDO)
+  status EsicStatus @default(RECEBIDO)
 
   // Relacionamentos
-  respostas       EsicResposta[]
-  recursos        EsicRecurso[]
-  mensagens         EsicMensagem[]
+  respostas EsicResposta[]
+  recursos  EsicRecurso[]
+  mensagens EsicMensagem[]
 
   @@index([clienteId])
   @@map("esic_pedidos")
@@ -344,14 +343,14 @@ enum EsicStatus {
 }
 
 model EsicResposta {
-  id          String   @id @default(uuid())
-  pedidoId    String
-  texto       String
-  anexos      Json?
-  enviadoEm   DateTime @default(now())
+  id        String   @id @default(uuid())
+  pedidoId  String
+  texto     String
+  anexos    Json?
+  enviadoEm DateTime @default(now())
 
   // usuário interno (servidor público)
-  usuarioId   String?
+  usuarioId String?
 
   pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
@@ -360,23 +359,23 @@ model EsicResposta {
 }
 
 model EsicRecurso {
-  id              String   @id @default(uuid())
-  pedidoId        String
+  id       String @id @default(uuid())
+  pedidoId String
 
   // 1 = primeira instância, 2 = segunda instância
-  nivel           Int
+  nivel Int
 
   // Dados do recurso
-  justificativa   String
-  resposta        String?
-  usuarioId       String?  // usuário interno que respondeu o recurso
+  justificativa String
+  resposta      String?
+  usuarioId     String? // usuário interno que respondeu o recurso
 
   solicitanteNome  String?
   solicitanteEmail String?
 
-  dataCriacao     DateTime @default(now())
-  dataResposta    DateTime?
-  status          EsicRecursoStatus @default(ENVIADO)
+  dataCriacao  DateTime          @default(now())
+  dataResposta DateTime?
+  status       EsicRecursoStatus @default(ENVIADO)
 
   pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
@@ -391,11 +390,11 @@ enum EsicRecursoStatus {
 }
 
 model EsicMensagem {
-  id          String   @id @default(uuid())
+  id          String           @id @default(uuid())
   pedidoId    String
   texto       String
   tipo        EsicMensagemTipo
-  dataCriacao DateTime @default(now())
+  dataCriacao DateTime         @default(now())
 
   pedido EsicPedido @relation(fields: [pedidoId], references: [id])
 
@@ -407,8 +406,6 @@ enum EsicMensagemTipo {
   PUBLICO
   ADMIN
 }
-
-
 
 //
 // ===========================================================
@@ -788,7 +785,10 @@ model Empenho {
   valorEmpenhado Float
   Credor         Credor   @relation(fields: [credorId], references: [id])
   dataEmpenho    DateTime
+  numeroEmpenho  String   @map("numero_empenho")
   credorId       String
+  despesaId      String
+  Despesa        Despesa  @relation(fields: [despesaId], references: [id])
 
   Liquidacoes Liquidacao[]
   Pagamentos  Pagamento[]
@@ -803,16 +803,19 @@ model Empenho {
 }
 
 model Liquidacao {
-  id             String   @id @default(uuid())
-  Empenho        Empenho  @relation(fields: [empenhoId], references: [id])
-  empenhoId      String
-  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
-  clienteId      String
-  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
-  usuarioId      String
-  dataLiquidacao DateTime
-  valorLiquidado Float
-  descricao      String?
+  id               String   @id @default(uuid())
+  Empenho          Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId        String
+  Cliente          Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId        String
+  Usuario          Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId        String
+  numeroLiquidacao String   @map("numero_liquidacao")
+  dataLiquidacao   DateTime
+  valorLiquidado   Float
+  descricao        String?
+
+  pagamentos Pagamento[]
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -824,17 +827,20 @@ model Liquidacao {
 }
 
 model Pagamento {
-  id            String   @id @default(uuid())
-  Empenho       Empenho  @relation(fields: [empenhoId], references: [id])
-  empenhoId     String
-  Cliente       Cliente  @relation(fields: [clienteId], references: [id])
-  clienteId     String
-  Usuario       Usuario  @relation(fields: [usuarioId], references: [id])
-  usuarioId     String
-  dataPagamento DateTime
-  valorPago     Float
-  tipoPagamento String
-  fonteRecurso  String?
+  id              String      @id @default(uuid())
+  Liquidacao      Liquidacao? @relation(fields: [liquidacaoId], references: [id])
+  liquidacaoId    String?
+  Empenho         Empenho     @relation(fields: [empenhoId], references: [id])
+  empenhoId       String
+  Cliente         Cliente     @relation(fields: [clienteId], references: [id])
+  clienteId       String
+  Usuario         Usuario     @relation(fields: [usuarioId], references: [id])
+  usuarioId       String
+  dataPagamento   DateTime
+  numeroPagamento String      @map("numero_pagamento")
+  valorPago       Float
+  tipoPagamento   String      @map("tipo_pagamento")
+  fonteRecurso    String?     @map("fonte_recurso")
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
