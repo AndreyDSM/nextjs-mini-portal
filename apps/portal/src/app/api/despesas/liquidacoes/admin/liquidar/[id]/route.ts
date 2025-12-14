@@ -1,18 +1,15 @@
-import { NextRequest, NextResponse } from "next/server";
-import prisma, { FaseDespesa } from "@brportais/prisma";
 import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 import { requireAdmin } from "@/src/core/auth/permissions";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import prisma, { FaseDespesa } from "@brportais/prisma";
+import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 
 const schema = z.object({
   id: z.uuidv4("Id da despesa inválido."),
 });
 
-export async function PUT(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const adminUser = await requireAdmin();
 
@@ -56,10 +53,9 @@ export async function PUT(
     });
 
     return NextResponse.json({ sucesso: true, erro: "Empenho liquidado." });
-  } catch (err: any) {
-    return NextResponse.json(
-      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
+
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
   }
 }
