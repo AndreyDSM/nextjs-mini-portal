@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
 import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 import { requireAdmin } from "@/src/core/auth/permissions";
-import { pt } from "zod/locales";
+import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import prisma from "@brportais/prisma";
+import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
+import { pt } from "zod/locales";
 
 z.config(pt());
 
@@ -75,10 +75,7 @@ export async function POST(
   } catch (err: unknown) {
     const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
 
-    return NextResponse.json(
-      { sucesso: false, erro: msgError },
-      { status: 500 }
-    );
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
   }
 }
 
@@ -94,7 +91,7 @@ export async function PUT(
     }
 
     const body = await req.json();
-    const { pagamentoId } = await params;    
+    const { pagamentoId } = await params;
     const inputs = await PagamentoSchemaPut.safeParseAsync({ pagamentoId, ...body });
 
     if (!inputs.success) {
@@ -123,14 +120,14 @@ export async function PUT(
         id: inputs.data.pagamentoId,
         usuarioId: usuarioId,
         clienteId: clienteId,
-        excluidoEm: null
+        excluidoEm: null,
       },
       data: {
         ...(inputs.data.dataPagamento && { dataPagamento: inputs.data.dataPagamento }),
-        ...( inputs.data?.valorPago && { valorPago: inputs.data.valorPago } ),
-        ...( inputs.data?.tipoPagamento && { tipoPagamento: inputs.data.tipoPagamento } ),
-        ...( inputs.data?.fonteRecurso && { fonteRecurso: inputs.data.fonteRecurso } ),
-        atualizadoEm: new Date()
+        ...(inputs.data?.valorPago && { valorPago: inputs.data.valorPago }),
+        ...(inputs.data?.tipoPagamento && { tipoPagamento: inputs.data.tipoPagamento }),
+        ...(inputs.data?.fonteRecurso && { fonteRecurso: inputs.data.fonteRecurso }),
+        atualizadoEm: new Date(),
       },
     });
 
@@ -138,9 +135,64 @@ export async function PUT(
   } catch (err: unknown) {
     const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
 
-    return NextResponse.json(
-      { sucesso: false, erro: msgError },
-      { status: 500 }
-    );
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
+  }
+}
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: Promise<{ pagamentoId: string }> }
+) {
+  try {
+    const adminUser = await requireAdmin();
+
+    if (adminUser instanceof NextResponse) {
+      return adminUser;
+    }
+
+    const PagamentoIdSchema = PagamentoSchemaPut.pick({
+      pagamentoId: true,
+    });
+
+    const { pagamentoId } = await params;
+    const inputs = await PagamentoIdSchema.safeParseAsync({ pagamentoId });
+
+    if (!inputs.success) {
+      return NextResponse.json(
+        { sucesso: false, mensagem: inputs.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+
+    const tenant = await resolveTenant(req);
+    if (tenant instanceof NextResponse) return tenant;
+    const { clienteId } = tenant;
+
+    const user = await getUserFromRequest();
+    const usuarioId = user?.usuarioId;
+
+    if (!usuarioId) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Não foi possível identificar o usuário." },
+        { status: 500 }
+      );
+    }
+
+    await prisma.pagamento.update({
+      where: {
+        id: inputs.data.pagamentoId,
+        usuarioId: usuarioId,
+        clienteId: clienteId,
+      },
+      data: {
+        excluidoEm: new Date(),
+      },
+    });
+
+    return NextResponse.json({ sucesso: true, mensagem: "Pagamento excluído." });
+  } catch (err: unknown) {
+    const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
+
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
   }
 }
