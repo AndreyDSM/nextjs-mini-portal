@@ -254,6 +254,8 @@ model Despesa {
   credorId String? @map("credor_id")
   credor   Credor? @relation(fields: [credorId], references: [id])
 
+  empenhos Empenho[]
+
   cpfCnpjFavorecido String? @map("cpf_cnpj_favorecido")
   nomeFavorecido    String? @map("nome_favorecido")
 
@@ -271,10 +273,11 @@ model Despesa {
 }
 
 model AtualizacaoDespesas {
-  id              String   @id @default(uuid())
-  dataUltimaCarga DateTime @map("data_ultima_carga")
-  origemSistema   String   @map("origem_sistema")
-  criadoEm        DateTime @default(now()) @map("criado_em")
+  id              String    @id @default(uuid())
+  dataUltimaCarga DateTime  @map("data_ultima_carga")
+  origemSistema   String    @map("origem_sistema")
+  criadoEm        DateTime  @default(now()) @map("criado_em")
+  excluidoEm      DateTime?
 
   @@map("atualizacao_despesas")
 }
@@ -787,7 +790,10 @@ model Empenho {
   valorEmpenhado Float
   Credor         Credor   @relation(fields: [credorId], references: [id])
   dataEmpenho    DateTime
+  numeroEmpenho  String   @map("numero_empenho")
   credorId       String
+  despesaId      String
+  Despesa        Despesa  @relation(fields: [despesaId], references: [id])
 
   Liquidacoes Liquidacao[]
   Pagamentos  Pagamento[]
@@ -802,16 +808,19 @@ model Empenho {
 }
 
 model Liquidacao {
-  id             String   @id @default(uuid())
-  Empenho        Empenho  @relation(fields: [empenhoId], references: [id])
-  empenhoId      String
-  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
-  clienteId      String
-  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
-  usuarioId      String
-  dataLiquidacao DateTime
-  valorLiquidado Float
-  descricao      String?
+  id               String   @id @default(uuid())
+  Empenho          Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId        String
+  Cliente          Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId        String
+  Usuario          Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId        String
+  numeroLiquidacao String   @map("numero_liquidacao")
+  dataLiquidacao   DateTime
+  valorLiquidado   Float
+  descricao        String?
+
+  pagamentos Pagamento[]
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -823,17 +832,20 @@ model Liquidacao {
 }
 
 model Pagamento {
-  id            String   @id @default(uuid())
-  Empenho       Empenho  @relation(fields: [empenhoId], references: [id])
-  empenhoId     String
-  Cliente       Cliente  @relation(fields: [clienteId], references: [id])
-  clienteId     String
-  Usuario       Usuario  @relation(fields: [usuarioId], references: [id])
-  usuarioId     String
-  dataPagamento DateTime
-  valorPago     Float
-  tipoPagamento String
-  fonteRecurso  String?
+  id              String      @id @default(uuid())
+  Liquidacao      Liquidacao? @relation(fields: [liquidacaoId], references: [id])
+  liquidacaoId    String?
+  Empenho         Empenho     @relation(fields: [empenhoId], references: [id])
+  empenhoId       String
+  Cliente         Cliente     @relation(fields: [clienteId], references: [id])
+  clienteId       String
+  Usuario         Usuario     @relation(fields: [usuarioId], references: [id])
+  usuarioId       String
+  dataPagamento   DateTime
+  numeroPagamento String      @map("numero_pagamento")
+  valorPago       Float
+  tipoPagamento   String      @map("tipo_pagamento")
+  fonteRecurso    String?     @map("fonte_recurso")
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())

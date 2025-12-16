@@ -66,7 +66,7 @@ export default function FaqAdminPage() {
   async function handleSubmit() {
     try {
       let result;
-  
+
       if (editing) {
         const res = await updateFaq(editing.id, form);
         result = res;
@@ -84,10 +84,9 @@ export default function FaqAdminPage() {
         editing ? "FAQ atualizada com sucesso!" : "FAQ criada com sucesso!",
         "success"
       );
-  
+
       setModalOpen(false);
       loadFaqs();
-  
     } catch (err) {
       console.error(err);
       showToast("Erro inesperado ao salvar FAQ.", "error");

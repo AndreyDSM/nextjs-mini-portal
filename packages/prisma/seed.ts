@@ -1,5 +1,5 @@
-import { PrismaClient } from "./generated/client/index.js";
 import bcrypt from "bcryptjs";
+import { PrismaClient } from "./generated/client/index.js";
 
 const prisma = new PrismaClient();
 
@@ -44,6 +44,16 @@ async function main() {
 
   console.log("✔ SUPERADMIN criado:", superadmin.email);
   console.log("🎉 Seed finalizado com sucesso!");
+
+  const modulos = ["DESPESAS", "LICITACOES", "ESIC", "OUVIDORIA", "PORTAL", "FAQ"];
+
+  for (const modulo of modulos) {
+    await prisma.modulo.upsert({
+      where: { nome: modulo },
+      update: {},
+      create: { nome: modulo },
+    });
+  }
 }
 
 main()

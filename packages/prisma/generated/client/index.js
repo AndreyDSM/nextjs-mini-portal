@@ -217,7 +217,8 @@ exports.Prisma.AtualizacaoDespesasScalarFieldEnum = {
   id: 'id',
   dataUltimaCarga: 'dataUltimaCarga',
   origemSistema: 'origemSistema',
-  criadoEm: 'criadoEm'
+  criadoEm: 'criadoEm',
+  excluidoEm: 'excluidoEm'
 };
 
 exports.Prisma.EsicPedidoScalarFieldEnum = {
@@ -465,7 +466,9 @@ exports.Prisma.EmpenhoScalarFieldEnum = {
   descricao: 'descricao',
   valorEmpenhado: 'valorEmpenhado',
   dataEmpenho: 'dataEmpenho',
+  numeroEmpenho: 'numeroEmpenho',
   credorId: 'credorId',
+  despesaId: 'despesaId',
   excluidoEm: 'excluidoEm',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
@@ -476,6 +479,7 @@ exports.Prisma.LiquidacaoScalarFieldEnum = {
   empenhoId: 'empenhoId',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
+  numeroLiquidacao: 'numeroLiquidacao',
   dataLiquidacao: 'dataLiquidacao',
   valorLiquidado: 'valorLiquidado',
   descricao: 'descricao',
@@ -486,10 +490,12 @@ exports.Prisma.LiquidacaoScalarFieldEnum = {
 
 exports.Prisma.PagamentoScalarFieldEnum = {
   id: 'id',
+  liquidacaoId: 'liquidacaoId',
   empenhoId: 'empenhoId',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   dataPagamento: 'dataPagamento',
+  numeroPagamento: 'numeroPagamento',
   valorPago: 'valorPago',
   tipoPagamento: 'tipoPagamento',
   fonteRecurso: 'fonteRecurso',
@@ -869,7 +875,9 @@ exports.Prisma.EmpenhoOrderByRelevanceFieldEnum = {
   usuarioId: 'usuarioId',
   numero: 'numero',
   descricao: 'descricao',
-  credorId: 'credorId'
+  numeroEmpenho: 'numeroEmpenho',
+  credorId: 'credorId',
+  despesaId: 'despesaId'
 };
 
 exports.Prisma.LiquidacaoOrderByRelevanceFieldEnum = {
@@ -877,14 +885,17 @@ exports.Prisma.LiquidacaoOrderByRelevanceFieldEnum = {
   empenhoId: 'empenhoId',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
+  numeroLiquidacao: 'numeroLiquidacao',
   descricao: 'descricao'
 };
 
 exports.Prisma.PagamentoOrderByRelevanceFieldEnum = {
   id: 'id',
+  liquidacaoId: 'liquidacaoId',
   empenhoId: 'empenhoId',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
+  numeroPagamento: 'numeroPagamento',
   tipoPagamento: 'tipoPagamento',
   fonteRecurso: 'fonteRecurso'
 };
@@ -1117,7 +1128,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/Users/edrianbiagi/Documents/projects/brportais/packages/prisma/generated/client",
+      "value": "D:\\portaisbr\\packages\\prisma\\generated\\client",
       "fromEnvVar": null
     },
     "config": {
@@ -1126,12 +1137,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "darwin-arm64",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/Users/edrianbiagi/Documents/projects/brportais/packages/prisma/schema.prisma",
+    "sourceFilePath": "D:\\portaisbr\\packages\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
@@ -1193,8 +1204,8 @@ exports.PrismaClient = PrismaClient
 Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
-path.join(__dirname, "libquery_engine-darwin-arm64.dylib.node");
-path.join(process.cwd(), "generated/client/libquery_engine-darwin-arm64.dylib.node")
+path.join(__dirname, "query_engine-windows.dll.node");
+path.join(process.cwd(), "generated/client/query_engine-windows.dll.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
 path.join(process.cwd(), "generated/client/schema.prisma")
