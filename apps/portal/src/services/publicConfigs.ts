@@ -2,7 +2,7 @@
 /*         UTILIDADES         */
 /* ========================== */
 
-async function safeJson(res: Response) {
+export async function safeJson(res: Response) {
   try {
     const text = await res.text();
     return text ? JSON.parse(text) : null;
@@ -11,7 +11,7 @@ async function safeJson(res: Response) {
   }
 }
 
-function getBaseUrl() {
+export function getBaseUrl() {
   return process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 }
 

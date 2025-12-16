@@ -51,15 +51,20 @@ model Usuario {
   clienteId String
   cliente   Cliente @relation(fields: [clienteId], references: [id])
 
-  fale_conosco_config FaleConoscoConfig[]
-  faq                 Faq[]
-  credores            Credor[]
-  empenhos            Empenho[]
-  pagamentos          Pagamento[]
-  liquidacores        Liquidacao[]
-  despesas            Despesa[]
+  fale_conosco_config     FaleConoscoConfig[]
+  faq                     Faq[]
+  credores                Credor[]
+  empenhos                Empenho[]
+  pagamentos              Pagamento[]
+  liquidacores            Liquidacao[]
+  despesas                Despesa[]
+  organizacionalOrgaos    OrganizacionalOrgao[]
+  organizacionalGestores  OrganizacionalGestor[]
+  organizacionalEnderecos OrganizacionalEndereco[]
+  organizacionalTelefones OrganizacionalTelefone[]
 
   enderecoOrgaos EnderecoOrgao[]
+  orgaosGestores OrganizacionalOrgaoGestor[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -849,4 +854,163 @@ model Pagamento {
   @@index([clienteId])
   @@index([usuarioId])
   @@map("pagamentos")
+}
+
+//
+// ===========================================================
+// ESTRUTURA ORGANIZACIONAL
+// ===========================================================
+//
+
+enum OrganizacionalTipo {
+  PREFEITURA
+  SECRETARIA
+  CAMARA
+  FUNDO
+  AUTARQUIA
+  DEPARTAMENTO
+  SETOR
+}
+
+model OrganizacionalOrgao {
+  id        String   @id @default(uuid())
+  clienteId String
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  nome         String
+  sigla        String?
+  descricao    String?
+  competencias String?
+  baseLegal    String?
+  tipo         OrganizacionalTipo
+
+  orgaoPaiId String?
+  orgaoPai   OrganizacionalOrgao?  @relation("OrgaoHierarquia", fields: [orgaoPaiId], references: [id])
+  subOrgaos  OrganizacionalOrgao[] @relation("OrgaoHierarquia")
+
+  gestorAtualId String?               @unique
+  gestorAtual   OrganizacionalGestor? @relation("GestorAtualOrgao", fields: [gestorAtualId], references: [id])
+
+  enderecos OrganizacionalEndereco[]
+  telefones OrganizacionalTelefone[]
+  gestores  OrganizacionalOrgaoGestor[]
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_orgao")
+}
+
+model OrganizacionalOrgaoGestor {
+  id        String @id @default(uuid())
+  clienteId String
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  gestorId String
+  gestor   OrganizacionalGestor @relation(fields: [gestorId], references: [id])
+
+  ativo Boolean @default(true)
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@unique([orgaoId, gestorId])
+  @@index([orgaoId])
+  @@index([gestorId])
+  @@index([clienteId])
+  @@map("organizacional_orgao_gestor")
+}
+
+model OrganizacionalGestor {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  nome     String
+  cargo    String
+  email    String?
+  telefone String?
+  fotoUrl  String?
+
+  inicioGestao DateTime?
+  fimGestao    DateTime?
+
+  orgaoResponsavel OrganizacionalOrgao? @relation("GestorAtualOrgao")
+
+  orgaos OrganizacionalOrgaoGestor[]
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_gestor")
+}
+
+model OrganizacionalEndereco {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  logradouro  String
+  numero      String?
+  complemento String?
+  bairro      String
+  cidade      String
+  estado      String
+  cep         String?
+  referencia  String?
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([orgaoId])
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_endereco")
+}
+
+model OrganizacionalTelefone {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  telefone String
+  tipo     String?
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([orgaoId])
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("organizacional_telefone")
 }

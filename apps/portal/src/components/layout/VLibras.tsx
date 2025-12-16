@@ -10,7 +10,6 @@ declare global {
 
 export default function VLibras() {
   useEffect(() => {
-    // se já carregou o script antes, evita duplicar
     if (window.VLibras) return;
 
     const script = document.createElement("script");
@@ -18,7 +17,6 @@ export default function VLibras() {
     script.async = true;
 
     script.onload = () => {
-      // Inicializa o widget
       if (window.VLibras) {
         new window.VLibras.Widget("https://vlibras.gov.br/app");
       } else {

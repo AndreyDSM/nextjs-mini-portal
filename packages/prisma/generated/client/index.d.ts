@@ -178,6 +178,31 @@ export type Liquidacao = $Result.DefaultSelection<Prisma.$LiquidacaoPayload>
  * 
  */
 export type Pagamento = $Result.DefaultSelection<Prisma.$PagamentoPayload>
+/**
+ * Model OrganizacionalOrgao
+ * 
+ */
+export type OrganizacionalOrgao = $Result.DefaultSelection<Prisma.$OrganizacionalOrgaoPayload>
+/**
+ * Model OrganizacionalOrgaoGestor
+ * 
+ */
+export type OrganizacionalOrgaoGestor = $Result.DefaultSelection<Prisma.$OrganizacionalOrgaoGestorPayload>
+/**
+ * Model OrganizacionalGestor
+ * 
+ */
+export type OrganizacionalGestor = $Result.DefaultSelection<Prisma.$OrganizacionalGestorPayload>
+/**
+ * Model OrganizacionalEndereco
+ * 
+ */
+export type OrganizacionalEndereco = $Result.DefaultSelection<Prisma.$OrganizacionalEnderecoPayload>
+/**
+ * Model OrganizacionalTelefone
+ * 
+ */
+export type OrganizacionalTelefone = $Result.DefaultSelection<Prisma.$OrganizacionalTelefonePayload>
 
 /**
  * Enums
@@ -342,6 +367,19 @@ export const TipoAditivo: {
 
 export type TipoAditivo = (typeof TipoAditivo)[keyof typeof TipoAditivo]
 
+
+export const OrganizacionalTipo: {
+  PREFEITURA: 'PREFEITURA',
+  SECRETARIA: 'SECRETARIA',
+  CAMARA: 'CAMARA',
+  FUNDO: 'FUNDO',
+  AUTARQUIA: 'AUTARQUIA',
+  DEPARTAMENTO: 'DEPARTAMENTO',
+  SETOR: 'SETOR'
+};
+
+export type OrganizacionalTipo = (typeof OrganizacionalTipo)[keyof typeof OrganizacionalTipo]
+
 }
 
 export type PerfilUsuario = $Enums.PerfilUsuario
@@ -407,6 +445,10 @@ export const StatusContrato: typeof $Enums.StatusContrato
 export type TipoAditivo = $Enums.TipoAditivo
 
 export const TipoAditivo: typeof $Enums.TipoAditivo
+
+export type OrganizacionalTipo = $Enums.OrganizacionalTipo
+
+export const OrganizacionalTipo: typeof $Enums.OrganizacionalTipo
 
 /**
  * ##  Prisma Client ʲˢ
@@ -855,6 +897,56 @@ export class PrismaClient<
     * ```
     */
   get pagamento(): Prisma.PagamentoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizacionalOrgao`: Exposes CRUD operations for the **OrganizacionalOrgao** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizacionalOrgaos
+    * const organizacionalOrgaos = await prisma.organizacionalOrgao.findMany()
+    * ```
+    */
+  get organizacionalOrgao(): Prisma.OrganizacionalOrgaoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizacionalOrgaoGestor`: Exposes CRUD operations for the **OrganizacionalOrgaoGestor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizacionalOrgaoGestors
+    * const organizacionalOrgaoGestors = await prisma.organizacionalOrgaoGestor.findMany()
+    * ```
+    */
+  get organizacionalOrgaoGestor(): Prisma.OrganizacionalOrgaoGestorDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizacionalGestor`: Exposes CRUD operations for the **OrganizacionalGestor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizacionalGestors
+    * const organizacionalGestors = await prisma.organizacionalGestor.findMany()
+    * ```
+    */
+  get organizacionalGestor(): Prisma.OrganizacionalGestorDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizacionalEndereco`: Exposes CRUD operations for the **OrganizacionalEndereco** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizacionalEnderecos
+    * const organizacionalEnderecos = await prisma.organizacionalEndereco.findMany()
+    * ```
+    */
+  get organizacionalEndereco(): Prisma.OrganizacionalEnderecoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.organizacionalTelefone`: Exposes CRUD operations for the **OrganizacionalTelefone** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizacionalTelefones
+    * const organizacionalTelefones = await prisma.organizacionalTelefone.findMany()
+    * ```
+    */
+  get organizacionalTelefone(): Prisma.OrganizacionalTelefoneDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1328,7 +1420,12 @@ export namespace Prisma {
     Telefone: 'Telefone',
     Empenho: 'Empenho',
     Liquidacao: 'Liquidacao',
-    Pagamento: 'Pagamento'
+    Pagamento: 'Pagamento',
+    OrganizacionalOrgao: 'OrganizacionalOrgao',
+    OrganizacionalOrgaoGestor: 'OrganizacionalOrgaoGestor',
+    OrganizacionalGestor: 'OrganizacionalGestor',
+    OrganizacionalEndereco: 'OrganizacionalEndereco',
+    OrganizacionalTelefone: 'OrganizacionalTelefone'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1347,7 +1444,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento"
+      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento" | "organizacionalOrgao" | "organizacionalOrgaoGestor" | "organizacionalGestor" | "organizacionalEndereco" | "organizacionalTelefone"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3529,6 +3626,336 @@ export namespace Prisma {
           }
         }
       }
+      OrganizacionalOrgao: {
+        payload: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
+        fields: Prisma.OrganizacionalOrgaoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizacionalOrgaoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizacionalOrgaoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizacionalOrgaoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizacionalOrgaoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizacionalOrgaoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizacionalOrgaoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizacionalOrgaoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OrganizacionalOrgaoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>
+          }
+          update: {
+            args: Prisma.OrganizacionalOrgaoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizacionalOrgaoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizacionalOrgaoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OrganizacionalOrgaoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizacionalOrgaoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizacionalOrgao>
+          }
+          groupBy: {
+            args: Prisma.OrganizacionalOrgaoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalOrgaoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizacionalOrgaoCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalOrgaoCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrganizacionalOrgaoGestor: {
+        payload: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>
+        fields: Prisma.OrganizacionalOrgaoGestorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizacionalOrgaoGestorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizacionalOrgaoGestorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizacionalOrgaoGestorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizacionalOrgaoGestorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizacionalOrgaoGestorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizacionalOrgaoGestorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizacionalOrgaoGestorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OrganizacionalOrgaoGestorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          update: {
+            args: Prisma.OrganizacionalOrgaoGestorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizacionalOrgaoGestorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizacionalOrgaoGestorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OrganizacionalOrgaoGestorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizacionalOrgaoGestorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizacionalOrgaoGestor>
+          }
+          groupBy: {
+            args: Prisma.OrganizacionalOrgaoGestorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalOrgaoGestorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizacionalOrgaoGestorCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalOrgaoGestorCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrganizacionalGestor: {
+        payload: Prisma.$OrganizacionalGestorPayload<ExtArgs>
+        fields: Prisma.OrganizacionalGestorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizacionalGestorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizacionalGestorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizacionalGestorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizacionalGestorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizacionalGestorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizacionalGestorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizacionalGestorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OrganizacionalGestorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>
+          }
+          update: {
+            args: Prisma.OrganizacionalGestorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizacionalGestorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizacionalGestorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OrganizacionalGestorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalGestorPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizacionalGestorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizacionalGestor>
+          }
+          groupBy: {
+            args: Prisma.OrganizacionalGestorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalGestorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizacionalGestorCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalGestorCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrganizacionalEndereco: {
+        payload: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>
+        fields: Prisma.OrganizacionalEnderecoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizacionalEnderecoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizacionalEnderecoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizacionalEnderecoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizacionalEnderecoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizacionalEnderecoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizacionalEnderecoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizacionalEnderecoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OrganizacionalEnderecoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>
+          }
+          update: {
+            args: Prisma.OrganizacionalEnderecoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizacionalEnderecoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizacionalEnderecoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OrganizacionalEnderecoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalEnderecoPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizacionalEnderecoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizacionalEndereco>
+          }
+          groupBy: {
+            args: Prisma.OrganizacionalEnderecoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalEnderecoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizacionalEnderecoCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalEnderecoCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrganizacionalTelefone: {
+        payload: Prisma.$OrganizacionalTelefonePayload<ExtArgs>
+        fields: Prisma.OrganizacionalTelefoneFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizacionalTelefoneFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizacionalTelefoneFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizacionalTelefoneFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizacionalTelefoneFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>
+          }
+          findMany: {
+            args: Prisma.OrganizacionalTelefoneFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>[]
+          }
+          create: {
+            args: Prisma.OrganizacionalTelefoneCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>
+          }
+          createMany: {
+            args: Prisma.OrganizacionalTelefoneCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OrganizacionalTelefoneDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>
+          }
+          update: {
+            args: Prisma.OrganizacionalTelefoneUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizacionalTelefoneDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizacionalTelefoneUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OrganizacionalTelefoneUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalTelefonePayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizacionalTelefoneAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizacionalTelefone>
+          }
+          groupBy: {
+            args: Prisma.OrganizacionalTelefoneGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalTelefoneGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizacionalTelefoneCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalTelefoneCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -3658,6 +4085,11 @@ export namespace Prisma {
     empenho?: EmpenhoOmit
     liquidacao?: LiquidacaoOmit
     pagamento?: PagamentoOmit
+    organizacionalOrgao?: OrganizacionalOrgaoOmit
+    organizacionalOrgaoGestor?: OrganizacionalOrgaoGestorOmit
+    organizacionalGestor?: OrganizacionalGestorOmit
+    organizacionalEndereco?: OrganizacionalEnderecoOmit
+    organizacionalTelefone?: OrganizacionalTelefoneOmit
   }
 
   /* Types for Logging */
@@ -3745,7 +4177,12 @@ export namespace Prisma {
     pagamentos: number
     liquidacores: number
     despesas: number
+    organizacionalOrgaos: number
+    organizacionalGestores: number
+    organizacionalEnderecos: number
+    organizacionalTelefones: number
     enderecoOrgaos: number
+    orgaosGestores: number
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3756,7 +4193,12 @@ export namespace Prisma {
     pagamentos?: boolean | UsuarioCountOutputTypeCountPagamentosArgs
     liquidacores?: boolean | UsuarioCountOutputTypeCountLiquidacoresArgs
     despesas?: boolean | UsuarioCountOutputTypeCountDespesasArgs
+    organizacionalOrgaos?: boolean | UsuarioCountOutputTypeCountOrganizacionalOrgaosArgs
+    organizacionalGestores?: boolean | UsuarioCountOutputTypeCountOrganizacionalGestoresArgs
+    organizacionalEnderecos?: boolean | UsuarioCountOutputTypeCountOrganizacionalEnderecosArgs
+    organizacionalTelefones?: boolean | UsuarioCountOutputTypeCountOrganizacionalTelefonesArgs
     enderecoOrgaos?: boolean | UsuarioCountOutputTypeCountEnderecoOrgaosArgs
+    orgaosGestores?: boolean | UsuarioCountOutputTypeCountOrgaosGestoresArgs
   }
 
   // Custom InputTypes
@@ -3822,8 +4264,43 @@ export namespace Prisma {
   /**
    * UsuarioCountOutputType without action
    */
+  export type UsuarioCountOutputTypeCountOrganizacionalOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountOrganizacionalGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalGestorWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountOrganizacionalEnderecosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalEnderecoWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountOrganizacionalTelefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalTelefoneWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
   export type UsuarioCountOutputTypeCountEnderecoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EnderecoOrgaoWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountOrgaosGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
   }
 
 
@@ -4544,33 +5021,91 @@ export namespace Prisma {
 
 
   /**
-   * Count Type LiquidacaoCountOutputType
+   * Count Type OrganizacionalOrgaoCountOutputType
    */
 
-  export type LiquidacaoCountOutputType = {
-    pagamentos: number
+  export type OrganizacionalOrgaoCountOutputType = {
+    subOrgaos: number
+    enderecos: number
+    telefones: number
+    gestores: number
   }
 
-  export type LiquidacaoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    pagamentos?: boolean | LiquidacaoCountOutputTypeCountPagamentosArgs
+  export type OrganizacionalOrgaoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    subOrgaos?: boolean | OrganizacionalOrgaoCountOutputTypeCountSubOrgaosArgs
+    enderecos?: boolean | OrganizacionalOrgaoCountOutputTypeCountEnderecosArgs
+    telefones?: boolean | OrganizacionalOrgaoCountOutputTypeCountTelefonesArgs
+    gestores?: boolean | OrganizacionalOrgaoCountOutputTypeCountGestoresArgs
   }
 
   // Custom InputTypes
   /**
-   * LiquidacaoCountOutputType without action
+   * OrganizacionalOrgaoCountOutputType without action
    */
-  export type LiquidacaoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OrganizacionalOrgaoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the LiquidacaoCountOutputType
+     * Select specific fields to fetch from the OrganizacionalOrgaoCountOutputType
      */
-    select?: LiquidacaoCountOutputTypeSelect<ExtArgs> | null
+    select?: OrganizacionalOrgaoCountOutputTypeSelect<ExtArgs> | null
   }
 
   /**
-   * LiquidacaoCountOutputType without action
+   * OrganizacionalOrgaoCountOutputType without action
    */
-  export type LiquidacaoCountOutputTypeCountPagamentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PagamentoWhereInput
+  export type OrganizacionalOrgaoCountOutputTypeCountSubOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoCountOutputType without action
+   */
+  export type OrganizacionalOrgaoCountOutputTypeCountEnderecosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalEnderecoWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoCountOutputType without action
+   */
+  export type OrganizacionalOrgaoCountOutputTypeCountTelefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalTelefoneWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoCountOutputType without action
+   */
+  export type OrganizacionalOrgaoCountOutputTypeCountGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
+  }
+
+
+  /**
+   * Count Type OrganizacionalGestorCountOutputType
+   */
+
+  export type OrganizacionalGestorCountOutputType = {
+    orgaos: number
+  }
+
+  export type OrganizacionalGestorCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orgaos?: boolean | OrganizacionalGestorCountOutputTypeCountOrgaosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalGestorCountOutputType without action
+   */
+  export type OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestorCountOutputType
+     */
+    select?: OrganizacionalGestorCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OrganizacionalGestorCountOutputType without action
+   */
+  export type OrganizacionalGestorCountOutputTypeCountOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
   }
 
 
@@ -4790,7 +5325,12 @@ export namespace Prisma {
     pagamentos?: boolean | Usuario$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Usuario$liquidacoresArgs<ExtArgs>
     despesas?: boolean | Usuario$despesasArgs<ExtArgs>
+    organizacionalOrgaos?: boolean | Usuario$organizacionalOrgaosArgs<ExtArgs>
+    organizacionalGestores?: boolean | Usuario$organizacionalGestoresArgs<ExtArgs>
+    organizacionalEnderecos?: boolean | Usuario$organizacionalEnderecosArgs<ExtArgs>
+    organizacionalTelefones?: boolean | Usuario$organizacionalTelefonesArgs<ExtArgs>
     enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
+    orgaosGestores?: boolean | Usuario$orgaosGestoresArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuario"]>
 
@@ -4819,7 +5359,12 @@ export namespace Prisma {
     pagamentos?: boolean | Usuario$pagamentosArgs<ExtArgs>
     liquidacores?: boolean | Usuario$liquidacoresArgs<ExtArgs>
     despesas?: boolean | Usuario$despesasArgs<ExtArgs>
+    organizacionalOrgaos?: boolean | Usuario$organizacionalOrgaosArgs<ExtArgs>
+    organizacionalGestores?: boolean | Usuario$organizacionalGestoresArgs<ExtArgs>
+    organizacionalEnderecos?: boolean | Usuario$organizacionalEnderecosArgs<ExtArgs>
+    organizacionalTelefones?: boolean | Usuario$organizacionalTelefonesArgs<ExtArgs>
     enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
+    orgaosGestores?: boolean | Usuario$orgaosGestoresArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -4834,7 +5379,12 @@ export namespace Prisma {
       pagamentos: Prisma.$PagamentoPayload<ExtArgs>[]
       liquidacores: Prisma.$LiquidacaoPayload<ExtArgs>[]
       despesas: Prisma.$DespesaPayload<ExtArgs>[]
+      organizacionalOrgaos: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>[]
+      organizacionalGestores: Prisma.$OrganizacionalGestorPayload<ExtArgs>[]
+      organizacionalEnderecos: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>[]
+      organizacionalTelefones: Prisma.$OrganizacionalTelefonePayload<ExtArgs>[]
       enderecoOrgaos: Prisma.$EnderecoOrgaoPayload<ExtArgs>[]
+      orgaosGestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5195,7 +5745,12 @@ export namespace Prisma {
     pagamentos<T extends Usuario$pagamentosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$pagamentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagamentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     liquidacores<T extends Usuario$liquidacoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$liquidacoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LiquidacaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     despesas<T extends Usuario$despesasArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$despesasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DespesaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    organizacionalOrgaos<T extends Usuario$organizacionalOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    organizacionalGestores<T extends Usuario$organizacionalGestoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalGestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    organizacionalEnderecos<T extends Usuario$organizacionalEnderecosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalEnderecosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    organizacionalTelefones<T extends Usuario$organizacionalTelefonesArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalTelefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     enderecoOrgaos<T extends Usuario$enderecoOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$enderecoOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orgaosGestores<T extends Usuario$orgaosGestoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$orgaosGestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5746,6 +6301,102 @@ export namespace Prisma {
   }
 
   /**
+   * Usuario.organizacionalOrgaos
+   */
+  export type Usuario$organizacionalOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoWhereInput
+    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoScalarFieldEnum | OrganizacionalOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.organizacionalGestores
+   */
+  export type Usuario$organizacionalGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    where?: OrganizacionalGestorWhereInput
+    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalGestorScalarFieldEnum | OrganizacionalGestorScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.organizacionalEnderecos
+   */
+  export type Usuario$organizacionalEnderecosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    where?: OrganizacionalEnderecoWhereInput
+    orderBy?: OrganizacionalEnderecoOrderByWithRelationInput | OrganizacionalEnderecoOrderByWithRelationInput[]
+    cursor?: OrganizacionalEnderecoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalEnderecoScalarFieldEnum | OrganizacionalEnderecoScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.organizacionalTelefones
+   */
+  export type Usuario$organizacionalTelefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    where?: OrganizacionalTelefoneWhereInput
+    orderBy?: OrganizacionalTelefoneOrderByWithRelationInput | OrganizacionalTelefoneOrderByWithRelationInput[]
+    cursor?: OrganizacionalTelefoneWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
+  }
+
+  /**
    * Usuario.enderecoOrgaos
    */
   export type Usuario$enderecoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5767,6 +6418,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EnderecoOrgaoScalarFieldEnum | EnderecoOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.orgaosGestores
+   */
+  export type Usuario$orgaosGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
   }
 
   /**
@@ -38973,6 +39648,5393 @@ export namespace Prisma {
 
 
   /**
+   * Model OrganizacionalOrgao
+   */
+
+  export type AggregateOrganizacionalOrgao = {
+    _count: OrganizacionalOrgaoCountAggregateOutputType | null
+    _min: OrganizacionalOrgaoMinAggregateOutputType | null
+    _max: OrganizacionalOrgaoMaxAggregateOutputType | null
+  }
+
+  export type OrganizacionalOrgaoMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    sigla: string | null
+    descricao: string | null
+    competencias: string | null
+    baseLegal: string | null
+    tipo: $Enums.OrganizacionalTipo | null
+    orgaoPaiId: string | null
+    gestorAtualId: string | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalOrgaoMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    sigla: string | null
+    descricao: string | null
+    competencias: string | null
+    baseLegal: string | null
+    tipo: $Enums.OrganizacionalTipo | null
+    orgaoPaiId: string | null
+    gestorAtualId: string | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalOrgaoCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    nome: number
+    sigla: number
+    descricao: number
+    competencias: number
+    baseLegal: number
+    tipo: number
+    orgaoPaiId: number
+    gestorAtualId: number
+    ativo: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type OrganizacionalOrgaoMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    sigla?: true
+    descricao?: true
+    competencias?: true
+    baseLegal?: true
+    tipo?: true
+    orgaoPaiId?: true
+    gestorAtualId?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalOrgaoMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    sigla?: true
+    descricao?: true
+    competencias?: true
+    baseLegal?: true
+    tipo?: true
+    orgaoPaiId?: true
+    gestorAtualId?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalOrgaoCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    sigla?: true
+    descricao?: true
+    competencias?: true
+    baseLegal?: true
+    tipo?: true
+    orgaoPaiId?: true
+    gestorAtualId?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type OrganizacionalOrgaoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalOrgao to aggregate.
+     */
+    where?: OrganizacionalOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaos to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizacionalOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizacionalOrgaos
+    **/
+    _count?: true | OrganizacionalOrgaoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizacionalOrgaoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizacionalOrgaoMaxAggregateInputType
+  }
+
+  export type GetOrganizacionalOrgaoAggregateType<T extends OrganizacionalOrgaoAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizacionalOrgao]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizacionalOrgao[P]>
+      : GetScalarType<T[P], AggregateOrganizacionalOrgao[P]>
+  }
+
+
+
+
+  export type OrganizacionalOrgaoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoWhereInput
+    orderBy?: OrganizacionalOrgaoOrderByWithAggregationInput | OrganizacionalOrgaoOrderByWithAggregationInput[]
+    by: OrganizacionalOrgaoScalarFieldEnum[] | OrganizacionalOrgaoScalarFieldEnum
+    having?: OrganizacionalOrgaoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizacionalOrgaoCountAggregateInputType | true
+    _min?: OrganizacionalOrgaoMinAggregateInputType
+    _max?: OrganizacionalOrgaoMaxAggregateInputType
+  }
+
+  export type OrganizacionalOrgaoGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    nome: string
+    sigla: string | null
+    descricao: string | null
+    competencias: string | null
+    baseLegal: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId: string | null
+    gestorAtualId: string | null
+    ativo: boolean
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: OrganizacionalOrgaoCountAggregateOutputType | null
+    _min: OrganizacionalOrgaoMinAggregateOutputType | null
+    _max: OrganizacionalOrgaoMaxAggregateOutputType | null
+  }
+
+  type GetOrganizacionalOrgaoGroupByPayload<T extends OrganizacionalOrgaoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizacionalOrgaoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizacionalOrgaoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizacionalOrgaoGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizacionalOrgaoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizacionalOrgaoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    sigla?: boolean
+    descricao?: boolean
+    competencias?: boolean
+    baseLegal?: boolean
+    tipo?: boolean
+    orgaoPaiId?: boolean
+    gestorAtualId?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    usuario?: boolean | OrganizacionalOrgao$usuarioArgs<ExtArgs>
+    orgaoPai?: boolean | OrganizacionalOrgao$orgaoPaiArgs<ExtArgs>
+    subOrgaos?: boolean | OrganizacionalOrgao$subOrgaosArgs<ExtArgs>
+    gestorAtual?: boolean | OrganizacionalOrgao$gestorAtualArgs<ExtArgs>
+    enderecos?: boolean | OrganizacionalOrgao$enderecosArgs<ExtArgs>
+    telefones?: boolean | OrganizacionalOrgao$telefonesArgs<ExtArgs>
+    gestores?: boolean | OrganizacionalOrgao$gestoresArgs<ExtArgs>
+    _count?: boolean | OrganizacionalOrgaoCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizacionalOrgao"]>
+
+
+
+  export type OrganizacionalOrgaoSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    sigla?: boolean
+    descricao?: boolean
+    competencias?: boolean
+    baseLegal?: boolean
+    tipo?: boolean
+    orgaoPaiId?: boolean
+    gestorAtualId?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type OrganizacionalOrgaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "sigla" | "descricao" | "competencias" | "baseLegal" | "tipo" | "orgaoPaiId" | "gestorAtualId" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalOrgao"]>
+  export type OrganizacionalOrgaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | OrganizacionalOrgao$usuarioArgs<ExtArgs>
+    orgaoPai?: boolean | OrganizacionalOrgao$orgaoPaiArgs<ExtArgs>
+    subOrgaos?: boolean | OrganizacionalOrgao$subOrgaosArgs<ExtArgs>
+    gestorAtual?: boolean | OrganizacionalOrgao$gestorAtualArgs<ExtArgs>
+    enderecos?: boolean | OrganizacionalOrgao$enderecosArgs<ExtArgs>
+    telefones?: boolean | OrganizacionalOrgao$telefonesArgs<ExtArgs>
+    gestores?: boolean | OrganizacionalOrgao$gestoresArgs<ExtArgs>
+    _count?: boolean | OrganizacionalOrgaoCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizacionalOrgaoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizacionalOrgao"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      orgaoPai: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
+      subOrgaos: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>[]
+      gestorAtual: Prisma.$OrganizacionalGestorPayload<ExtArgs> | null
+      enderecos: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>[]
+      telefones: Prisma.$OrganizacionalTelefonePayload<ExtArgs>[]
+      gestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      nome: string
+      sigla: string | null
+      descricao: string | null
+      competencias: string | null
+      baseLegal: string | null
+      tipo: $Enums.OrganizacionalTipo
+      orgaoPaiId: string | null
+      gestorAtualId: string | null
+      ativo: boolean
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["organizacionalOrgao"]>
+    composites: {}
+  }
+
+  type OrganizacionalOrgaoGetPayload<S extends boolean | null | undefined | OrganizacionalOrgaoDefaultArgs> = $Result.GetResult<Prisma.$OrganizacionalOrgaoPayload, S>
+
+  type OrganizacionalOrgaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizacionalOrgaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizacionalOrgaoCountAggregateInputType | true
+    }
+
+  export interface OrganizacionalOrgaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizacionalOrgao'], meta: { name: 'OrganizacionalOrgao' } }
+    /**
+     * Find zero or one OrganizacionalOrgao that matches the filter.
+     * @param {OrganizacionalOrgaoFindUniqueArgs} args - Arguments to find a OrganizacionalOrgao
+     * @example
+     * // Get one OrganizacionalOrgao
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizacionalOrgaoFindUniqueArgs>(args: SelectSubset<T, OrganizacionalOrgaoFindUniqueArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizacionalOrgao that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizacionalOrgaoFindUniqueOrThrowArgs} args - Arguments to find a OrganizacionalOrgao
+     * @example
+     * // Get one OrganizacionalOrgao
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizacionalOrgaoFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizacionalOrgaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalOrgao that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoFindFirstArgs} args - Arguments to find a OrganizacionalOrgao
+     * @example
+     * // Get one OrganizacionalOrgao
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizacionalOrgaoFindFirstArgs>(args?: SelectSubset<T, OrganizacionalOrgaoFindFirstArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalOrgao that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoFindFirstOrThrowArgs} args - Arguments to find a OrganizacionalOrgao
+     * @example
+     * // Get one OrganizacionalOrgao
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizacionalOrgaoFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizacionalOrgaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizacionalOrgaos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizacionalOrgaos
+     * const organizacionalOrgaos = await prisma.organizacionalOrgao.findMany()
+     * 
+     * // Get first 10 OrganizacionalOrgaos
+     * const organizacionalOrgaos = await prisma.organizacionalOrgao.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizacionalOrgaoWithIdOnly = await prisma.organizacionalOrgao.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizacionalOrgaoFindManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizacionalOrgao.
+     * @param {OrganizacionalOrgaoCreateArgs} args - Arguments to create a OrganizacionalOrgao.
+     * @example
+     * // Create one OrganizacionalOrgao
+     * const OrganizacionalOrgao = await prisma.organizacionalOrgao.create({
+     *   data: {
+     *     // ... data to create a OrganizacionalOrgao
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizacionalOrgaoCreateArgs>(args: SelectSubset<T, OrganizacionalOrgaoCreateArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizacionalOrgaos.
+     * @param {OrganizacionalOrgaoCreateManyArgs} args - Arguments to create many OrganizacionalOrgaos.
+     * @example
+     * // Create many OrganizacionalOrgaos
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizacionalOrgaoCreateManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OrganizacionalOrgao.
+     * @param {OrganizacionalOrgaoDeleteArgs} args - Arguments to delete one OrganizacionalOrgao.
+     * @example
+     * // Delete one OrganizacionalOrgao
+     * const OrganizacionalOrgao = await prisma.organizacionalOrgao.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizacionalOrgao
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizacionalOrgaoDeleteArgs>(args: SelectSubset<T, OrganizacionalOrgaoDeleteArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizacionalOrgao.
+     * @param {OrganizacionalOrgaoUpdateArgs} args - Arguments to update one OrganizacionalOrgao.
+     * @example
+     * // Update one OrganizacionalOrgao
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizacionalOrgaoUpdateArgs>(args: SelectSubset<T, OrganizacionalOrgaoUpdateArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizacionalOrgaos.
+     * @param {OrganizacionalOrgaoDeleteManyArgs} args - Arguments to filter OrganizacionalOrgaos to delete.
+     * @example
+     * // Delete a few OrganizacionalOrgaos
+     * const { count } = await prisma.organizacionalOrgao.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizacionalOrgaoDeleteManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizacionalOrgaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizacionalOrgaos
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizacionalOrgaoUpdateManyArgs>(args: SelectSubset<T, OrganizacionalOrgaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OrganizacionalOrgao.
+     * @param {OrganizacionalOrgaoUpsertArgs} args - Arguments to update or create a OrganizacionalOrgao.
+     * @example
+     * // Update or create a OrganizacionalOrgao
+     * const organizacionalOrgao = await prisma.organizacionalOrgao.upsert({
+     *   create: {
+     *     // ... data to create a OrganizacionalOrgao
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizacionalOrgao we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizacionalOrgaoUpsertArgs>(args: SelectSubset<T, OrganizacionalOrgaoUpsertArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizacionalOrgaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoCountArgs} args - Arguments to filter OrganizacionalOrgaos to count.
+     * @example
+     * // Count the number of OrganizacionalOrgaos
+     * const count = await prisma.organizacionalOrgao.count({
+     *   where: {
+     *     // ... the filter for the OrganizacionalOrgaos we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizacionalOrgaoCountArgs>(
+      args?: Subset<T, OrganizacionalOrgaoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizacionalOrgaoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizacionalOrgao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizacionalOrgaoAggregateArgs>(args: Subset<T, OrganizacionalOrgaoAggregateArgs>): Prisma.PrismaPromise<GetOrganizacionalOrgaoAggregateType<T>>
+
+    /**
+     * Group by OrganizacionalOrgao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizacionalOrgaoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizacionalOrgaoGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizacionalOrgaoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizacionalOrgaoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizacionalOrgaoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizacionalOrgao model
+   */
+  readonly fields: OrganizacionalOrgaoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizacionalOrgao.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizacionalOrgaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends OrganizacionalOrgao$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgaoPai<T extends OrganizacionalOrgao$orgaoPaiArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$orgaoPaiArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    subOrgaos<T extends OrganizacionalOrgao$subOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$subOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    gestorAtual<T extends OrganizacionalOrgao$gestorAtualArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestorAtualArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    enderecos<T extends OrganizacionalOrgao$enderecosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$enderecosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    telefones<T extends OrganizacionalOrgao$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    gestores<T extends OrganizacionalOrgao$gestoresArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizacionalOrgao model
+   */
+  interface OrganizacionalOrgaoFieldRefs {
+    readonly id: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly clienteId: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly usuarioId: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly nome: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly sigla: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly descricao: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly competencias: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly baseLegal: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly tipo: FieldRef<"OrganizacionalOrgao", 'OrganizacionalTipo'>
+    readonly orgaoPaiId: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly gestorAtualId: FieldRef<"OrganizacionalOrgao", 'String'>
+    readonly ativo: FieldRef<"OrganizacionalOrgao", 'Boolean'>
+    readonly excluidoEm: FieldRef<"OrganizacionalOrgao", 'DateTime'>
+    readonly criadoEm: FieldRef<"OrganizacionalOrgao", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"OrganizacionalOrgao", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalOrgao findUnique
+   */
+  export type OrganizacionalOrgaoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgao to fetch.
+     */
+    where: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgao findUniqueOrThrow
+   */
+  export type OrganizacionalOrgaoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgao to fetch.
+     */
+    where: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgao findFirst
+   */
+  export type OrganizacionalOrgaoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgao to fetch.
+     */
+    where?: OrganizacionalOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaos to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalOrgaos.
+     */
+    cursor?: OrganizacionalOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalOrgaos.
+     */
+    distinct?: OrganizacionalOrgaoScalarFieldEnum | OrganizacionalOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao findFirstOrThrow
+   */
+  export type OrganizacionalOrgaoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgao to fetch.
+     */
+    where?: OrganizacionalOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaos to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalOrgaos.
+     */
+    cursor?: OrganizacionalOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalOrgaos.
+     */
+    distinct?: OrganizacionalOrgaoScalarFieldEnum | OrganizacionalOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao findMany
+   */
+  export type OrganizacionalOrgaoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaos to fetch.
+     */
+    where?: OrganizacionalOrgaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaos to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizacionalOrgaos.
+     */
+    cursor?: OrganizacionalOrgaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaos.
+     */
+    skip?: number
+    distinct?: OrganizacionalOrgaoScalarFieldEnum | OrganizacionalOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao create
+   */
+  export type OrganizacionalOrgaoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizacionalOrgao.
+     */
+    data: XOR<OrganizacionalOrgaoCreateInput, OrganizacionalOrgaoUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizacionalOrgao createMany
+   */
+  export type OrganizacionalOrgaoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizacionalOrgaos.
+     */
+    data: OrganizacionalOrgaoCreateManyInput | OrganizacionalOrgaoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizacionalOrgao update
+   */
+  export type OrganizacionalOrgaoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizacionalOrgao.
+     */
+    data: XOR<OrganizacionalOrgaoUpdateInput, OrganizacionalOrgaoUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizacionalOrgao to update.
+     */
+    where: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgao updateMany
+   */
+  export type OrganizacionalOrgaoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizacionalOrgaos.
+     */
+    data: XOR<OrganizacionalOrgaoUpdateManyMutationInput, OrganizacionalOrgaoUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizacionalOrgaos to update
+     */
+    where?: OrganizacionalOrgaoWhereInput
+    /**
+     * Limit how many OrganizacionalOrgaos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalOrgao upsert
+   */
+  export type OrganizacionalOrgaoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizacionalOrgao to update in case it exists.
+     */
+    where: OrganizacionalOrgaoWhereUniqueInput
+    /**
+     * In case the OrganizacionalOrgao found by the `where` argument doesn't exist, create a new OrganizacionalOrgao with this data.
+     */
+    create: XOR<OrganizacionalOrgaoCreateInput, OrganizacionalOrgaoUncheckedCreateInput>
+    /**
+     * In case the OrganizacionalOrgao was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizacionalOrgaoUpdateInput, OrganizacionalOrgaoUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizacionalOrgao delete
+   */
+  export type OrganizacionalOrgaoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizacionalOrgao to delete.
+     */
+    where: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgao deleteMany
+   */
+  export type OrganizacionalOrgaoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalOrgaos to delete
+     */
+    where?: OrganizacionalOrgaoWhereInput
+    /**
+     * Limit how many OrganizacionalOrgaos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalOrgao.usuario
+   */
+  export type OrganizacionalOrgao$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgao.orgaoPai
+   */
+  export type OrganizacionalOrgao$orgaoPaiArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgao.subOrgaos
+   */
+  export type OrganizacionalOrgao$subOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoWhereInput
+    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoScalarFieldEnum | OrganizacionalOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao.gestorAtual
+   */
+  export type OrganizacionalOrgao$gestorAtualArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    where?: OrganizacionalGestorWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgao.enderecos
+   */
+  export type OrganizacionalOrgao$enderecosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    where?: OrganizacionalEnderecoWhereInput
+    orderBy?: OrganizacionalEnderecoOrderByWithRelationInput | OrganizacionalEnderecoOrderByWithRelationInput[]
+    cursor?: OrganizacionalEnderecoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalEnderecoScalarFieldEnum | OrganizacionalEnderecoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao.telefones
+   */
+  export type OrganizacionalOrgao$telefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    where?: OrganizacionalTelefoneWhereInput
+    orderBy?: OrganizacionalTelefoneOrderByWithRelationInput | OrganizacionalTelefoneOrderByWithRelationInput[]
+    cursor?: OrganizacionalTelefoneWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao.gestores
+   */
+  export type OrganizacionalOrgao$gestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao without action
+   */
+  export type OrganizacionalOrgaoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrganizacionalOrgaoGestor
+   */
+
+  export type AggregateOrganizacionalOrgaoGestor = {
+    _count: OrganizacionalOrgaoGestorCountAggregateOutputType | null
+    _min: OrganizacionalOrgaoGestorMinAggregateOutputType | null
+    _max: OrganizacionalOrgaoGestorMaxAggregateOutputType | null
+  }
+
+  export type OrganizacionalOrgaoGestorMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    orgaoId: string | null
+    usuarioId: string | null
+    gestorId: string | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalOrgaoGestorMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    orgaoId: string | null
+    usuarioId: string | null
+    gestorId: string | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalOrgaoGestorCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    orgaoId: number
+    usuarioId: number
+    gestorId: number
+    ativo: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type OrganizacionalOrgaoGestorMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    orgaoId?: true
+    usuarioId?: true
+    gestorId?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalOrgaoGestorMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    orgaoId?: true
+    usuarioId?: true
+    gestorId?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalOrgaoGestorCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    orgaoId?: true
+    usuarioId?: true
+    gestorId?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type OrganizacionalOrgaoGestorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalOrgaoGestor to aggregate.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizacionalOrgaoGestors
+    **/
+    _count?: true | OrganizacionalOrgaoGestorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizacionalOrgaoGestorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizacionalOrgaoGestorMaxAggregateInputType
+  }
+
+  export type GetOrganizacionalOrgaoGestorAggregateType<T extends OrganizacionalOrgaoGestorAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizacionalOrgaoGestor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizacionalOrgaoGestor[P]>
+      : GetScalarType<T[P], AggregateOrganizacionalOrgaoGestor[P]>
+  }
+
+
+
+
+  export type OrganizacionalOrgaoGestorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithAggregationInput | OrganizacionalOrgaoGestorOrderByWithAggregationInput[]
+    by: OrganizacionalOrgaoGestorScalarFieldEnum[] | OrganizacionalOrgaoGestorScalarFieldEnum
+    having?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizacionalOrgaoGestorCountAggregateInputType | true
+    _min?: OrganizacionalOrgaoGestorMinAggregateInputType
+    _max?: OrganizacionalOrgaoGestorMaxAggregateInputType
+  }
+
+  export type OrganizacionalOrgaoGestorGroupByOutputType = {
+    id: string
+    clienteId: string
+    orgaoId: string
+    usuarioId: string | null
+    gestorId: string
+    ativo: boolean
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: OrganizacionalOrgaoGestorCountAggregateOutputType | null
+    _min: OrganizacionalOrgaoGestorMinAggregateOutputType | null
+    _max: OrganizacionalOrgaoGestorMaxAggregateOutputType | null
+  }
+
+  type GetOrganizacionalOrgaoGestorGroupByPayload<T extends OrganizacionalOrgaoGestorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizacionalOrgaoGestorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizacionalOrgaoGestorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizacionalOrgaoGestorGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizacionalOrgaoGestorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizacionalOrgaoGestorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    orgaoId?: boolean
+    usuarioId?: boolean
+    gestorId?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+    usuario?: boolean | OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs>
+    gestor?: boolean | OrganizacionalGestorDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizacionalOrgaoGestor"]>
+
+
+
+  export type OrganizacionalOrgaoGestorSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    orgaoId?: boolean
+    usuarioId?: boolean
+    gestorId?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type OrganizacionalOrgaoGestorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "orgaoId" | "usuarioId" | "gestorId" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalOrgaoGestor"]>
+  export type OrganizacionalOrgaoGestorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+    usuario?: boolean | OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs>
+    gestor?: boolean | OrganizacionalGestorDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizacionalOrgaoGestorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizacionalOrgaoGestor"
+    objects: {
+      orgao: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      gestor: Prisma.$OrganizacionalGestorPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      orgaoId: string
+      usuarioId: string | null
+      gestorId: string
+      ativo: boolean
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["organizacionalOrgaoGestor"]>
+    composites: {}
+  }
+
+  type OrganizacionalOrgaoGestorGetPayload<S extends boolean | null | undefined | OrganizacionalOrgaoGestorDefaultArgs> = $Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload, S>
+
+  type OrganizacionalOrgaoGestorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizacionalOrgaoGestorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizacionalOrgaoGestorCountAggregateInputType | true
+    }
+
+  export interface OrganizacionalOrgaoGestorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizacionalOrgaoGestor'], meta: { name: 'OrganizacionalOrgaoGestor' } }
+    /**
+     * Find zero or one OrganizacionalOrgaoGestor that matches the filter.
+     * @param {OrganizacionalOrgaoGestorFindUniqueArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizacionalOrgaoGestorFindUniqueArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorFindUniqueArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizacionalOrgaoGestor that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizacionalOrgaoGestorFindUniqueOrThrowArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizacionalOrgaoGestorFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalOrgaoGestor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorFindFirstArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizacionalOrgaoGestorFindFirstArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorFindFirstArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalOrgaoGestor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorFindFirstOrThrowArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizacionalOrgaoGestorFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizacionalOrgaoGestors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestors = await prisma.organizacionalOrgaoGestor.findMany()
+     * 
+     * // Get first 10 OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestors = await prisma.organizacionalOrgaoGestor.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizacionalOrgaoGestorWithIdOnly = await prisma.organizacionalOrgaoGestor.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizacionalOrgaoGestorFindManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorCreateArgs} args - Arguments to create a OrganizacionalOrgaoGestor.
+     * @example
+     * // Create one OrganizacionalOrgaoGestor
+     * const OrganizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.create({
+     *   data: {
+     *     // ... data to create a OrganizacionalOrgaoGestor
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizacionalOrgaoGestorCreateArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorCreateArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizacionalOrgaoGestors.
+     * @param {OrganizacionalOrgaoGestorCreateManyArgs} args - Arguments to create many OrganizacionalOrgaoGestors.
+     * @example
+     * // Create many OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizacionalOrgaoGestorCreateManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorDeleteArgs} args - Arguments to delete one OrganizacionalOrgaoGestor.
+     * @example
+     * // Delete one OrganizacionalOrgaoGestor
+     * const OrganizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizacionalOrgaoGestor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizacionalOrgaoGestorDeleteArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorDeleteArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorUpdateArgs} args - Arguments to update one OrganizacionalOrgaoGestor.
+     * @example
+     * // Update one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizacionalOrgaoGestorUpdateArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorUpdateArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizacionalOrgaoGestors.
+     * @param {OrganizacionalOrgaoGestorDeleteManyArgs} args - Arguments to filter OrganizacionalOrgaoGestors to delete.
+     * @example
+     * // Delete a few OrganizacionalOrgaoGestors
+     * const { count } = await prisma.organizacionalOrgaoGestor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizacionalOrgaoGestorDeleteManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizacionalOrgaoGestors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizacionalOrgaoGestorUpdateManyArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorUpsertArgs} args - Arguments to update or create a OrganizacionalOrgaoGestor.
+     * @example
+     * // Update or create a OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.upsert({
+     *   create: {
+     *     // ... data to create a OrganizacionalOrgaoGestor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizacionalOrgaoGestor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizacionalOrgaoGestorUpsertArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorUpsertArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizacionalOrgaoGestors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorCountArgs} args - Arguments to filter OrganizacionalOrgaoGestors to count.
+     * @example
+     * // Count the number of OrganizacionalOrgaoGestors
+     * const count = await prisma.organizacionalOrgaoGestor.count({
+     *   where: {
+     *     // ... the filter for the OrganizacionalOrgaoGestors we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizacionalOrgaoGestorCountArgs>(
+      args?: Subset<T, OrganizacionalOrgaoGestorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizacionalOrgaoGestorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizacionalOrgaoGestor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizacionalOrgaoGestorAggregateArgs>(args: Subset<T, OrganizacionalOrgaoGestorAggregateArgs>): Prisma.PrismaPromise<GetOrganizacionalOrgaoGestorAggregateType<T>>
+
+    /**
+     * Group by OrganizacionalOrgaoGestor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizacionalOrgaoGestorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizacionalOrgaoGestorGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizacionalOrgaoGestorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizacionalOrgaoGestorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizacionalOrgaoGestorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizacionalOrgaoGestor model
+   */
+  readonly fields: OrganizacionalOrgaoGestorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizacionalOrgaoGestor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizacionalOrgaoGestorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    orgao<T extends OrganizacionalOrgaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoDefaultArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    usuario<T extends OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    gestor<T extends OrganizacionalGestorDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestorDefaultArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizacionalOrgaoGestor model
+   */
+  interface OrganizacionalOrgaoGestorFieldRefs {
+    readonly id: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly clienteId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly orgaoId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly usuarioId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly gestorId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly ativo: FieldRef<"OrganizacionalOrgaoGestor", 'Boolean'>
+    readonly criadoEm: FieldRef<"OrganizacionalOrgaoGestor", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"OrganizacionalOrgaoGestor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalOrgaoGestor findUnique
+   */
+  export type OrganizacionalOrgaoGestorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findUniqueOrThrow
+   */
+  export type OrganizacionalOrgaoGestorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findFirst
+   */
+  export type OrganizacionalOrgaoGestorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalOrgaoGestors.
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalOrgaoGestors.
+     */
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findFirstOrThrow
+   */
+  export type OrganizacionalOrgaoGestorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalOrgaoGestors.
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalOrgaoGestors.
+     */
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findMany
+   */
+  export type OrganizacionalOrgaoGestorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestors to fetch.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizacionalOrgaoGestors.
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor create
+   */
+  export type OrganizacionalOrgaoGestorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizacionalOrgaoGestor.
+     */
+    data: XOR<OrganizacionalOrgaoGestorCreateInput, OrganizacionalOrgaoGestorUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor createMany
+   */
+  export type OrganizacionalOrgaoGestorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizacionalOrgaoGestors.
+     */
+    data: OrganizacionalOrgaoGestorCreateManyInput | OrganizacionalOrgaoGestorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor update
+   */
+  export type OrganizacionalOrgaoGestorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizacionalOrgaoGestor.
+     */
+    data: XOR<OrganizacionalOrgaoGestorUpdateInput, OrganizacionalOrgaoGestorUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizacionalOrgaoGestor to update.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor updateMany
+   */
+  export type OrganizacionalOrgaoGestorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizacionalOrgaoGestors.
+     */
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizacionalOrgaoGestors to update
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * Limit how many OrganizacionalOrgaoGestors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor upsert
+   */
+  export type OrganizacionalOrgaoGestorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizacionalOrgaoGestor to update in case it exists.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * In case the OrganizacionalOrgaoGestor found by the `where` argument doesn't exist, create a new OrganizacionalOrgaoGestor with this data.
+     */
+    create: XOR<OrganizacionalOrgaoGestorCreateInput, OrganizacionalOrgaoGestorUncheckedCreateInput>
+    /**
+     * In case the OrganizacionalOrgaoGestor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizacionalOrgaoGestorUpdateInput, OrganizacionalOrgaoGestorUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor delete
+   */
+  export type OrganizacionalOrgaoGestorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizacionalOrgaoGestor to delete.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor deleteMany
+   */
+  export type OrganizacionalOrgaoGestorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalOrgaoGestors to delete
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * Limit how many OrganizacionalOrgaoGestors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor.usuario
+   */
+  export type OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor without action
+   */
+  export type OrganizacionalOrgaoGestorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrganizacionalGestor
+   */
+
+  export type AggregateOrganizacionalGestor = {
+    _count: OrganizacionalGestorCountAggregateOutputType | null
+    _min: OrganizacionalGestorMinAggregateOutputType | null
+    _max: OrganizacionalGestorMaxAggregateOutputType | null
+  }
+
+  export type OrganizacionalGestorMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    cargo: string | null
+    email: string | null
+    telefone: string | null
+    fotoUrl: string | null
+    inicioGestao: Date | null
+    fimGestao: Date | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalGestorMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    cargo: string | null
+    email: string | null
+    telefone: string | null
+    fotoUrl: string | null
+    inicioGestao: Date | null
+    fimGestao: Date | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalGestorCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    nome: number
+    cargo: number
+    email: number
+    telefone: number
+    fotoUrl: number
+    inicioGestao: number
+    fimGestao: number
+    ativo: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type OrganizacionalGestorMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    cargo?: true
+    email?: true
+    telefone?: true
+    fotoUrl?: true
+    inicioGestao?: true
+    fimGestao?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalGestorMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    cargo?: true
+    email?: true
+    telefone?: true
+    fotoUrl?: true
+    inicioGestao?: true
+    fimGestao?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalGestorCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    cargo?: true
+    email?: true
+    telefone?: true
+    fotoUrl?: true
+    inicioGestao?: true
+    fimGestao?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type OrganizacionalGestorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalGestor to aggregate.
+     */
+    where?: OrganizacionalGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalGestors to fetch.
+     */
+    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizacionalGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizacionalGestors
+    **/
+    _count?: true | OrganizacionalGestorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizacionalGestorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizacionalGestorMaxAggregateInputType
+  }
+
+  export type GetOrganizacionalGestorAggregateType<T extends OrganizacionalGestorAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizacionalGestor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizacionalGestor[P]>
+      : GetScalarType<T[P], AggregateOrganizacionalGestor[P]>
+  }
+
+
+
+
+  export type OrganizacionalGestorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalGestorWhereInput
+    orderBy?: OrganizacionalGestorOrderByWithAggregationInput | OrganizacionalGestorOrderByWithAggregationInput[]
+    by: OrganizacionalGestorScalarFieldEnum[] | OrganizacionalGestorScalarFieldEnum
+    having?: OrganizacionalGestorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizacionalGestorCountAggregateInputType | true
+    _min?: OrganizacionalGestorMinAggregateInputType
+    _max?: OrganizacionalGestorMaxAggregateInputType
+  }
+
+  export type OrganizacionalGestorGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    nome: string
+    cargo: string
+    email: string | null
+    telefone: string | null
+    fotoUrl: string | null
+    inicioGestao: Date | null
+    fimGestao: Date | null
+    ativo: boolean
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: OrganizacionalGestorCountAggregateOutputType | null
+    _min: OrganizacionalGestorMinAggregateOutputType | null
+    _max: OrganizacionalGestorMaxAggregateOutputType | null
+  }
+
+  type GetOrganizacionalGestorGroupByPayload<T extends OrganizacionalGestorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizacionalGestorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizacionalGestorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizacionalGestorGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizacionalGestorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizacionalGestorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    cargo?: boolean
+    email?: boolean
+    telefone?: boolean
+    fotoUrl?: boolean
+    inicioGestao?: boolean
+    fimGestao?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    usuario?: boolean | OrganizacionalGestor$usuarioArgs<ExtArgs>
+    orgaoResponsavel?: boolean | OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>
+    orgaos?: boolean | OrganizacionalGestor$orgaosArgs<ExtArgs>
+    _count?: boolean | OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizacionalGestor"]>
+
+
+
+  export type OrganizacionalGestorSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    cargo?: boolean
+    email?: boolean
+    telefone?: boolean
+    fotoUrl?: boolean
+    inicioGestao?: boolean
+    fimGestao?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type OrganizacionalGestorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "cargo" | "email" | "telefone" | "fotoUrl" | "inicioGestao" | "fimGestao" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalGestor"]>
+  export type OrganizacionalGestorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | OrganizacionalGestor$usuarioArgs<ExtArgs>
+    orgaoResponsavel?: boolean | OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>
+    orgaos?: boolean | OrganizacionalGestor$orgaosArgs<ExtArgs>
+    _count?: boolean | OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizacionalGestorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizacionalGestor"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      orgaoResponsavel: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
+      orgaos: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      nome: string
+      cargo: string
+      email: string | null
+      telefone: string | null
+      fotoUrl: string | null
+      inicioGestao: Date | null
+      fimGestao: Date | null
+      ativo: boolean
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["organizacionalGestor"]>
+    composites: {}
+  }
+
+  type OrganizacionalGestorGetPayload<S extends boolean | null | undefined | OrganizacionalGestorDefaultArgs> = $Result.GetResult<Prisma.$OrganizacionalGestorPayload, S>
+
+  type OrganizacionalGestorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizacionalGestorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizacionalGestorCountAggregateInputType | true
+    }
+
+  export interface OrganizacionalGestorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizacionalGestor'], meta: { name: 'OrganizacionalGestor' } }
+    /**
+     * Find zero or one OrganizacionalGestor that matches the filter.
+     * @param {OrganizacionalGestorFindUniqueArgs} args - Arguments to find a OrganizacionalGestor
+     * @example
+     * // Get one OrganizacionalGestor
+     * const organizacionalGestor = await prisma.organizacionalGestor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizacionalGestorFindUniqueArgs>(args: SelectSubset<T, OrganizacionalGestorFindUniqueArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizacionalGestor that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizacionalGestorFindUniqueOrThrowArgs} args - Arguments to find a OrganizacionalGestor
+     * @example
+     * // Get one OrganizacionalGestor
+     * const organizacionalGestor = await prisma.organizacionalGestor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizacionalGestorFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizacionalGestorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalGestor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorFindFirstArgs} args - Arguments to find a OrganizacionalGestor
+     * @example
+     * // Get one OrganizacionalGestor
+     * const organizacionalGestor = await prisma.organizacionalGestor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizacionalGestorFindFirstArgs>(args?: SelectSubset<T, OrganizacionalGestorFindFirstArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalGestor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorFindFirstOrThrowArgs} args - Arguments to find a OrganizacionalGestor
+     * @example
+     * // Get one OrganizacionalGestor
+     * const organizacionalGestor = await prisma.organizacionalGestor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizacionalGestorFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizacionalGestorFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizacionalGestors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizacionalGestors
+     * const organizacionalGestors = await prisma.organizacionalGestor.findMany()
+     * 
+     * // Get first 10 OrganizacionalGestors
+     * const organizacionalGestors = await prisma.organizacionalGestor.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizacionalGestorWithIdOnly = await prisma.organizacionalGestor.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizacionalGestorFindManyArgs>(args?: SelectSubset<T, OrganizacionalGestorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizacionalGestor.
+     * @param {OrganizacionalGestorCreateArgs} args - Arguments to create a OrganizacionalGestor.
+     * @example
+     * // Create one OrganizacionalGestor
+     * const OrganizacionalGestor = await prisma.organizacionalGestor.create({
+     *   data: {
+     *     // ... data to create a OrganizacionalGestor
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizacionalGestorCreateArgs>(args: SelectSubset<T, OrganizacionalGestorCreateArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizacionalGestors.
+     * @param {OrganizacionalGestorCreateManyArgs} args - Arguments to create many OrganizacionalGestors.
+     * @example
+     * // Create many OrganizacionalGestors
+     * const organizacionalGestor = await prisma.organizacionalGestor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizacionalGestorCreateManyArgs>(args?: SelectSubset<T, OrganizacionalGestorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OrganizacionalGestor.
+     * @param {OrganizacionalGestorDeleteArgs} args - Arguments to delete one OrganizacionalGestor.
+     * @example
+     * // Delete one OrganizacionalGestor
+     * const OrganizacionalGestor = await prisma.organizacionalGestor.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizacionalGestor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizacionalGestorDeleteArgs>(args: SelectSubset<T, OrganizacionalGestorDeleteArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizacionalGestor.
+     * @param {OrganizacionalGestorUpdateArgs} args - Arguments to update one OrganizacionalGestor.
+     * @example
+     * // Update one OrganizacionalGestor
+     * const organizacionalGestor = await prisma.organizacionalGestor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizacionalGestorUpdateArgs>(args: SelectSubset<T, OrganizacionalGestorUpdateArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizacionalGestors.
+     * @param {OrganizacionalGestorDeleteManyArgs} args - Arguments to filter OrganizacionalGestors to delete.
+     * @example
+     * // Delete a few OrganizacionalGestors
+     * const { count } = await prisma.organizacionalGestor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizacionalGestorDeleteManyArgs>(args?: SelectSubset<T, OrganizacionalGestorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizacionalGestors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizacionalGestors
+     * const organizacionalGestor = await prisma.organizacionalGestor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizacionalGestorUpdateManyArgs>(args: SelectSubset<T, OrganizacionalGestorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OrganizacionalGestor.
+     * @param {OrganizacionalGestorUpsertArgs} args - Arguments to update or create a OrganizacionalGestor.
+     * @example
+     * // Update or create a OrganizacionalGestor
+     * const organizacionalGestor = await prisma.organizacionalGestor.upsert({
+     *   create: {
+     *     // ... data to create a OrganizacionalGestor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizacionalGestor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizacionalGestorUpsertArgs>(args: SelectSubset<T, OrganizacionalGestorUpsertArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizacionalGestors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorCountArgs} args - Arguments to filter OrganizacionalGestors to count.
+     * @example
+     * // Count the number of OrganizacionalGestors
+     * const count = await prisma.organizacionalGestor.count({
+     *   where: {
+     *     // ... the filter for the OrganizacionalGestors we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizacionalGestorCountArgs>(
+      args?: Subset<T, OrganizacionalGestorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizacionalGestorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizacionalGestor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizacionalGestorAggregateArgs>(args: Subset<T, OrganizacionalGestorAggregateArgs>): Prisma.PrismaPromise<GetOrganizacionalGestorAggregateType<T>>
+
+    /**
+     * Group by OrganizacionalGestor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalGestorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizacionalGestorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizacionalGestorGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizacionalGestorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizacionalGestorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizacionalGestorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizacionalGestor model
+   */
+  readonly fields: OrganizacionalGestorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizacionalGestor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizacionalGestorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends OrganizacionalGestor$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgaoResponsavel<T extends OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgaos<T extends OrganizacionalGestor$orgaosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizacionalGestor model
+   */
+  interface OrganizacionalGestorFieldRefs {
+    readonly id: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly clienteId: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly usuarioId: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly nome: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly cargo: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly email: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly telefone: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly fotoUrl: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly inicioGestao: FieldRef<"OrganizacionalGestor", 'DateTime'>
+    readonly fimGestao: FieldRef<"OrganizacionalGestor", 'DateTime'>
+    readonly ativo: FieldRef<"OrganizacionalGestor", 'Boolean'>
+    readonly excluidoEm: FieldRef<"OrganizacionalGestor", 'DateTime'>
+    readonly criadoEm: FieldRef<"OrganizacionalGestor", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"OrganizacionalGestor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalGestor findUnique
+   */
+  export type OrganizacionalGestorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalGestor to fetch.
+     */
+    where: OrganizacionalGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalGestor findUniqueOrThrow
+   */
+  export type OrganizacionalGestorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalGestor to fetch.
+     */
+    where: OrganizacionalGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalGestor findFirst
+   */
+  export type OrganizacionalGestorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalGestor to fetch.
+     */
+    where?: OrganizacionalGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalGestors to fetch.
+     */
+    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalGestors.
+     */
+    cursor?: OrganizacionalGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalGestors.
+     */
+    distinct?: OrganizacionalGestorScalarFieldEnum | OrganizacionalGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalGestor findFirstOrThrow
+   */
+  export type OrganizacionalGestorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalGestor to fetch.
+     */
+    where?: OrganizacionalGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalGestors to fetch.
+     */
+    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalGestors.
+     */
+    cursor?: OrganizacionalGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalGestors.
+     */
+    distinct?: OrganizacionalGestorScalarFieldEnum | OrganizacionalGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalGestor findMany
+   */
+  export type OrganizacionalGestorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalGestors to fetch.
+     */
+    where?: OrganizacionalGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalGestors to fetch.
+     */
+    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizacionalGestors.
+     */
+    cursor?: OrganizacionalGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalGestors.
+     */
+    skip?: number
+    distinct?: OrganizacionalGestorScalarFieldEnum | OrganizacionalGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalGestor create
+   */
+  export type OrganizacionalGestorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizacionalGestor.
+     */
+    data: XOR<OrganizacionalGestorCreateInput, OrganizacionalGestorUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizacionalGestor createMany
+   */
+  export type OrganizacionalGestorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizacionalGestors.
+     */
+    data: OrganizacionalGestorCreateManyInput | OrganizacionalGestorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizacionalGestor update
+   */
+  export type OrganizacionalGestorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizacionalGestor.
+     */
+    data: XOR<OrganizacionalGestorUpdateInput, OrganizacionalGestorUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizacionalGestor to update.
+     */
+    where: OrganizacionalGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalGestor updateMany
+   */
+  export type OrganizacionalGestorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizacionalGestors.
+     */
+    data: XOR<OrganizacionalGestorUpdateManyMutationInput, OrganizacionalGestorUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizacionalGestors to update
+     */
+    where?: OrganizacionalGestorWhereInput
+    /**
+     * Limit how many OrganizacionalGestors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalGestor upsert
+   */
+  export type OrganizacionalGestorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizacionalGestor to update in case it exists.
+     */
+    where: OrganizacionalGestorWhereUniqueInput
+    /**
+     * In case the OrganizacionalGestor found by the `where` argument doesn't exist, create a new OrganizacionalGestor with this data.
+     */
+    create: XOR<OrganizacionalGestorCreateInput, OrganizacionalGestorUncheckedCreateInput>
+    /**
+     * In case the OrganizacionalGestor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizacionalGestorUpdateInput, OrganizacionalGestorUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizacionalGestor delete
+   */
+  export type OrganizacionalGestorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizacionalGestor to delete.
+     */
+    where: OrganizacionalGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalGestor deleteMany
+   */
+  export type OrganizacionalGestorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalGestors to delete
+     */
+    where?: OrganizacionalGestorWhereInput
+    /**
+     * Limit how many OrganizacionalGestors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalGestor.usuario
+   */
+  export type OrganizacionalGestor$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * OrganizacionalGestor.orgaoResponsavel
+   */
+  export type OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  /**
+   * OrganizacionalGestor.orgaos
+   */
+  export type OrganizacionalGestor$orgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalGestor without action
+   */
+  export type OrganizacionalGestorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrganizacionalEndereco
+   */
+
+  export type AggregateOrganizacionalEndereco = {
+    _count: OrganizacionalEnderecoCountAggregateOutputType | null
+    _min: OrganizacionalEnderecoMinAggregateOutputType | null
+    _max: OrganizacionalEnderecoMaxAggregateOutputType | null
+  }
+
+  export type OrganizacionalEnderecoMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    orgaoId: string | null
+    logradouro: string | null
+    numero: string | null
+    complemento: string | null
+    bairro: string | null
+    cidade: string | null
+    estado: string | null
+    cep: string | null
+    referencia: string | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalEnderecoMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    orgaoId: string | null
+    logradouro: string | null
+    numero: string | null
+    complemento: string | null
+    bairro: string | null
+    cidade: string | null
+    estado: string | null
+    cep: string | null
+    referencia: string | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalEnderecoCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    orgaoId: number
+    logradouro: number
+    numero: number
+    complemento: number
+    bairro: number
+    cidade: number
+    estado: number
+    cep: number
+    referencia: number
+    ativo: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type OrganizacionalEnderecoMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    orgaoId?: true
+    logradouro?: true
+    numero?: true
+    complemento?: true
+    bairro?: true
+    cidade?: true
+    estado?: true
+    cep?: true
+    referencia?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalEnderecoMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    orgaoId?: true
+    logradouro?: true
+    numero?: true
+    complemento?: true
+    bairro?: true
+    cidade?: true
+    estado?: true
+    cep?: true
+    referencia?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalEnderecoCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    orgaoId?: true
+    logradouro?: true
+    numero?: true
+    complemento?: true
+    bairro?: true
+    cidade?: true
+    estado?: true
+    cep?: true
+    referencia?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type OrganizacionalEnderecoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalEndereco to aggregate.
+     */
+    where?: OrganizacionalEnderecoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalEnderecos to fetch.
+     */
+    orderBy?: OrganizacionalEnderecoOrderByWithRelationInput | OrganizacionalEnderecoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizacionalEnderecoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalEnderecos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalEnderecos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizacionalEnderecos
+    **/
+    _count?: true | OrganizacionalEnderecoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizacionalEnderecoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizacionalEnderecoMaxAggregateInputType
+  }
+
+  export type GetOrganizacionalEnderecoAggregateType<T extends OrganizacionalEnderecoAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizacionalEndereco]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizacionalEndereco[P]>
+      : GetScalarType<T[P], AggregateOrganizacionalEndereco[P]>
+  }
+
+
+
+
+  export type OrganizacionalEnderecoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalEnderecoWhereInput
+    orderBy?: OrganizacionalEnderecoOrderByWithAggregationInput | OrganizacionalEnderecoOrderByWithAggregationInput[]
+    by: OrganizacionalEnderecoScalarFieldEnum[] | OrganizacionalEnderecoScalarFieldEnum
+    having?: OrganizacionalEnderecoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizacionalEnderecoCountAggregateInputType | true
+    _min?: OrganizacionalEnderecoMinAggregateInputType
+    _max?: OrganizacionalEnderecoMaxAggregateInputType
+  }
+
+  export type OrganizacionalEnderecoGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    orgaoId: string
+    logradouro: string
+    numero: string | null
+    complemento: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep: string | null
+    referencia: string | null
+    ativo: boolean
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: OrganizacionalEnderecoCountAggregateOutputType | null
+    _min: OrganizacionalEnderecoMinAggregateOutputType | null
+    _max: OrganizacionalEnderecoMaxAggregateOutputType | null
+  }
+
+  type GetOrganizacionalEnderecoGroupByPayload<T extends OrganizacionalEnderecoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizacionalEnderecoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizacionalEnderecoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizacionalEnderecoGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizacionalEnderecoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizacionalEnderecoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    orgaoId?: boolean
+    logradouro?: boolean
+    numero?: boolean
+    complemento?: boolean
+    bairro?: boolean
+    cidade?: boolean
+    estado?: boolean
+    cep?: boolean
+    referencia?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    usuario?: boolean | OrganizacionalEndereco$usuarioArgs<ExtArgs>
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizacionalEndereco"]>
+
+
+
+  export type OrganizacionalEnderecoSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    orgaoId?: boolean
+    logradouro?: boolean
+    numero?: boolean
+    complemento?: boolean
+    bairro?: boolean
+    cidade?: boolean
+    estado?: boolean
+    cep?: boolean
+    referencia?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type OrganizacionalEnderecoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "orgaoId" | "logradouro" | "numero" | "complemento" | "bairro" | "cidade" | "estado" | "cep" | "referencia" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalEndereco"]>
+  export type OrganizacionalEnderecoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | OrganizacionalEndereco$usuarioArgs<ExtArgs>
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizacionalEnderecoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizacionalEndereco"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      orgao: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      orgaoId: string
+      logradouro: string
+      numero: string | null
+      complemento: string | null
+      bairro: string
+      cidade: string
+      estado: string
+      cep: string | null
+      referencia: string | null
+      ativo: boolean
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["organizacionalEndereco"]>
+    composites: {}
+  }
+
+  type OrganizacionalEnderecoGetPayload<S extends boolean | null | undefined | OrganizacionalEnderecoDefaultArgs> = $Result.GetResult<Prisma.$OrganizacionalEnderecoPayload, S>
+
+  type OrganizacionalEnderecoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizacionalEnderecoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizacionalEnderecoCountAggregateInputType | true
+    }
+
+  export interface OrganizacionalEnderecoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizacionalEndereco'], meta: { name: 'OrganizacionalEndereco' } }
+    /**
+     * Find zero or one OrganizacionalEndereco that matches the filter.
+     * @param {OrganizacionalEnderecoFindUniqueArgs} args - Arguments to find a OrganizacionalEndereco
+     * @example
+     * // Get one OrganizacionalEndereco
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizacionalEnderecoFindUniqueArgs>(args: SelectSubset<T, OrganizacionalEnderecoFindUniqueArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizacionalEndereco that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizacionalEnderecoFindUniqueOrThrowArgs} args - Arguments to find a OrganizacionalEndereco
+     * @example
+     * // Get one OrganizacionalEndereco
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizacionalEnderecoFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizacionalEnderecoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalEndereco that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoFindFirstArgs} args - Arguments to find a OrganizacionalEndereco
+     * @example
+     * // Get one OrganizacionalEndereco
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizacionalEnderecoFindFirstArgs>(args?: SelectSubset<T, OrganizacionalEnderecoFindFirstArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalEndereco that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoFindFirstOrThrowArgs} args - Arguments to find a OrganizacionalEndereco
+     * @example
+     * // Get one OrganizacionalEndereco
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizacionalEnderecoFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizacionalEnderecoFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizacionalEnderecos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizacionalEnderecos
+     * const organizacionalEnderecos = await prisma.organizacionalEndereco.findMany()
+     * 
+     * // Get first 10 OrganizacionalEnderecos
+     * const organizacionalEnderecos = await prisma.organizacionalEndereco.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizacionalEnderecoWithIdOnly = await prisma.organizacionalEndereco.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizacionalEnderecoFindManyArgs>(args?: SelectSubset<T, OrganizacionalEnderecoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizacionalEndereco.
+     * @param {OrganizacionalEnderecoCreateArgs} args - Arguments to create a OrganizacionalEndereco.
+     * @example
+     * // Create one OrganizacionalEndereco
+     * const OrganizacionalEndereco = await prisma.organizacionalEndereco.create({
+     *   data: {
+     *     // ... data to create a OrganizacionalEndereco
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizacionalEnderecoCreateArgs>(args: SelectSubset<T, OrganizacionalEnderecoCreateArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizacionalEnderecos.
+     * @param {OrganizacionalEnderecoCreateManyArgs} args - Arguments to create many OrganizacionalEnderecos.
+     * @example
+     * // Create many OrganizacionalEnderecos
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizacionalEnderecoCreateManyArgs>(args?: SelectSubset<T, OrganizacionalEnderecoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OrganizacionalEndereco.
+     * @param {OrganizacionalEnderecoDeleteArgs} args - Arguments to delete one OrganizacionalEndereco.
+     * @example
+     * // Delete one OrganizacionalEndereco
+     * const OrganizacionalEndereco = await prisma.organizacionalEndereco.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizacionalEndereco
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizacionalEnderecoDeleteArgs>(args: SelectSubset<T, OrganizacionalEnderecoDeleteArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizacionalEndereco.
+     * @param {OrganizacionalEnderecoUpdateArgs} args - Arguments to update one OrganizacionalEndereco.
+     * @example
+     * // Update one OrganizacionalEndereco
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizacionalEnderecoUpdateArgs>(args: SelectSubset<T, OrganizacionalEnderecoUpdateArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizacionalEnderecos.
+     * @param {OrganizacionalEnderecoDeleteManyArgs} args - Arguments to filter OrganizacionalEnderecos to delete.
+     * @example
+     * // Delete a few OrganizacionalEnderecos
+     * const { count } = await prisma.organizacionalEndereco.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizacionalEnderecoDeleteManyArgs>(args?: SelectSubset<T, OrganizacionalEnderecoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizacionalEnderecos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizacionalEnderecos
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizacionalEnderecoUpdateManyArgs>(args: SelectSubset<T, OrganizacionalEnderecoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OrganizacionalEndereco.
+     * @param {OrganizacionalEnderecoUpsertArgs} args - Arguments to update or create a OrganizacionalEndereco.
+     * @example
+     * // Update or create a OrganizacionalEndereco
+     * const organizacionalEndereco = await prisma.organizacionalEndereco.upsert({
+     *   create: {
+     *     // ... data to create a OrganizacionalEndereco
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizacionalEndereco we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizacionalEnderecoUpsertArgs>(args: SelectSubset<T, OrganizacionalEnderecoUpsertArgs<ExtArgs>>): Prisma__OrganizacionalEnderecoClient<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizacionalEnderecos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoCountArgs} args - Arguments to filter OrganizacionalEnderecos to count.
+     * @example
+     * // Count the number of OrganizacionalEnderecos
+     * const count = await prisma.organizacionalEndereco.count({
+     *   where: {
+     *     // ... the filter for the OrganizacionalEnderecos we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizacionalEnderecoCountArgs>(
+      args?: Subset<T, OrganizacionalEnderecoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizacionalEnderecoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizacionalEndereco.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizacionalEnderecoAggregateArgs>(args: Subset<T, OrganizacionalEnderecoAggregateArgs>): Prisma.PrismaPromise<GetOrganizacionalEnderecoAggregateType<T>>
+
+    /**
+     * Group by OrganizacionalEndereco.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalEnderecoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizacionalEnderecoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizacionalEnderecoGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizacionalEnderecoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizacionalEnderecoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizacionalEnderecoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizacionalEndereco model
+   */
+  readonly fields: OrganizacionalEnderecoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizacionalEndereco.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizacionalEnderecoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends OrganizacionalEndereco$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalEndereco$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgao<T extends OrganizacionalOrgaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoDefaultArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizacionalEndereco model
+   */
+  interface OrganizacionalEnderecoFieldRefs {
+    readonly id: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly clienteId: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly usuarioId: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly orgaoId: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly logradouro: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly numero: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly complemento: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly bairro: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly cidade: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly estado: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly cep: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly referencia: FieldRef<"OrganizacionalEndereco", 'String'>
+    readonly ativo: FieldRef<"OrganizacionalEndereco", 'Boolean'>
+    readonly excluidoEm: FieldRef<"OrganizacionalEndereco", 'DateTime'>
+    readonly criadoEm: FieldRef<"OrganizacionalEndereco", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"OrganizacionalEndereco", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalEndereco findUnique
+   */
+  export type OrganizacionalEnderecoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalEndereco to fetch.
+     */
+    where: OrganizacionalEnderecoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalEndereco findUniqueOrThrow
+   */
+  export type OrganizacionalEnderecoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalEndereco to fetch.
+     */
+    where: OrganizacionalEnderecoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalEndereco findFirst
+   */
+  export type OrganizacionalEnderecoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalEndereco to fetch.
+     */
+    where?: OrganizacionalEnderecoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalEnderecos to fetch.
+     */
+    orderBy?: OrganizacionalEnderecoOrderByWithRelationInput | OrganizacionalEnderecoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalEnderecos.
+     */
+    cursor?: OrganizacionalEnderecoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalEnderecos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalEnderecos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalEnderecos.
+     */
+    distinct?: OrganizacionalEnderecoScalarFieldEnum | OrganizacionalEnderecoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalEndereco findFirstOrThrow
+   */
+  export type OrganizacionalEnderecoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalEndereco to fetch.
+     */
+    where?: OrganizacionalEnderecoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalEnderecos to fetch.
+     */
+    orderBy?: OrganizacionalEnderecoOrderByWithRelationInput | OrganizacionalEnderecoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalEnderecos.
+     */
+    cursor?: OrganizacionalEnderecoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalEnderecos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalEnderecos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalEnderecos.
+     */
+    distinct?: OrganizacionalEnderecoScalarFieldEnum | OrganizacionalEnderecoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalEndereco findMany
+   */
+  export type OrganizacionalEnderecoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalEnderecos to fetch.
+     */
+    where?: OrganizacionalEnderecoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalEnderecos to fetch.
+     */
+    orderBy?: OrganizacionalEnderecoOrderByWithRelationInput | OrganizacionalEnderecoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizacionalEnderecos.
+     */
+    cursor?: OrganizacionalEnderecoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalEnderecos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalEnderecos.
+     */
+    skip?: number
+    distinct?: OrganizacionalEnderecoScalarFieldEnum | OrganizacionalEnderecoScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalEndereco create
+   */
+  export type OrganizacionalEnderecoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizacionalEndereco.
+     */
+    data: XOR<OrganizacionalEnderecoCreateInput, OrganizacionalEnderecoUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizacionalEndereco createMany
+   */
+  export type OrganizacionalEnderecoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizacionalEnderecos.
+     */
+    data: OrganizacionalEnderecoCreateManyInput | OrganizacionalEnderecoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizacionalEndereco update
+   */
+  export type OrganizacionalEnderecoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizacionalEndereco.
+     */
+    data: XOR<OrganizacionalEnderecoUpdateInput, OrganizacionalEnderecoUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizacionalEndereco to update.
+     */
+    where: OrganizacionalEnderecoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalEndereco updateMany
+   */
+  export type OrganizacionalEnderecoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizacionalEnderecos.
+     */
+    data: XOR<OrganizacionalEnderecoUpdateManyMutationInput, OrganizacionalEnderecoUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizacionalEnderecos to update
+     */
+    where?: OrganizacionalEnderecoWhereInput
+    /**
+     * Limit how many OrganizacionalEnderecos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalEndereco upsert
+   */
+  export type OrganizacionalEnderecoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizacionalEndereco to update in case it exists.
+     */
+    where: OrganizacionalEnderecoWhereUniqueInput
+    /**
+     * In case the OrganizacionalEndereco found by the `where` argument doesn't exist, create a new OrganizacionalEndereco with this data.
+     */
+    create: XOR<OrganizacionalEnderecoCreateInput, OrganizacionalEnderecoUncheckedCreateInput>
+    /**
+     * In case the OrganizacionalEndereco was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizacionalEnderecoUpdateInput, OrganizacionalEnderecoUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizacionalEndereco delete
+   */
+  export type OrganizacionalEnderecoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizacionalEndereco to delete.
+     */
+    where: OrganizacionalEnderecoWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalEndereco deleteMany
+   */
+  export type OrganizacionalEnderecoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalEnderecos to delete
+     */
+    where?: OrganizacionalEnderecoWhereInput
+    /**
+     * Limit how many OrganizacionalEnderecos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalEndereco.usuario
+   */
+  export type OrganizacionalEndereco$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * OrganizacionalEndereco without action
+   */
+  export type OrganizacionalEnderecoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalEndereco
+     */
+    select?: OrganizacionalEnderecoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalEndereco
+     */
+    omit?: OrganizacionalEnderecoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalEnderecoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrganizacionalTelefone
+   */
+
+  export type AggregateOrganizacionalTelefone = {
+    _count: OrganizacionalTelefoneCountAggregateOutputType | null
+    _min: OrganizacionalTelefoneMinAggregateOutputType | null
+    _max: OrganizacionalTelefoneMaxAggregateOutputType | null
+  }
+
+  export type OrganizacionalTelefoneMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    orgaoId: string | null
+    telefone: string | null
+    tipo: string | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalTelefoneMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    orgaoId: string | null
+    telefone: string | null
+    tipo: string | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalTelefoneCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    orgaoId: number
+    telefone: number
+    tipo: number
+    ativo: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type OrganizacionalTelefoneMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    orgaoId?: true
+    telefone?: true
+    tipo?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalTelefoneMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    orgaoId?: true
+    telefone?: true
+    tipo?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalTelefoneCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    orgaoId?: true
+    telefone?: true
+    tipo?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type OrganizacionalTelefoneAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalTelefone to aggregate.
+     */
+    where?: OrganizacionalTelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalTelefones to fetch.
+     */
+    orderBy?: OrganizacionalTelefoneOrderByWithRelationInput | OrganizacionalTelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizacionalTelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalTelefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalTelefones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizacionalTelefones
+    **/
+    _count?: true | OrganizacionalTelefoneCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizacionalTelefoneMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizacionalTelefoneMaxAggregateInputType
+  }
+
+  export type GetOrganizacionalTelefoneAggregateType<T extends OrganizacionalTelefoneAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizacionalTelefone]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizacionalTelefone[P]>
+      : GetScalarType<T[P], AggregateOrganizacionalTelefone[P]>
+  }
+
+
+
+
+  export type OrganizacionalTelefoneGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalTelefoneWhereInput
+    orderBy?: OrganizacionalTelefoneOrderByWithAggregationInput | OrganizacionalTelefoneOrderByWithAggregationInput[]
+    by: OrganizacionalTelefoneScalarFieldEnum[] | OrganizacionalTelefoneScalarFieldEnum
+    having?: OrganizacionalTelefoneScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizacionalTelefoneCountAggregateInputType | true
+    _min?: OrganizacionalTelefoneMinAggregateInputType
+    _max?: OrganizacionalTelefoneMaxAggregateInputType
+  }
+
+  export type OrganizacionalTelefoneGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    orgaoId: string
+    telefone: string
+    tipo: string | null
+    ativo: boolean
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: OrganizacionalTelefoneCountAggregateOutputType | null
+    _min: OrganizacionalTelefoneMinAggregateOutputType | null
+    _max: OrganizacionalTelefoneMaxAggregateOutputType | null
+  }
+
+  type GetOrganizacionalTelefoneGroupByPayload<T extends OrganizacionalTelefoneGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizacionalTelefoneGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizacionalTelefoneGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizacionalTelefoneGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizacionalTelefoneGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizacionalTelefoneSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    orgaoId?: boolean
+    telefone?: boolean
+    tipo?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    usuario?: boolean | OrganizacionalTelefone$usuarioArgs<ExtArgs>
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizacionalTelefone"]>
+
+
+
+  export type OrganizacionalTelefoneSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    orgaoId?: boolean
+    telefone?: boolean
+    tipo?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type OrganizacionalTelefoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "orgaoId" | "telefone" | "tipo" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalTelefone"]>
+  export type OrganizacionalTelefoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | OrganizacionalTelefone$usuarioArgs<ExtArgs>
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizacionalTelefonePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizacionalTelefone"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      orgao: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      orgaoId: string
+      telefone: string
+      tipo: string | null
+      ativo: boolean
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["organizacionalTelefone"]>
+    composites: {}
+  }
+
+  type OrganizacionalTelefoneGetPayload<S extends boolean | null | undefined | OrganizacionalTelefoneDefaultArgs> = $Result.GetResult<Prisma.$OrganizacionalTelefonePayload, S>
+
+  type OrganizacionalTelefoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizacionalTelefoneFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizacionalTelefoneCountAggregateInputType | true
+    }
+
+  export interface OrganizacionalTelefoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizacionalTelefone'], meta: { name: 'OrganizacionalTelefone' } }
+    /**
+     * Find zero or one OrganizacionalTelefone that matches the filter.
+     * @param {OrganizacionalTelefoneFindUniqueArgs} args - Arguments to find a OrganizacionalTelefone
+     * @example
+     * // Get one OrganizacionalTelefone
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizacionalTelefoneFindUniqueArgs>(args: SelectSubset<T, OrganizacionalTelefoneFindUniqueArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizacionalTelefone that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizacionalTelefoneFindUniqueOrThrowArgs} args - Arguments to find a OrganizacionalTelefone
+     * @example
+     * // Get one OrganizacionalTelefone
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizacionalTelefoneFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizacionalTelefoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalTelefone that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneFindFirstArgs} args - Arguments to find a OrganizacionalTelefone
+     * @example
+     * // Get one OrganizacionalTelefone
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizacionalTelefoneFindFirstArgs>(args?: SelectSubset<T, OrganizacionalTelefoneFindFirstArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalTelefone that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneFindFirstOrThrowArgs} args - Arguments to find a OrganizacionalTelefone
+     * @example
+     * // Get one OrganizacionalTelefone
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizacionalTelefoneFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizacionalTelefoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizacionalTelefones that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizacionalTelefones
+     * const organizacionalTelefones = await prisma.organizacionalTelefone.findMany()
+     * 
+     * // Get first 10 OrganizacionalTelefones
+     * const organizacionalTelefones = await prisma.organizacionalTelefone.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizacionalTelefoneWithIdOnly = await prisma.organizacionalTelefone.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizacionalTelefoneFindManyArgs>(args?: SelectSubset<T, OrganizacionalTelefoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizacionalTelefone.
+     * @param {OrganizacionalTelefoneCreateArgs} args - Arguments to create a OrganizacionalTelefone.
+     * @example
+     * // Create one OrganizacionalTelefone
+     * const OrganizacionalTelefone = await prisma.organizacionalTelefone.create({
+     *   data: {
+     *     // ... data to create a OrganizacionalTelefone
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizacionalTelefoneCreateArgs>(args: SelectSubset<T, OrganizacionalTelefoneCreateArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizacionalTelefones.
+     * @param {OrganizacionalTelefoneCreateManyArgs} args - Arguments to create many OrganizacionalTelefones.
+     * @example
+     * // Create many OrganizacionalTelefones
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizacionalTelefoneCreateManyArgs>(args?: SelectSubset<T, OrganizacionalTelefoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OrganizacionalTelefone.
+     * @param {OrganizacionalTelefoneDeleteArgs} args - Arguments to delete one OrganizacionalTelefone.
+     * @example
+     * // Delete one OrganizacionalTelefone
+     * const OrganizacionalTelefone = await prisma.organizacionalTelefone.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizacionalTelefone
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizacionalTelefoneDeleteArgs>(args: SelectSubset<T, OrganizacionalTelefoneDeleteArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizacionalTelefone.
+     * @param {OrganizacionalTelefoneUpdateArgs} args - Arguments to update one OrganizacionalTelefone.
+     * @example
+     * // Update one OrganizacionalTelefone
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizacionalTelefoneUpdateArgs>(args: SelectSubset<T, OrganizacionalTelefoneUpdateArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizacionalTelefones.
+     * @param {OrganizacionalTelefoneDeleteManyArgs} args - Arguments to filter OrganizacionalTelefones to delete.
+     * @example
+     * // Delete a few OrganizacionalTelefones
+     * const { count } = await prisma.organizacionalTelefone.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizacionalTelefoneDeleteManyArgs>(args?: SelectSubset<T, OrganizacionalTelefoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizacionalTelefones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizacionalTelefones
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizacionalTelefoneUpdateManyArgs>(args: SelectSubset<T, OrganizacionalTelefoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OrganizacionalTelefone.
+     * @param {OrganizacionalTelefoneUpsertArgs} args - Arguments to update or create a OrganizacionalTelefone.
+     * @example
+     * // Update or create a OrganizacionalTelefone
+     * const organizacionalTelefone = await prisma.organizacionalTelefone.upsert({
+     *   create: {
+     *     // ... data to create a OrganizacionalTelefone
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizacionalTelefone we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizacionalTelefoneUpsertArgs>(args: SelectSubset<T, OrganizacionalTelefoneUpsertArgs<ExtArgs>>): Prisma__OrganizacionalTelefoneClient<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizacionalTelefones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneCountArgs} args - Arguments to filter OrganizacionalTelefones to count.
+     * @example
+     * // Count the number of OrganizacionalTelefones
+     * const count = await prisma.organizacionalTelefone.count({
+     *   where: {
+     *     // ... the filter for the OrganizacionalTelefones we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizacionalTelefoneCountArgs>(
+      args?: Subset<T, OrganizacionalTelefoneCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizacionalTelefoneCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizacionalTelefone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizacionalTelefoneAggregateArgs>(args: Subset<T, OrganizacionalTelefoneAggregateArgs>): Prisma.PrismaPromise<GetOrganizacionalTelefoneAggregateType<T>>
+
+    /**
+     * Group by OrganizacionalTelefone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalTelefoneGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizacionalTelefoneGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizacionalTelefoneGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizacionalTelefoneGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizacionalTelefoneGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizacionalTelefoneGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizacionalTelefone model
+   */
+  readonly fields: OrganizacionalTelefoneFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizacionalTelefone.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizacionalTelefoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends OrganizacionalTelefone$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalTelefone$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgao<T extends OrganizacionalOrgaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoDefaultArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizacionalTelefone model
+   */
+  interface OrganizacionalTelefoneFieldRefs {
+    readonly id: FieldRef<"OrganizacionalTelefone", 'String'>
+    readonly clienteId: FieldRef<"OrganizacionalTelefone", 'String'>
+    readonly usuarioId: FieldRef<"OrganizacionalTelefone", 'String'>
+    readonly orgaoId: FieldRef<"OrganizacionalTelefone", 'String'>
+    readonly telefone: FieldRef<"OrganizacionalTelefone", 'String'>
+    readonly tipo: FieldRef<"OrganizacionalTelefone", 'String'>
+    readonly ativo: FieldRef<"OrganizacionalTelefone", 'Boolean'>
+    readonly excluidoEm: FieldRef<"OrganizacionalTelefone", 'DateTime'>
+    readonly criadoEm: FieldRef<"OrganizacionalTelefone", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"OrganizacionalTelefone", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalTelefone findUnique
+   */
+  export type OrganizacionalTelefoneFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalTelefone to fetch.
+     */
+    where: OrganizacionalTelefoneWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalTelefone findUniqueOrThrow
+   */
+  export type OrganizacionalTelefoneFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalTelefone to fetch.
+     */
+    where: OrganizacionalTelefoneWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalTelefone findFirst
+   */
+  export type OrganizacionalTelefoneFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalTelefone to fetch.
+     */
+    where?: OrganizacionalTelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalTelefones to fetch.
+     */
+    orderBy?: OrganizacionalTelefoneOrderByWithRelationInput | OrganizacionalTelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalTelefones.
+     */
+    cursor?: OrganizacionalTelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalTelefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalTelefones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalTelefones.
+     */
+    distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalTelefone findFirstOrThrow
+   */
+  export type OrganizacionalTelefoneFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalTelefone to fetch.
+     */
+    where?: OrganizacionalTelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalTelefones to fetch.
+     */
+    orderBy?: OrganizacionalTelefoneOrderByWithRelationInput | OrganizacionalTelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalTelefones.
+     */
+    cursor?: OrganizacionalTelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalTelefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalTelefones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalTelefones.
+     */
+    distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalTelefone findMany
+   */
+  export type OrganizacionalTelefoneFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalTelefones to fetch.
+     */
+    where?: OrganizacionalTelefoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalTelefones to fetch.
+     */
+    orderBy?: OrganizacionalTelefoneOrderByWithRelationInput | OrganizacionalTelefoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizacionalTelefones.
+     */
+    cursor?: OrganizacionalTelefoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalTelefones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalTelefones.
+     */
+    skip?: number
+    distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalTelefone create
+   */
+  export type OrganizacionalTelefoneCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizacionalTelefone.
+     */
+    data: XOR<OrganizacionalTelefoneCreateInput, OrganizacionalTelefoneUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizacionalTelefone createMany
+   */
+  export type OrganizacionalTelefoneCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizacionalTelefones.
+     */
+    data: OrganizacionalTelefoneCreateManyInput | OrganizacionalTelefoneCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizacionalTelefone update
+   */
+  export type OrganizacionalTelefoneUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizacionalTelefone.
+     */
+    data: XOR<OrganizacionalTelefoneUpdateInput, OrganizacionalTelefoneUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizacionalTelefone to update.
+     */
+    where: OrganizacionalTelefoneWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalTelefone updateMany
+   */
+  export type OrganizacionalTelefoneUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizacionalTelefones.
+     */
+    data: XOR<OrganizacionalTelefoneUpdateManyMutationInput, OrganizacionalTelefoneUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizacionalTelefones to update
+     */
+    where?: OrganizacionalTelefoneWhereInput
+    /**
+     * Limit how many OrganizacionalTelefones to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalTelefone upsert
+   */
+  export type OrganizacionalTelefoneUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizacionalTelefone to update in case it exists.
+     */
+    where: OrganizacionalTelefoneWhereUniqueInput
+    /**
+     * In case the OrganizacionalTelefone found by the `where` argument doesn't exist, create a new OrganizacionalTelefone with this data.
+     */
+    create: XOR<OrganizacionalTelefoneCreateInput, OrganizacionalTelefoneUncheckedCreateInput>
+    /**
+     * In case the OrganizacionalTelefone was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizacionalTelefoneUpdateInput, OrganizacionalTelefoneUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizacionalTelefone delete
+   */
+  export type OrganizacionalTelefoneDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizacionalTelefone to delete.
+     */
+    where: OrganizacionalTelefoneWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalTelefone deleteMany
+   */
+  export type OrganizacionalTelefoneDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalTelefones to delete
+     */
+    where?: OrganizacionalTelefoneWhereInput
+    /**
+     * Limit how many OrganizacionalTelefones to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalTelefone.usuario
+   */
+  export type OrganizacionalTelefone$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * OrganizacionalTelefone without action
+   */
+  export type OrganizacionalTelefoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalTelefone
+     */
+    select?: OrganizacionalTelefoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalTelefone
+     */
+    omit?: OrganizacionalTelefoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalTelefoneInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -39495,6 +45557,99 @@ export namespace Prisma {
   export type PagamentoScalarFieldEnum = (typeof PagamentoScalarFieldEnum)[keyof typeof PagamentoScalarFieldEnum]
 
 
+  export const OrganizacionalOrgaoScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    sigla: 'sigla',
+    descricao: 'descricao',
+    competencias: 'competencias',
+    baseLegal: 'baseLegal',
+    tipo: 'tipo',
+    orgaoPaiId: 'orgaoPaiId',
+    gestorAtualId: 'gestorAtualId',
+    ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type OrganizacionalOrgaoScalarFieldEnum = (typeof OrganizacionalOrgaoScalarFieldEnum)[keyof typeof OrganizacionalOrgaoScalarFieldEnum]
+
+
+  export const OrganizacionalOrgaoGestorScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    orgaoId: 'orgaoId',
+    usuarioId: 'usuarioId',
+    gestorId: 'gestorId',
+    ativo: 'ativo',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type OrganizacionalOrgaoGestorScalarFieldEnum = (typeof OrganizacionalOrgaoGestorScalarFieldEnum)[keyof typeof OrganizacionalOrgaoGestorScalarFieldEnum]
+
+
+  export const OrganizacionalGestorScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    cargo: 'cargo',
+    email: 'email',
+    telefone: 'telefone',
+    fotoUrl: 'fotoUrl',
+    inicioGestao: 'inicioGestao',
+    fimGestao: 'fimGestao',
+    ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type OrganizacionalGestorScalarFieldEnum = (typeof OrganizacionalGestorScalarFieldEnum)[keyof typeof OrganizacionalGestorScalarFieldEnum]
+
+
+  export const OrganizacionalEnderecoScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    orgaoId: 'orgaoId',
+    logradouro: 'logradouro',
+    numero: 'numero',
+    complemento: 'complemento',
+    bairro: 'bairro',
+    cidade: 'cidade',
+    estado: 'estado',
+    cep: 'cep',
+    referencia: 'referencia',
+    ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type OrganizacionalEnderecoScalarFieldEnum = (typeof OrganizacionalEnderecoScalarFieldEnum)[keyof typeof OrganizacionalEnderecoScalarFieldEnum]
+
+
+  export const OrganizacionalTelefoneScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    orgaoId: 'orgaoId',
+    telefone: 'telefone',
+    tipo: 'tipo',
+    ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type OrganizacionalTelefoneScalarFieldEnum = (typeof OrganizacionalTelefoneScalarFieldEnum)[keyof typeof OrganizacionalTelefoneScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -39927,6 +46082,77 @@ export namespace Prisma {
   export type PagamentoOrderByRelevanceFieldEnum = (typeof PagamentoOrderByRelevanceFieldEnum)[keyof typeof PagamentoOrderByRelevanceFieldEnum]
 
 
+  export const OrganizacionalOrgaoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    sigla: 'sigla',
+    descricao: 'descricao',
+    competencias: 'competencias',
+    baseLegal: 'baseLegal',
+    orgaoPaiId: 'orgaoPaiId',
+    gestorAtualId: 'gestorAtualId'
+  };
+
+  export type OrganizacionalOrgaoOrderByRelevanceFieldEnum = (typeof OrganizacionalOrgaoOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalOrgaoOrderByRelevanceFieldEnum]
+
+
+  export const OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    orgaoId: 'orgaoId',
+    usuarioId: 'usuarioId',
+    gestorId: 'gestorId'
+  };
+
+  export type OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum = (typeof OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum]
+
+
+  export const OrganizacionalGestorOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    cargo: 'cargo',
+    email: 'email',
+    telefone: 'telefone',
+    fotoUrl: 'fotoUrl'
+  };
+
+  export type OrganizacionalGestorOrderByRelevanceFieldEnum = (typeof OrganizacionalGestorOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalGestorOrderByRelevanceFieldEnum]
+
+
+  export const OrganizacionalEnderecoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    orgaoId: 'orgaoId',
+    logradouro: 'logradouro',
+    numero: 'numero',
+    complemento: 'complemento',
+    bairro: 'bairro',
+    cidade: 'cidade',
+    estado: 'estado',
+    cep: 'cep',
+    referencia: 'referencia'
+  };
+
+  export type OrganizacionalEnderecoOrderByRelevanceFieldEnum = (typeof OrganizacionalEnderecoOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalEnderecoOrderByRelevanceFieldEnum]
+
+
+  export const OrganizacionalTelefoneOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    orgaoId: 'orgaoId',
+    telefone: 'telefone',
+    tipo: 'tipo'
+  };
+
+  export type OrganizacionalTelefoneOrderByRelevanceFieldEnum = (typeof OrganizacionalTelefoneOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalTelefoneOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -40098,6 +46324,13 @@ export namespace Prisma {
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
     
+
+
+  /**
+   * Reference to a field of type 'OrganizacionalTipo'
+   */
+  export type EnumOrganizacionalTipoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrganizacionalTipo'>
+    
   /**
    * Deep Input Types
    */
@@ -40125,7 +46358,12 @@ export namespace Prisma {
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
     despesas?: DespesaListRelationFilter
+    organizacionalOrgaos?: OrganizacionalOrgaoListRelationFilter
+    organizacionalGestores?: OrganizacionalGestorListRelationFilter
+    organizacionalEnderecos?: OrganizacionalEnderecoListRelationFilter
+    organizacionalTelefones?: OrganizacionalTelefoneListRelationFilter
     enderecoOrgaos?: EnderecoOrgaoListRelationFilter
+    orgaosGestores?: OrganizacionalOrgaoGestorListRelationFilter
   }
 
   export type UsuarioOrderByWithRelationInput = {
@@ -40147,7 +46385,12 @@ export namespace Prisma {
     pagamentos?: PagamentoOrderByRelationAggregateInput
     liquidacores?: LiquidacaoOrderByRelationAggregateInput
     despesas?: DespesaOrderByRelationAggregateInput
+    organizacionalOrgaos?: OrganizacionalOrgaoOrderByRelationAggregateInput
+    organizacionalGestores?: OrganizacionalGestorOrderByRelationAggregateInput
+    organizacionalEnderecos?: OrganizacionalEnderecoOrderByRelationAggregateInput
+    organizacionalTelefones?: OrganizacionalTelefoneOrderByRelationAggregateInput
     enderecoOrgaos?: EnderecoOrgaoOrderByRelationAggregateInput
+    orgaosGestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
     _relevance?: UsuarioOrderByRelevanceInput
   }
 
@@ -40175,7 +46418,12 @@ export namespace Prisma {
     pagamentos?: PagamentoListRelationFilter
     liquidacores?: LiquidacaoListRelationFilter
     despesas?: DespesaListRelationFilter
+    organizacionalOrgaos?: OrganizacionalOrgaoListRelationFilter
+    organizacionalGestores?: OrganizacionalGestorListRelationFilter
+    organizacionalEnderecos?: OrganizacionalEnderecoListRelationFilter
+    organizacionalTelefones?: OrganizacionalTelefoneListRelationFilter
     enderecoOrgaos?: EnderecoOrgaoListRelationFilter
+    orgaosGestores?: OrganizacionalOrgaoGestorListRelationFilter
   }, "id" | "clienteId_email" | "clienteId_cpf">
 
   export type UsuarioOrderByWithAggregationInput = {
@@ -42911,6 +49159,513 @@ export namespace Prisma {
     atualizadoEm?: DateTimeWithAggregatesFilter<"Pagamento"> | Date | string
   }
 
+  export type OrganizacionalOrgaoWhereInput = {
+    AND?: OrganizacionalOrgaoWhereInput | OrganizacionalOrgaoWhereInput[]
+    OR?: OrganizacionalOrgaoWhereInput[]
+    NOT?: OrganizacionalOrgaoWhereInput | OrganizacionalOrgaoWhereInput[]
+    id?: StringFilter<"OrganizacionalOrgao"> | string
+    clienteId?: StringFilter<"OrganizacionalOrgao"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    nome?: StringFilter<"OrganizacionalOrgao"> | string
+    sigla?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    descricao?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    competencias?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    baseLegal?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    tipo?: EnumOrganizacionalTipoFilter<"OrganizacionalOrgao"> | $Enums.OrganizacionalTipo
+    orgaoPaiId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    gestorAtualId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    ativo?: BoolFilter<"OrganizacionalOrgao"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalOrgao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgao"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgaoPai?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    subOrgaos?: OrganizacionalOrgaoListRelationFilter
+    gestorAtual?: XOR<OrganizacionalGestorNullableScalarRelationFilter, OrganizacionalGestorWhereInput> | null
+    enderecos?: OrganizacionalEnderecoListRelationFilter
+    telefones?: OrganizacionalTelefoneListRelationFilter
+    gestores?: OrganizacionalOrgaoGestorListRelationFilter
+  }
+
+  export type OrganizacionalOrgaoOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    sigla?: SortOrderInput | SortOrder
+    descricao?: SortOrderInput | SortOrder
+    competencias?: SortOrderInput | SortOrder
+    baseLegal?: SortOrderInput | SortOrder
+    tipo?: SortOrder
+    orgaoPaiId?: SortOrderInput | SortOrder
+    gestorAtualId?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    orgaoPai?: OrganizacionalOrgaoOrderByWithRelationInput
+    subOrgaos?: OrganizacionalOrgaoOrderByRelationAggregateInput
+    gestorAtual?: OrganizacionalGestorOrderByWithRelationInput
+    enderecos?: OrganizacionalEnderecoOrderByRelationAggregateInput
+    telefones?: OrganizacionalTelefoneOrderByRelationAggregateInput
+    gestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
+    _relevance?: OrganizacionalOrgaoOrderByRelevanceInput
+  }
+
+  export type OrganizacionalOrgaoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    gestorAtualId?: string
+    AND?: OrganizacionalOrgaoWhereInput | OrganizacionalOrgaoWhereInput[]
+    OR?: OrganizacionalOrgaoWhereInput[]
+    NOT?: OrganizacionalOrgaoWhereInput | OrganizacionalOrgaoWhereInput[]
+    clienteId?: StringFilter<"OrganizacionalOrgao"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    nome?: StringFilter<"OrganizacionalOrgao"> | string
+    sigla?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    descricao?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    competencias?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    baseLegal?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    tipo?: EnumOrganizacionalTipoFilter<"OrganizacionalOrgao"> | $Enums.OrganizacionalTipo
+    orgaoPaiId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    ativo?: BoolFilter<"OrganizacionalOrgao"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalOrgao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgao"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgaoPai?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    subOrgaos?: OrganizacionalOrgaoListRelationFilter
+    gestorAtual?: XOR<OrganizacionalGestorNullableScalarRelationFilter, OrganizacionalGestorWhereInput> | null
+    enderecos?: OrganizacionalEnderecoListRelationFilter
+    telefones?: OrganizacionalTelefoneListRelationFilter
+    gestores?: OrganizacionalOrgaoGestorListRelationFilter
+  }, "id" | "gestorAtualId">
+
+  export type OrganizacionalOrgaoOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    sigla?: SortOrderInput | SortOrder
+    descricao?: SortOrderInput | SortOrder
+    competencias?: SortOrderInput | SortOrder
+    baseLegal?: SortOrderInput | SortOrder
+    tipo?: SortOrder
+    orgaoPaiId?: SortOrderInput | SortOrder
+    gestorAtualId?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: OrganizacionalOrgaoCountOrderByAggregateInput
+    _max?: OrganizacionalOrgaoMaxOrderByAggregateInput
+    _min?: OrganizacionalOrgaoMinOrderByAggregateInput
+  }
+
+  export type OrganizacionalOrgaoScalarWhereWithAggregatesInput = {
+    AND?: OrganizacionalOrgaoScalarWhereWithAggregatesInput | OrganizacionalOrgaoScalarWhereWithAggregatesInput[]
+    OR?: OrganizacionalOrgaoScalarWhereWithAggregatesInput[]
+    NOT?: OrganizacionalOrgaoScalarWhereWithAggregatesInput | OrganizacionalOrgaoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizacionalOrgao"> | string
+    clienteId?: StringWithAggregatesFilter<"OrganizacionalOrgao"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    nome?: StringWithAggregatesFilter<"OrganizacionalOrgao"> | string
+    sigla?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    descricao?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    competencias?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    baseLegal?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    tipo?: EnumOrganizacionalTipoWithAggregatesFilter<"OrganizacionalOrgao"> | $Enums.OrganizacionalTipo
+    orgaoPaiId?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    gestorAtualId?: StringNullableWithAggregatesFilter<"OrganizacionalOrgao"> | string | null
+    ativo?: BoolWithAggregatesFilter<"OrganizacionalOrgao"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"OrganizacionalOrgao"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgao"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgao"> | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorWhereInput = {
+    AND?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    OR?: OrganizacionalOrgaoGestorWhereInput[]
+    NOT?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    id?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    clienteId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    gestor?: XOR<OrganizacionalGestorScalarRelationFilter, OrganizacionalGestorWhereInput>
+  }
+
+  export type OrganizacionalOrgaoGestorOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    orgao?: OrganizacionalOrgaoOrderByWithRelationInput
+    usuario?: UsuarioOrderByWithRelationInput
+    gestor?: OrganizacionalGestorOrderByWithRelationInput
+    _relevance?: OrganizacionalOrgaoGestorOrderByRelevanceInput
+  }
+
+  export type OrganizacionalOrgaoGestorWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    orgaoId_gestorId?: OrganizacionalOrgaoGestorOrgaoIdGestorIdCompoundUniqueInput
+    AND?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    OR?: OrganizacionalOrgaoGestorWhereInput[]
+    NOT?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    clienteId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    gestor?: XOR<OrganizacionalGestorScalarRelationFilter, OrganizacionalGestorWhereInput>
+  }, "id" | "orgaoId_gestorId">
+
+  export type OrganizacionalOrgaoGestorOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: OrganizacionalOrgaoGestorCountOrderByAggregateInput
+    _max?: OrganizacionalOrgaoGestorMaxOrderByAggregateInput
+    _min?: OrganizacionalOrgaoGestorMinOrderByAggregateInput
+  }
+
+  export type OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput = {
+    AND?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput | OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput[]
+    OR?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput[]
+    NOT?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput | OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    clienteId?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | Date | string
+  }
+
+  export type OrganizacionalGestorWhereInput = {
+    AND?: OrganizacionalGestorWhereInput | OrganizacionalGestorWhereInput[]
+    OR?: OrganizacionalGestorWhereInput[]
+    NOT?: OrganizacionalGestorWhereInput | OrganizacionalGestorWhereInput[]
+    id?: StringFilter<"OrganizacionalGestor"> | string
+    clienteId?: StringFilter<"OrganizacionalGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    nome?: StringFilter<"OrganizacionalGestor"> | string
+    cargo?: StringFilter<"OrganizacionalGestor"> | string
+    email?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    telefone?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    fotoUrl?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    inicioGestao?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    fimGestao?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    ativo?: BoolFilter<"OrganizacionalGestor"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgaoResponsavel?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    orgaos?: OrganizacionalOrgaoGestorListRelationFilter
+  }
+
+  export type OrganizacionalGestorOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    cargo?: SortOrder
+    email?: SortOrderInput | SortOrder
+    telefone?: SortOrderInput | SortOrder
+    fotoUrl?: SortOrderInput | SortOrder
+    inicioGestao?: SortOrderInput | SortOrder
+    fimGestao?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    orgaoResponsavel?: OrganizacionalOrgaoOrderByWithRelationInput
+    orgaos?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
+    _relevance?: OrganizacionalGestorOrderByRelevanceInput
+  }
+
+  export type OrganizacionalGestorWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrganizacionalGestorWhereInput | OrganizacionalGestorWhereInput[]
+    OR?: OrganizacionalGestorWhereInput[]
+    NOT?: OrganizacionalGestorWhereInput | OrganizacionalGestorWhereInput[]
+    clienteId?: StringFilter<"OrganizacionalGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    nome?: StringFilter<"OrganizacionalGestor"> | string
+    cargo?: StringFilter<"OrganizacionalGestor"> | string
+    email?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    telefone?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    fotoUrl?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    inicioGestao?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    fimGestao?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    ativo?: BoolFilter<"OrganizacionalGestor"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgaoResponsavel?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    orgaos?: OrganizacionalOrgaoGestorListRelationFilter
+  }, "id">
+
+  export type OrganizacionalGestorOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    cargo?: SortOrder
+    email?: SortOrderInput | SortOrder
+    telefone?: SortOrderInput | SortOrder
+    fotoUrl?: SortOrderInput | SortOrder
+    inicioGestao?: SortOrderInput | SortOrder
+    fimGestao?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: OrganizacionalGestorCountOrderByAggregateInput
+    _max?: OrganizacionalGestorMaxOrderByAggregateInput
+    _min?: OrganizacionalGestorMinOrderByAggregateInput
+  }
+
+  export type OrganizacionalGestorScalarWhereWithAggregatesInput = {
+    AND?: OrganizacionalGestorScalarWhereWithAggregatesInput | OrganizacionalGestorScalarWhereWithAggregatesInput[]
+    OR?: OrganizacionalGestorScalarWhereWithAggregatesInput[]
+    NOT?: OrganizacionalGestorScalarWhereWithAggregatesInput | OrganizacionalGestorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
+    clienteId?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
+    nome?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
+    cargo?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
+    email?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
+    telefone?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
+    fotoUrl?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
+    inicioGestao?: DateTimeNullableWithAggregatesFilter<"OrganizacionalGestor"> | Date | string | null
+    fimGestao?: DateTimeNullableWithAggregatesFilter<"OrganizacionalGestor"> | Date | string | null
+    ativo?: BoolWithAggregatesFilter<"OrganizacionalGestor"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"OrganizacionalGestor"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalGestor"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalGestor"> | Date | string
+  }
+
+  export type OrganizacionalEnderecoWhereInput = {
+    AND?: OrganizacionalEnderecoWhereInput | OrganizacionalEnderecoWhereInput[]
+    OR?: OrganizacionalEnderecoWhereInput[]
+    NOT?: OrganizacionalEnderecoWhereInput | OrganizacionalEnderecoWhereInput[]
+    id?: StringFilter<"OrganizacionalEndereco"> | string
+    clienteId?: StringFilter<"OrganizacionalEndereco"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    orgaoId?: StringFilter<"OrganizacionalEndereco"> | string
+    logradouro?: StringFilter<"OrganizacionalEndereco"> | string
+    numero?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    complemento?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    bairro?: StringFilter<"OrganizacionalEndereco"> | string
+    cidade?: StringFilter<"OrganizacionalEndereco"> | string
+    estado?: StringFilter<"OrganizacionalEndereco"> | string
+    cep?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    referencia?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    ativo?: BoolFilter<"OrganizacionalEndereco"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalEndereco"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalEndereco"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalEndereco"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+  }
+
+  export type OrganizacionalEnderecoOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    orgaoId?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrderInput | SortOrder
+    complemento?: SortOrderInput | SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrderInput | SortOrder
+    referencia?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    orgao?: OrganizacionalOrgaoOrderByWithRelationInput
+    _relevance?: OrganizacionalEnderecoOrderByRelevanceInput
+  }
+
+  export type OrganizacionalEnderecoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrganizacionalEnderecoWhereInput | OrganizacionalEnderecoWhereInput[]
+    OR?: OrganizacionalEnderecoWhereInput[]
+    NOT?: OrganizacionalEnderecoWhereInput | OrganizacionalEnderecoWhereInput[]
+    clienteId?: StringFilter<"OrganizacionalEndereco"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    orgaoId?: StringFilter<"OrganizacionalEndereco"> | string
+    logradouro?: StringFilter<"OrganizacionalEndereco"> | string
+    numero?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    complemento?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    bairro?: StringFilter<"OrganizacionalEndereco"> | string
+    cidade?: StringFilter<"OrganizacionalEndereco"> | string
+    estado?: StringFilter<"OrganizacionalEndereco"> | string
+    cep?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    referencia?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    ativo?: BoolFilter<"OrganizacionalEndereco"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalEndereco"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalEndereco"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalEndereco"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+  }, "id">
+
+  export type OrganizacionalEnderecoOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    orgaoId?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrderInput | SortOrder
+    complemento?: SortOrderInput | SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrderInput | SortOrder
+    referencia?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: OrganizacionalEnderecoCountOrderByAggregateInput
+    _max?: OrganizacionalEnderecoMaxOrderByAggregateInput
+    _min?: OrganizacionalEnderecoMinOrderByAggregateInput
+  }
+
+  export type OrganizacionalEnderecoScalarWhereWithAggregatesInput = {
+    AND?: OrganizacionalEnderecoScalarWhereWithAggregatesInput | OrganizacionalEnderecoScalarWhereWithAggregatesInput[]
+    OR?: OrganizacionalEnderecoScalarWhereWithAggregatesInput[]
+    NOT?: OrganizacionalEnderecoScalarWhereWithAggregatesInput | OrganizacionalEnderecoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    clienteId?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalEndereco"> | string | null
+    orgaoId?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    logradouro?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    numero?: StringNullableWithAggregatesFilter<"OrganizacionalEndereco"> | string | null
+    complemento?: StringNullableWithAggregatesFilter<"OrganizacionalEndereco"> | string | null
+    bairro?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    cidade?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    estado?: StringWithAggregatesFilter<"OrganizacionalEndereco"> | string
+    cep?: StringNullableWithAggregatesFilter<"OrganizacionalEndereco"> | string | null
+    referencia?: StringNullableWithAggregatesFilter<"OrganizacionalEndereco"> | string | null
+    ativo?: BoolWithAggregatesFilter<"OrganizacionalEndereco"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"OrganizacionalEndereco"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalEndereco"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalEndereco"> | Date | string
+  }
+
+  export type OrganizacionalTelefoneWhereInput = {
+    AND?: OrganizacionalTelefoneWhereInput | OrganizacionalTelefoneWhereInput[]
+    OR?: OrganizacionalTelefoneWhereInput[]
+    NOT?: OrganizacionalTelefoneWhereInput | OrganizacionalTelefoneWhereInput[]
+    id?: StringFilter<"OrganizacionalTelefone"> | string
+    clienteId?: StringFilter<"OrganizacionalTelefone"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalTelefone"> | string | null
+    orgaoId?: StringFilter<"OrganizacionalTelefone"> | string
+    telefone?: StringFilter<"OrganizacionalTelefone"> | string
+    tipo?: StringNullableFilter<"OrganizacionalTelefone"> | string | null
+    ativo?: BoolFilter<"OrganizacionalTelefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalTelefone"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+  }
+
+  export type OrganizacionalTelefoneOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    orgaoId?: SortOrder
+    telefone?: SortOrder
+    tipo?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    orgao?: OrganizacionalOrgaoOrderByWithRelationInput
+    _relevance?: OrganizacionalTelefoneOrderByRelevanceInput
+  }
+
+  export type OrganizacionalTelefoneWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrganizacionalTelefoneWhereInput | OrganizacionalTelefoneWhereInput[]
+    OR?: OrganizacionalTelefoneWhereInput[]
+    NOT?: OrganizacionalTelefoneWhereInput | OrganizacionalTelefoneWhereInput[]
+    clienteId?: StringFilter<"OrganizacionalTelefone"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalTelefone"> | string | null
+    orgaoId?: StringFilter<"OrganizacionalTelefone"> | string
+    telefone?: StringFilter<"OrganizacionalTelefone"> | string
+    tipo?: StringNullableFilter<"OrganizacionalTelefone"> | string | null
+    ativo?: BoolFilter<"OrganizacionalTelefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalTelefone"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+  }, "id">
+
+  export type OrganizacionalTelefoneOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    orgaoId?: SortOrder
+    telefone?: SortOrder
+    tipo?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: OrganizacionalTelefoneCountOrderByAggregateInput
+    _max?: OrganizacionalTelefoneMaxOrderByAggregateInput
+    _min?: OrganizacionalTelefoneMinOrderByAggregateInput
+  }
+
+  export type OrganizacionalTelefoneScalarWhereWithAggregatesInput = {
+    AND?: OrganizacionalTelefoneScalarWhereWithAggregatesInput | OrganizacionalTelefoneScalarWhereWithAggregatesInput[]
+    OR?: OrganizacionalTelefoneScalarWhereWithAggregatesInput[]
+    NOT?: OrganizacionalTelefoneScalarWhereWithAggregatesInput | OrganizacionalTelefoneScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizacionalTelefone"> | string
+    clienteId?: StringWithAggregatesFilter<"OrganizacionalTelefone"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalTelefone"> | string | null
+    orgaoId?: StringWithAggregatesFilter<"OrganizacionalTelefone"> | string
+    telefone?: StringWithAggregatesFilter<"OrganizacionalTelefone"> | string
+    tipo?: StringNullableWithAggregatesFilter<"OrganizacionalTelefone"> | string | null
+    ativo?: BoolWithAggregatesFilter<"OrganizacionalTelefone"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"OrganizacionalTelefone"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalTelefone"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalTelefone"> | Date | string
+  }
+
   export type UsuarioCreateInput = {
     id?: string
     nome?: string | null
@@ -42929,7 +49684,12 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateInput = {
@@ -42950,7 +49710,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUpdateInput = {
@@ -42971,7 +49736,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateInput = {
@@ -42992,7 +49762,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioCreateManyInput = {
@@ -45931,6 +52706,565 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OrganizacionalOrgaoCreateInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalGestorCreateInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
+    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
+  }
+
+  export type OrganizacionalGestorUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
+  }
+
+  export type OrganizacionalGestorUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalGestorCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalGestorUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoCreateInput = {
+    id?: string
+    clienteId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalEnderecosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutEnderecosInput
+  }
+
+  export type OrganizacionalEnderecoUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    orgaoId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalEnderecoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalEnderecosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutEnderecosNestedInput
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    orgaoId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalEnderecoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneCreateInput = {
+    id?: string
+    clienteId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalTelefonesInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutTelefonesInput
+  }
+
+  export type OrganizacionalTelefoneUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    orgaoId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalTelefoneUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalTelefonesNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutTelefonesNestedInput
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    orgaoId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalTelefoneUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -46026,10 +53360,40 @@ export namespace Prisma {
     none?: DespesaWhereInput
   }
 
+  export type OrganizacionalOrgaoListRelationFilter = {
+    every?: OrganizacionalOrgaoWhereInput
+    some?: OrganizacionalOrgaoWhereInput
+    none?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalGestorListRelationFilter = {
+    every?: OrganizacionalGestorWhereInput
+    some?: OrganizacionalGestorWhereInput
+    none?: OrganizacionalGestorWhereInput
+  }
+
+  export type OrganizacionalEnderecoListRelationFilter = {
+    every?: OrganizacionalEnderecoWhereInput
+    some?: OrganizacionalEnderecoWhereInput
+    none?: OrganizacionalEnderecoWhereInput
+  }
+
+  export type OrganizacionalTelefoneListRelationFilter = {
+    every?: OrganizacionalTelefoneWhereInput
+    some?: OrganizacionalTelefoneWhereInput
+    none?: OrganizacionalTelefoneWhereInput
+  }
+
   export type EnderecoOrgaoListRelationFilter = {
     every?: EnderecoOrgaoWhereInput
     some?: EnderecoOrgaoWhereInput
     none?: EnderecoOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoGestorListRelationFilter = {
+    every?: OrganizacionalOrgaoGestorWhereInput
+    some?: OrganizacionalOrgaoGestorWhereInput
+    none?: OrganizacionalOrgaoGestorWhereInput
   }
 
   export type SortOrderInput = {
@@ -46065,7 +53429,27 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type OrganizacionalOrgaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizacionalGestorOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizacionalEnderecoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizacionalTelefoneOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type EnderecoOrgaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoGestorOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -48477,6 +55861,312 @@ export namespace Prisma {
     valorPago?: SortOrder
   }
 
+  export type EnumOrganizacionalTipoFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrganizacionalTipo | EnumOrganizacionalTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.OrganizacionalTipo[]
+    notIn?: $Enums.OrganizacionalTipo[]
+    not?: NestedEnumOrganizacionalTipoFilter<$PrismaModel> | $Enums.OrganizacionalTipo
+  }
+
+  export type OrganizacionalOrgaoNullableScalarRelationFilter = {
+    is?: OrganizacionalOrgaoWhereInput | null
+    isNot?: OrganizacionalOrgaoWhereInput | null
+  }
+
+  export type OrganizacionalGestorNullableScalarRelationFilter = {
+    is?: OrganizacionalGestorWhereInput | null
+    isNot?: OrganizacionalGestorWhereInput | null
+  }
+
+  export type OrganizacionalOrgaoOrderByRelevanceInput = {
+    fields: OrganizacionalOrgaoOrderByRelevanceFieldEnum | OrganizacionalOrgaoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OrganizacionalOrgaoCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    sigla?: SortOrder
+    descricao?: SortOrder
+    competencias?: SortOrder
+    baseLegal?: SortOrder
+    tipo?: SortOrder
+    orgaoPaiId?: SortOrder
+    gestorAtualId?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    sigla?: SortOrder
+    descricao?: SortOrder
+    competencias?: SortOrder
+    baseLegal?: SortOrder
+    tipo?: SortOrder
+    orgaoPaiId?: SortOrder
+    gestorAtualId?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    sigla?: SortOrder
+    descricao?: SortOrder
+    competencias?: SortOrder
+    baseLegal?: SortOrder
+    tipo?: SortOrder
+    orgaoPaiId?: SortOrder
+    gestorAtualId?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type EnumOrganizacionalTipoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrganizacionalTipo | EnumOrganizacionalTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.OrganizacionalTipo[]
+    notIn?: $Enums.OrganizacionalTipo[]
+    not?: NestedEnumOrganizacionalTipoWithAggregatesFilter<$PrismaModel> | $Enums.OrganizacionalTipo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrganizacionalTipoFilter<$PrismaModel>
+    _max?: NestedEnumOrganizacionalTipoFilter<$PrismaModel>
+  }
+
+  export type OrganizacionalOrgaoScalarRelationFilter = {
+    is?: OrganizacionalOrgaoWhereInput
+    isNot?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalGestorScalarRelationFilter = {
+    is?: OrganizacionalGestorWhereInput
+    isNot?: OrganizacionalGestorWhereInput
+  }
+
+  export type OrganizacionalOrgaoGestorOrderByRelevanceInput = {
+    fields: OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum | OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OrganizacionalOrgaoGestorOrgaoIdGestorIdCompoundUniqueInput = {
+    orgaoId: string
+    gestorId: string
+  }
+
+  export type OrganizacionalOrgaoGestorCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoGestorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoGestorMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalGestorOrderByRelevanceInput = {
+    fields: OrganizacionalGestorOrderByRelevanceFieldEnum | OrganizacionalGestorOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OrganizacionalGestorCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    cargo?: SortOrder
+    email?: SortOrder
+    telefone?: SortOrder
+    fotoUrl?: SortOrder
+    inicioGestao?: SortOrder
+    fimGestao?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalGestorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    cargo?: SortOrder
+    email?: SortOrder
+    telefone?: SortOrder
+    fotoUrl?: SortOrder
+    inicioGestao?: SortOrder
+    fimGestao?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalGestorMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    cargo?: SortOrder
+    email?: SortOrder
+    telefone?: SortOrder
+    fotoUrl?: SortOrder
+    inicioGestao?: SortOrder
+    fimGestao?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalEnderecoOrderByRelevanceInput = {
+    fields: OrganizacionalEnderecoOrderByRelevanceFieldEnum | OrganizacionalEnderecoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OrganizacionalEnderecoCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    orgaoId?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrder
+    complemento?: SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrder
+    referencia?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalEnderecoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    orgaoId?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrder
+    complemento?: SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrder
+    referencia?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalEnderecoMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    orgaoId?: SortOrder
+    logradouro?: SortOrder
+    numero?: SortOrder
+    complemento?: SortOrder
+    bairro?: SortOrder
+    cidade?: SortOrder
+    estado?: SortOrder
+    cep?: SortOrder
+    referencia?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalTelefoneOrderByRelevanceInput = {
+    fields: OrganizacionalTelefoneOrderByRelevanceFieldEnum | OrganizacionalTelefoneOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OrganizacionalTelefoneCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    orgaoId?: SortOrder
+    telefone?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalTelefoneMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    orgaoId?: SortOrder
+    telefone?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalTelefoneMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    orgaoId?: SortOrder
+    telefone?: SortOrder
+    tipo?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
   export type ClienteCreateNestedOneWithoutUsuariosInput = {
     create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
     connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
@@ -48532,11 +56222,46 @@ export namespace Prisma {
     connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
   }
 
+  export type OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoCreateWithoutUsuarioInput[] | OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalGestorCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutUsuarioInput, OrganizacionalGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalGestorCreateWithoutUsuarioInput[] | OrganizacionalGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalGestorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalGestorCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+  }
+
+  export type OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput> | OrganizacionalEnderecoCreateWithoutUsuarioInput[] | OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput | OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalEnderecoCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput> | OrganizacionalTelefoneCreateWithoutUsuarioInput[] | OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput | OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalTelefoneCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+  }
+
   export type EnderecoOrgaoCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
     createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
     connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput = {
@@ -48588,11 +56313,46 @@ export namespace Prisma {
     connect?: DespesaWhereUniqueInput | DespesaWhereUniqueInput[]
   }
 
+  export type OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoCreateWithoutUsuarioInput[] | OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutUsuarioInput, OrganizacionalGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalGestorCreateWithoutUsuarioInput[] | OrganizacionalGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalGestorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalGestorCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+  }
+
+  export type OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput> | OrganizacionalEnderecoCreateWithoutUsuarioInput[] | OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput | OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalEnderecoCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput> | OrganizacionalTelefoneCreateWithoutUsuarioInput[] | OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput | OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalTelefoneCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+  }
+
   export type EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
     createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
     connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -48717,6 +56477,62 @@ export namespace Prisma {
     deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
   }
 
+  export type OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoCreateWithoutUsuarioInput[] | OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutUsuarioInput, OrganizacionalGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalGestorCreateWithoutUsuarioInput[] | OrganizacionalGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalGestorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalGestorUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalGestorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalGestorCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    delete?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    update?: OrganizacionalGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalGestorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput> | OrganizacionalEnderecoCreateWithoutUsuarioInput[] | OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput | OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalEnderecoUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalEnderecoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalEnderecoCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    disconnect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    delete?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    update?: OrganizacionalEnderecoUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalEnderecoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalEnderecoUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalEnderecoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalEnderecoScalarWhereInput | OrganizacionalEnderecoScalarWhereInput[]
+  }
+
+  export type OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput> | OrganizacionalTelefoneCreateWithoutUsuarioInput[] | OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput | OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalTelefoneUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalTelefoneUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalTelefoneCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    disconnect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    delete?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    update?: OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+  }
+
   export type EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
@@ -48729,6 +56545,20 @@ export namespace Prisma {
     update?: EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput | EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput = {
@@ -48829,6 +56659,62 @@ export namespace Prisma {
     deleteMany?: DespesaScalarWhereInput | DespesaScalarWhereInput[]
   }
 
+  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoCreateWithoutUsuarioInput[] | OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutUsuarioInput, OrganizacionalGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalGestorCreateWithoutUsuarioInput[] | OrganizacionalGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalGestorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalGestorUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalGestorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalGestorCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    delete?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    update?: OrganizacionalGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalGestorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput> | OrganizacionalEnderecoCreateWithoutUsuarioInput[] | OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput | OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalEnderecoUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalEnderecoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalEnderecoCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    disconnect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    delete?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    update?: OrganizacionalEnderecoUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalEnderecoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalEnderecoUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalEnderecoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalEnderecoScalarWhereInput | OrganizacionalEnderecoScalarWhereInput[]
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput> | OrganizacionalTelefoneCreateWithoutUsuarioInput[] | OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput | OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalTelefoneUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalTelefoneUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalTelefoneCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    disconnect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    delete?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    update?: OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+  }
+
   export type EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
@@ -48841,6 +56727,20 @@ export namespace Prisma {
     update?: EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput | EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type UsuarioCreateNestedManyWithoutClienteInput = {
@@ -51405,6 +59305,420 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutPagamentosInput, UsuarioUpdateWithoutPagamentosInput>, UsuarioUncheckedUpdateWithoutPagamentosInput>
   }
 
+  export type UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalOrgaosInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutSubOrgaosInput, OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutSubOrgaosInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
+    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput
+    connect?: OrganizacionalGestorWhereUniqueInput
+  }
+
+  export type OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput> | OrganizacionalEnderecoCreateWithoutOrgaoInput[] | OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput | OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalEnderecoCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput> | OrganizacionalTelefoneCreateWithoutOrgaoInput[] | OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput | OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalTelefoneCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
+    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput> | OrganizacionalEnderecoCreateWithoutOrgaoInput[] | OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput | OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalEnderecoCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput> | OrganizacionalTelefoneCreateWithoutOrgaoInput[] | OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput | OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalTelefoneCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
+  export type EnumOrganizacionalTipoFieldUpdateOperationsInput = {
+    set?: $Enums.OrganizacionalTipo
+  }
+
+  export type UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalOrgaosInput
+    upsert?: UsuarioUpsertWithoutOrganizacionalOrgaosInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrganizacionalOrgaosInput, UsuarioUpdateWithoutOrganizacionalOrgaosInput>, UsuarioUncheckedUpdateWithoutOrganizacionalOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutSubOrgaosInput, OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutSubOrgaosInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutSubOrgaosInput
+    disconnect?: OrganizacionalOrgaoWhereInput | boolean
+    delete?: OrganizacionalOrgaoWhereInput | boolean
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutSubOrgaosInput, OrganizacionalOrgaoUpdateWithoutSubOrgaosInput>, OrganizacionalOrgaoUncheckedUpdateWithoutSubOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
+    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput[]
+    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
+    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput[]
+    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput[]
+    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput
+    upsert?: OrganizacionalGestorUpsertWithoutOrgaoResponsavelInput
+    disconnect?: OrganizacionalGestorWhereInput | boolean
+    delete?: OrganizacionalGestorWhereInput | boolean
+    connect?: OrganizacionalGestorWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoResponsavelInput, OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput>, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
+  }
+
+  export type OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput> | OrganizacionalEnderecoCreateWithoutOrgaoInput[] | OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput | OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalEnderecoCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    disconnect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    delete?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    update?: OrganizacionalEnderecoUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalEnderecoUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalEnderecoUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalEnderecoUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalEnderecoScalarWhereInput | OrganizacionalEnderecoScalarWhereInput[]
+  }
+
+  export type OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput> | OrganizacionalTelefoneCreateWithoutOrgaoInput[] | OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput | OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalTelefoneUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalTelefoneUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalTelefoneCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    disconnect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    delete?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    update?: OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
+    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput[]
+    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
+    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput[]
+    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput[]
+    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalEnderecoCreateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput> | OrganizacionalEnderecoCreateWithoutOrgaoInput[] | OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput | OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalEnderecoCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    disconnect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    delete?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    connect?: OrganizacionalEnderecoWhereUniqueInput | OrganizacionalEnderecoWhereUniqueInput[]
+    update?: OrganizacionalEnderecoUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalEnderecoUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalEnderecoUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalEnderecoUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalEnderecoScalarWhereInput | OrganizacionalEnderecoScalarWhereInput[]
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalTelefoneCreateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput> | OrganizacionalTelefoneCreateWithoutOrgaoInput[] | OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput | OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalTelefoneUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalTelefoneUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalTelefoneCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    disconnect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    delete?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
+    update?: OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type UsuarioCreateNestedOneWithoutOrgaosGestoresInput = {
+    create?: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrgaosGestoresInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalGestorCreateNestedOneWithoutOrgaosInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaosInput
+    connect?: OrganizacionalGestorWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutGestoresInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestoresInput, OrganizacionalOrgaoUpdateWithoutGestoresInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
+  }
+
+  export type UsuarioUpdateOneWithoutOrgaosGestoresNestedInput = {
+    create?: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrgaosGestoresInput
+    upsert?: UsuarioUpsertWithoutOrgaosGestoresInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrgaosGestoresInput, UsuarioUpdateWithoutOrgaosGestoresInput>, UsuarioUncheckedUpdateWithoutOrgaosGestoresInput>
+  }
+
+  export type OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaosInput
+    upsert?: OrganizacionalGestorUpsertWithoutOrgaosInput
+    connect?: OrganizacionalGestorWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaosInput, OrganizacionalGestorUpdateWithoutOrgaosInput>, OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput>
+  }
+
+  export type UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalGestoresInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
+  export type UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalGestoresInput
+    upsert?: UsuarioUpsertWithoutOrganizacionalGestoresInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrganizacionalGestoresInput, UsuarioUpdateWithoutOrganizacionalGestoresInput>, UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutGestorAtualInput
+    disconnect?: OrganizacionalOrgaoWhereInput | boolean
+    delete?: OrganizacionalOrgaoWhereInput | boolean
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput, OrganizacionalOrgaoUpdateWithoutGestorAtualInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutGestorAtualInput
+    disconnect?: OrganizacionalOrgaoWhereInput | boolean
+    delete?: OrganizacionalOrgaoWhereInput | boolean
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput, OrganizacionalOrgaoUpdateWithoutGestorAtualInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type UsuarioCreateNestedOneWithoutOrganizacionalEnderecosInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalEnderecosInput, UsuarioUncheckedCreateWithoutOrganizacionalEnderecosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalEnderecosInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutEnderecosInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutEnderecosInput, OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutEnderecosInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type UsuarioUpdateOneWithoutOrganizacionalEnderecosNestedInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalEnderecosInput, UsuarioUncheckedCreateWithoutOrganizacionalEnderecosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalEnderecosInput
+    upsert?: UsuarioUpsertWithoutOrganizacionalEnderecosInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrganizacionalEnderecosInput, UsuarioUpdateWithoutOrganizacionalEnderecosInput>, UsuarioUncheckedUpdateWithoutOrganizacionalEnderecosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateOneRequiredWithoutEnderecosNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutEnderecosInput, OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutEnderecosInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutEnderecosInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutEnderecosInput, OrganizacionalOrgaoUpdateWithoutEnderecosInput>, OrganizacionalOrgaoUncheckedUpdateWithoutEnderecosInput>
+  }
+
+  export type UsuarioCreateNestedOneWithoutOrganizacionalTelefonesInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalTelefonesInput, UsuarioUncheckedCreateWithoutOrganizacionalTelefonesInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalTelefonesInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutTelefonesInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutTelefonesInput, OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutTelefonesInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type UsuarioUpdateOneWithoutOrganizacionalTelefonesNestedInput = {
+    create?: XOR<UsuarioCreateWithoutOrganizacionalTelefonesInput, UsuarioUncheckedCreateWithoutOrganizacionalTelefonesInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalTelefonesInput
+    upsert?: UsuarioUpsertWithoutOrganizacionalTelefonesInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrganizacionalTelefonesInput, UsuarioUpdateWithoutOrganizacionalTelefonesInput>, UsuarioUncheckedUpdateWithoutOrganizacionalTelefonesInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateOneRequiredWithoutTelefonesNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutTelefonesInput, OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutTelefonesInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutTelefonesInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutTelefonesInput, OrganizacionalOrgaoUpdateWithoutTelefonesInput>, OrganizacionalOrgaoUncheckedUpdateWithoutTelefonesInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -51988,6 +60302,23 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type NestedEnumOrganizacionalTipoFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrganizacionalTipo | EnumOrganizacionalTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.OrganizacionalTipo[]
+    notIn?: $Enums.OrganizacionalTipo[]
+    not?: NestedEnumOrganizacionalTipoFilter<$PrismaModel> | $Enums.OrganizacionalTipo
+  }
+
+  export type NestedEnumOrganizacionalTipoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrganizacionalTipo | EnumOrganizacionalTipoFieldRefInput<$PrismaModel>
+    in?: $Enums.OrganizacionalTipo[]
+    notIn?: $Enums.OrganizacionalTipo[]
+    not?: NestedEnumOrganizacionalTipoWithAggregatesFilter<$PrismaModel> | $Enums.OrganizacionalTipo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrganizacionalTipoFilter<$PrismaModel>
+    _max?: NestedEnumOrganizacionalTipoFilter<$PrismaModel>
+  }
+
   export type ClienteCreateWithoutUsuariosInput = {
     id?: string
     nome: string
@@ -52347,6 +60678,184 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OrganizacionalOrgaoCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoCreateManyUsuarioInputEnvelope = {
+    data: OrganizacionalOrgaoCreateManyUsuarioInput | OrganizacionalOrgaoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalGestorCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
+  }
+
+  export type OrganizacionalGestorUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
+  }
+
+  export type OrganizacionalGestorCreateOrConnectWithoutUsuarioInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    create: XOR<OrganizacionalGestorCreateWithoutUsuarioInput, OrganizacionalGestorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalGestorCreateManyUsuarioInputEnvelope = {
+    data: OrganizacionalGestorCreateManyUsuarioInput | OrganizacionalGestorCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalEnderecoCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutEnderecosInput
+  }
+
+  export type OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalEnderecoCreateOrConnectWithoutUsuarioInput = {
+    where: OrganizacionalEnderecoWhereUniqueInput
+    create: XOR<OrganizacionalEnderecoCreateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalEnderecoCreateManyUsuarioInputEnvelope = {
+    data: OrganizacionalEnderecoCreateManyUsuarioInput | OrganizacionalEnderecoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalTelefoneCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutTelefonesInput
+  }
+
+  export type OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalTelefoneCreateOrConnectWithoutUsuarioInput = {
+    where: OrganizacionalTelefoneWhereUniqueInput
+    create: XOR<OrganizacionalTelefoneCreateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalTelefoneCreateManyUsuarioInputEnvelope = {
+    data: OrganizacionalTelefoneCreateManyUsuarioInput | OrganizacionalTelefoneCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EnderecoOrgaoCreateWithoutUsuarioInput = {
     id?: string
     logradouro: string
@@ -52382,6 +60891,36 @@ export namespace Prisma {
 
   export type EnderecoOrgaoCreateManyUsuarioInputEnvelope = {
     data: EnderecoOrgaoCreateManyUsuarioInput | EnderecoOrgaoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalOrgaoGestorCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyUsuarioInput | OrganizacionalOrgaoGestorCreateManyUsuarioInput[]
     skipDuplicates?: boolean
   }
 
@@ -52692,6 +61231,149 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Despesa"> | Date | string
   }
 
+  export type OrganizacionalOrgaoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoUpdateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutUsuarioInput, OrganizacionalOrgaoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoScalarWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateManyMutationInput, OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoScalarWhereInput = {
+    AND?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+    OR?: OrganizacionalOrgaoScalarWhereInput[]
+    NOT?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+    id?: StringFilter<"OrganizacionalOrgao"> | string
+    clienteId?: StringFilter<"OrganizacionalOrgao"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    nome?: StringFilter<"OrganizacionalOrgao"> | string
+    sigla?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    descricao?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    competencias?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    baseLegal?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    tipo?: EnumOrganizacionalTipoFilter<"OrganizacionalOrgao"> | $Enums.OrganizacionalTipo
+    orgaoPaiId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    gestorAtualId?: StringNullableFilter<"OrganizacionalOrgao"> | string | null
+    ativo?: BoolFilter<"OrganizacionalOrgao"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalOrgao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgao"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgao"> | Date | string
+  }
+
+  export type OrganizacionalGestorUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    update: XOR<OrganizacionalGestorUpdateWithoutUsuarioInput, OrganizacionalGestorUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<OrganizacionalGestorCreateWithoutUsuarioInput, OrganizacionalGestorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalGestorUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    data: XOR<OrganizacionalGestorUpdateWithoutUsuarioInput, OrganizacionalGestorUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalGestorUpdateManyWithWhereWithoutUsuarioInput = {
+    where: OrganizacionalGestorScalarWhereInput
+    data: XOR<OrganizacionalGestorUpdateManyMutationInput, OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalGestorScalarWhereInput = {
+    AND?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+    OR?: OrganizacionalGestorScalarWhereInput[]
+    NOT?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+    id?: StringFilter<"OrganizacionalGestor"> | string
+    clienteId?: StringFilter<"OrganizacionalGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    nome?: StringFilter<"OrganizacionalGestor"> | string
+    cargo?: StringFilter<"OrganizacionalGestor"> | string
+    email?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    telefone?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    fotoUrl?: StringNullableFilter<"OrganizacionalGestor"> | string | null
+    inicioGestao?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    fimGestao?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    ativo?: BoolFilter<"OrganizacionalGestor"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalGestor"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
+  }
+
+  export type OrganizacionalEnderecoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalEnderecoWhereUniqueInput
+    update: XOR<OrganizacionalEnderecoUpdateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<OrganizacionalEnderecoCreateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalEnderecoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalEnderecoWhereUniqueInput
+    data: XOR<OrganizacionalEnderecoUpdateWithoutUsuarioInput, OrganizacionalEnderecoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalEnderecoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: OrganizacionalEnderecoScalarWhereInput
+    data: XOR<OrganizacionalEnderecoUpdateManyMutationInput, OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalEnderecoScalarWhereInput = {
+    AND?: OrganizacionalEnderecoScalarWhereInput | OrganizacionalEnderecoScalarWhereInput[]
+    OR?: OrganizacionalEnderecoScalarWhereInput[]
+    NOT?: OrganizacionalEnderecoScalarWhereInput | OrganizacionalEnderecoScalarWhereInput[]
+    id?: StringFilter<"OrganizacionalEndereco"> | string
+    clienteId?: StringFilter<"OrganizacionalEndereco"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    orgaoId?: StringFilter<"OrganizacionalEndereco"> | string
+    logradouro?: StringFilter<"OrganizacionalEndereco"> | string
+    numero?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    complemento?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    bairro?: StringFilter<"OrganizacionalEndereco"> | string
+    cidade?: StringFilter<"OrganizacionalEndereco"> | string
+    estado?: StringFilter<"OrganizacionalEndereco"> | string
+    cep?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    referencia?: StringNullableFilter<"OrganizacionalEndereco"> | string | null
+    ativo?: BoolFilter<"OrganizacionalEndereco"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalEndereco"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalEndereco"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalEndereco"> | Date | string
+  }
+
+  export type OrganizacionalTelefoneUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalTelefoneWhereUniqueInput
+    update: XOR<OrganizacionalTelefoneUpdateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<OrganizacionalTelefoneCreateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalTelefoneWhereUniqueInput
+    data: XOR<OrganizacionalTelefoneUpdateWithoutUsuarioInput, OrganizacionalTelefoneUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput = {
+    where: OrganizacionalTelefoneScalarWhereInput
+    data: XOR<OrganizacionalTelefoneUpdateManyMutationInput, OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalTelefoneScalarWhereInput = {
+    AND?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+    OR?: OrganizacionalTelefoneScalarWhereInput[]
+    NOT?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+    id?: StringFilter<"OrganizacionalTelefone"> | string
+    clienteId?: StringFilter<"OrganizacionalTelefone"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalTelefone"> | string | null
+    orgaoId?: StringFilter<"OrganizacionalTelefone"> | string
+    telefone?: StringFilter<"OrganizacionalTelefone"> | string
+    tipo?: StringNullableFilter<"OrganizacionalTelefone"> | string | null
+    ativo?: BoolFilter<"OrganizacionalTelefone"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"OrganizacionalTelefone"> | Date | string | null
+    criadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
+  }
+
   export type EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput = {
     where: EnderecoOrgaoWhereUniqueInput
     update: XOR<EnderecoOrgaoUpdateWithoutUsuarioInput, EnderecoOrgaoUncheckedUpdateWithoutUsuarioInput>
@@ -52726,6 +61408,36 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
   }
 
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorScalarWhereInput = {
+    AND?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+    OR?: OrganizacionalOrgaoGestorScalarWhereInput[]
+    NOT?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+    id?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    clienteId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+  }
+
   export type UsuarioCreateWithoutClienteInput = {
     id?: string
     nome?: string | null
@@ -52743,7 +61455,12 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutClienteInput = {
@@ -52763,7 +61480,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutClienteInput = {
@@ -53431,6 +62153,11 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutEnderecoOrgaosInput = {
@@ -53451,6 +62178,11 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutEnderecoOrgaosInput = {
@@ -53540,6 +62272,11 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutEnderecoOrgaosInput = {
@@ -53560,6 +62297,11 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type ClienteModuloCreateWithoutModuloInput = {
@@ -54116,7 +62858,12 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutCredoresInput = {
@@ -54136,7 +62883,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutCredoresInput = {
@@ -54359,7 +63111,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutCredoresInput = {
@@ -54379,7 +63136,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type DespesaUpsertWithWhereUniqueWithoutCredorInput = {
@@ -54478,7 +63240,12 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutDespesasInput = {
@@ -54498,7 +63265,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutDespesasInput = {
@@ -54708,7 +63480,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutDespesasInput = {
@@ -54728,7 +63505,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrgaoUpsertWithoutDespesasInput = {
@@ -57904,7 +66686,12 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFaqInput = {
@@ -57924,7 +66711,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFaqInput = {
@@ -58013,7 +66805,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFaqInput = {
@@ -58033,7 +66830,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type ClienteCreateWithoutFale_conosco_configInput = {
@@ -58100,7 +66902,12 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFale_conosco_configInput = {
@@ -58120,7 +66927,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFale_conosco_configInput = {
@@ -58239,7 +67051,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFale_conosco_configInput = {
@@ -58259,7 +67076,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput = {
@@ -58420,7 +67242,12 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutEmpenhosInput = {
@@ -58440,7 +67267,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutEmpenhosInput = {
@@ -58719,7 +67551,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutEmpenhosInput = {
@@ -58739,7 +67576,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type CredorUpsertWithoutEmpenhosInput = {
@@ -59003,7 +67845,12 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutLiquidacoresInput = {
@@ -59023,7 +67870,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutLiquidacoresInput = {
@@ -59199,7 +68051,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutLiquidacoresInput = {
@@ -59219,7 +68076,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type PagamentoUpsertWithWhereUniqueWithoutLiquidacaoInput = {
@@ -59376,7 +68238,12 @@ export namespace Prisma {
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutPagamentosInput = {
@@ -59396,7 +68263,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutPagamentosInput = {
@@ -59571,7 +68443,12 @@ export namespace Prisma {
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutPagamentosInput = {
@@ -59591,7 +68468,1540 @@ export namespace Prisma {
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioCreateWithoutOrganizacionalOrgaosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrganizacionalOrgaosInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutSubOrgaosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutSubOrgaosInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutSubOrgaosInput, OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutOrgaoPaiInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput>
+  }
+
+  export type OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope = {
+    data: OrganizacionalOrgaoCreateManyOrgaoPaiInput | OrganizacionalOrgaoCreateManyOrgaoPaiInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalGestorCreateWithoutOrgaoResponsavelInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
+  }
+
+  export type OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
+  }
+
+  export type OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+  }
+
+  export type OrganizacionalEnderecoCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalEnderecosInput
+  }
+
+  export type OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalEnderecoCreateOrConnectWithoutOrgaoInput = {
+    where: OrganizacionalEnderecoWhereUniqueInput
+    create: XOR<OrganizacionalEnderecoCreateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalEnderecoCreateManyOrgaoInputEnvelope = {
+    data: OrganizacionalEnderecoCreateManyOrgaoInput | OrganizacionalEnderecoCreateManyOrgaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalTelefoneCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalTelefonesInput
+  }
+
+  export type OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput = {
+    where: OrganizacionalTelefoneWhereUniqueInput
+    create: XOR<OrganizacionalTelefoneCreateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalTelefoneCreateManyOrgaoInputEnvelope = {
+    data: OrganizacionalTelefoneCreateManyOrgaoInput | OrganizacionalTelefoneCreateManyOrgaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalOrgaoGestorCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyOrgaoInput | OrganizacionalOrgaoGestorCreateManyOrgaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioUpsertWithoutOrganizacionalOrgaosInput = {
+    update: XOR<UsuarioUpdateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedUpdateWithoutOrganizacionalOrgaosInput>
+    create: XOR<UsuarioCreateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutOrganizacionalOrgaosInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedUpdateWithoutOrganizacionalOrgaosInput>
+  }
+
+  export type UsuarioUpdateWithoutOrganizacionalOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutOrganizacionalOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutSubOrgaosInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutSubOrgaosInput, OrganizacionalOrgaoUncheckedUpdateWithoutSubOrgaosInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutSubOrgaosInput, OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutSubOrgaosInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutSubOrgaosInput, OrganizacionalOrgaoUncheckedUpdateWithoutSubOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutSubOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutSubOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoUpdateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedUpdateWithoutOrgaoPaiInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedUpdateWithoutOrgaoPaiInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput = {
+    where: OrganizacionalOrgaoScalarWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateManyMutationInput, OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiInput>
+  }
+
+  export type OrganizacionalGestorUpsertWithoutOrgaoResponsavelInput = {
+    update: XOR<OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+    where?: OrganizacionalGestorWhereInput
+  }
+
+  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoResponsavelInput = {
+    where?: OrganizacionalGestorWhereInput
+    data: XOR<OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
+  }
+
+  export type OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalEnderecoWhereUniqueInput
+    update: XOR<OrganizacionalEnderecoUpdateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedUpdateWithoutOrgaoInput>
+    create: XOR<OrganizacionalEnderecoCreateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalEnderecoUpdateWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalEnderecoWhereUniqueInput
+    data: XOR<OrganizacionalEnderecoUpdateWithoutOrgaoInput, OrganizacionalEnderecoUncheckedUpdateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalEnderecoUpdateManyWithWhereWithoutOrgaoInput = {
+    where: OrganizacionalEnderecoScalarWhereInput
+    data: XOR<OrganizacionalEnderecoUpdateManyMutationInput, OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalTelefoneUpsertWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalTelefoneWhereUniqueInput
+    update: XOR<OrganizacionalTelefoneUpdateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedUpdateWithoutOrgaoInput>
+    create: XOR<OrganizacionalTelefoneCreateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalTelefoneWhereUniqueInput
+    data: XOR<OrganizacionalTelefoneUpdateWithoutOrgaoInput, OrganizacionalTelefoneUncheckedUpdateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput = {
+    where: OrganizacionalTelefoneScalarWhereInput
+    data: XOR<OrganizacionalTelefoneUpdateManyMutationInput, OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutGestoresInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+  }
+
+  export type UsuarioCreateWithoutOrgaosGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrgaosGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrgaosGestoresInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+  }
+
+  export type OrganizacionalGestorCreateWithoutOrgaosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
+    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+  }
+
+  export type OrganizacionalGestorUncheckedCreateWithoutOrgaosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+  }
+
+  export type OrganizacionalGestorCreateOrConnectWithoutOrgaosInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutGestoresInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutGestoresInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestoresInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutGestoresInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type UsuarioUpsertWithoutOrgaosGestoresInput = {
+    update: XOR<UsuarioUpdateWithoutOrgaosGestoresInput, UsuarioUncheckedUpdateWithoutOrgaosGestoresInput>
+    create: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutOrgaosGestoresInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutOrgaosGestoresInput, UsuarioUncheckedUpdateWithoutOrgaosGestoresInput>
+  }
+
+  export type UsuarioUpdateWithoutOrgaosGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutOrgaosGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalGestorUpsertWithoutOrgaosInput = {
+    update: XOR<OrganizacionalGestorUpdateWithoutOrgaosInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+    where?: OrganizacionalGestorWhereInput
+  }
+
+  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaosInput = {
+    where?: OrganizacionalGestorWhereInput
+    data: XOR<OrganizacionalGestorUpdateWithoutOrgaosInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput>
+  }
+
+  export type OrganizacionalGestorUpdateWithoutOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+  }
+
+  export type UsuarioCreateWithoutOrganizacionalGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrganizacionalGestoresInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutGestorAtualInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateWithoutGestorInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyGestorInput | OrganizacionalOrgaoGestorCreateManyGestorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioUpsertWithoutOrganizacionalGestoresInput = {
+    update: XOR<UsuarioUpdateWithoutOrganizacionalGestoresInput, UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput>
+    create: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutOrganizacionalGestoresInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutOrganizacionalGestoresInput, UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput>
+  }
+
+  export type UsuarioUpdateWithoutOrganizacionalGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutGestorAtualInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutGestorAtualInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorInput>
+  }
+
+  export type UsuarioCreateWithoutOrganizacionalEnderecosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrganizacionalEnderecosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrganizacionalEnderecosInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrganizacionalEnderecosInput, UsuarioUncheckedCreateWithoutOrganizacionalEnderecosInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutEnderecosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutEnderecosInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutEnderecosInput, OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput>
+  }
+
+  export type UsuarioUpsertWithoutOrganizacionalEnderecosInput = {
+    update: XOR<UsuarioUpdateWithoutOrganizacionalEnderecosInput, UsuarioUncheckedUpdateWithoutOrganizacionalEnderecosInput>
+    create: XOR<UsuarioCreateWithoutOrganizacionalEnderecosInput, UsuarioUncheckedCreateWithoutOrganizacionalEnderecosInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutOrganizacionalEnderecosInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutOrganizacionalEnderecosInput, UsuarioUncheckedUpdateWithoutOrganizacionalEnderecosInput>
+  }
+
+  export type UsuarioUpdateWithoutOrganizacionalEnderecosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutOrganizacionalEnderecosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutEnderecosInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutEnderecosInput, OrganizacionalOrgaoUncheckedUpdateWithoutEnderecosInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutEnderecosInput, OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutEnderecosInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutEnderecosInput, OrganizacionalOrgaoUncheckedUpdateWithoutEnderecosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutEnderecosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutEnderecosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type UsuarioCreateWithoutOrganizacionalTelefonesInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrganizacionalTelefonesInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrganizacionalTelefonesInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrganizacionalTelefonesInput, UsuarioUncheckedCreateWithoutOrganizacionalTelefonesInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutTelefonesInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutTelefonesInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutTelefonesInput, OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput>
+  }
+
+  export type UsuarioUpsertWithoutOrganizacionalTelefonesInput = {
+    update: XOR<UsuarioUpdateWithoutOrganizacionalTelefonesInput, UsuarioUncheckedUpdateWithoutOrganizacionalTelefonesInput>
+    create: XOR<UsuarioCreateWithoutOrganizacionalTelefonesInput, UsuarioUncheckedCreateWithoutOrganizacionalTelefonesInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutOrganizacionalTelefonesInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutOrganizacionalTelefonesInput, UsuarioUncheckedUpdateWithoutOrganizacionalTelefonesInput>
+  }
+
+  export type UsuarioUpdateWithoutOrganizacionalTelefonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutOrganizacionalTelefonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutTelefonesInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutTelefonesInput, OrganizacionalOrgaoUncheckedUpdateWithoutTelefonesInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutTelefonesInput, OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutTelefonesInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutTelefonesInput, OrganizacionalOrgaoUncheckedUpdateWithoutTelefonesInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutTelefonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutTelefonesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type FaleConoscoConfigCreateManyUsuarioInput = {
@@ -59708,6 +70118,69 @@ export namespace Prisma {
     atualizadoEm?: Date | string
   }
 
+  export type OrganizacionalOrgaoCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalGestorCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalEnderecoCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalTelefoneCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
   export type EnderecoOrgaoCreateManyUsuarioInput = {
     id?: string
     logradouro: string
@@ -59718,6 +70191,16 @@ export namespace Prisma {
     estado: string
     cep?: string | null
     clienteId: string
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    gestorId: string
+    ativo?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
   }
@@ -60078,6 +70561,207 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OrganizacionalOrgaoUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalGestorUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutEnderecosNestedInput
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutTelefonesNestedInput
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type EnderecoOrgaoUpdateWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     logradouro?: StringFieldUpdateOperationsInput | string
@@ -60116,6 +70800,36 @@ export namespace Prisma {
     estado?: StringFieldUpdateOperationsInput | string
     cep?: NullableStringFieldUpdateOperationsInput | string | null
     clienteId?: StringFieldUpdateOperationsInput | string
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -60258,7 +70972,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutClienteInput = {
@@ -60278,7 +70997,12 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateManyWithoutClienteInput = {
@@ -62266,6 +72990,282 @@ export namespace Prisma {
     tipoPagamento?: StringFieldUpdateOperationsInput | string
     fonteRecurso?: NullableStringFieldUpdateOperationsInput | string | null
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoCreateManyOrgaoPaiInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalEnderecoCreateManyOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    logradouro: string
+    numero?: string | null
+    complemento?: string | null
+    bairro: string
+    cidade: string
+    estado: string
+    cep?: string | null
+    referencia?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalTelefoneCreateManyOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    telefone: string
+    tipo?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutOrgaoPaiInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutOrgaoPaiInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalEnderecosNestedInput
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    logradouro?: StringFieldUpdateOperationsInput | string
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    complemento?: NullableStringFieldUpdateOperationsInput | string | null
+    bairro?: StringFieldUpdateOperationsInput | string
+    cidade?: StringFieldUpdateOperationsInput | string
+    estado?: StringFieldUpdateOperationsInput | string
+    cep?: NullableStringFieldUpdateOperationsInput | string | null
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalTelefonesNestedInput
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: StringFieldUpdateOperationsInput | string
+    tipo?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyGestorInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithoutGestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }

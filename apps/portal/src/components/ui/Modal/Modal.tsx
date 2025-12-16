@@ -10,20 +10,25 @@ interface ModalProps {
   width?: string;
 }
 
-export function Modal({ open, onClose, children, width = "600px" }: ModalProps) {
+export function Modal({ open, onClose, children, width = "900px" }: ModalProps) {
   if (!open) return null;
 
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
         className="modal-box"
-        style={{ width, maxWidth: "90%" }}
-        onClick={(e) => e.stopPropagation()} 
+        style={{ width, maxWidth: "90%", maxHeight: "90vh" }}
+        onClick={(event) => event.stopPropagation()}
       >
-        <button className="modal-close" onClick={onClose} aria-label="Fechar modal">
+        <button
+          className="modal-close"
+          onClick={onClose}
+          aria-label="Fechar modal"
+        >
           ✕
         </button>
 
+        {/* CONTEÚDO COM ROLAGEM */}
         <div className="modal-content">{children}</div>
       </div>
     </div>

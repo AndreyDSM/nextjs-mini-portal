@@ -59,7 +59,7 @@ export default async function middleware(req: NextRequest) {
       return res;
     }
 
-    const portalPublico = ["/despesas", "/esic", "/licitacoes", "/ouvidoria", "/portal"];
+    const portalPublico = ["/despesas", "/esic", "/licitacoes", "/ouvidoria", "/portal", "/estrutura_organizacional"];
 
     if (portalPublico.some((p) => pathname.startsWith(p))) {
       return res;

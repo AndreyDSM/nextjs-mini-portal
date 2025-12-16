@@ -13,11 +13,11 @@ import {
 import { Modal } from "@/src/components/ui/Modal";
 import { FaqModal } from "./modals/FaqModal";
 import { DeleteConfirmModal } from "./modals/DeleteConfirmModal";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider"; // ✅ TOAST
+import { useToast } from "@/src/components/ui/Toast/ToastProvider";
 import type { Faq } from "@brportais/prisma";
 
 export default function FaqAdminPage() {
-  const { showToast } = useToast(); // ✅ Inicializa toast
+  const { showToast } = useToast();
 
   const [faqs, setFaqs] = useState<Faq[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,7 +37,7 @@ export default function FaqAdminPage() {
       setFaqs(data.faqs as Faq[]);
     } catch (err) {
       console.error(err);
-      showToast("Erro ao carregar FAQs.", "error"); // ❌ Erro ao carregar
+      showToast("Erro ao carregar FAQs.", "error");
     } finally {
       setLoading(false);
     }
@@ -74,14 +74,12 @@ export default function FaqAdminPage() {
         const res = await createFaq(form);
         result = res;
       }
-
-      // ❌ Se o backend retornar sucesso: false → mostrar erro
+  
       if (!result.sucesso) {
         showToast(result.mensagem || "Erro ao salvar FAQ.", "error");
         return;
       }
-
-      // ✅ Sucesso real
+  
       showToast(
         editing ? "FAQ atualizada com sucesso!" : "FAQ criada com sucesso!",
         "success"
@@ -94,8 +92,7 @@ export default function FaqAdminPage() {
       showToast("Erro inesperado ao salvar FAQ.", "error");
     }
   }
-
-  // --- Modal Delete ---
+  
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [deleteName, setDeleteName] = useState("");
 
@@ -109,11 +106,11 @@ export default function FaqAdminPage() {
 
     try {
       await deleteFaq(deleteId);
-      showToast("FAQ excluída com sucesso!", "success"); // 🎉
+      showToast("FAQ excluída com sucesso!", "success");
       loadFaqs();
     } catch (err) {
       console.error(err);
-      showToast("Erro ao excluir FAQ.", "error"); // ❌
+      showToast("Erro ao excluir FAQ.", "error");
     }
 
     setDeleteId(null);

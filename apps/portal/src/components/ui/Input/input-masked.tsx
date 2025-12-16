@@ -1,7 +1,7 @@
 "use client";
 
 import { IMaskInput as BaseMask } from "react-imask";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/src/core/utils/utils";
 import React from "react";
 
 interface MaskedInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
