@@ -1,13 +1,13 @@
 "use client";
 
 import { InputMasked } from "./input-masked";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/src/core/utils/utils";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   mask?: string;
-  className?: string; // aplicado no wrapper
+  className?: string; 
 }
 
 export function Input({ label, error, mask, className, ...rest }: InputProps) {
@@ -18,7 +18,6 @@ export function Input({ label, error, mask, className, ...rest }: InputProps) {
     error && "border-red-500 focus:ring-red-400"
   );
 
-  // 🔹 Se tiver máscara → encaminha para InputMasked
   if (mask) {
     return (
       <InputMasked
@@ -28,7 +27,7 @@ export function Input({ label, error, mask, className, ...rest }: InputProps) {
         className={className}
         error={error}
         onChange={(e) => rest.onChange?.(e)}
-        onBlur={rest.onBlur} // repassa corretamente!
+        onBlur={rest.onBlur}
       />
     );
   }

@@ -14,6 +14,26 @@ const schemaUpdate = z.object({
   baseLegal: z.string().optional(),
   tipo: z.nativeEnum(OrganizacionalTipo).optional(),
   orgaoPaiId: z.string().nullable().optional(),
+  enderecos: z.array(
+    z.object({
+      id: z.string().uuid().optional(),
+      logradouro: z.string().min(3, "Logradouro é obrigatório"),
+      numero: z.string().optional(),
+      complemento: z.string().optional(),
+      bairro: z.string().min(3, "Bairro é obrigatório"),
+      cidade: z.string().min(3, "Cidade é obrigatória"),
+      estado: z.string().min(2, "Estado é obrigatório"),
+      cep: z.string().optional(),
+      referencia: z.string().optional(),
+    })
+  ).optional(),
+  telefones: z.array(
+    z.object({
+      id: z.string().uuid().optional(),
+      telefone: z.string().min(10, "Telefone é obrigatório"),
+      tipo: z.string().optional(),
+    })
+  ).optional(),
 });
 
 export async function GET(
@@ -59,45 +79,92 @@ export async function GET(
 }
 
 export async function PUT(
-    req: NextRequest,
-    context: { params: Promise<{ id: string }> }
-  ) {
-    try {
-      const admin = await requireAdmin();
-      if (admin instanceof NextResponse) return admin;
-  
-      const usuarioId = admin.usuarioId;
-      const tenant = await resolveTenant(req);
-      if (tenant instanceof NextResponse) return tenant;
-  
-      const { id } = await context.params;
-  
-      const { clienteId } = tenant;
-      const body = await req.json();
-      const data = schemaUpdate.parse(body);
-  
-      const orgao = await prisma.organizacionalOrgao.update({
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
+
+    const usuarioId = admin.usuarioId;
+    const tenant = await resolveTenant(req);
+    if (tenant instanceof NextResponse) return tenant;
+
+    const { id } = await context.params;
+    const { clienteId } = tenant;
+
+    const body = await req.json();
+    const data = schemaUpdate.parse(body);
+
+    // Inicia a transação para garantir atomicidade
+    const result = await prisma.$transaction(async (tx) => {
+      // 1. Atualizar o órgão
+      const orgao = await tx.organizacionalOrgao.update({
         where: { id },
         data: {
           usuarioId,
-  
-          nome: data.nome,
-          sigla: data.sigla,
-          descricao: data.descricao,
-          competencias: data.competencias,
-          baseLegal: data.baseLegal,
-          orgaoPaiId: data.orgaoPaiId ?? undefined,
-  
+          nome: data.nome ?? undefined,
+          sigla: data.sigla ?? undefined,
+          descricao: data.descricao ?? undefined,
+          competencias: data.competencias ?? undefined,
+          baseLegal: data.baseLegal ?? undefined,
           tipo: data.tipo ? { set: data.tipo } : undefined,
+          orgaoPaiId: data.orgaoPaiId ?? undefined,
         },
       });
-  
-      return NextResponse.json({ sucesso: true, orgao });
-    } catch (err: any) {
-      return NextResponse.json({ sucesso: false, erro: err.message }, { status: 500 });
-    }
+
+      const enderecosAtuais = data.enderecos ?? [];
+      if (enderecosAtuais.length > 0) {
+        await tx.organizacionalEndereco.deleteMany({
+          where: { orgaoId: id },
+        });
+
+        await tx.organizacionalEndereco.createMany({
+          data: enderecosAtuais.map((end) => ({
+            clienteId,
+            usuarioId,
+            orgaoId: orgao.id,
+            logradouro: end.logradouro,
+            numero: end.numero,
+            complemento: end.complemento,
+            bairro: end.bairro,
+            cidade: end.cidade,
+            estado: end.estado,
+            cep: end.cep,
+            referencia: end.referencia,
+          })),
+        });
+      }
+
+      // 3. Excluir telefones removidos (se existirem) antes de adicionar os novos
+      const telefonesAtuais = data.telefones ?? [];
+      if (telefonesAtuais.length > 0) {
+        await tx.organizacionalTelefone.deleteMany({
+          where: { orgaoId: id },
+        });
+
+        await tx.organizacionalTelefone.createMany({
+          data: telefonesAtuais.map((tel) => ({
+            clienteId,
+            usuarioId,
+            orgaoId: orgao.id,
+            telefone: tel.telefone,
+            tipo: tel.tipo,
+          })),
+        });
+      }
+
+      return orgao;
+    });
+
+    return NextResponse.json({ sucesso: true, orgao: result });
+  } catch (err: any) {
+    return NextResponse.json(
+      { sucesso: false, erro: err.message },
+      { status: 500 }
+    );
   }
-  
+}
 
 export async function DELETE(
   req: NextRequest,
@@ -110,18 +177,77 @@ export async function DELETE(
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
 
-    const { id } = await context.params;
+    const { clienteId } = tenant;
+    const { id: orgaoId } = await context.params;
 
-    await prisma.organizacionalOrgao.update({
-      where: { id },
-      data: {
-        ativo: false,
-        excluidoEm: new Date(),
+    const orgao = await prisma.organizacionalOrgao.findFirst({
+      where: {
+        id: orgaoId,
+        clienteId,
+        excluidoEm: null,
+      },
+      select: {
+        id: true,
+        gestorAtualId: true,
+      },
+    });
+
+    if (!orgao) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Órgão não encontrado" },
+        { status: 404 }
+      );
+    }
+
+    await prisma.$transaction(async (tx) => {
+
+      // 1️⃣ SE TIVER GESTOR ATUAL → DESVINCULAR
+      if (orgao.gestorAtualId) {
+        await tx.organizacionalOrgaoGestor.updateMany({
+          where: {
+            orgaoId,
+            gestorId: orgao.gestorAtualId,
+            clienteId,
+            ativo: true,
+          },
+          data: {
+            ativo: false,
+          },
+        });
+
+        await tx.organizacionalOrgao.update({
+          where: { id: orgaoId },
+          data: {
+            gestorAtualId: null,
+          },
+        });
       }
-    })
+
+      // 2️⃣ EXCLUIR ENDEREÇOS
+      await tx.organizacionalEndereco.deleteMany({
+        where: { orgaoId },
+      });
+
+      // 3️⃣ EXCLUIR TELEFONES
+      await tx.organizacionalTelefone.deleteMany({
+        where: { orgaoId },
+      });
+
+      // 4️⃣ SOFT DELETE DO ÓRGÃO
+      await tx.organizacionalOrgao.update({
+        where: { id: orgaoId },
+        data: {
+          ativo: false,
+          excluidoEm: new Date(),
+        },
+      });
+    });
 
     return NextResponse.json({ sucesso: true });
   } catch (err: any) {
-    return NextResponse.json({ sucesso: false, erro: err.message }, { status: 500 });
+    return NextResponse.json(
+      { sucesso: false, erro: err.message },
+      { status: 500 }
+    );
   }
 }

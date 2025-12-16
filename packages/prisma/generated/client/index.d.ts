@@ -184,6 +184,11 @@ export type Pagamento = $Result.DefaultSelection<Prisma.$PagamentoPayload>
  */
 export type OrganizacionalOrgao = $Result.DefaultSelection<Prisma.$OrganizacionalOrgaoPayload>
 /**
+ * Model OrganizacionalOrgaoGestor
+ * 
+ */
+export type OrganizacionalOrgaoGestor = $Result.DefaultSelection<Prisma.$OrganizacionalOrgaoGestorPayload>
+/**
  * Model OrganizacionalGestor
  * 
  */
@@ -904,6 +909,16 @@ export class PrismaClient<
   get organizacionalOrgao(): Prisma.OrganizacionalOrgaoDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.organizacionalOrgaoGestor`: Exposes CRUD operations for the **OrganizacionalOrgaoGestor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrganizacionalOrgaoGestors
+    * const organizacionalOrgaoGestors = await prisma.organizacionalOrgaoGestor.findMany()
+    * ```
+    */
+  get organizacionalOrgaoGestor(): Prisma.OrganizacionalOrgaoGestorDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.organizacionalGestor`: Exposes CRUD operations for the **OrganizacionalGestor** model.
     * Example usage:
     * ```ts
@@ -1407,6 +1422,7 @@ export namespace Prisma {
     Liquidacao: 'Liquidacao',
     Pagamento: 'Pagamento',
     OrganizacionalOrgao: 'OrganizacionalOrgao',
+    OrganizacionalOrgaoGestor: 'OrganizacionalOrgaoGestor',
     OrganizacionalGestor: 'OrganizacionalGestor',
     OrganizacionalEndereco: 'OrganizacionalEndereco',
     OrganizacionalTelefone: 'OrganizacionalTelefone'
@@ -1428,7 +1444,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento" | "organizacionalOrgao" | "organizacionalGestor" | "organizacionalEndereco" | "organizacionalTelefone"
+      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento" | "organizacionalOrgao" | "organizacionalOrgaoGestor" | "organizacionalGestor" | "organizacionalEndereco" | "organizacionalTelefone"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3676,6 +3692,72 @@ export namespace Prisma {
           }
         }
       }
+      OrganizacionalOrgaoGestor: {
+        payload: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>
+        fields: Prisma.OrganizacionalOrgaoGestorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrganizacionalOrgaoGestorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrganizacionalOrgaoGestorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          findFirst: {
+            args: Prisma.OrganizacionalOrgaoGestorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrganizacionalOrgaoGestorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          findMany: {
+            args: Prisma.OrganizacionalOrgaoGestorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>[]
+          }
+          create: {
+            args: Prisma.OrganizacionalOrgaoGestorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          createMany: {
+            args: Prisma.OrganizacionalOrgaoGestorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.OrganizacionalOrgaoGestorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          update: {
+            args: Prisma.OrganizacionalOrgaoGestorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrganizacionalOrgaoGestorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrganizacionalOrgaoGestorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.OrganizacionalOrgaoGestorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrganizacionalOrgaoGestorPayload>
+          }
+          aggregate: {
+            args: Prisma.OrganizacionalOrgaoGestorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrganizacionalOrgaoGestor>
+          }
+          groupBy: {
+            args: Prisma.OrganizacionalOrgaoGestorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalOrgaoGestorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrganizacionalOrgaoGestorCountArgs<ExtArgs>
+            result: $Utils.Optional<OrganizacionalOrgaoGestorCountAggregateOutputType> | number
+          }
+        }
+      }
       OrganizacionalGestor: {
         payload: Prisma.$OrganizacionalGestorPayload<ExtArgs>
         fields: Prisma.OrganizacionalGestorFieldRefs
@@ -4004,6 +4086,7 @@ export namespace Prisma {
     liquidacao?: LiquidacaoOmit
     pagamento?: PagamentoOmit
     organizacionalOrgao?: OrganizacionalOrgaoOmit
+    organizacionalOrgaoGestor?: OrganizacionalOrgaoGestorOmit
     organizacionalGestor?: OrganizacionalGestorOmit
     organizacionalEndereco?: OrganizacionalEnderecoOmit
     organizacionalTelefone?: OrganizacionalTelefoneOmit
@@ -4099,6 +4182,7 @@ export namespace Prisma {
     organizacionalEnderecos: number
     organizacionalTelefones: number
     enderecoOrgaos: number
+    orgaosGestores: number
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4114,6 +4198,7 @@ export namespace Prisma {
     organizacionalEnderecos?: boolean | UsuarioCountOutputTypeCountOrganizacionalEnderecosArgs
     organizacionalTelefones?: boolean | UsuarioCountOutputTypeCountOrganizacionalTelefonesArgs
     enderecoOrgaos?: boolean | UsuarioCountOutputTypeCountEnderecoOrgaosArgs
+    orgaosGestores?: boolean | UsuarioCountOutputTypeCountOrgaosGestoresArgs
   }
 
   // Custom InputTypes
@@ -4209,6 +4294,13 @@ export namespace Prisma {
    */
   export type UsuarioCountOutputTypeCountEnderecoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EnderecoOrgaoWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountOrgaosGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
   }
 
 
@@ -4951,7 +5043,7 @@ export namespace Prisma {
    * OrganizacionalOrgaoCountOutputType without action
    */
   export type OrganizacionalOrgaoCountOutputTypeCountGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrganizacionalGestorWhereInput
+    where?: OrganizacionalOrgaoGestorWhereInput
   }
 
 
@@ -4960,11 +5052,11 @@ export namespace Prisma {
    */
 
   export type OrganizacionalGestorCountOutputType = {
-    historicoOrgaos: number
+    orgaos: number
   }
 
   export type OrganizacionalGestorCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    historicoOrgaos?: boolean | OrganizacionalGestorCountOutputTypeCountHistoricoOrgaosArgs
+    orgaos?: boolean | OrganizacionalGestorCountOutputTypeCountOrgaosArgs
   }
 
   // Custom InputTypes
@@ -4981,8 +5073,8 @@ export namespace Prisma {
   /**
    * OrganizacionalGestorCountOutputType without action
    */
-  export type OrganizacionalGestorCountOutputTypeCountHistoricoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrganizacionalOrgaoWhereInput
+  export type OrganizacionalGestorCountOutputTypeCountOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
   }
 
 
@@ -5207,6 +5299,7 @@ export namespace Prisma {
     organizacionalEnderecos?: boolean | Usuario$organizacionalEnderecosArgs<ExtArgs>
     organizacionalTelefones?: boolean | Usuario$organizacionalTelefonesArgs<ExtArgs>
     enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
+    orgaosGestores?: boolean | Usuario$orgaosGestoresArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuario"]>
 
@@ -5240,6 +5333,7 @@ export namespace Prisma {
     organizacionalEnderecos?: boolean | Usuario$organizacionalEnderecosArgs<ExtArgs>
     organizacionalTelefones?: boolean | Usuario$organizacionalTelefonesArgs<ExtArgs>
     enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
+    orgaosGestores?: boolean | Usuario$orgaosGestoresArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -5259,6 +5353,7 @@ export namespace Prisma {
       organizacionalEnderecos: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>[]
       organizacionalTelefones: Prisma.$OrganizacionalTelefonePayload<ExtArgs>[]
       enderecoOrgaos: Prisma.$EnderecoOrgaoPayload<ExtArgs>[]
+      orgaosGestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5624,6 +5719,7 @@ export namespace Prisma {
     organizacionalEnderecos<T extends Usuario$organizacionalEnderecosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalEnderecosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     organizacionalTelefones<T extends Usuario$organizacionalTelefonesArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalTelefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     enderecoOrgaos<T extends Usuario$enderecoOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$enderecoOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orgaosGestores<T extends Usuario$orgaosGestoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$orgaosGestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6291,6 +6387,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EnderecoOrgaoScalarFieldEnum | EnderecoOrgaoScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.orgaosGestores
+   */
+  export type Usuario$orgaosGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
   }
 
   /**
@@ -39638,7 +39758,7 @@ export namespace Prisma {
       gestorAtual: Prisma.$OrganizacionalGestorPayload<ExtArgs> | null
       enderecos: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>[]
       telefones: Prisma.$OrganizacionalTelefonePayload<ExtArgs>[]
-      gestores: Prisma.$OrganizacionalGestorPayload<ExtArgs>[]
+      gestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -40002,7 +40122,7 @@ export namespace Prisma {
     gestorAtual<T extends OrganizacionalOrgao$gestorAtualArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestorAtualArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     enderecos<T extends OrganizacionalOrgao$enderecosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$enderecosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     telefones<T extends OrganizacionalOrgao$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    gestores<T extends OrganizacionalOrgao$gestoresArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    gestores<T extends OrganizacionalOrgao$gestoresArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -40523,23 +40643,23 @@ export namespace Prisma {
    */
   export type OrganizacionalOrgao$gestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the OrganizacionalGestor
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
      */
-    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the OrganizacionalGestor
+     * Omit specific fields from the OrganizacionalOrgaoGestor
      */
-    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: OrganizacionalGestorInclude<ExtArgs> | null
-    where?: OrganizacionalGestorWhereInput
-    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
-    cursor?: OrganizacionalGestorWhereUniqueInput
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: OrganizacionalGestorScalarFieldEnum | OrganizacionalGestorScalarFieldEnum[]
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
   }
 
   /**
@@ -40558,6 +40678,995 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrganizacionalOrgaoGestor
+   */
+
+  export type AggregateOrganizacionalOrgaoGestor = {
+    _count: OrganizacionalOrgaoGestorCountAggregateOutputType | null
+    _min: OrganizacionalOrgaoGestorMinAggregateOutputType | null
+    _max: OrganizacionalOrgaoGestorMaxAggregateOutputType | null
+  }
+
+  export type OrganizacionalOrgaoGestorMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    orgaoId: string | null
+    usuarioId: string | null
+    gestorId: string | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalOrgaoGestorMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    orgaoId: string | null
+    usuarioId: string | null
+    gestorId: string | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type OrganizacionalOrgaoGestorCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    orgaoId: number
+    usuarioId: number
+    gestorId: number
+    ativo: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type OrganizacionalOrgaoGestorMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    orgaoId?: true
+    usuarioId?: true
+    gestorId?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalOrgaoGestorMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    orgaoId?: true
+    usuarioId?: true
+    gestorId?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type OrganizacionalOrgaoGestorCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    orgaoId?: true
+    usuarioId?: true
+    gestorId?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type OrganizacionalOrgaoGestorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalOrgaoGestor to aggregate.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrganizacionalOrgaoGestors
+    **/
+    _count?: true | OrganizacionalOrgaoGestorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrganizacionalOrgaoGestorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrganizacionalOrgaoGestorMaxAggregateInputType
+  }
+
+  export type GetOrganizacionalOrgaoGestorAggregateType<T extends OrganizacionalOrgaoGestorAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrganizacionalOrgaoGestor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrganizacionalOrgaoGestor[P]>
+      : GetScalarType<T[P], AggregateOrganizacionalOrgaoGestor[P]>
+  }
+
+
+
+
+  export type OrganizacionalOrgaoGestorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithAggregationInput | OrganizacionalOrgaoGestorOrderByWithAggregationInput[]
+    by: OrganizacionalOrgaoGestorScalarFieldEnum[] | OrganizacionalOrgaoGestorScalarFieldEnum
+    having?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrganizacionalOrgaoGestorCountAggregateInputType | true
+    _min?: OrganizacionalOrgaoGestorMinAggregateInputType
+    _max?: OrganizacionalOrgaoGestorMaxAggregateInputType
+  }
+
+  export type OrganizacionalOrgaoGestorGroupByOutputType = {
+    id: string
+    clienteId: string
+    orgaoId: string
+    usuarioId: string | null
+    gestorId: string
+    ativo: boolean
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: OrganizacionalOrgaoGestorCountAggregateOutputType | null
+    _min: OrganizacionalOrgaoGestorMinAggregateOutputType | null
+    _max: OrganizacionalOrgaoGestorMaxAggregateOutputType | null
+  }
+
+  type GetOrganizacionalOrgaoGestorGroupByPayload<T extends OrganizacionalOrgaoGestorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrganizacionalOrgaoGestorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrganizacionalOrgaoGestorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrganizacionalOrgaoGestorGroupByOutputType[P]>
+            : GetScalarType<T[P], OrganizacionalOrgaoGestorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrganizacionalOrgaoGestorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    orgaoId?: boolean
+    usuarioId?: boolean
+    gestorId?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+    usuario?: boolean | OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs>
+    gestor?: boolean | OrganizacionalGestorDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["organizacionalOrgaoGestor"]>
+
+
+
+  export type OrganizacionalOrgaoGestorSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    orgaoId?: boolean
+    usuarioId?: boolean
+    gestorId?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type OrganizacionalOrgaoGestorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "orgaoId" | "usuarioId" | "gestorId" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalOrgaoGestor"]>
+  export type OrganizacionalOrgaoGestorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+    usuario?: boolean | OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs>
+    gestor?: boolean | OrganizacionalGestorDefaultArgs<ExtArgs>
+  }
+
+  export type $OrganizacionalOrgaoGestorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrganizacionalOrgaoGestor"
+    objects: {
+      orgao: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      gestor: Prisma.$OrganizacionalGestorPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      orgaoId: string
+      usuarioId: string | null
+      gestorId: string
+      ativo: boolean
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["organizacionalOrgaoGestor"]>
+    composites: {}
+  }
+
+  type OrganizacionalOrgaoGestorGetPayload<S extends boolean | null | undefined | OrganizacionalOrgaoGestorDefaultArgs> = $Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload, S>
+
+  type OrganizacionalOrgaoGestorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrganizacionalOrgaoGestorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrganizacionalOrgaoGestorCountAggregateInputType | true
+    }
+
+  export interface OrganizacionalOrgaoGestorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrganizacionalOrgaoGestor'], meta: { name: 'OrganizacionalOrgaoGestor' } }
+    /**
+     * Find zero or one OrganizacionalOrgaoGestor that matches the filter.
+     * @param {OrganizacionalOrgaoGestorFindUniqueArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrganizacionalOrgaoGestorFindUniqueArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorFindUniqueArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrganizacionalOrgaoGestor that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrganizacionalOrgaoGestorFindUniqueOrThrowArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrganizacionalOrgaoGestorFindUniqueOrThrowArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalOrgaoGestor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorFindFirstArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrganizacionalOrgaoGestorFindFirstArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorFindFirstArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrganizacionalOrgaoGestor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorFindFirstOrThrowArgs} args - Arguments to find a OrganizacionalOrgaoGestor
+     * @example
+     * // Get one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrganizacionalOrgaoGestorFindFirstOrThrowArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrganizacionalOrgaoGestors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestors = await prisma.organizacionalOrgaoGestor.findMany()
+     * 
+     * // Get first 10 OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestors = await prisma.organizacionalOrgaoGestor.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const organizacionalOrgaoGestorWithIdOnly = await prisma.organizacionalOrgaoGestor.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrganizacionalOrgaoGestorFindManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorCreateArgs} args - Arguments to create a OrganizacionalOrgaoGestor.
+     * @example
+     * // Create one OrganizacionalOrgaoGestor
+     * const OrganizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.create({
+     *   data: {
+     *     // ... data to create a OrganizacionalOrgaoGestor
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrganizacionalOrgaoGestorCreateArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorCreateArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrganizacionalOrgaoGestors.
+     * @param {OrganizacionalOrgaoGestorCreateManyArgs} args - Arguments to create many OrganizacionalOrgaoGestors.
+     * @example
+     * // Create many OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrganizacionalOrgaoGestorCreateManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorDeleteArgs} args - Arguments to delete one OrganizacionalOrgaoGestor.
+     * @example
+     * // Delete one OrganizacionalOrgaoGestor
+     * const OrganizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.delete({
+     *   where: {
+     *     // ... filter to delete one OrganizacionalOrgaoGestor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrganizacionalOrgaoGestorDeleteArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorDeleteArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorUpdateArgs} args - Arguments to update one OrganizacionalOrgaoGestor.
+     * @example
+     * // Update one OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrganizacionalOrgaoGestorUpdateArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorUpdateArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrganizacionalOrgaoGestors.
+     * @param {OrganizacionalOrgaoGestorDeleteManyArgs} args - Arguments to filter OrganizacionalOrgaoGestors to delete.
+     * @example
+     * // Delete a few OrganizacionalOrgaoGestors
+     * const { count } = await prisma.organizacionalOrgaoGestor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrganizacionalOrgaoGestorDeleteManyArgs>(args?: SelectSubset<T, OrganizacionalOrgaoGestorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrganizacionalOrgaoGestors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrganizacionalOrgaoGestors
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrganizacionalOrgaoGestorUpdateManyArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one OrganizacionalOrgaoGestor.
+     * @param {OrganizacionalOrgaoGestorUpsertArgs} args - Arguments to update or create a OrganizacionalOrgaoGestor.
+     * @example
+     * // Update or create a OrganizacionalOrgaoGestor
+     * const organizacionalOrgaoGestor = await prisma.organizacionalOrgaoGestor.upsert({
+     *   create: {
+     *     // ... data to create a OrganizacionalOrgaoGestor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrganizacionalOrgaoGestor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrganizacionalOrgaoGestorUpsertArgs>(args: SelectSubset<T, OrganizacionalOrgaoGestorUpsertArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoGestorClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrganizacionalOrgaoGestors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorCountArgs} args - Arguments to filter OrganizacionalOrgaoGestors to count.
+     * @example
+     * // Count the number of OrganizacionalOrgaoGestors
+     * const count = await prisma.organizacionalOrgaoGestor.count({
+     *   where: {
+     *     // ... the filter for the OrganizacionalOrgaoGestors we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrganizacionalOrgaoGestorCountArgs>(
+      args?: Subset<T, OrganizacionalOrgaoGestorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrganizacionalOrgaoGestorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrganizacionalOrgaoGestor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrganizacionalOrgaoGestorAggregateArgs>(args: Subset<T, OrganizacionalOrgaoGestorAggregateArgs>): Prisma.PrismaPromise<GetOrganizacionalOrgaoGestorAggregateType<T>>
+
+    /**
+     * Group by OrganizacionalOrgaoGestor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrganizacionalOrgaoGestorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrganizacionalOrgaoGestorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrganizacionalOrgaoGestorGroupByArgs['orderBy'] }
+        : { orderBy?: OrganizacionalOrgaoGestorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrganizacionalOrgaoGestorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrganizacionalOrgaoGestorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrganizacionalOrgaoGestor model
+   */
+  readonly fields: OrganizacionalOrgaoGestorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrganizacionalOrgaoGestor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrganizacionalOrgaoGestorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    orgao<T extends OrganizacionalOrgaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoDefaultArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    usuario<T extends OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    gestor<T extends OrganizacionalGestorDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestorDefaultArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrganizacionalOrgaoGestor model
+   */
+  interface OrganizacionalOrgaoGestorFieldRefs {
+    readonly id: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly clienteId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly orgaoId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly usuarioId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly gestorId: FieldRef<"OrganizacionalOrgaoGestor", 'String'>
+    readonly ativo: FieldRef<"OrganizacionalOrgaoGestor", 'Boolean'>
+    readonly criadoEm: FieldRef<"OrganizacionalOrgaoGestor", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"OrganizacionalOrgaoGestor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrganizacionalOrgaoGestor findUnique
+   */
+  export type OrganizacionalOrgaoGestorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findUniqueOrThrow
+   */
+  export type OrganizacionalOrgaoGestorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findFirst
+   */
+  export type OrganizacionalOrgaoGestorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalOrgaoGestors.
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalOrgaoGestors.
+     */
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findFirstOrThrow
+   */
+  export type OrganizacionalOrgaoGestorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestor to fetch.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrganizacionalOrgaoGestors.
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrganizacionalOrgaoGestors.
+     */
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor findMany
+   */
+  export type OrganizacionalOrgaoGestorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter, which OrganizacionalOrgaoGestors to fetch.
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrganizacionalOrgaoGestors to fetch.
+     */
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrganizacionalOrgaoGestors.
+     */
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrganizacionalOrgaoGestors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrganizacionalOrgaoGestors.
+     */
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor create
+   */
+  export type OrganizacionalOrgaoGestorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * The data needed to create a OrganizacionalOrgaoGestor.
+     */
+    data: XOR<OrganizacionalOrgaoGestorCreateInput, OrganizacionalOrgaoGestorUncheckedCreateInput>
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor createMany
+   */
+  export type OrganizacionalOrgaoGestorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrganizacionalOrgaoGestors.
+     */
+    data: OrganizacionalOrgaoGestorCreateManyInput | OrganizacionalOrgaoGestorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor update
+   */
+  export type OrganizacionalOrgaoGestorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a OrganizacionalOrgaoGestor.
+     */
+    data: XOR<OrganizacionalOrgaoGestorUpdateInput, OrganizacionalOrgaoGestorUncheckedUpdateInput>
+    /**
+     * Choose, which OrganizacionalOrgaoGestor to update.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor updateMany
+   */
+  export type OrganizacionalOrgaoGestorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrganizacionalOrgaoGestors.
+     */
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyInput>
+    /**
+     * Filter which OrganizacionalOrgaoGestors to update
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * Limit how many OrganizacionalOrgaoGestors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor upsert
+   */
+  export type OrganizacionalOrgaoGestorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the OrganizacionalOrgaoGestor to update in case it exists.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    /**
+     * In case the OrganizacionalOrgaoGestor found by the `where` argument doesn't exist, create a new OrganizacionalOrgaoGestor with this data.
+     */
+    create: XOR<OrganizacionalOrgaoGestorCreateInput, OrganizacionalOrgaoGestorUncheckedCreateInput>
+    /**
+     * In case the OrganizacionalOrgaoGestor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrganizacionalOrgaoGestorUpdateInput, OrganizacionalOrgaoGestorUncheckedUpdateInput>
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor delete
+   */
+  export type OrganizacionalOrgaoGestorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    /**
+     * Filter which OrganizacionalOrgaoGestor to delete.
+     */
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor deleteMany
+   */
+  export type OrganizacionalOrgaoGestorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrganizacionalOrgaoGestors to delete
+     */
+    where?: OrganizacionalOrgaoGestorWhereInput
+    /**
+     * Limit how many OrganizacionalOrgaoGestors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor.usuario
+   */
+  export type OrganizacionalOrgaoGestor$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoGestor without action
+   */
+  export type OrganizacionalOrgaoGestorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
   }
 
 
@@ -40798,8 +41907,8 @@ export namespace Prisma {
     criadoEm?: boolean
     atualizadoEm?: boolean
     usuario?: boolean | OrganizacionalGestor$usuarioArgs<ExtArgs>
-    historicoOrgaos?: boolean | OrganizacionalGestor$historicoOrgaosArgs<ExtArgs>
-    organizacionalOrgao?: boolean | OrganizacionalGestor$organizacionalOrgaoArgs<ExtArgs>
+    orgaoResponsavel?: boolean | OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>
+    orgaos?: boolean | OrganizacionalGestor$orgaosArgs<ExtArgs>
     _count?: boolean | OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organizacionalGestor"]>
 
@@ -40825,8 +41934,8 @@ export namespace Prisma {
   export type OrganizacionalGestorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "cargo" | "email" | "telefone" | "fotoUrl" | "inicioGestao" | "fimGestao" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalGestor"]>
   export type OrganizacionalGestorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | OrganizacionalGestor$usuarioArgs<ExtArgs>
-    historicoOrgaos?: boolean | OrganizacionalGestor$historicoOrgaosArgs<ExtArgs>
-    organizacionalOrgao?: boolean | OrganizacionalGestor$organizacionalOrgaoArgs<ExtArgs>
+    orgaoResponsavel?: boolean | OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>
+    orgaos?: boolean | OrganizacionalGestor$orgaosArgs<ExtArgs>
     _count?: boolean | OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -40834,8 +41943,8 @@ export namespace Prisma {
     name: "OrganizacionalGestor"
     objects: {
       usuario: Prisma.$UsuarioPayload<ExtArgs> | null
-      historicoOrgaos: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>[]
-      organizacionalOrgao: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
+      orgaoResponsavel: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
+      orgaos: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -41193,8 +42302,8 @@ export namespace Prisma {
   export interface Prisma__OrganizacionalGestorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuario<T extends OrganizacionalGestor$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    historicoOrgaos<T extends OrganizacionalGestor$historicoOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$historicoOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    organizacionalOrgao<T extends OrganizacionalGestor$organizacionalOrgaoArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$organizacionalOrgaoArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgaoResponsavel<T extends OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    orgaos<T extends OrganizacionalGestor$orgaosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -41600,9 +42709,9 @@ export namespace Prisma {
   }
 
   /**
-   * OrganizacionalGestor.historicoOrgaos
+   * OrganizacionalGestor.orgaoResponsavel
    */
-  export type OrganizacionalGestor$historicoOrgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the OrganizacionalOrgao
      */
@@ -41616,30 +42725,30 @@ export namespace Prisma {
      */
     include?: OrganizacionalOrgaoInclude<ExtArgs> | null
     where?: OrganizacionalOrgaoWhereInput
-    orderBy?: OrganizacionalOrgaoOrderByWithRelationInput | OrganizacionalOrgaoOrderByWithRelationInput[]
-    cursor?: OrganizacionalOrgaoWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: OrganizacionalOrgaoScalarFieldEnum | OrganizacionalOrgaoScalarFieldEnum[]
   }
 
   /**
-   * OrganizacionalGestor.organizacionalOrgao
+   * OrganizacionalGestor.orgaos
    */
-  export type OrganizacionalGestor$organizacionalOrgaoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type OrganizacionalGestor$orgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the OrganizacionalOrgao
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
      */
-    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the OrganizacionalOrgao
+     * Omit specific fields from the OrganizacionalOrgaoGestor
      */
-    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
-    where?: OrganizacionalOrgaoWhereInput
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
   }
 
   /**
@@ -44279,6 +45388,20 @@ export namespace Prisma {
   export type OrganizacionalOrgaoScalarFieldEnum = (typeof OrganizacionalOrgaoScalarFieldEnum)[keyof typeof OrganizacionalOrgaoScalarFieldEnum]
 
 
+  export const OrganizacionalOrgaoGestorScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    orgaoId: 'orgaoId',
+    usuarioId: 'usuarioId',
+    gestorId: 'gestorId',
+    ativo: 'ativo',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type OrganizacionalOrgaoGestorScalarFieldEnum = (typeof OrganizacionalOrgaoGestorScalarFieldEnum)[keyof typeof OrganizacionalOrgaoGestorScalarFieldEnum]
+
+
   export const OrganizacionalGestorScalarFieldEnum: {
     id: 'id',
     clienteId: 'clienteId',
@@ -44780,6 +45903,17 @@ export namespace Prisma {
   export type OrganizacionalOrgaoOrderByRelevanceFieldEnum = (typeof OrganizacionalOrgaoOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalOrgaoOrderByRelevanceFieldEnum]
 
 
+  export const OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    orgaoId: 'orgaoId',
+    usuarioId: 'usuarioId',
+    gestorId: 'gestorId'
+  };
+
+  export type OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum = (typeof OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum)[keyof typeof OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum]
+
+
   export const OrganizacionalGestorOrderByRelevanceFieldEnum: {
     id: 'id',
     clienteId: 'clienteId',
@@ -45034,6 +46168,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoListRelationFilter
     organizacionalTelefones?: OrganizacionalTelefoneListRelationFilter
     enderecoOrgaos?: EnderecoOrgaoListRelationFilter
+    orgaosGestores?: OrganizacionalOrgaoGestorListRelationFilter
   }
 
   export type UsuarioOrderByWithRelationInput = {
@@ -45060,6 +46195,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoOrderByRelationAggregateInput
     organizacionalTelefones?: OrganizacionalTelefoneOrderByRelationAggregateInput
     enderecoOrgaos?: EnderecoOrgaoOrderByRelationAggregateInput
+    orgaosGestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
     _relevance?: UsuarioOrderByRelevanceInput
   }
 
@@ -45092,6 +46228,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoListRelationFilter
     organizacionalTelefones?: OrganizacionalTelefoneListRelationFilter
     enderecoOrgaos?: EnderecoOrgaoListRelationFilter
+    orgaosGestores?: OrganizacionalOrgaoGestorListRelationFilter
   }, "id" | "clienteId_email" | "clienteId_cpf">
 
   export type UsuarioOrderByWithAggregationInput = {
@@ -47810,7 +48947,7 @@ export namespace Prisma {
     gestorAtual?: XOR<OrganizacionalGestorNullableScalarRelationFilter, OrganizacionalGestorWhereInput> | null
     enderecos?: OrganizacionalEnderecoListRelationFilter
     telefones?: OrganizacionalTelefoneListRelationFilter
-    gestores?: OrganizacionalGestorListRelationFilter
+    gestores?: OrganizacionalOrgaoGestorListRelationFilter
   }
 
   export type OrganizacionalOrgaoOrderByWithRelationInput = {
@@ -47835,7 +48972,7 @@ export namespace Prisma {
     gestorAtual?: OrganizacionalGestorOrderByWithRelationInput
     enderecos?: OrganizacionalEnderecoOrderByRelationAggregateInput
     telefones?: OrganizacionalTelefoneOrderByRelationAggregateInput
-    gestores?: OrganizacionalGestorOrderByRelationAggregateInput
+    gestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
     _relevance?: OrganizacionalOrgaoOrderByRelevanceInput
   }
 
@@ -47864,7 +49001,7 @@ export namespace Prisma {
     gestorAtual?: XOR<OrganizacionalGestorNullableScalarRelationFilter, OrganizacionalGestorWhereInput> | null
     enderecos?: OrganizacionalEnderecoListRelationFilter
     telefones?: OrganizacionalTelefoneListRelationFilter
-    gestores?: OrganizacionalGestorListRelationFilter
+    gestores?: OrganizacionalOrgaoGestorListRelationFilter
   }, "id" | "gestorAtualId">
 
   export type OrganizacionalOrgaoOrderByWithAggregationInput = {
@@ -47909,6 +49046,84 @@ export namespace Prisma {
     atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgao"> | Date | string
   }
 
+  export type OrganizacionalOrgaoGestorWhereInput = {
+    AND?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    OR?: OrganizacionalOrgaoGestorWhereInput[]
+    NOT?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    id?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    clienteId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    gestor?: XOR<OrganizacionalGestorScalarRelationFilter, OrganizacionalGestorWhereInput>
+  }
+
+  export type OrganizacionalOrgaoGestorOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    orgao?: OrganizacionalOrgaoOrderByWithRelationInput
+    usuario?: UsuarioOrderByWithRelationInput
+    gestor?: OrganizacionalGestorOrderByWithRelationInput
+    _relevance?: OrganizacionalOrgaoGestorOrderByRelevanceInput
+  }
+
+  export type OrganizacionalOrgaoGestorWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    orgaoId_gestorId?: OrganizacionalOrgaoGestorOrgaoIdGestorIdCompoundUniqueInput
+    AND?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    OR?: OrganizacionalOrgaoGestorWhereInput[]
+    NOT?: OrganizacionalOrgaoGestorWhereInput | OrganizacionalOrgaoGestorWhereInput[]
+    clienteId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    gestor?: XOR<OrganizacionalGestorScalarRelationFilter, OrganizacionalGestorWhereInput>
+  }, "id" | "orgaoId_gestorId">
+
+  export type OrganizacionalOrgaoGestorOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: OrganizacionalOrgaoGestorCountOrderByAggregateInput
+    _max?: OrganizacionalOrgaoGestorMaxOrderByAggregateInput
+    _min?: OrganizacionalOrgaoGestorMinOrderByAggregateInput
+  }
+
+  export type OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput = {
+    AND?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput | OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput[]
+    OR?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput[]
+    NOT?: OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput | OrganizacionalOrgaoGestorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    clienteId?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"OrganizacionalOrgaoGestor"> | Date | string
+  }
+
   export type OrganizacionalGestorWhereInput = {
     AND?: OrganizacionalGestorWhereInput | OrganizacionalGestorWhereInput[]
     OR?: OrganizacionalGestorWhereInput[]
@@ -47928,8 +49143,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
-    historicoOrgaos?: OrganizacionalOrgaoListRelationFilter
-    organizacionalOrgao?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    orgaoResponsavel?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    orgaos?: OrganizacionalOrgaoGestorListRelationFilter
   }
 
   export type OrganizacionalGestorOrderByWithRelationInput = {
@@ -47948,8 +49163,8 @@ export namespace Prisma {
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     usuario?: UsuarioOrderByWithRelationInput
-    historicoOrgaos?: OrganizacionalOrgaoOrderByRelationAggregateInput
-    organizacionalOrgao?: OrganizacionalOrgaoOrderByWithRelationInput
+    orgaoResponsavel?: OrganizacionalOrgaoOrderByWithRelationInput
+    orgaos?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
     _relevance?: OrganizacionalGestorOrderByRelevanceInput
   }
 
@@ -47972,8 +49187,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
-    historicoOrgaos?: OrganizacionalOrgaoListRelationFilter
-    organizacionalOrgao?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    orgaoResponsavel?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    orgaos?: OrganizacionalOrgaoGestorListRelationFilter
   }, "id">
 
   export type OrganizacionalGestorOrderByWithAggregationInput = {
@@ -48237,6 +49452,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateInput = {
@@ -48262,6 +49478,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUpdateInput = {
@@ -48287,6 +49504,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateInput = {
@@ -48312,6 +49530,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioCreateManyInput = {
@@ -51218,10 +52437,10 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateInput = {
@@ -51243,7 +52462,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUpdateInput = {
@@ -51262,10 +52481,10 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateInput = {
@@ -51287,7 +52506,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoCreateManyInput = {
@@ -51341,6 +52560,80 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OrganizacionalOrgaoGestorCreateInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrganizacionalGestorCreateInput = {
     id?: string
     clienteId: string
@@ -51356,8 +52649,8 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
-    historicoOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutGestoresInput
-    organizacionalOrgao?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
   }
 
   export type OrganizacionalGestorUncheckedCreateInput = {
@@ -51375,8 +52668,8 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutGestoresInput
-    organizacionalOrgao?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
   }
 
   export type OrganizacionalGestorUpdateInput = {
@@ -51394,8 +52687,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
-    historicoOrgaos?: OrganizacionalOrgaoUpdateManyWithoutGestoresNestedInput
-    organizacionalOrgao?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateInput = {
@@ -51413,8 +52706,8 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutGestoresNestedInput
-    organizacionalOrgao?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
   }
 
   export type OrganizacionalGestorCreateManyInput = {
@@ -51812,6 +53105,12 @@ export namespace Prisma {
     none?: EnderecoOrgaoWhereInput
   }
 
+  export type OrganizacionalOrgaoGestorListRelationFilter = {
+    every?: OrganizacionalOrgaoGestorWhereInput
+    some?: OrganizacionalOrgaoGestorWhereInput
+    none?: OrganizacionalOrgaoGestorWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -51862,6 +53161,10 @@ export namespace Prisma {
   }
 
   export type EnderecoOrgaoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoGestorOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -54332,6 +55635,60 @@ export namespace Prisma {
     _max?: NestedEnumOrganizacionalTipoFilter<$PrismaModel>
   }
 
+  export type OrganizacionalOrgaoScalarRelationFilter = {
+    is?: OrganizacionalOrgaoWhereInput
+    isNot?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalGestorScalarRelationFilter = {
+    is?: OrganizacionalGestorWhereInput
+    isNot?: OrganizacionalGestorWhereInput
+  }
+
+  export type OrganizacionalOrgaoGestorOrderByRelevanceInput = {
+    fields: OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum | OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type OrganizacionalOrgaoGestorOrgaoIdGestorIdCompoundUniqueInput = {
+    orgaoId: string
+    gestorId: string
+  }
+
+  export type OrganizacionalOrgaoGestorCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoGestorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type OrganizacionalOrgaoGestorMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    orgaoId?: SortOrder
+    usuarioId?: SortOrder
+    gestorId?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
   export type OrganizacionalGestorOrderByRelevanceInput = {
     fields: OrganizacionalGestorOrderByRelevanceFieldEnum | OrganizacionalGestorOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -54387,11 +55744,6 @@ export namespace Prisma {
     excluidoEm?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
-  }
-
-  export type OrganizacionalOrgaoScalarRelationFilter = {
-    is?: OrganizacionalOrgaoWhereInput
-    isNot?: OrganizacionalOrgaoWhereInput
   }
 
   export type OrganizacionalEnderecoOrderByRelevanceInput = {
@@ -54592,6 +55944,13 @@ export namespace Prisma {
     connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
   }
 
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
   export type FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -54674,6 +56033,13 @@ export namespace Prisma {
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
     createMany?: EnderecoOrgaoCreateManyUsuarioInputEnvelope
     connect?: EnderecoOrgaoWhereUniqueInput | EnderecoOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -54868,6 +56234,20 @@ export namespace Prisma {
     deleteMany?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
   }
 
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
   export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -55034,6 +56414,20 @@ export namespace Prisma {
     update?: EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput | EnderecoOrgaoUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput | EnderecoOrgaoUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: EnderecoOrgaoScalarWhereInput | EnderecoOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput> | OrganizacionalOrgaoGestorCreateWithoutUsuarioInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type UsuarioCreateNestedManyWithoutClienteInput = {
@@ -57503,9 +58897,9 @@ export namespace Prisma {
     connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
   }
 
-  export type OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUncheckedCreateWithoutOrganizacionalOrgaoInput>
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrganizacionalOrgaoInput
+  export type OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput
     connect?: OrganizacionalGestorWhereUniqueInput
   }
 
@@ -57523,10 +58917,11 @@ export namespace Prisma {
     connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
   }
 
-  export type OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput> | OrganizacionalGestorCreateWithoutHistoricoOrgaosInput[] | OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput[]
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput | OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput[]
-    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput = {
@@ -57550,10 +58945,11 @@ export namespace Prisma {
     connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
   }
 
-  export type OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput> | OrganizacionalGestorCreateWithoutHistoricoOrgaosInput[] | OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput[]
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput | OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput[]
-    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type EnumOrganizacionalTipoFieldUpdateOperationsInput = {
@@ -57594,14 +58990,14 @@ export namespace Prisma {
     deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
   }
 
-  export type OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUncheckedCreateWithoutOrganizacionalOrgaoInput>
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrganizacionalOrgaoInput
-    upsert?: OrganizacionalGestorUpsertWithoutOrganizacionalOrgaoInput
+  export type OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput
+    upsert?: OrganizacionalGestorUpsertWithoutOrgaoResponsavelInput
     disconnect?: OrganizacionalGestorWhereInput | boolean
     delete?: OrganizacionalGestorWhereInput | boolean
     connect?: OrganizacionalGestorWhereUniqueInput
-    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUpdateWithoutOrganizacionalOrgaoInput>, OrganizacionalGestorUncheckedUpdateWithoutOrganizacionalOrgaoInput>
+    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoResponsavelInput, OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput>, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
   }
 
   export type OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput = {
@@ -57632,17 +59028,18 @@ export namespace Prisma {
     deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
   }
 
-  export type OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput> | OrganizacionalGestorCreateWithoutHistoricoOrgaosInput[] | OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput[]
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput | OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput[]
-    upsert?: OrganizacionalGestorUpsertWithWhereUniqueWithoutHistoricoOrgaosInput | OrganizacionalGestorUpsertWithWhereUniqueWithoutHistoricoOrgaosInput[]
-    set?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    disconnect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    delete?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    update?: OrganizacionalGestorUpdateWithWhereUniqueWithoutHistoricoOrgaosInput | OrganizacionalGestorUpdateWithWhereUniqueWithoutHistoricoOrgaosInput[]
-    updateMany?: OrganizacionalGestorUpdateManyWithWhereWithoutHistoricoOrgaosInput | OrganizacionalGestorUpdateManyWithWhereWithoutHistoricoOrgaosInput[]
-    deleteMany?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput = {
@@ -57687,17 +59084,62 @@ export namespace Prisma {
     deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
   }
 
-  export type OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput> | OrganizacionalGestorCreateWithoutHistoricoOrgaosInput[] | OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput[]
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput | OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput[]
-    upsert?: OrganizacionalGestorUpsertWithWhereUniqueWithoutHistoricoOrgaosInput | OrganizacionalGestorUpsertWithWhereUniqueWithoutHistoricoOrgaosInput[]
-    set?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    disconnect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    delete?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
-    update?: OrganizacionalGestorUpdateWithWhereUniqueWithoutHistoricoOrgaosInput | OrganizacionalGestorUpdateWithWhereUniqueWithoutHistoricoOrgaosInput[]
-    updateMany?: OrganizacionalGestorUpdateManyWithWhereWithoutHistoricoOrgaosInput | OrganizacionalGestorUpdateManyWithWhereWithoutHistoricoOrgaosInput[]
-    deleteMany?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type UsuarioCreateNestedOneWithoutOrgaosGestoresInput = {
+    create?: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrgaosGestoresInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalGestorCreateNestedOneWithoutOrgaosInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaosInput
+    connect?: OrganizacionalGestorWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutGestoresInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestoresInput, OrganizacionalOrgaoUpdateWithoutGestoresInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
+  }
+
+  export type UsuarioUpdateOneWithoutOrgaosGestoresNestedInput = {
+    create?: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutOrgaosGestoresInput
+    upsert?: UsuarioUpsertWithoutOrgaosGestoresInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrgaosGestoresInput, UsuarioUpdateWithoutOrgaosGestoresInput>, UsuarioUncheckedUpdateWithoutOrgaosGestoresInput>
+  }
+
+  export type OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaosInput
+    upsert?: OrganizacionalGestorUpsertWithoutOrgaosInput
+    connect?: OrganizacionalGestorWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaosInput, OrganizacionalGestorUpdateWithoutOrgaosInput>, OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput>
   }
 
   export type UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput = {
@@ -57706,28 +59148,30 @@ export namespace Prisma {
     connect?: UsuarioWhereUniqueInput
   }
 
-  export type OrganizacionalOrgaoCreateNestedManyWithoutGestoresInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput> | OrganizacionalOrgaoCreateWithoutGestoresInput[] | OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput[]
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput | OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput[]
-    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-  }
-
   export type OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput = {
     create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
     connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
     connect?: OrganizacionalOrgaoWhereUniqueInput
   }
 
-  export type OrganizacionalOrgaoUncheckedCreateNestedManyWithoutGestoresInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput> | OrganizacionalOrgaoCreateWithoutGestoresInput[] | OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput[]
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput | OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput[]
-    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput = {
     create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
     connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
     connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput = {
@@ -57740,19 +59184,6 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrganizacionalGestoresInput, UsuarioUpdateWithoutOrganizacionalGestoresInput>, UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput>
   }
 
-  export type OrganizacionalOrgaoUpdateManyWithoutGestoresNestedInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput> | OrganizacionalOrgaoCreateWithoutGestoresInput[] | OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput[]
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput | OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput[]
-    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutGestoresInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutGestoresInput[]
-    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutGestoresInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutGestoresInput[]
-    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutGestoresInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutGestoresInput[]
-    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
-  }
-
   export type OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput = {
     create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
     connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
@@ -57763,17 +59194,18 @@ export namespace Prisma {
     update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput, OrganizacionalOrgaoUpdateWithoutGestorAtualInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
   }
 
-  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutGestoresNestedInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput> | OrganizacionalOrgaoCreateWithoutGestoresInput[] | OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput[]
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput | OrganizacionalOrgaoCreateOrConnectWithoutGestoresInput[]
-    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutGestoresInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutGestoresInput[]
-    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutGestoresInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutGestoresInput[]
-    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutGestoresInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutGestoresInput[]
-    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput = {
@@ -57784,6 +59216,20 @@ export namespace Prisma {
     delete?: OrganizacionalOrgaoWhereInput | boolean
     connect?: OrganizacionalOrgaoWhereUniqueInput
     update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput, OrganizacionalOrgaoUpdateWithoutGestorAtualInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput> | OrganizacionalOrgaoGestorCreateWithoutGestorInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type UsuarioCreateNestedOneWithoutOrganizacionalEnderecosInput = {
@@ -58806,10 +60252,10 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput = {
@@ -58830,7 +60276,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput = {
@@ -58857,8 +60303,8 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    historicoOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutGestoresInput
-    organizacionalOrgao?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
   }
 
   export type OrganizacionalGestorUncheckedCreateWithoutUsuarioInput = {
@@ -58875,8 +60321,8 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutGestoresInput
-    organizacionalOrgao?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
   }
 
   export type OrganizacionalGestorCreateOrConnectWithoutUsuarioInput = {
@@ -59004,6 +60450,36 @@ export namespace Prisma {
 
   export type EnderecoOrgaoCreateManyUsuarioInputEnvelope = {
     data: EnderecoOrgaoCreateManyUsuarioInput | EnderecoOrgaoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OrganizacionalOrgaoGestorCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyUsuarioInput | OrganizacionalOrgaoGestorCreateManyUsuarioInput[]
     skipDuplicates?: boolean
   }
 
@@ -59486,6 +60962,36 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"EnderecoOrgao"> | Date | string
   }
 
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutUsuarioInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type OrganizacionalOrgaoGestorScalarWhereInput = {
+    AND?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+    OR?: OrganizacionalOrgaoGestorScalarWhereInput[]
+    NOT?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+    id?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    clienteId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    orgaoId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    usuarioId?: StringNullableFilter<"OrganizacionalOrgaoGestor"> | string | null
+    gestorId?: StringFilter<"OrganizacionalOrgaoGestor"> | string
+    ativo?: BoolFilter<"OrganizacionalOrgaoGestor"> | boolean
+    criadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"OrganizacionalOrgaoGestor"> | Date | string
+  }
+
   export type UsuarioCreateWithoutClienteInput = {
     id?: string
     nome?: string | null
@@ -59508,6 +61014,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutClienteInput = {
@@ -59532,6 +61039,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutClienteInput = {
@@ -60189,6 +61697,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutEnderecoOrgaosInput = {
@@ -60213,6 +61722,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutEnderecoOrgaosInput = {
@@ -60306,6 +61816,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutEnderecoOrgaosInput = {
@@ -60330,6 +61841,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type ClienteModuloCreateWithoutModuloInput = {
@@ -60887,6 +62399,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutCredoresInput = {
@@ -60911,6 +62424,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutCredoresInput = {
@@ -61132,6 +62646,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutCredoresInput = {
@@ -61156,6 +62671,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type DespesaUpsertWithWhereUniqueWithoutCredorInput = {
@@ -61259,6 +62775,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutDespesasInput = {
@@ -61283,6 +62800,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutDespesasInput = {
@@ -61451,6 +62969,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutDespesasInput = {
@@ -61475,6 +62994,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrgaoUpsertWithoutDespesasInput = {
@@ -64639,6 +66159,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFaqInput = {
@@ -64663,6 +66184,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFaqInput = {
@@ -64756,6 +66278,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFaqInput = {
@@ -64780,6 +66303,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type ClienteCreateWithoutFale_conosco_configInput = {
@@ -64851,6 +66375,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutFale_conosco_configInput = {
@@ -64875,6 +66400,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutFale_conosco_configInput = {
@@ -64998,6 +66524,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutFale_conosco_configInput = {
@@ -65022,6 +66549,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type TelefoneUpsertWithWhereUniqueWithoutFaleConoscoConfigInput = {
@@ -65187,6 +66715,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutEmpenhosInput = {
@@ -65211,6 +66740,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutEmpenhosInput = {
@@ -65403,6 +66933,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutEmpenhosInput = {
@@ -65427,6 +66958,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type CredorUpsertWithoutEmpenhosInput = {
@@ -65602,6 +67134,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutLiquidacoresInput = {
@@ -65626,6 +67159,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutLiquidacoresInput = {
@@ -65762,6 +67296,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutLiquidacoresInput = {
@@ -65786,6 +67321,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type EmpenhoCreateWithoutPagamentosInput = {
@@ -65894,6 +67430,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutPagamentosInput = {
@@ -65918,6 +67455,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutPagamentosInput = {
@@ -66054,6 +67592,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutPagamentosInput = {
@@ -66078,6 +67617,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioCreateWithoutOrganizacionalOrgaosInput = {
@@ -66102,6 +67642,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput = {
@@ -66126,6 +67667,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutOrganizacionalOrgaosInput = {
@@ -66148,10 +67690,10 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput = {
@@ -66172,7 +67714,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutSubOrgaosInput = {
@@ -66195,10 +67737,10 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput = {
@@ -66219,7 +67761,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput = {
@@ -66232,7 +67774,7 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type OrganizacionalGestorCreateWithoutOrganizacionalOrgaoInput = {
+  export type OrganizacionalGestorCreateWithoutOrgaoResponsavelInput = {
     id?: string
     clienteId: string
     nome: string
@@ -66247,10 +67789,10 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
-    historicoOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutGestoresInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
   }
 
-  export type OrganizacionalGestorUncheckedCreateWithoutOrganizacionalOrgaoInput = {
+  export type OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
@@ -66265,12 +67807,12 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutGestoresInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
   }
 
-  export type OrganizacionalGestorCreateOrConnectWithoutOrganizacionalOrgaoInput = {
+  export type OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput = {
     where: OrganizacionalGestorWhereUniqueInput
-    create: XOR<OrganizacionalGestorCreateWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUncheckedCreateWithoutOrganizacionalOrgaoInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
   }
 
   export type OrganizacionalEnderecoCreateWithoutOrgaoInput = {
@@ -66353,45 +67895,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type OrganizacionalGestorCreateWithoutHistoricoOrgaosInput = {
+  export type OrganizacionalOrgaoGestorCreateWithoutOrgaoInput = {
     id?: string
     clienteId: string
-    nome: string
-    cargo: string
-    email?: string | null
-    telefone?: string | null
-    fotoUrl?: string | null
-    inicioGestao?: Date | string | null
-    fimGestao?: Date | string | null
     ativo?: boolean
-    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
-    organizacionalOrgao?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
   }
 
-  export type OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput = {
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
-    nome: string
-    cargo: string
-    email?: string | null
-    telefone?: string | null
-    fotoUrl?: string | null
-    inicioGestao?: Date | string | null
-    fimGestao?: Date | string | null
+    gestorId: string
     ativo?: boolean
-    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    organizacionalOrgao?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
   }
 
-  export type OrganizacionalGestorCreateOrConnectWithoutHistoricoOrgaosInput = {
-    where: OrganizacionalGestorWhereUniqueInput
-    create: XOR<OrganizacionalGestorCreateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput>
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyOrgaoInput | OrganizacionalOrgaoGestorCreateManyOrgaoInput[]
+    skipDuplicates?: boolean
   }
 
   export type UsuarioUpsertWithoutOrganizacionalOrgaosInput = {
@@ -66427,6 +67958,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutOrganizacionalOrgaosInput = {
@@ -66451,6 +67983,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrganizacionalOrgaoUpsertWithoutSubOrgaosInput = {
@@ -66479,10 +68012,10 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutSubOrgaosInput = {
@@ -66503,7 +68036,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput = {
@@ -66522,18 +68055,18 @@ export namespace Prisma {
     data: XOR<OrganizacionalOrgaoUpdateManyMutationInput, OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiInput>
   }
 
-  export type OrganizacionalGestorUpsertWithoutOrganizacionalOrgaoInput = {
-    update: XOR<OrganizacionalGestorUpdateWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUncheckedUpdateWithoutOrganizacionalOrgaoInput>
-    create: XOR<OrganizacionalGestorCreateWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUncheckedCreateWithoutOrganizacionalOrgaoInput>
+  export type OrganizacionalGestorUpsertWithoutOrgaoResponsavelInput = {
+    update: XOR<OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
     where?: OrganizacionalGestorWhereInput
   }
 
-  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrganizacionalOrgaoInput = {
+  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoResponsavelInput = {
     where?: OrganizacionalGestorWhereInput
-    data: XOR<OrganizacionalGestorUpdateWithoutOrganizacionalOrgaoInput, OrganizacionalGestorUncheckedUpdateWithoutOrganizacionalOrgaoInput>
+    data: XOR<OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
   }
 
-  export type OrganizacionalGestorUpdateWithoutOrganizacionalOrgaoInput = {
+  export type OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
@@ -66548,10 +68081,10 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
-    historicoOrgaos?: OrganizacionalOrgaoUpdateManyWithoutGestoresNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
   }
 
-  export type OrganizacionalGestorUncheckedUpdateWithoutOrganizacionalOrgaoInput = {
+  export type OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66566,7 +68099,7 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutGestoresNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
   }
 
   export type OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput = {
@@ -66601,73 +68134,20 @@ export namespace Prisma {
     data: XOR<OrganizacionalTelefoneUpdateManyMutationInput, OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoInput>
   }
 
-  export type OrganizacionalGestorUpsertWithWhereUniqueWithoutHistoricoOrgaosInput = {
-    where: OrganizacionalGestorWhereUniqueInput
-    update: XOR<OrganizacionalGestorUpdateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedUpdateWithoutHistoricoOrgaosInput>
-    create: XOR<OrganizacionalGestorCreateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutHistoricoOrgaosInput>
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
   }
 
-  export type OrganizacionalGestorUpdateWithWhereUniqueWithoutHistoricoOrgaosInput = {
-    where: OrganizacionalGestorWhereUniqueInput
-    data: XOR<OrganizacionalGestorUpdateWithoutHistoricoOrgaosInput, OrganizacionalGestorUncheckedUpdateWithoutHistoricoOrgaosInput>
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
   }
 
-  export type OrganizacionalGestorUpdateManyWithWhereWithoutHistoricoOrgaosInput = {
-    where: OrganizacionalGestorScalarWhereInput
-    data: XOR<OrganizacionalGestorUpdateManyMutationInput, OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosInput>
-  }
-
-  export type UsuarioCreateWithoutOrganizacionalGestoresInput = {
-    id?: string
-    nome?: string | null
-    email?: string | null
-    cpf?: string | null
-    telefone?: string | null
-    senhaHash: string
-    perfil?: $Enums.PerfilUsuario
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    cliente: ClienteCreateNestedOneWithoutUsuariosInput
-    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
-    faq?: FaqCreateNestedManyWithoutUsuarioInput
-    credores?: CredorCreateNestedManyWithoutUsuarioInput
-    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
-    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
-    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
-    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
-    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
-    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
-    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
-    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
-  }
-
-  export type UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput = {
-    id?: string
-    nome?: string | null
-    email?: string | null
-    cpf?: string | null
-    telefone?: string | null
-    senhaHash: string
-    perfil?: $Enums.PerfilUsuario
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    clienteId: string
-    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
-    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
-    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
-    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
-    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
-    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
-    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
-    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
-    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
-    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
-    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
-  }
-
-  export type UsuarioCreateOrConnectWithoutOrganizacionalGestoresInput = {
-    where: UsuarioWhereUniqueInput
-    create: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput>
   }
 
   export type OrganizacionalOrgaoCreateWithoutGestoresInput = {
@@ -66686,7 +68166,7 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
   }
@@ -66717,6 +68197,318 @@ export namespace Prisma {
     create: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
   }
 
+  export type UsuarioCreateWithoutOrgaosGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrgaosGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrgaosGestoresInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+  }
+
+  export type OrganizacionalGestorCreateWithoutOrgaosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
+    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+  }
+
+  export type OrganizacionalGestorUncheckedCreateWithoutOrgaosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cargo: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+  }
+
+  export type OrganizacionalGestorCreateOrConnectWithoutOrgaosInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutGestoresInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutGestoresInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestoresInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutGestoresInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type UsuarioUpsertWithoutOrgaosGestoresInput = {
+    update: XOR<UsuarioUpdateWithoutOrgaosGestoresInput, UsuarioUncheckedUpdateWithoutOrgaosGestoresInput>
+    create: XOR<UsuarioCreateWithoutOrgaosGestoresInput, UsuarioUncheckedCreateWithoutOrgaosGestoresInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutOrgaosGestoresInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutOrgaosGestoresInput, UsuarioUncheckedUpdateWithoutOrgaosGestoresInput>
+  }
+
+  export type UsuarioUpdateWithoutOrgaosGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutOrgaosGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalGestorUpsertWithoutOrgaosInput = {
+    update: XOR<OrganizacionalGestorUpdateWithoutOrgaosInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaosInput, OrganizacionalGestorUncheckedCreateWithoutOrgaosInput>
+    where?: OrganizacionalGestorWhereInput
+  }
+
+  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaosInput = {
+    where?: OrganizacionalGestorWhereInput
+    data: XOR<OrganizacionalGestorUpdateWithoutOrgaosInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput>
+  }
+
+  export type OrganizacionalGestorUpdateWithoutOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cargo?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+  }
+
+  export type UsuarioCreateWithoutOrganizacionalGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutOrganizacionalGestoresInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
+  }
+
   export type OrganizacionalOrgaoCreateWithoutGestorAtualInput = {
     id?: string
     clienteId: string
@@ -66735,7 +68527,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput = {
@@ -66756,12 +68548,42 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput = {
     where: OrganizacionalOrgaoWhereUniqueInput
     create: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateWithoutGestorInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyGestorInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyGestorInput | OrganizacionalOrgaoGestorCreateManyGestorInput[]
+    skipDuplicates?: boolean
   }
 
   export type UsuarioUpsertWithoutOrganizacionalGestoresInput = {
@@ -66797,6 +68619,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput = {
@@ -66821,22 +68644,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
-  }
-
-  export type OrganizacionalOrgaoUpsertWithWhereUniqueWithoutGestoresInput = {
-    where: OrganizacionalOrgaoWhereUniqueInput
-    update: XOR<OrganizacionalOrgaoUpdateWithoutGestoresInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
-    create: XOR<OrganizacionalOrgaoCreateWithoutGestoresInput, OrganizacionalOrgaoUncheckedCreateWithoutGestoresInput>
-  }
-
-  export type OrganizacionalOrgaoUpdateWithWhereUniqueWithoutGestoresInput = {
-    where: OrganizacionalOrgaoWhereUniqueInput
-    data: XOR<OrganizacionalOrgaoUpdateWithoutGestoresInput, OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput>
-  }
-
-  export type OrganizacionalOrgaoUpdateManyWithWhereWithoutGestoresInput = {
-    where: OrganizacionalOrgaoScalarWhereInput
-    data: XOR<OrganizacionalOrgaoUpdateManyMutationInput, OrganizacionalOrgaoUncheckedUpdateManyWithoutGestoresInput>
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrganizacionalOrgaoUpsertWithoutGestorAtualInput = {
@@ -66868,7 +68676,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput = {
@@ -66889,7 +68697,23 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorInput>
   }
 
   export type UsuarioCreateWithoutOrganizacionalEnderecosInput = {
@@ -66914,6 +68738,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutOrganizacionalEnderecosInput = {
@@ -66938,6 +68763,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutOrganizacionalEnderecosInput = {
@@ -66961,9 +68787,9 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput = {
@@ -66984,7 +68810,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutEnderecosInput = {
@@ -67025,6 +68851,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutOrganizacionalEnderecosInput = {
@@ -67049,6 +68876,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrganizacionalOrgaoUpsertWithoutEnderecosInput = {
@@ -67078,9 +68906,9 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutEnderecosInput = {
@@ -67101,7 +68929,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type UsuarioCreateWithoutOrganizacionalTelefonesInput = {
@@ -67126,6 +68954,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutOrganizacionalTelefonesInput = {
@@ -67150,6 +68979,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutOrganizacionalTelefonesInput = {
@@ -67173,9 +69003,9 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrganizacionalOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput = {
@@ -67196,7 +69026,7 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutHistoricoOrgaosInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutTelefonesInput = {
@@ -67237,6 +69067,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutOrganizacionalTelefonesInput = {
@@ -67261,6 +69092,7 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type OrganizacionalOrgaoUpsertWithoutTelefonesInput = {
@@ -67290,9 +69122,9 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutTelefonesInput = {
@@ -67313,7 +69145,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type FaleConoscoConfigCreateManyUsuarioInput = {
@@ -67498,6 +69330,16 @@ export namespace Prisma {
     estado: string
     cep?: string | null
     clienteId: string
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    gestorId: string
+    ativo?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
   }
@@ -67854,10 +69696,10 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutUsuarioInput = {
@@ -67878,7 +69720,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -67912,8 +69754,8 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUpdateManyWithoutGestoresNestedInput
-    organizacionalOrgao?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateWithoutUsuarioInput = {
@@ -67930,8 +69772,8 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    historicoOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutGestoresNestedInput
-    organizacionalOrgao?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioInput = {
@@ -68082,6 +69924,36 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type OrganizacionalOrgaoGestorUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type UsuarioCreateManyClienteInput = {
     id?: string
     nome?: string | null
@@ -68220,6 +70092,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutClienteInput = {
@@ -68244,6 +70117,7 @@ export namespace Prisma {
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateManyWithoutClienteInput = {
@@ -70107,6 +71981,16 @@ export namespace Prisma {
     atualizadoEm?: Date | string
   }
 
+  export type OrganizacionalOrgaoGestorCreateManyOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
   export type OrganizacionalOrgaoUpdateWithoutOrgaoPaiInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
@@ -70122,10 +72006,10 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutOrgaoPaiInput = {
@@ -70146,7 +72030,7 @@ export namespace Prisma {
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiInput = {
@@ -70256,115 +72140,72 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type OrganizacionalGestorUpdateWithoutHistoricoOrgaosInput = {
+  export type OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    telefone?: NullableStringFieldUpdateOperationsInput | string | null
-    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
-    organizacionalOrgao?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
   }
 
-  export type OrganizacionalGestorUncheckedUpdateWithoutHistoricoOrgaosInput = {
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    telefone?: NullableStringFieldUpdateOperationsInput | string | null
-    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    organizacionalOrgao?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
   }
 
-  export type OrganizacionalGestorUncheckedUpdateManyWithoutHistoricoOrgaosInput = {
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    telefone?: NullableStringFieldUpdateOperationsInput | string | null
-    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type OrganizacionalOrgaoUpdateWithoutGestoresInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    clienteId?: StringFieldUpdateOperationsInput | string
-    nome?: StringFieldUpdateOperationsInput | string
-    sigla?: NullableStringFieldUpdateOperationsInput | string | null
-    descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    competencias?: NullableStringFieldUpdateOperationsInput | string | null
-    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
-    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
-    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
-    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrganizacionalOrgaoNestedInput
-    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
-    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+  export type OrganizacionalOrgaoGestorCreateManyGestorInput = {
+    id?: string
+    clienteId: string
+    orgaoId: string
+    usuarioId?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
-  export type OrganizacionalOrgaoUncheckedUpdateWithoutGestoresInput = {
+  export type OrganizacionalOrgaoGestorUpdateWithoutGestorInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutGestoresNestedInput
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    nome?: StringFieldUpdateOperationsInput | string
-    sigla?: NullableStringFieldUpdateOperationsInput | string | null
-    descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    competencias?: NullableStringFieldUpdateOperationsInput | string | null
-    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
-    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
-    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
-    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
-    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
-    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
-  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutGestoresInput = {
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    nome?: StringFieldUpdateOperationsInput | string
-    sigla?: NullableStringFieldUpdateOperationsInput | string | null
-    descricao?: NullableStringFieldUpdateOperationsInput | string | null
-    competencias?: NullableStringFieldUpdateOperationsInput | string | null
-    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
-    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
-    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
-    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
-    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }

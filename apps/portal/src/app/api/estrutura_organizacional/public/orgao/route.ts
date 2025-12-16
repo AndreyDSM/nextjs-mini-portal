@@ -8,21 +8,54 @@ export async function GET(req: NextRequest) {
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;
+    const url = new URL(req.url);
 
-    const orgaos = await prisma.organizacionalOrgao.findMany({
-      where: {
-        clienteId,
-        ativo: true,
-        excluidoEm: null,
-      },
-      include: {
-        gestorAtual: true,
-        subOrgaos: true,
-      },
-      orderBy: { nome: "asc" },
+    // Paginação
+    const page = parseInt(url.searchParams.get("page") || "1");
+    const limit = parseInt(url.searchParams.get("limit") || "10");
+    const skip = (page - 1) * limit;
+
+    // Filtros
+    const nome = url.searchParams.get("nome") || undefined;
+    const tipo = url.searchParams.get("tipo") || undefined;
+
+    const where: any = {
+      clienteId,
+      ativo: true,
+      excluidoEm: null,
+    };
+
+    if (nome) where.nome = { contains: nome, mode: "insensitive" };
+    if (tipo) where.tipo = tipo;
+
+    const [total, orgaos] = await Promise.all([
+      prisma.organizacionalOrgao.count({ where }),
+      prisma.organizacionalOrgao.findMany({
+        where,
+        include: {
+          gestorAtual: true,
+          subOrgaos: true,
+          enderecos: {
+            take: 1,
+          },
+          telefones: {
+            take: 1,
+          },
+        },
+        orderBy: { nome: "asc" },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    return NextResponse.json({
+      sucesso: true,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+      total,
+      orgaos,
     });
-
-    return NextResponse.json({ sucesso: true, orgaos });
   } catch (err: any) {
     console.error("ERRO PUBLIC ORGAO LIST:", err);
     return NextResponse.json(

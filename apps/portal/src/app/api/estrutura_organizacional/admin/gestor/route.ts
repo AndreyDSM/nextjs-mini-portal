@@ -13,22 +13,49 @@ export async function GET(req: NextRequest) {
 
     const tenant = await resolveTenant(req);
     if (tenant instanceof NextResponse) return tenant;
+
     const { clienteId } = tenant;
 
-    const gestores = await prisma.organizacionalGestor.findMany({
-      where: {
-        clienteId,
-        ativo: true,
-        excluidoEm: null,
-      },
-      orderBy: { nome: "asc" },
-    });
+    const { searchParams } = new URL(req.url);
 
-    return NextResponse.json({ sucesso: true, gestores });
+    const page = Math.max(Number(searchParams.get("page")) || 1, 1);
+    const limit = Math.min(Number(searchParams.get("limit")) || 10, 50);
+    const skip = (page - 1) * limit;
+
+    const where = {
+      clienteId,
+      ativo: true,
+      excluidoEm: null,
+    };
+
+    const [total, gestores] = await Promise.all([
+      prisma.organizacionalGestor.count({ where }),
+      prisma.organizacionalGestor.findMany({
+        where,
+        orderBy: { nome: "asc" },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    return NextResponse.json({
+      sucesso: true,
+      data: gestores,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
+    });
   } catch (err: any) {
-    return NextResponse.json({ sucesso: false, erro: err.message }, { status: 500 });
+    return NextResponse.json(
+      { sucesso: false, erro: err.message },
+      { status: 500 }
+    );
   }
 }
+
 
 export async function POST(req: NextRequest) {
   try {

@@ -64,6 +64,7 @@ model Usuario {
   organizacionalTelefones OrganizacionalTelefone[]
 
   enderecoOrgaos EnderecoOrgao[]
+  orgaosGestores OrganizacionalOrgaoGestor[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -876,23 +877,49 @@ model OrganizacionalOrgao {
   orgaoPai   OrganizacionalOrgao?  @relation("OrgaoHierarquia", fields: [orgaoPaiId], references: [id])
   subOrgaos  OrganizacionalOrgao[] @relation("OrgaoHierarquia")
 
-  gestorAtualId String?               @unique
-  gestorAtual   OrganizacionalGestor? @relation(fields: [gestorAtualId], references: [id])
+  gestorAtualId String? @unique
+  gestorAtual   OrganizacionalGestor? @relation("GestorAtualOrgao", fields: [gestorAtualId], references: [id])
 
   enderecos OrganizacionalEndereco[]
   telefones OrganizacionalTelefone[]
+  gestores  OrganizacionalOrgaoGestor[]
 
-  gestores OrganizacionalGestor[] @relation("GestoresHistorico")
-  
   ativo         Boolean   @default(true)
   excluidoEm    DateTime?
-  criadoEm     DateTime @default(now())
-  atualizadoEm DateTime @updatedAt
+  criadoEm      DateTime @default(now())
+  atualizadoEm  DateTime @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
   @@map("organizacional_orgao")
 }
+
+
+model OrganizacionalOrgaoGestor {
+  id        String @id @default(uuid())
+  clienteId String
+
+  orgaoId  String
+  orgao    OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  gestorId String
+  gestor   OrganizacionalGestor @relation(fields: [gestorId], references: [id])
+
+  ativo Boolean @default(true)
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@unique([orgaoId, gestorId])
+  @@index([orgaoId])
+  @@index([gestorId])
+  @@index([clienteId])
+  @@map("organizacional_orgao_gestor")
+}
+
 
 model OrganizacionalGestor {
   id        String @id @default(uuid())
@@ -910,18 +937,20 @@ model OrganizacionalGestor {
   inicioGestao DateTime?
   fimGestao    DateTime?
 
-  historicoOrgaos OrganizacionalOrgao[] @relation("GestoresHistorico")
+  orgaoResponsavel OrganizacionalOrgao? @relation("GestorAtualOrgao")
 
-  ativo         Boolean   @default(true)
-  excluidoEm    DateTime?
-  criadoEm            DateTime             @default(now())
-  atualizadoEm        DateTime             @updatedAt
-  organizacionalOrgao OrganizacionalOrgao?
+  orgaos OrganizacionalOrgaoGestor[]
+
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+  criadoEm   DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
 
   @@index([clienteId])
   @@index([usuarioId])
   @@map("organizacional_gestor")
 }
+
 
 model OrganizacionalEndereco {
   id        String @id @default(uuid())

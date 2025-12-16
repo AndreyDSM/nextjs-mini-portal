@@ -543,6 +543,17 @@ exports.Prisma.OrganizacionalOrgaoScalarFieldEnum = {
   atualizadoEm: 'atualizadoEm'
 };
 
+exports.Prisma.OrganizacionalOrgaoGestorScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  orgaoId: 'orgaoId',
+  usuarioId: 'usuarioId',
+  gestorId: 'gestorId',
+  ativo: 'ativo',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
 exports.Prisma.OrganizacionalGestorScalarFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
@@ -918,6 +929,14 @@ exports.Prisma.OrganizacionalOrgaoOrderByRelevanceFieldEnum = {
   gestorAtualId: 'gestorAtualId'
 };
 
+exports.Prisma.OrganizacionalOrgaoGestorOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  orgaoId: 'orgaoId',
+  usuarioId: 'usuarioId',
+  gestorId: 'gestorId'
+};
+
 exports.Prisma.OrganizacionalGestorOrderByRelevanceFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
@@ -1109,6 +1128,7 @@ exports.Prisma.ModelName = {
   Liquidacao: 'Liquidacao',
   Pagamento: 'Pagamento',
   OrganizacionalOrgao: 'OrganizacionalOrgao',
+  OrganizacionalOrgaoGestor: 'OrganizacionalOrgaoGestor',
   OrganizacionalGestor: 'OrganizacionalGestor',
   OrganizacionalEndereco: 'OrganizacionalEndereco',
   OrganizacionalTelefone: 'OrganizacionalTelefone'

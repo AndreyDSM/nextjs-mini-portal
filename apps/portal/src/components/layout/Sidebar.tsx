@@ -8,7 +8,8 @@ import {
   FiList,
   FiMenu,
   FiHelpCircle,
-  FiSettings
+  FiSettings,
+  FiLayers
 } from "react-icons/fi";
 import { useTenant } from "@/src/hooks/useTenant";
 
@@ -26,7 +27,9 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     { nome: "ESIC", icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
     { nome: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
     { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
-    { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" }
+    { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" },
+    { nome: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" }
+
 
   ];
 

@@ -3,42 +3,53 @@ import prisma from "@brportais/prisma";
 import { resolveTenant } from "@/src/core/tenants/resolveTenant";
 
 function montarArvore(orgaos: any[], paiId: string | null): any[] {
-    return orgaos
-        .filter((o) => o.orgaoPaiId === paiId)
-        .map((o) => ({
-            ...o,
-            subOrgaos: montarArvore(orgaos, o.id),
-        }));
+  return orgaos
+    .filter((o) => o.orgaoPaiId === paiId)
+    .map((o) => ({
+      id: o.id,
+      nome: o.nome,
+      sigla: o.sigla,
+      tipo: o.tipo,
+      gestorAtual: o.gestorAtual || null,
+      subOrgaos: montarArvore(orgaos, o.id),
+    }));
 }
 
-
 export async function GET(req: NextRequest) {
-    try {
-        const tenant = await resolveTenant(req);
-        if (tenant instanceof NextResponse) return tenant;
+  try {
+    const tenant = await resolveTenant(req);
+    if (tenant instanceof NextResponse) return tenant;
 
-        const { clienteId } = tenant;
+    const { clienteId } = tenant;
+    const url = new URL(req.url);
 
-        const orgaos = await prisma.organizacionalOrgao.findMany({
-            where: {
-                clienteId,
-                ativo: true,
-                excluidoEm: null,
-            },
-            include: {
-                gestorAtual: true,
-            },
-            orderBy: { nome: "asc" },
-        });
+    // Filtros opcionais
+    const nome = url.searchParams.get("nome") || undefined;
+    const orgaoPaiId = url.searchParams.get("orgaoPaiId") || undefined;
 
-        const arvore = montarArvore(orgaos, null);
+    const where: any = {
+      clienteId,
+      ativo: true,
+      excluidoEm: null,
+    };
 
-        return NextResponse.json({ sucesso: true, organograma: arvore });
-    } catch (err: any) {
-        console.error("ERRO PUBLIC ORGANOGRAMA:", err);
-        return NextResponse.json(
-            { sucesso: false, erro: "ERRO_GERAR_ORGANOGRAMA" },
-            { status: 500 }
-        );
-    }
+    if (nome) where.nome = { contains: nome, mode: "insensitive" };
+    if (orgaoPaiId) where.orgaoPaiId = orgaoPaiId;
+
+    const orgaos = await prisma.organizacionalOrgao.findMany({
+      where,
+      include: { gestorAtual: true },
+      orderBy: { nome: "asc" },
+    });
+
+    const arvore = montarArvore(orgaos, orgaoPaiId || null);
+
+    return NextResponse.json({ sucesso: true, organograma: arvore });
+  } catch (err: any) {
+    console.error("ERRO PUBLIC ORGANOGRAMA:", err);
+    return NextResponse.json(
+      { sucesso: false, erro: "ERRO_GERAR_ORGANOGRAMA" },
+      { status: 500 }
+    );
+  }
 }
