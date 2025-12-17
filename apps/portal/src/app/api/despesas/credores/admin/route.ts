@@ -3,8 +3,7 @@ import prisma from "@brportais/prisma";
 import { z } from "zod";
 import { pt } from "zod/locales";
 import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-import { requireAdmin } from "@/src/core/auth/permissions";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 z.config(pt());
 
@@ -16,13 +15,8 @@ export const schema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const adminUser = await requireAdmin();
 
-    if (adminUser instanceof NextResponse) {
-      return adminUser;
-    }
-
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 

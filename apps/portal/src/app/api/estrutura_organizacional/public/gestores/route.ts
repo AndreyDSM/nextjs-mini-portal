@@ -1,21 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
 
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await resolveTenant(req);
+    const tenant = await resolvePublicTenant(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;
     const url = new URL(req.url);
 
-    // Paginação
     const page = parseInt(url.searchParams.get("page") || "1");
     const limit = parseInt(url.searchParams.get("limit") || "20");
     const skip = (page - 1) * limit;
 
-    // Filtros
     const nome = url.searchParams.get("nome") || undefined;
     const cargo = url.searchParams.get("cargo") || undefined;
     const orgaoId = url.searchParams.get("orgaoId") || undefined;

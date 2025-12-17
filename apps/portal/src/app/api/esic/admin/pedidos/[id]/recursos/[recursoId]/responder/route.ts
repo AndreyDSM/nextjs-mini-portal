@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 import { z } from "zod";
 
 const schema = z.object({
@@ -13,12 +12,10 @@ export async function POST(
   context: { params: Promise<{ id: string; recursoId: string }> }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+ 
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const { clienteId, usuarioId } = tenant;
 
     const { id, recursoId } = await context.params;
     const body = schema.parse(await req.json());
@@ -41,11 +38,10 @@ export async function POST(
         resposta: body.resposta,
         dataResposta: new Date(),
         status: "RESPONDIDO",
-        usuarioId: admin.usuarioId
+        usuarioId
       },
     });
 
-    // Atualiza status do pedido
     await prisma.esicPedido.update({
       where: { id },
       data: {

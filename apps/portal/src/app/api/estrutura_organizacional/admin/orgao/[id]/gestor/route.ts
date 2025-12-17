@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 import { z } from "zod";
 
 const schema = z.object({
@@ -13,11 +12,8 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
 
-    const usuarioId = admin.usuarioId;
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { id: orgaoId } = await context.params;
@@ -63,7 +59,7 @@ export async function PATCH(
       where: { id: orgaoId },
       data: {
         gestorAtualId: gestorId,
-        usuarioId,
+        usuarioId: tenant.usuarioId,
       },
     });
 
@@ -73,7 +69,7 @@ export async function PATCH(
         where: { id: vinculo.id },
         data: {
           ativo: true,
-          usuarioId,
+          usuarioId: tenant.usuarioId,
         },
       });
 
@@ -89,7 +85,7 @@ export async function PATCH(
         orgaoId,
         gestorId,
         clienteId: tenant.clienteId,
-        usuarioId,
+        usuarioId: tenant.usuarioId,
         ativo: true,
       },
     });
@@ -113,10 +109,8 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+ 
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { id: orgaoId } = await context.params;

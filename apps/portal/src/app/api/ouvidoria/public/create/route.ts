@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma, { TipoManifestacao, StatusManifestacao } from "@brportais/prisma";
 import { z } from "zod";
 import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-
+import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
 const schema = z.object({
   tipo: z.nativeEnum(TipoManifestacao),
   descricao: z.string().min(3),
@@ -20,8 +19,7 @@ function gerarProtocolo() {
 
 export async function POST(req: NextRequest) {
   try {
-    // 🔹 Multi-tenant seguro
-    const tenant = await resolveTenant(req);
+    const tenant = await resolvePublicTenant(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 
@@ -31,7 +29,6 @@ export async function POST(req: NextRequest) {
     const user = await getUserFromRequest();
     const usuarioId = user?.usuarioId ?? null;
 
-    // Garantir protocolo único
     let protocolo = gerarProtocolo();
     for (let attempt = 0; attempt < 5; attempt++) {
       const exists = await prisma.manifestacao.findFirst({

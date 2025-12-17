@@ -1,4 +1,6 @@
-// ---------- ADMIN ----------
+import { apiFetch } from "./apiFetch";
+
+
 export async function listOrgaosAdmin(params?: {
   page?: number;
   limit?: number;
@@ -19,7 +21,7 @@ export async function listOrgaosAdmin(params?: {
 }
   
 export async function getOrgaoAdmin(id: string) {
-  const res = await fetch(
+  const res = await apiFetch(
     `/api/estrutura_organizacional/admin/orgao/${id}`,
     {
       credentials: "include",
@@ -30,7 +32,7 @@ export async function getOrgaoAdmin(id: string) {
 }
   
   export async function createOrgaoAdmin(data: any) {
-    const res = await fetch(`/api/estrutura_organizacional/admin/orgao`, {
+    const res = await apiFetch(`/api/estrutura_organizacional/admin/orgao`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -40,7 +42,7 @@ export async function getOrgaoAdmin(id: string) {
   }
   
   export async function updateOrgaoAdmin(id: string, data: any) {
-    const res = await fetch(`/api/estrutura_organizacional/admin/orgao/${id}`, {
+    const res = await apiFetch(`/api/estrutura_organizacional/admin/orgao/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
@@ -50,7 +52,7 @@ export async function getOrgaoAdmin(id: string) {
   }
   
   export async function deleteOrgaoAdmin(id: string) {
-    const res = await fetch(`/api/estrutura_organizacional/admin/orgao/${id}`, {
+    const res = await apiFetch(`/api/estrutura_organizacional/admin/orgao/${id}`, {
       method: "DELETE",
       credentials: "include",
     });
@@ -74,7 +76,7 @@ export async function getOrgaoAdmin(id: string) {
       searchParams.append("limit", String(params.limit));
     }
   
-    const res = await fetch(
+    const res = await apiFetch(
       `/api/estrutura_organizacional/admin/gestor?${searchParams.toString()}`,
       {
         credentials: "include",
@@ -87,7 +89,7 @@ export async function getOrgaoAdmin(id: string) {
   // ---------- Gestores ----------
 
 export async function createGestorAdmin(formData: FormData) {
-  const res = await fetch(`/api/estrutura_organizacional/admin/gestor`, {
+  const res = await apiFetch(`/api/estrutura_organizacional/admin/gestor`, {
     method: "POST",
     body: formData,
     credentials: "include",
@@ -96,7 +98,7 @@ export async function createGestorAdmin(formData: FormData) {
 }
 
 export async function updateGestorAdmin(id: string, formData: FormData) {
-  const res = await fetch(`/api/estrutura_organizacional/admin/gestor/${id}`, {
+  const res = await apiFetch(`/api/estrutura_organizacional/admin/gestor/${id}`, {
     method: "PUT",
     body: formData,
     credentials: "include",
@@ -106,7 +108,7 @@ export async function updateGestorAdmin(id: string, formData: FormData) {
 
   
   export async function deleteGestorAdmin(id: string) {
-    const res = await fetch(`/api/estrutura_organizacional/admin/gestor/${id}`, {
+    const res = await apiFetch(`/api/estrutura_organizacional/admin/gestor/${id}`, {
       method: "DELETE",
       credentials: "include",
     });
@@ -118,7 +120,7 @@ export async function vincularGestorOrgaoAdmin(
   orgaoId: string,
   gestorId: string
 ) {
-  const res = await fetch(
+  const res = await apiFetch(
     `/api/estrutura_organizacional/admin/orgao/${orgaoId}/gestor`,
     {
       method: "PATCH",
@@ -132,7 +134,7 @@ export async function vincularGestorOrgaoAdmin(
 }
 
 export async function listGestoresPorOrgaoAdmin(orgaoId: string) {
-  const res = await fetch(
+  const res = await apiFetch(
     `/api/estrutura_organizacional/admin/orgao/${orgaoId}/gestor`,
     {
       credentials: "include",
@@ -146,7 +148,7 @@ export async function desvincularGestorOrgaoAdmin(
   orgaoId: string,
   gestorId: string
 ) {
-  const res = await fetch(
+  const res = await apiFetch(
     `/api/estrutura_organizacional/admin/orgao/${orgaoId}/gestor/${gestorId}`,
     {
       method: "DELETE",

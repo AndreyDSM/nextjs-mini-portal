@@ -1,6 +1,6 @@
 import prisma from "@brportais/prisma";
 import bcrypt from "bcryptjs";
-import { gerarToken } from "../lib/token";
+import { gerarToken } from "@/src/core/lib/jwt";
 
 export async function loginService(
   email: string,

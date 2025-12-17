@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import prisma, { StatusManifestacao } from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 const schema = z.object({
   texto: z.string().min(3),
@@ -14,20 +13,24 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    // 🔹 VALIDA ADMIN
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
+    const ctx = await requireTenantAdmin(req);
+    if (ctx instanceof NextResponse) return ctx;
 
-    // 🔹 VALIDA TENANT (obrigatório x-cliente-id)
-    const tenant = await resolveTenant(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const {
+      usuarioId,
+      perfil,
+      clienteId,
+    } = ctx;
 
-    // 🔹 OBRIGATÓRIO -> garantir que essa manifestação pertence ao tenant atual
+    // 🔹 ID da manifestação
     const { id } = await context.params;
 
+    // 🔹 GARANTE QUE A MANIFESTAÇÃO É DO TENANT
     const manifestacao = await prisma.manifestacao.findFirst({
-      where: { id, clienteId },
+      where: {
+        id,
+        clienteId,
+      },
       select: { id: true },
     });
 
@@ -43,19 +46,16 @@ export async function POST(
 
     const data = schema.parse(await req.json());
 
-    // 🔹 CRIA RESPOSTA
     const resposta = await prisma.respostaOuvidoria.create({
       data: {
         manifestacaoId: id,
         texto: data.texto,
         anexoUrl: data.anexoUrl ?? null,
-        autorId: admin.usuarioId,
-        autorPerfil: admin.perfil,
-        autorNome: admin.nome,
+        autorId: usuarioId,
+        autorPerfil: perfil,
       },
     });
 
-    // 🔹 ATUALIZA STATUS DA MANIFESTAÇÃO
     await prisma.manifestacao.update({
       where: { id },
       data: { status: StatusManifestacao.RESPONDIDO },

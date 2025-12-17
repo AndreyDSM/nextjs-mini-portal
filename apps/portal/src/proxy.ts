@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
+import { validarToken } from "@/src/core/lib/token";
 
 export const runtime = "nodejs";
 
@@ -8,6 +9,11 @@ export default async function middleware(req: NextRequest) {
   const host = req.headers.get("host") || "";
 
   try {
+    /**
+     * -----------------------------
+     * MULTI-TENANT (domínio)
+     * -----------------------------
+     */
     const semPorta = host.split(":")[0];
     const dominioComPorta = `${semPorta}:3000`;
 
@@ -31,13 +37,25 @@ export default async function middleware(req: NextRequest) {
 
     const res = NextResponse.next();
 
+    // Cliente sempre disponível no front
     res.cookies.set("clienteId", cliente.id, {
       path: "/",
       httpOnly: false,
     });
 
+    /**
+     * -----------------------------
+     * AUTENTICAÇÃO
+     * -----------------------------
+     */
     const token = req.cookies.get("auth.token")?.value;
+    const claims = token ? validarToken(token) : null;
 
+    /**
+     * -----------------------------
+     * ROTAS PÚBLICAS ABSOLUTAS
+     * -----------------------------
+     */
     const publicRoutes = [
       "/",
       "/erro-dominio",
@@ -54,22 +72,63 @@ export default async function middleware(req: NextRequest) {
       return res;
     }
 
+    /**
+     * -----------------------------
+     * LOGIN
+     * -----------------------------
+     */
     if (pathname.startsWith("/login")) {
-      if (token) return NextResponse.redirect(new URL("/dashboard", req.url));
+      if (claims) {
+        return NextResponse.redirect(new URL("/dashboard", req.url));
+      }
       return res;
     }
 
-    const portalPublico = ["/despesas", "/esic", "/licitacoes", "/ouvidoria", "/portal", "/estrutura_organizacional"];
+    /**
+     * -----------------------------
+     * PORTAL PÚBLICO (TRANSPARÊNCIA)
+     * -----------------------------
+     */
+    const portalPublico = [
+      "/despesas",
+      "/esic",
+      "/licitacoes",
+      "/ouvidoria",
+      "/portal",
+      "/estrutura_organizacional",
+    ];
 
     if (portalPublico.some((p) => pathname.startsWith(p))) {
       return res;
     }
 
+    /**
+     * -----------------------------
+     * DASHBOARD (PROTEGIDO)
+     * -----------------------------
+     */
     if (pathname.startsWith("/dashboard")) {
-      if (!token) return NextResponse.redirect(new URL("/login", req.url));
+      if (!claims) {
+        const redirect = NextResponse.redirect(
+          new URL("/login", req.url)
+        );
+        redirect.cookies.delete("auth.token");
+        return redirect;
+      }
+
+      // (opcional) RBAC por módulo
+      // if (!claims.modulos.includes("ADMIN")) {
+      //   return NextResponse.redirect(new URL("/sem-permissao", req.url));
+      // }
+
       return res;
     }
 
+    /**
+     * -----------------------------
+     * FALLBACK
+     * -----------------------------
+     */
     return res;
   } catch (err) {
     console.error("Erro no middleware tenant:", err);
@@ -77,6 +136,11 @@ export default async function middleware(req: NextRequest) {
   }
 }
 
+/**
+ * -----------------------------
+ * MATCHER
+ * -----------------------------
+ */
 export const config = {
   matcher: [
     "/((?!api|_next|static|icons|images|favicon.ico|robots.txt|manifest.json|assets).*)",
