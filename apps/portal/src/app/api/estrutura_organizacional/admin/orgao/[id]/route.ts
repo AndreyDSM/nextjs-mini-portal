@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 import { z } from "zod";
 import { OrganizacionalTipo } from "@brportais/prisma";
 
@@ -41,10 +40,7 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 
@@ -83,15 +79,11 @@ export async function PUT(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const usuarioId = admin.usuarioId;
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { id } = await context.params;
-    const { clienteId } = tenant;
+    const { clienteId, usuarioId } = tenant;
 
     const body = await req.json();
     const data = schemaUpdate.parse(body);
@@ -136,7 +128,6 @@ export async function PUT(
         });
       }
 
-      // 3. Excluir telefones removidos (se existirem) antes de adicionar os novos
       const telefonesAtuais = data.telefones ?? [];
       if (telefonesAtuais.length > 0) {
         await tx.organizacionalTelefone.deleteMany({
@@ -171,10 +162,7 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;

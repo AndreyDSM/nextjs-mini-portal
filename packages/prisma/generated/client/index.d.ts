@@ -5021,6 +5021,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type LiquidacaoCountOutputType
+   */
+
+  export type LiquidacaoCountOutputType = {
+    pagamentos: number
+  }
+
+  export type LiquidacaoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pagamentos?: boolean | LiquidacaoCountOutputTypeCountPagamentosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * LiquidacaoCountOutputType without action
+   */
+  export type LiquidacaoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LiquidacaoCountOutputType
+     */
+    select?: LiquidacaoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * LiquidacaoCountOutputType without action
+   */
+  export type LiquidacaoCountOutputTypeCountPagamentosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PagamentoWhereInput
+  }
+
+
+  /**
    * Count Type OrganizacionalOrgaoCountOutputType
    */
 

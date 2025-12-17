@@ -1,14 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
 
 export async function GET(
   req: NextRequest,
   context: { params: Promise<{ protocolo: string }> }
 ) {
   try {
-    // TENANT
-    const tenant = await resolveTenant(req);
+    const tenant = await resolvePublicTenant(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 

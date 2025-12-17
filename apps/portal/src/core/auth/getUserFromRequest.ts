@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { validarToken, Claims } from "../lib/token";
+import { validarToken, Claims } from "@/src/core/lib/token";
 import prisma from "@brportais/prisma";
 
 /**

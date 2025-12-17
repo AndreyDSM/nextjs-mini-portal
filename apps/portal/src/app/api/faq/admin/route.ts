@@ -1,7 +1,6 @@
 import { NextResponse, NextRequest } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 import { z } from "zod";
 
 const schema = z.object({
@@ -11,15 +10,9 @@ const schema = z.object({
 });
 
 export async function POST(req: NextRequest) {
-  const admin = await requireAdmin();
-
-  if (admin instanceof NextResponse) {
-    return admin;
-  }
-
-  const tenant = await resolveTenant(req);
+  const tenant = await requireTenantAdmin(req);
   if (tenant instanceof NextResponse) return tenant;
-  const { clienteId } = tenant;
+  const { clienteId, usuarioId } = tenant;
 
   const body = schema.safeParse(await req.json());
   if (!body.success) {
@@ -34,7 +27,7 @@ export async function POST(req: NextRequest) {
   const faq = await prisma.faq.create({
     data: {
       clienteId,
-      usuarioId: admin.usuarioId,
+      usuarioId,
       pergunta: body.data.pergunta,
       resposta: body.data.resposta,
       ...(Object.keys(body.data).includes("ativa") && {
@@ -49,13 +42,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const admin = await requireAdmin();
-
-  if (admin instanceof NextResponse) {
-    return admin;
-  }
-
-  const tenant = await resolveTenant(req);
+  const tenant = await requireTenantAdmin(req);
   if (tenant instanceof NextResponse) return tenant;
   const { clienteId } = tenant;
 

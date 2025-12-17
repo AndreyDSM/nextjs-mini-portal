@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { z } from "zod";
 import { normalizeTelefone } from "@/src/core/utils/utils";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 
 const schemaCriarOrgao = z.object({
@@ -51,10 +50,8 @@ const schemaCriarOrgao = z.object({
 
 export async function GET(req: NextRequest) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+ 
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;
@@ -119,15 +116,11 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
 
-    const usuarioId = admin.usuarioId;
-
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
-    const { clienteId } = tenant;
+    const { clienteId, usuarioId } = tenant;
     const body = await req.json();
     const data = schemaCriarOrgao.parse(body);
 

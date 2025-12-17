@@ -2,8 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
 
 const schema = z.object({
@@ -19,10 +18,9 @@ const schema = z.object({
 
 /* 📌 GET – retorna endereço existente */
 export async function GET(req: NextRequest) {
-  const admin = await requireAdmin();
-  if (admin instanceof NextResponse) return admin;
 
-  const tenant = await resolveTenant(req);
+
+  const tenant = await requireTenantAdmin(req);
   if (tenant instanceof NextResponse) return tenant;
 
   const existente = await prisma.enderecoOrgao.findUnique({
@@ -35,10 +33,8 @@ export async function GET(req: NextRequest) {
 /* 📌 POST – cria novo endereço */
 export async function POST(req: NextRequest) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+   
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 
@@ -85,10 +81,7 @@ export async function POST(req: NextRequest) {
 /* 📌 PUT – atualiza endereço */
 export async function PUT(req: NextRequest) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 

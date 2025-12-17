@@ -1,7 +1,5 @@
-// src/services/esic.ts
+import { apiFetch } from "./apiFetch";
 
-// Lista todos os pedidos do admin
-// Listagem com paginação, busca e filtros
 export async function listEsicAdmin(params: {
   pagina?: number;
   limite?: number;
@@ -23,7 +21,7 @@ export async function listEsicAdmin(params: {
 }
 
 export async function getEsicHistorico(id: string) {
-  const res = await fetch(`/api/esic/admin/pedidos/${id}/historico`, {
+  const res = await apiFetch(`/api/esic/admin/pedidos/${id}/historico`, {
     credentials: "include",
   });
   return res.json();
@@ -32,7 +30,7 @@ export async function getEsicHistorico(id: string) {
 
   // Detalhar um pedido
   export async function getEsicPedido(id: string) {
-    const res = await fetch(`/api/esic/admin/pedidos/${id}`, {
+    const res = await apiFetch(`/api/esic/admin/pedidos/${id}`, {
       credentials: "include",
     });
     return res.json();
@@ -40,7 +38,7 @@ export async function getEsicHistorico(id: string) {
   
   // Enviar resposta
   export async function responderEsicPedido(id: string, texto: string) {
-    const res = await fetch(`/api/esic/admin/pedidos/${id}/responder`, {
+    const res = await apiFetch(`/api/esic/admin/pedidos/${id}/responder`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -51,7 +49,7 @@ export async function getEsicHistorico(id: string) {
   
   // Prorrogar prazo
   export async function prorrogarEsicPedido(id: string, dias: number, justificativa: string) {
-    const res = await fetch(`/api/esic/admin/pedidos/${id}/prorrogar`, {
+    const res = await apiFetch(`/api/esic/admin/pedidos/${id}/prorrogar`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -62,7 +60,7 @@ export async function getEsicHistorico(id: string) {
   
   // Negativa / Indeferimento
   export async function negarEsicPedido(id: string, justificativa: string, baseLegal: string) {
-    const res = await fetch(`/api/esic/admin/pedidos/${id}/negativa`, {
+    const res = await apiFetch(`/api/esic/admin/pedidos/${id}/negativa`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -79,7 +77,7 @@ export async function getEsicHistorico(id: string) {
   
   // Encerrar
   export async function encerrarEsicPedido(id: string) {
-    const res = await fetch(`/api/esic/admin/pedidos/${id}/encerrar`, {
+    const res = await apiFetch(`/api/esic/admin/pedidos/${id}/encerrar`, {
       method: "POST",
       credentials: "include",
     });
@@ -92,7 +90,7 @@ export async function getEsicHistorico(id: string) {
     recursoId: string,
     resposta: string
   ) {
-    const res = await fetch(
+    const res = await apiFetch(
       `/api/esic/admin/pedidos/${pedidoId}/recursos/${recursoId}/responder`,
       {
         method: "POST",

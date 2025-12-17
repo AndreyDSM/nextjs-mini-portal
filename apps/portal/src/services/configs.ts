@@ -1,3 +1,6 @@
+import { apiFetch } from "./apiFetch";
+
+
 async function safeJson(res: Response) {
   try {
     const text = await res.text();
@@ -12,7 +15,7 @@ async function safeJson(res: Response) {
 /* ========================== */
 
 export async function getFaleConosco() {
-  const res = await fetch(`/api/fale-conosco/admin`, {
+  const res = await apiFetch(`/api/fale-conosco/admin`, {
     credentials: "include",
   });
 
@@ -20,7 +23,7 @@ export async function getFaleConosco() {
 }
 
 export async function saveFaleConosco(data: any, isEdit = false) {
-  const res = await fetch(`/api/fale-conosco/admin`, {
+  const res = await apiFetch(`/api/fale-conosco/admin`, {
     method: isEdit ? "PUT" : "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },
@@ -35,7 +38,7 @@ export async function saveFaleConosco(data: any, isEdit = false) {
 /* ========================== */
 
 export async function getEndereco() {
-  const res = await fetch(`/api/endereco/admin`, {
+  const res = await apiFetch(`/api/endereco/admin`, {
     credentials: "include",
   });
 
@@ -43,7 +46,7 @@ export async function getEndereco() {
 }
 
 export async function saveEndereco(data: any, isEdit = false) {
-  const res = await fetch(`/api/endereco/admin`, {
+  const res = await apiFetch(`/api/endereco/admin`, {
     method: isEdit ? "PUT" : "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },

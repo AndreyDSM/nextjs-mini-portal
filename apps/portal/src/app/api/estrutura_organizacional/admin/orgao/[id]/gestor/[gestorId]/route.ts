@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 export async function DELETE(
   req: NextRequest,
@@ -10,10 +9,8 @@ export async function DELETE(
   }
 ) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
-
-    const tenant = await resolveTenant(req);
+ 
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { orgaoId, gestorId } = await context.params;

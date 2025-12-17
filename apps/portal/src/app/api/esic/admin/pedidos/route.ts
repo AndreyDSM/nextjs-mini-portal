@@ -1,14 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-import { requireAdmin } from "@/src/core/auth/permissions";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 export async function GET(req: NextRequest) {
   try {
-    const admin = await requireAdmin();
-    if (admin instanceof NextResponse) return admin;
 
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 
@@ -35,14 +32,9 @@ export async function GET(req: NextRequest) {
         : {}),
     };
 
-    // ========================
-    // TOTAL DE REGISTROS
-    // ========================
+
     const total = await prisma.esicPedido.count({ where });
 
-    // ========================
-    // LISTAGEM PAGINADA
-    // ========================
     const pedidos = await prisma.esicPedido.findMany({
       where,
       orderBy: { dataCriacao: "desc" },

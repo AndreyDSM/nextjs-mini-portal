@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-import { requireAdmin } from "@/src/core/auth/permissions";
+import { requireTenantAdmin } from "@/src/core/auth/permissions";
 import z from "zod";
 
 const schema = z.object({
@@ -15,11 +14,6 @@ export async function PUT(
   { params }: { params: Promise<{ despesaId: string }> }
 ) {
   try {
-    const adminUser = await requireAdmin();
-
-    if (adminUser instanceof NextResponse) {
-      return adminUser;
-    }
 
     const body = await req.json();
 
@@ -33,7 +27,7 @@ export async function PUT(
       );
     }
 
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 

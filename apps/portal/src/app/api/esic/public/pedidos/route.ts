@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
 import { z } from "zod";
 
 const schema = z.object({
@@ -15,7 +15,7 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const tenant = await resolveTenant(req);
+    const tenant = await resolvePublicTenant(req);
     if (tenant instanceof NextResponse) return tenant;
     const { clienteId } = tenant;
 

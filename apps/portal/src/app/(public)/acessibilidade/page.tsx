@@ -142,7 +142,7 @@ function Feature({
   description: string;
 }) {
   return (
-    <div className="flex items-start gap-4 p-4 bg-white rounded-lg shadow-sm">
+    <div className="flex items-start gap-4 p-4 bg-white rounded-lg">
       <div className="p-2 bg-blue-100 rounded-md text-blue-700">
         {icon}
       </div>
