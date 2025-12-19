@@ -204,7 +204,7 @@ model Credor {
 
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("credor")
+  @@map("despesas_credor")
 }
 
 model Despesa {
@@ -264,7 +264,7 @@ model Despesa {
   @@index([exercicio, fase, dataRegistro])
   @@index([cpfCnpjFavorecido])
   @@index([orgaoSuperiorId])
-  @@map("despesa")
+  @@map("despesas_despesas")
 }
 
 model AtualizacaoDespesas {
@@ -738,7 +738,7 @@ model Empenho {
 
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("empenhos")
+  @@map("despesas_empenho")
 }
 
 model Liquidacao {
@@ -761,7 +761,7 @@ model Liquidacao {
 
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("liquidacoes")
+  @@map("despesas_liquidacao")
 }
 
 model Pagamento {
@@ -785,5 +785,5 @@ model Pagamento {
 
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("pagamentos")
+  @@map("despesas_pagamento")
 }
