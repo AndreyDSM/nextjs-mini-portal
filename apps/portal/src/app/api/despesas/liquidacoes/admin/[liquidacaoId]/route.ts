@@ -7,6 +7,7 @@ import z from "zod";
 
 const LiquidacaoSchema = z.object({
   liquidacaoId: z.uuidv4("Id da liquidação inválido."),
+  credorId: z.uuidv4("Id do credor inválido."),
   empenhoId: z.uuidv4("Id do empenho deve ser um UUID válido"),
   dataLiquidacao: z.coerce.date("Data da liquidação deve ser uma data válida"),
   valorLiquidado: z
@@ -61,6 +62,7 @@ export async function PUT(
       data: {
         empenhoId: dataParsed.data.empenhoId,
         descricao: dataParsed.data.descricao,
+        credorId: dataParsed.data.credorId,
         dataLiquidacao: dataParsed.data.dataLiquidacao,
         valorLiquidado: dataParsed.data.valorLiquidado,
       },
