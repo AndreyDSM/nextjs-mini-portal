@@ -195,6 +195,8 @@ model Credor {
 
   despesas Despesa[]
   Empenhos Empenho[]
+  liquidacoes Liquidacao[]
+  pagamentos Pagamento[]
 
   criadoEm     DateTime  @default(now()) @map("criado_em")
   atualizadoEm DateTime  @updatedAt @map("atualizado_em")
@@ -750,6 +752,8 @@ model Liquidacao {
   dataLiquidacao DateTime
   valorLiquidado Float
   descricao      String?
+  Credor         Credor   @relation(fields: [credorId], references: [id])
+  credorId       String
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -772,6 +776,8 @@ model Pagamento {
   valorPago     Float
   tipoPagamento String
   fonteRecurso  String?
+  Credor         Credor   @relation(fields: [credorId], references: [id])
+  credorId       String
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
