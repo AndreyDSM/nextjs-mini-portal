@@ -4,9 +4,12 @@ import { Modal } from "@/src/components/ui/Modal/Modal";
 import { Input } from "@/src/components/ui/Input/input";
 import { FileInput } from "@/src/components/ui/Input/FileInput";
 import { useToast } from "@/src/components/ui/Toast/ToastProvider";
-import type { GestorForm, GestorFormState } from "@/src/types/organizacional";
+import type { GestorFormState } from "@/src/types/organizacional";
 import { LoadingButton } from "../../ui/Button/LoadingButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { listCargosAdmin } from "@/src/services/cargo";
+import { Select } from "@/src/components/ui/Input/select";
+
 
 interface GestorFormModalProps {
   open: boolean;
@@ -27,7 +30,24 @@ export function GestorFormModal({
   const { showToast } = useToast();
 
   const [loading, setLoading] = useState(false);
+  const [cargos, setCargos] = useState<any[]>([]);
+  const [selectedCargoId, setSelectedCargoId] = useState("");
 
+  useEffect(() => {
+    async function loadCargos() {
+      try {
+        const res = await listCargosAdmin({ ativo: true, limit: 100 });
+        if (res?.sucesso) {
+          setCargos(res.data || []);
+        }
+      } catch {
+        showToast("Erro ao carregar cargos", "error");
+      }
+    }
+  
+    loadCargos();
+  }, []);
+  
 
   async function handleSubmit() {
     setLoading(true);
@@ -42,10 +62,11 @@ export function GestorFormModal({
         return;
       }
 
-      if (!form.cargo.trim()) {
-        showToast("O cargo do gestor é obrigatório", "error");
+      if (!form.cargoId) {
+        showToast("Selecione um cargo", "error");
         return;
       }
+      
 
       await onSubmit();
     } catch (err) {
@@ -73,14 +94,19 @@ export function GestorFormModal({
           }
         />
 
-        <Input
+        <Select
           label="Cargo"
-          placeholder="Cargo *"
-          value={form.cargo}
+          value={form.cargoId}
+          options={cargos.map((c) => ({
+            value: c.id,
+            label: c.nome,
+          }))}
+          error={!form.cargoId ? "Selecione um cargo" : undefined}
           onChange={(e) =>
-            setForm({ ...form, cargo: e.target.value })
+            setForm({ ...form, cargoId: e.currentTarget.value })
           }
         />
+
 
         <Input
           label="E-mail"

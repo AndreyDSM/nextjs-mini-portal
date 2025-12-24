@@ -44,10 +44,7 @@
     gap: 1rem;
   }
   
-  /* ===========================
-   BOTÕES – PADRÃO ADMIN
-=========================== */
-
+  
 /* Botão principal (Novo) */
 .btn-primary {
   background: #2563eb; /* blue-600 */
@@ -109,9 +106,7 @@
   background: #fef2f2;
 }
 
-/* ===========================
-   MELHORIAS GERAIS
-=========================== */
+
 
 .section h2 {
   display: flex;

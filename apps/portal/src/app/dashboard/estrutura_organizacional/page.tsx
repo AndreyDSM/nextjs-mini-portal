@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { useToast } from "@/src/components/ui/Toast/ToastProvider";
 import { GestorFormModal } from "@/src/components/modules/organizacional/GestorFormModal";
 import type { GestorFormState } from "@/src/types/organizacional";
+import { Table, type TableColumn } from "@/src/components/ui/Table/Table";
+import { Button } from "@/src/components/ui/Button/Button";
 
 import {
   listOrgaosAdmin,
@@ -35,38 +37,38 @@ function mapOrgaoToForm(orgao: OrgaoDTO): OrgaoForm {
   const enderecos =
     orgao.enderecos && orgao.enderecos.length > 0
       ? orgao.enderecos.map((e) => ({
-          cep: e.cep ?? "",
-          logradouro: e.logradouro ?? "",
-          numero: e.numero ?? "",
-          complemento: e.complemento ?? "",
-          bairro: e.bairro ?? "",
-          cidade: e.cidade ?? "",
-          estado: e.estado ?? "",
-        }))
+        cep: e.cep ?? "",
+        logradouro: e.logradouro ?? "",
+        numero: e.numero ?? "",
+        complemento: e.complemento ?? "",
+        bairro: e.bairro ?? "",
+        cidade: e.cidade ?? "",
+        estado: e.estado ?? "",
+      }))
       : [
-          {
-            cep: "",
-            logradouro: "",
-            numero: "",
-            complemento: "",
-            bairro: "",
-            cidade: "",
-            estado: "",
-          },
-        ];
+        {
+          cep: "",
+          logradouro: "",
+          numero: "",
+          complemento: "",
+          bairro: "",
+          cidade: "",
+          estado: "",
+        },
+      ];
 
   const telefones =
     orgao.telefones && orgao.telefones.length > 0
       ? orgao.telefones.map((t) => ({
-          telefone: t.telefone ?? "",
-          tipo: t.tipo ?? "",
-        }))
+        telefone: t.telefone ?? "",
+        tipo: t.tipo ?? "",
+      }))
       : [
-          {
-            telefone: "",
-            tipo: "",
-          },
-        ];
+        {
+          telefone: "",
+          tipo: "",
+        },
+      ];
 
   return {
     nome: orgao.nome ?? "",
@@ -111,11 +113,12 @@ export default function OrganizacionalAdminPage() {
 
   const emptyGestorForm: GestorFormState = {
     nome: "",
-    cargo: "",
+    cargoId: "",
     email: "",
     telefone: "",
     fotoFile: null,
   };
+  
 
 
   /* ---------------- ÓRGÃOS ---------------- */
@@ -166,20 +169,20 @@ export default function OrganizacionalAdminPage() {
 
   function gestorFormToFormData(form: GestorFormState): FormData {
     const fd = new FormData();
-  
+
     fd.append("nome", form.nome);
-    fd.append("cargo", form.cargo);
-  
+    fd.append("cargoId", form.cargoId);
+
     if (form.email) fd.append("email", form.email);
     if (form.telefone) fd.append("telefone", form.telefone);
     if (form.inicioGestao) fd.append("inicioGestao", form.inicioGestao);
     if (form.fimGestao) fd.append("fimGestao", form.fimGestao);
-  
+
     if (form.fotoFile) fd.append("foto", form.fotoFile);
-  
+
     return fd;
   }
-  
+
 
   async function loadGestores(page = pageGestores, limit = limitGestores) {
     try {
@@ -264,13 +267,67 @@ export default function OrganizacionalAdminPage() {
     }
   }
 
-  /* ---------------- UI ---------------- */
+  const orgaosColumns: TableColumn<OrgaoDTO>[] = [
+    {
+      header: "Nome",
+      render: (row) => row.nome,
+    },
+    {
+      header: "Sigla",
+      render: (row) => row.sigla,
+    },
+    {
+      header: "Tipo",
+      render: (row) => row.tipo,
+    },
+    {
+      header: "Ações",
+      className: "w-[260px]",
+      render: (row) => (
+        <div className="flex gap-2">
+          <Button
+            variant="secondary"
+            onClick={async () => {
+              setDetalhesOrgao(row);
+              await loadGestoresDoOrgao(row.id);
+              setDetalhesOpen(true);
+            }}
+          >
+            Detalhes
+          </Button>
+
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setEditingOrgao(row);
+              setOrgaoForm(mapOrgaoToForm(row));
+              setModalOrgaoOpen(true);
+            }}
+          >
+            Editar
+          </Button>
+
+          <Button
+            variant="danger"
+            onClick={() => {
+              setDeleteId(row.id);
+              setDeleteName(row.nome);
+              setDeleteType("orgao");
+            }}
+          >
+            Excluir
+          </Button>
+        </div>
+      ),
+    },
+  ];
+
+
   return (
     <div>
       <h1 className="title">Estrutura Organizacional</h1>
 
       <div className="section">
-        <div className="section-header">
           <button
             className="btn-primary"
             onClick={() => {
@@ -281,63 +338,18 @@ export default function OrganizacionalAdminPage() {
           >
             Novo Órgão
           </button>
-        </div>
+       
 
         {loadingOrgaos ? (
           <p>Carregando...</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Nome</th>
-                <th>Sigla</th>
-                <th>Tipo</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              {orgaos.map((o) => (
-                <tr key={o.id}>
-                  <td>{o.nome}</td>
-                  <td>{o.sigla}</td>
-                  <td>{o.tipo}</td>
-                  <td className="actions">
-                    <button
-                      onClick={async () => {
-                        setDetalhesOrgao(o);
-                        await loadGestoresDoOrgao(o.id);
-                        setDetalhesOpen(true);
-                      }}
-                    >
-                      Detalhes
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setEditingOrgao(o);
-                        setOrgaoForm(mapOrgaoToForm(o));
-                        setModalOrgaoOpen(true);
-                      }}
-                    >
-                      Editar
-                    </button>
-
-
-                    <button
-                      onClick={() => {
-                        setDeleteId(o.id);
-                        setDeleteName(o.nome);
-                        setDeleteType("orgao");
-                      }}
-                    >
-                      Excluir
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Table
+            columns={orgaosColumns}
+            data={orgaos}
+            emptyMessage="Nenhum órgão encontrado."
+          />
         )}
+
 
         <Pagination
           pagina={pageOrgaos}
@@ -362,14 +374,14 @@ export default function OrganizacionalAdminPage() {
       />
 
 
-<OrgaoModal
-  open={modalOrgaoOpen}
-  isEditing={!!editingOrgao}
-  form={orgaoForm}
-  setForm={setOrgaoForm}
-  onSubmit={handleSubmitOrgao}
-  onClose={() => setModalOrgaoOpen(false)}
-/>
+      <OrgaoModal
+        open={modalOrgaoOpen}
+        isEditing={!!editingOrgao}
+        form={orgaoForm}
+        setForm={setOrgaoForm}
+        onSubmit={handleSubmitOrgao}
+        onClose={() => setModalOrgaoOpen(false)}
+      />
 
 
       <DeleteConfirmModal

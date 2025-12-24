@@ -1,0 +1,92 @@
+/* Table.css */
+
+.br-table-card {
+    border: 1px solid #e2e8f0; /* slate-200 */
+    border-radius: 12px;
+    background: #ffffff;
+    margin-top: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); /* slate-900 */
+  }
+  
+  .br-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .br-table thead {
+    background: #f1f5f9; /* slate-100 */
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .br-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569; /* slate-600 */
+    white-space: nowrap;
+  }
+  
+  .br-table td {
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #334155; /* slate-700 */
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+  }
+  
+  .br-table tbody tr:hover {
+    background: #f8fafc; /* slate-50 */
+  }
+  
+  .br-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  /* utilitários simples p/ alinhar colunas sem Tailwind */
+  .br-text-center {
+    text-align: center;
+  }
+  .br-text-right {
+    text-align: right;
+  }
+  
+  .br-empty,
+  .br-loading {
+    padding: 18px 16px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b; /* slate-500 */
+  }
+  
+  /* badge de status */
+  .br-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  
+  .br-badge--green {
+    background: #dcfce7; /* green-100 */
+    color: #15803d; /* green-700 */
+  }
+  
+  .br-badge--red {
+    background: #fee2e2; /* red-100 */
+    color: #b91c1c; /* red-700 */
+  }
+  
+  /* célula de ações */
+  .br-actions {
+    display: inline-flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  

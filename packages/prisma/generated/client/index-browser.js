@@ -531,6 +531,72 @@ exports.Prisma.PagamentoScalarFieldEnum = {
   atualizadoEm: 'atualizadoEm'
 };
 
+exports.Prisma.ServidorScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  nome: 'nome',
+  cpf: 'cpf',
+  matricula: 'matricula',
+  ativo: 'ativo',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm',
+  excluidoEm: 'excluidoEm'
+};
+
+exports.Prisma.ServidorVinculoScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  servidorId: 'servidorId',
+  orgaoId: 'orgaoId',
+  cargoId: 'cargoId',
+  tipoVinculo: 'tipoVinculo',
+  cargaHoraria: 'cargaHoraria',
+  inicio: 'inicio',
+  fim: 'fim',
+  ativo: 'ativo'
+};
+
+exports.Prisma.ServidorRemuneracaoScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  vinculoId: 'vinculoId',
+  ano: 'ano',
+  mes: 'mes',
+  remuneracaoBruta: 'remuneracaoBruta',
+  descontos: 'descontos',
+  remuneracaoLiquida: 'remuneracaoLiquida',
+  publicado: 'publicado',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.ServidorRemuneracaoItemScalarFieldEnum = {
+  id: 'id',
+  remuneracaoId: 'remuneracaoId',
+  tipo: 'tipo',
+  nome: 'nome',
+  valor: 'valor'
+};
+
+exports.Prisma.CargoScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  nome: 'nome',
+  simbolo: 'simbolo',
+  tipo: 'tipo',
+  atribuicoes: 'atribuicoes',
+  baseLegal: 'baseLegal',
+  cargaHoraria: 'cargaHoraria',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
 exports.Prisma.OrganizacionalOrgaoScalarFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
@@ -565,7 +631,7 @@ exports.Prisma.OrganizacionalGestorScalarFieldEnum = {
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   nome: 'nome',
-  cargo: 'cargo',
+  cargoId: 'cargoId',
   email: 'email',
   telefone: 'telefone',
   fotoUrl: 'fotoUrl',
@@ -927,6 +993,47 @@ exports.Prisma.PagamentoOrderByRelevanceFieldEnum = {
   fonteRecurso: 'fonteRecurso'
 };
 
+exports.Prisma.ServidorOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  nome: 'nome',
+  cpf: 'cpf',
+  matricula: 'matricula'
+};
+
+exports.Prisma.ServidorVinculoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  servidorId: 'servidorId',
+  orgaoId: 'orgaoId',
+  cargoId: 'cargoId'
+};
+
+exports.Prisma.ServidorRemuneracaoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  vinculoId: 'vinculoId'
+};
+
+exports.Prisma.ServidorRemuneracaoItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  remuneracaoId: 'remuneracaoId',
+  nome: 'nome'
+};
+
+exports.Prisma.CargoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  nome: 'nome',
+  simbolo: 'simbolo',
+  atribuicoes: 'atribuicoes',
+  baseLegal: 'baseLegal'
+};
+
 exports.Prisma.OrganizacionalOrgaoOrderByRelevanceFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
@@ -953,7 +1060,7 @@ exports.Prisma.OrganizacionalGestorOrderByRelevanceFieldEnum = {
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   nome: 'nome',
-  cargo: 'cargo',
+  cargoId: 'cargoId',
   email: 'email',
   telefone: 'telefone',
   fotoUrl: 'fotoUrl'
@@ -1094,6 +1201,28 @@ exports.TipoTelefone = exports.$Enums.TipoTelefone = {
   FIXO: 'FIXO'
 };
 
+exports.TipoVinculo = exports.$Enums.TipoVinculo = {
+  EFETIVO: 'EFETIVO',
+  COMISSIONADO: 'COMISSIONADO',
+  TEMPORARIO: 'TEMPORARIO',
+  ESTAGIARIO: 'ESTAGIARIO',
+  APOSENTADO: 'APOSENTADO',
+  PENSIONISTA: 'PENSIONISTA'
+};
+
+exports.TipoItemRemuneracao = exports.$Enums.TipoItemRemuneracao = {
+  VENCIMENTO: 'VENCIMENTO',
+  DESCONTO: 'DESCONTO',
+  GRATIFICACAO: 'GRATIFICACAO'
+};
+
+exports.TipoCargo = exports.$Enums.TipoCargo = {
+  EFETIVO: 'EFETIVO',
+  COMISSIONADO: 'COMISSIONADO',
+  ELETIVO: 'ELETIVO',
+  TEMPORARIO: 'TEMPORARIO'
+};
+
 exports.OrganizacionalTipo = exports.$Enums.OrganizacionalTipo = {
   PREFEITURA: 'PREFEITURA',
   SECRETARIA: 'SECRETARIA',
@@ -1138,6 +1267,11 @@ exports.Prisma.ModelName = {
   Empenho: 'Empenho',
   Liquidacao: 'Liquidacao',
   Pagamento: 'Pagamento',
+  Servidor: 'Servidor',
+  ServidorVinculo: 'ServidorVinculo',
+  ServidorRemuneracao: 'ServidorRemuneracao',
+  ServidorRemuneracaoItem: 'ServidorRemuneracaoItem',
+  Cargo: 'Cargo',
   OrganizacionalOrgao: 'OrganizacionalOrgao',
   OrganizacionalOrgaoGestor: 'OrganizacionalOrgaoGestor',
   OrganizacionalGestor: 'OrganizacionalGestor',

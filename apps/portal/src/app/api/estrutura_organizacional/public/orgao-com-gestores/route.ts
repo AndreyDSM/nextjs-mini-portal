@@ -22,8 +22,8 @@ export async function GET(req: NextRequest) {
 
     if (search) {
       where.OR = [
-        { nome: { contains: search, insensitive: true } },
-        { sigla: { contains: search, insensitive: true } },
+        { nome: { contains: search,  } },
+        { sigla: { contains: search,  } },
       ];
     }
 
