@@ -71,6 +71,8 @@ export async function POST(req: NextRequest) {
     const inicioGestao = form.get("inicioGestao")?.toString();
     const fimGestao = form.get("fimGestao")?.toString();
 
+    
+
     const foto = form.get("foto") as File | null;
 
     let fotoUrl = null;
@@ -87,12 +89,15 @@ export async function POST(req: NextRequest) {
       fotoUrl = uploaded.url;
     }
 
+    const cargoId = form.get("cargoId")?.toString();
+      if (!cargoId) throw new Error("cargoId é obrigatório");
+
     const gestor = await prisma.organizacionalGestor.create({
       data: {
         clienteId,
         usuarioId,
         nome: nome!,
-        cargo: cargo!,
+        cargoId,
         email,
         telefone,
         fotoUrl,

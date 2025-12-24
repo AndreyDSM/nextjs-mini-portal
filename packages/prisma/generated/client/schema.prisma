@@ -51,6 +51,8 @@ model Usuario {
   clienteId String
   cliente   Cliente @relation(fields: [clienteId], references: [id])
 
+  cargos Cargo[]
+
   fale_conosco_config     FaleConoscoConfig[]
   faq                     Faq[]
   credores                Credor[]
@@ -62,6 +64,10 @@ model Usuario {
   organizacionalGestores  OrganizacionalGestor[]
   organizacionalEnderecos OrganizacionalEndereco[]
   organizacionalTelefones OrganizacionalTelefone[]
+
+  servidoresCriados           Servidor[]            @relation("ServidorCriadoPor")
+  servidorVinculosCriados     ServidorVinculo[]     @relation("ServidorVinculoCriadoPor")
+  servidorRemuneracoesCriadas ServidorRemuneracao[] @relation("ServidorRemuneracaoCriadoPor")
 
   enderecoOrgaos EnderecoOrgao[]
   orgaosGestores OrganizacionalOrgaoGestor[]
@@ -858,6 +864,169 @@ model Pagamento {
 
 //
 // ===========================================================
+// SERVIDOR E REMUNERAÇÃO
+// ===========================================================
+//
+
+enum TipoVinculo {
+  EFETIVO
+  COMISSIONADO
+  TEMPORARIO
+  ESTAGIARIO
+  APOSENTADO
+  PENSIONISTA
+}
+
+model Servidor {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("ServidorCriadoPor", fields: [usuarioId], references: [id])
+
+  nome      String
+  cpf       String?
+  matricula String?
+
+  ativo Boolean @default(true)
+
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
+
+  vinculos ServidorVinculo[]
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("servidores")
+}
+
+model ServidorVinculo {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("ServidorVinculoCriadoPor", fields: [usuarioId], references: [id])
+
+  servidorId String
+  servidor   Servidor @relation(fields: [servidorId], references: [id])
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  cargoId String
+  cargo   Cargo  @relation(fields: [cargoId], references: [id])
+
+  tipoVinculo  TipoVinculo
+  cargaHoraria Int?
+
+  inicio DateTime
+  fim    DateTime?
+
+  remuneracoes ServidorRemuneracao[]
+
+  ativo Boolean @default(true)
+
+  @@index([clienteId])
+  @@index([servidorId])
+  @@index([orgaoId])
+  @@index([usuarioId])
+  @@map("servidor_vinculo")
+}
+
+model ServidorRemuneracao {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("ServidorRemuneracaoCriadoPor", fields: [usuarioId], references: [id])
+
+  vinculoId String
+  vinculo   ServidorVinculo @relation(fields: [vinculoId], references: [id])
+
+  ano Int
+  mes Int
+
+  remuneracaoBruta   Decimal
+  descontos          Decimal
+  remuneracaoLiquida Decimal
+
+  publicado  Boolean                   @default(true)
+  excluidoEm DateTime?
+  itens      ServidorRemuneracaoItem[]
+
+  criadoEm DateTime @default(now())
+
+  @@unique([vinculoId, ano, mes])
+  @@index([clienteId, ano, mes])
+  @@map("servidor_remuneracao")
+}
+
+model ServidorRemuneracaoItem {
+  id            String @id @default(uuid())
+  remuneracaoId String
+
+  tipo  TipoItemRemuneracao
+  nome  String
+  valor Decimal
+
+  remuneracao ServidorRemuneracao @relation(fields: [remuneracaoId], references: [id])
+
+  @@index([remuneracaoId])
+  @@map("servidor_remuneracao_item")
+}
+
+enum TipoItemRemuneracao {
+  VENCIMENTO
+  DESCONTO
+  GRATIFICACAO
+}
+
+enum TipoCargo {
+  EFETIVO
+  COMISSIONADO
+  ELETIVO
+  TEMPORARIO
+}
+
+model Cargo {
+  id        String @id @default(uuid())
+  clienteId String
+
+  /**
+   * Auditoria
+   */
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  nome         String
+  simbolo      String?
+  tipo         TipoCargo
+  atribuicoes  String?
+  baseLegal    String?
+  cargaHoraria Int?
+
+  /**
+   * Relacionamentos
+   */
+  gestores OrganizacionalGestor[]
+  vinculos ServidorVinculo[]
+
+  /**
+   * Controle
+   */
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([clienteId])
+  @@index([usuarioId])
+  @@map("cargos")
+}
+
+//
+// ===========================================================
 // ESTRUTURA ORGANIZACIONAL
 // ===========================================================
 //
@@ -892,9 +1061,11 @@ model OrganizacionalOrgao {
   gestorAtualId String?               @unique
   gestorAtual   OrganizacionalGestor? @relation("GestorAtualOrgao", fields: [gestorAtualId], references: [id])
 
+  gestores         OrganizacionalOrgaoGestor[]
+  servidorVinculos ServidorVinculo[]
+
   enderecos OrganizacionalEndereco[]
   telefones OrganizacionalTelefone[]
-  gestores  OrganizacionalOrgaoGestor[]
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?
@@ -938,8 +1109,11 @@ model OrganizacionalGestor {
   usuarioId String?
   usuario   Usuario? @relation(fields: [usuarioId], references: [id])
 
-  nome     String
-  cargo    String
+  nome String
+
+  cargoId String
+  cargo   Cargo  @relation(fields: [cargoId], references: [id])
+
   email    String?
   telefone String?
   fotoUrl  String?
@@ -947,9 +1121,8 @@ model OrganizacionalGestor {
   inicioGestao DateTime?
   fimGestao    DateTime?
 
-  orgaoResponsavel OrganizacionalOrgao? @relation("GestorAtualOrgao")
-
-  orgaos OrganizacionalOrgaoGestor[]
+  orgaos     OrganizacionalOrgaoGestor[]
+  orgaoAtual OrganizacionalOrgao?        @relation("GestorAtualOrgao")
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?
@@ -958,6 +1131,7 @@ model OrganizacionalGestor {
 
   @@index([clienteId])
   @@index([usuarioId])
+  @@index([cargoId])
   @@map("organizacional_gestor")
 }
 

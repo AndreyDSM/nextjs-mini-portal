@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
       excluidoEm: null,
     };
 
-    if (nome) where.nome = { contains: nome, mode: "insensitive" };
+    if (nome) where.nome = { contains: nome, };
     if (tipo) where.tipo = tipo;
 
     const [total, orgaos] = await Promise.all([

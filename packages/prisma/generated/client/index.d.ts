@@ -179,6 +179,31 @@ export type Liquidacao = $Result.DefaultSelection<Prisma.$LiquidacaoPayload>
  */
 export type Pagamento = $Result.DefaultSelection<Prisma.$PagamentoPayload>
 /**
+ * Model Servidor
+ * 
+ */
+export type Servidor = $Result.DefaultSelection<Prisma.$ServidorPayload>
+/**
+ * Model ServidorVinculo
+ * 
+ */
+export type ServidorVinculo = $Result.DefaultSelection<Prisma.$ServidorVinculoPayload>
+/**
+ * Model ServidorRemuneracao
+ * 
+ */
+export type ServidorRemuneracao = $Result.DefaultSelection<Prisma.$ServidorRemuneracaoPayload>
+/**
+ * Model ServidorRemuneracaoItem
+ * 
+ */
+export type ServidorRemuneracaoItem = $Result.DefaultSelection<Prisma.$ServidorRemuneracaoItemPayload>
+/**
+ * Model Cargo
+ * 
+ */
+export type Cargo = $Result.DefaultSelection<Prisma.$CargoPayload>
+/**
  * Model OrganizacionalOrgao
  * 
  */
@@ -368,6 +393,37 @@ export const TipoAditivo: {
 export type TipoAditivo = (typeof TipoAditivo)[keyof typeof TipoAditivo]
 
 
+export const TipoVinculo: {
+  EFETIVO: 'EFETIVO',
+  COMISSIONADO: 'COMISSIONADO',
+  TEMPORARIO: 'TEMPORARIO',
+  ESTAGIARIO: 'ESTAGIARIO',
+  APOSENTADO: 'APOSENTADO',
+  PENSIONISTA: 'PENSIONISTA'
+};
+
+export type TipoVinculo = (typeof TipoVinculo)[keyof typeof TipoVinculo]
+
+
+export const TipoItemRemuneracao: {
+  VENCIMENTO: 'VENCIMENTO',
+  DESCONTO: 'DESCONTO',
+  GRATIFICACAO: 'GRATIFICACAO'
+};
+
+export type TipoItemRemuneracao = (typeof TipoItemRemuneracao)[keyof typeof TipoItemRemuneracao]
+
+
+export const TipoCargo: {
+  EFETIVO: 'EFETIVO',
+  COMISSIONADO: 'COMISSIONADO',
+  ELETIVO: 'ELETIVO',
+  TEMPORARIO: 'TEMPORARIO'
+};
+
+export type TipoCargo = (typeof TipoCargo)[keyof typeof TipoCargo]
+
+
 export const OrganizacionalTipo: {
   PREFEITURA: 'PREFEITURA',
   SECRETARIA: 'SECRETARIA',
@@ -445,6 +501,18 @@ export const StatusContrato: typeof $Enums.StatusContrato
 export type TipoAditivo = $Enums.TipoAditivo
 
 export const TipoAditivo: typeof $Enums.TipoAditivo
+
+export type TipoVinculo = $Enums.TipoVinculo
+
+export const TipoVinculo: typeof $Enums.TipoVinculo
+
+export type TipoItemRemuneracao = $Enums.TipoItemRemuneracao
+
+export const TipoItemRemuneracao: typeof $Enums.TipoItemRemuneracao
+
+export type TipoCargo = $Enums.TipoCargo
+
+export const TipoCargo: typeof $Enums.TipoCargo
 
 export type OrganizacionalTipo = $Enums.OrganizacionalTipo
 
@@ -897,6 +965,56 @@ export class PrismaClient<
     * ```
     */
   get pagamento(): Prisma.PagamentoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.servidor`: Exposes CRUD operations for the **Servidor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Servidors
+    * const servidors = await prisma.servidor.findMany()
+    * ```
+    */
+  get servidor(): Prisma.ServidorDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.servidorVinculo`: Exposes CRUD operations for the **ServidorVinculo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ServidorVinculos
+    * const servidorVinculos = await prisma.servidorVinculo.findMany()
+    * ```
+    */
+  get servidorVinculo(): Prisma.ServidorVinculoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.servidorRemuneracao`: Exposes CRUD operations for the **ServidorRemuneracao** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ServidorRemuneracaos
+    * const servidorRemuneracaos = await prisma.servidorRemuneracao.findMany()
+    * ```
+    */
+  get servidorRemuneracao(): Prisma.ServidorRemuneracaoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.servidorRemuneracaoItem`: Exposes CRUD operations for the **ServidorRemuneracaoItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ServidorRemuneracaoItems
+    * const servidorRemuneracaoItems = await prisma.servidorRemuneracaoItem.findMany()
+    * ```
+    */
+  get servidorRemuneracaoItem(): Prisma.ServidorRemuneracaoItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.cargo`: Exposes CRUD operations for the **Cargo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Cargos
+    * const cargos = await prisma.cargo.findMany()
+    * ```
+    */
+  get cargo(): Prisma.CargoDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.organizacionalOrgao`: Exposes CRUD operations for the **OrganizacionalOrgao** model.
@@ -1421,6 +1539,11 @@ export namespace Prisma {
     Empenho: 'Empenho',
     Liquidacao: 'Liquidacao',
     Pagamento: 'Pagamento',
+    Servidor: 'Servidor',
+    ServidorVinculo: 'ServidorVinculo',
+    ServidorRemuneracao: 'ServidorRemuneracao',
+    ServidorRemuneracaoItem: 'ServidorRemuneracaoItem',
+    Cargo: 'Cargo',
     OrganizacionalOrgao: 'OrganizacionalOrgao',
     OrganizacionalOrgaoGestor: 'OrganizacionalOrgaoGestor',
     OrganizacionalGestor: 'OrganizacionalGestor',
@@ -1444,7 +1567,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento" | "organizacionalOrgao" | "organizacionalOrgaoGestor" | "organizacionalGestor" | "organizacionalEndereco" | "organizacionalTelefone"
+      modelProps: "usuario" | "cliente" | "enderecoOrgao" | "modulo" | "clienteModulo" | "orgao" | "unidadeOrcamentaria" | "credor" | "despesa" | "atualizacaoDespesas" | "esicPedido" | "esicResposta" | "esicRecurso" | "esicMensagem" | "manifestacao" | "respostaOuvidoria" | "processo" | "faseProcesso" | "lote" | "item" | "participante" | "proposta" | "documento" | "ataRegistroPreco" | "aRPItem" | "contrato" | "aditivo" | "faq" | "faleConoscoConfig" | "telefone" | "empenho" | "liquidacao" | "pagamento" | "servidor" | "servidorVinculo" | "servidorRemuneracao" | "servidorRemuneracaoItem" | "cargo" | "organizacionalOrgao" | "organizacionalOrgaoGestor" | "organizacionalGestor" | "organizacionalEndereco" | "organizacionalTelefone"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3626,6 +3749,336 @@ export namespace Prisma {
           }
         }
       }
+      Servidor: {
+        payload: Prisma.$ServidorPayload<ExtArgs>
+        fields: Prisma.ServidorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ServidorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ServidorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>
+          }
+          findFirst: {
+            args: Prisma.ServidorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ServidorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>
+          }
+          findMany: {
+            args: Prisma.ServidorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>[]
+          }
+          create: {
+            args: Prisma.ServidorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>
+          }
+          createMany: {
+            args: Prisma.ServidorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ServidorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>
+          }
+          update: {
+            args: Prisma.ServidorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>
+          }
+          deleteMany: {
+            args: Prisma.ServidorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ServidorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ServidorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorPayload>
+          }
+          aggregate: {
+            args: Prisma.ServidorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateServidor>
+          }
+          groupBy: {
+            args: Prisma.ServidorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ServidorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ServidorCountArgs<ExtArgs>
+            result: $Utils.Optional<ServidorCountAggregateOutputType> | number
+          }
+        }
+      }
+      ServidorVinculo: {
+        payload: Prisma.$ServidorVinculoPayload<ExtArgs>
+        fields: Prisma.ServidorVinculoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ServidorVinculoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ServidorVinculoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>
+          }
+          findFirst: {
+            args: Prisma.ServidorVinculoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ServidorVinculoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>
+          }
+          findMany: {
+            args: Prisma.ServidorVinculoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>[]
+          }
+          create: {
+            args: Prisma.ServidorVinculoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>
+          }
+          createMany: {
+            args: Prisma.ServidorVinculoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ServidorVinculoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>
+          }
+          update: {
+            args: Prisma.ServidorVinculoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>
+          }
+          deleteMany: {
+            args: Prisma.ServidorVinculoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ServidorVinculoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ServidorVinculoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorVinculoPayload>
+          }
+          aggregate: {
+            args: Prisma.ServidorVinculoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateServidorVinculo>
+          }
+          groupBy: {
+            args: Prisma.ServidorVinculoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ServidorVinculoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ServidorVinculoCountArgs<ExtArgs>
+            result: $Utils.Optional<ServidorVinculoCountAggregateOutputType> | number
+          }
+        }
+      }
+      ServidorRemuneracao: {
+        payload: Prisma.$ServidorRemuneracaoPayload<ExtArgs>
+        fields: Prisma.ServidorRemuneracaoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ServidorRemuneracaoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ServidorRemuneracaoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>
+          }
+          findFirst: {
+            args: Prisma.ServidorRemuneracaoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ServidorRemuneracaoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>
+          }
+          findMany: {
+            args: Prisma.ServidorRemuneracaoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>[]
+          }
+          create: {
+            args: Prisma.ServidorRemuneracaoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>
+          }
+          createMany: {
+            args: Prisma.ServidorRemuneracaoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ServidorRemuneracaoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>
+          }
+          update: {
+            args: Prisma.ServidorRemuneracaoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>
+          }
+          deleteMany: {
+            args: Prisma.ServidorRemuneracaoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ServidorRemuneracaoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ServidorRemuneracaoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoPayload>
+          }
+          aggregate: {
+            args: Prisma.ServidorRemuneracaoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateServidorRemuneracao>
+          }
+          groupBy: {
+            args: Prisma.ServidorRemuneracaoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ServidorRemuneracaoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ServidorRemuneracaoCountArgs<ExtArgs>
+            result: $Utils.Optional<ServidorRemuneracaoCountAggregateOutputType> | number
+          }
+        }
+      }
+      ServidorRemuneracaoItem: {
+        payload: Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>
+        fields: Prisma.ServidorRemuneracaoItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ServidorRemuneracaoItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ServidorRemuneracaoItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>
+          }
+          findFirst: {
+            args: Prisma.ServidorRemuneracaoItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ServidorRemuneracaoItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>
+          }
+          findMany: {
+            args: Prisma.ServidorRemuneracaoItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>[]
+          }
+          create: {
+            args: Prisma.ServidorRemuneracaoItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>
+          }
+          createMany: {
+            args: Prisma.ServidorRemuneracaoItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.ServidorRemuneracaoItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>
+          }
+          update: {
+            args: Prisma.ServidorRemuneracaoItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.ServidorRemuneracaoItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ServidorRemuneracaoItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ServidorRemuneracaoItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ServidorRemuneracaoItemPayload>
+          }
+          aggregate: {
+            args: Prisma.ServidorRemuneracaoItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateServidorRemuneracaoItem>
+          }
+          groupBy: {
+            args: Prisma.ServidorRemuneracaoItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ServidorRemuneracaoItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ServidorRemuneracaoItemCountArgs<ExtArgs>
+            result: $Utils.Optional<ServidorRemuneracaoItemCountAggregateOutputType> | number
+          }
+        }
+      }
+      Cargo: {
+        payload: Prisma.$CargoPayload<ExtArgs>
+        fields: Prisma.CargoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CargoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CargoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>
+          }
+          findFirst: {
+            args: Prisma.CargoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CargoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>
+          }
+          findMany: {
+            args: Prisma.CargoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>[]
+          }
+          create: {
+            args: Prisma.CargoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>
+          }
+          createMany: {
+            args: Prisma.CargoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.CargoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>
+          }
+          update: {
+            args: Prisma.CargoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>
+          }
+          deleteMany: {
+            args: Prisma.CargoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CargoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CargoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CargoPayload>
+          }
+          aggregate: {
+            args: Prisma.CargoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCargo>
+          }
+          groupBy: {
+            args: Prisma.CargoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CargoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CargoCountArgs<ExtArgs>
+            result: $Utils.Optional<CargoCountAggregateOutputType> | number
+          }
+        }
+      }
       OrganizacionalOrgao: {
         payload: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
         fields: Prisma.OrganizacionalOrgaoFieldRefs
@@ -4085,6 +4538,11 @@ export namespace Prisma {
     empenho?: EmpenhoOmit
     liquidacao?: LiquidacaoOmit
     pagamento?: PagamentoOmit
+    servidor?: ServidorOmit
+    servidorVinculo?: ServidorVinculoOmit
+    servidorRemuneracao?: ServidorRemuneracaoOmit
+    servidorRemuneracaoItem?: ServidorRemuneracaoItemOmit
+    cargo?: CargoOmit
     organizacionalOrgao?: OrganizacionalOrgaoOmit
     organizacionalOrgaoGestor?: OrganizacionalOrgaoGestorOmit
     organizacionalGestor?: OrganizacionalGestorOmit
@@ -4170,6 +4628,7 @@ export namespace Prisma {
    */
 
   export type UsuarioCountOutputType = {
+    cargos: number
     fale_conosco_config: number
     faq: number
     credores: number
@@ -4181,11 +4640,15 @@ export namespace Prisma {
     organizacionalGestores: number
     organizacionalEnderecos: number
     organizacionalTelefones: number
+    servidoresCriados: number
+    servidorVinculosCriados: number
+    servidorRemuneracoesCriadas: number
     enderecoOrgaos: number
     orgaosGestores: number
   }
 
   export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cargos?: boolean | UsuarioCountOutputTypeCountCargosArgs
     fale_conosco_config?: boolean | UsuarioCountOutputTypeCountFale_conosco_configArgs
     faq?: boolean | UsuarioCountOutputTypeCountFaqArgs
     credores?: boolean | UsuarioCountOutputTypeCountCredoresArgs
@@ -4197,6 +4660,9 @@ export namespace Prisma {
     organizacionalGestores?: boolean | UsuarioCountOutputTypeCountOrganizacionalGestoresArgs
     organizacionalEnderecos?: boolean | UsuarioCountOutputTypeCountOrganizacionalEnderecosArgs
     organizacionalTelefones?: boolean | UsuarioCountOutputTypeCountOrganizacionalTelefonesArgs
+    servidoresCriados?: boolean | UsuarioCountOutputTypeCountServidoresCriadosArgs
+    servidorVinculosCriados?: boolean | UsuarioCountOutputTypeCountServidorVinculosCriadosArgs
+    servidorRemuneracoesCriadas?: boolean | UsuarioCountOutputTypeCountServidorRemuneracoesCriadasArgs
     enderecoOrgaos?: boolean | UsuarioCountOutputTypeCountEnderecoOrgaosArgs
     orgaosGestores?: boolean | UsuarioCountOutputTypeCountOrgaosGestoresArgs
   }
@@ -4210,6 +4676,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the UsuarioCountOutputType
      */
     select?: UsuarioCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountCargosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CargoWhereInput
   }
 
   /**
@@ -4287,6 +4760,27 @@ export namespace Prisma {
    */
   export type UsuarioCountOutputTypeCountOrganizacionalTelefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrganizacionalTelefoneWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountServidoresCriadosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountServidorVinculosCriadosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorVinculoWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountServidorRemuneracoesCriadasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorRemuneracaoWhereInput
   }
 
   /**
@@ -5052,21 +5546,156 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ServidorCountOutputType
+   */
+
+  export type ServidorCountOutputType = {
+    vinculos: number
+  }
+
+  export type ServidorCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    vinculos?: boolean | ServidorCountOutputTypeCountVinculosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ServidorCountOutputType without action
+   */
+  export type ServidorCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorCountOutputType
+     */
+    select?: ServidorCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ServidorCountOutputType without action
+   */
+  export type ServidorCountOutputTypeCountVinculosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorVinculoWhereInput
+  }
+
+
+  /**
+   * Count Type ServidorVinculoCountOutputType
+   */
+
+  export type ServidorVinculoCountOutputType = {
+    remuneracoes: number
+  }
+
+  export type ServidorVinculoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    remuneracoes?: boolean | ServidorVinculoCountOutputTypeCountRemuneracoesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ServidorVinculoCountOutputType without action
+   */
+  export type ServidorVinculoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculoCountOutputType
+     */
+    select?: ServidorVinculoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ServidorVinculoCountOutputType without action
+   */
+  export type ServidorVinculoCountOutputTypeCountRemuneracoesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorRemuneracaoWhereInput
+  }
+
+
+  /**
+   * Count Type ServidorRemuneracaoCountOutputType
+   */
+
+  export type ServidorRemuneracaoCountOutputType = {
+    itens: number
+  }
+
+  export type ServidorRemuneracaoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    itens?: boolean | ServidorRemuneracaoCountOutputTypeCountItensArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ServidorRemuneracaoCountOutputType without action
+   */
+  export type ServidorRemuneracaoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoCountOutputType
+     */
+    select?: ServidorRemuneracaoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ServidorRemuneracaoCountOutputType without action
+   */
+  export type ServidorRemuneracaoCountOutputTypeCountItensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorRemuneracaoItemWhereInput
+  }
+
+
+  /**
+   * Count Type CargoCountOutputType
+   */
+
+  export type CargoCountOutputType = {
+    gestores: number
+    vinculos: number
+  }
+
+  export type CargoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    gestores?: boolean | CargoCountOutputTypeCountGestoresArgs
+    vinculos?: boolean | CargoCountOutputTypeCountVinculosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CargoCountOutputType without action
+   */
+  export type CargoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CargoCountOutputType
+     */
+    select?: CargoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CargoCountOutputType without action
+   */
+  export type CargoCountOutputTypeCountGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalGestorWhereInput
+  }
+
+  /**
+   * CargoCountOutputType without action
+   */
+  export type CargoCountOutputTypeCountVinculosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorVinculoWhereInput
+  }
+
+
+  /**
    * Count Type OrganizacionalOrgaoCountOutputType
    */
 
   export type OrganizacionalOrgaoCountOutputType = {
     subOrgaos: number
+    gestores: number
+    servidorVinculos: number
     enderecos: number
     telefones: number
-    gestores: number
   }
 
   export type OrganizacionalOrgaoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     subOrgaos?: boolean | OrganizacionalOrgaoCountOutputTypeCountSubOrgaosArgs
+    gestores?: boolean | OrganizacionalOrgaoCountOutputTypeCountGestoresArgs
+    servidorVinculos?: boolean | OrganizacionalOrgaoCountOutputTypeCountServidorVinculosArgs
     enderecos?: boolean | OrganizacionalOrgaoCountOutputTypeCountEnderecosArgs
     telefones?: boolean | OrganizacionalOrgaoCountOutputTypeCountTelefonesArgs
-    gestores?: boolean | OrganizacionalOrgaoCountOutputTypeCountGestoresArgs
   }
 
   // Custom InputTypes
@@ -5090,6 +5719,20 @@ export namespace Prisma {
   /**
    * OrganizacionalOrgaoCountOutputType without action
    */
+  export type OrganizacionalOrgaoCountOutputTypeCountGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrganizacionalOrgaoGestorWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoCountOutputType without action
+   */
+  export type OrganizacionalOrgaoCountOutputTypeCountServidorVinculosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorVinculoWhereInput
+  }
+
+  /**
+   * OrganizacionalOrgaoCountOutputType without action
+   */
   export type OrganizacionalOrgaoCountOutputTypeCountEnderecosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrganizacionalEnderecoWhereInput
   }
@@ -5099,13 +5742,6 @@ export namespace Prisma {
    */
   export type OrganizacionalOrgaoCountOutputTypeCountTelefonesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrganizacionalTelefoneWhereInput
-  }
-
-  /**
-   * OrganizacionalOrgaoCountOutputType without action
-   */
-  export type OrganizacionalOrgaoCountOutputTypeCountGestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: OrganizacionalOrgaoGestorWhereInput
   }
 
 
@@ -5349,6 +5985,7 @@ export namespace Prisma {
     atualizadoEm?: boolean
     clienteId?: boolean
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    cargos?: boolean | Usuario$cargosArgs<ExtArgs>
     fale_conosco_config?: boolean | Usuario$fale_conosco_configArgs<ExtArgs>
     faq?: boolean | Usuario$faqArgs<ExtArgs>
     credores?: boolean | Usuario$credoresArgs<ExtArgs>
@@ -5360,6 +5997,9 @@ export namespace Prisma {
     organizacionalGestores?: boolean | Usuario$organizacionalGestoresArgs<ExtArgs>
     organizacionalEnderecos?: boolean | Usuario$organizacionalEnderecosArgs<ExtArgs>
     organizacionalTelefones?: boolean | Usuario$organizacionalTelefonesArgs<ExtArgs>
+    servidoresCriados?: boolean | Usuario$servidoresCriadosArgs<ExtArgs>
+    servidorVinculosCriados?: boolean | Usuario$servidorVinculosCriadosArgs<ExtArgs>
+    servidorRemuneracoesCriadas?: boolean | Usuario$servidorRemuneracoesCriadasArgs<ExtArgs>
     enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
     orgaosGestores?: boolean | Usuario$orgaosGestoresArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
@@ -5383,6 +6023,7 @@ export namespace Prisma {
   export type UsuarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nome" | "email" | "cpf" | "telefone" | "senhaHash" | "perfil" | "criadoEm" | "atualizadoEm" | "clienteId", ExtArgs["result"]["usuario"]>
   export type UsuarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    cargos?: boolean | Usuario$cargosArgs<ExtArgs>
     fale_conosco_config?: boolean | Usuario$fale_conosco_configArgs<ExtArgs>
     faq?: boolean | Usuario$faqArgs<ExtArgs>
     credores?: boolean | Usuario$credoresArgs<ExtArgs>
@@ -5394,6 +6035,9 @@ export namespace Prisma {
     organizacionalGestores?: boolean | Usuario$organizacionalGestoresArgs<ExtArgs>
     organizacionalEnderecos?: boolean | Usuario$organizacionalEnderecosArgs<ExtArgs>
     organizacionalTelefones?: boolean | Usuario$organizacionalTelefonesArgs<ExtArgs>
+    servidoresCriados?: boolean | Usuario$servidoresCriadosArgs<ExtArgs>
+    servidorVinculosCriados?: boolean | Usuario$servidorVinculosCriadosArgs<ExtArgs>
+    servidorRemuneracoesCriadas?: boolean | Usuario$servidorRemuneracoesCriadasArgs<ExtArgs>
     enderecoOrgaos?: boolean | Usuario$enderecoOrgaosArgs<ExtArgs>
     orgaosGestores?: boolean | Usuario$orgaosGestoresArgs<ExtArgs>
     _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
@@ -5403,6 +6047,7 @@ export namespace Prisma {
     name: "Usuario"
     objects: {
       cliente: Prisma.$ClientePayload<ExtArgs>
+      cargos: Prisma.$CargoPayload<ExtArgs>[]
       fale_conosco_config: Prisma.$FaleConoscoConfigPayload<ExtArgs>[]
       faq: Prisma.$FaqPayload<ExtArgs>[]
       credores: Prisma.$CredorPayload<ExtArgs>[]
@@ -5414,6 +6059,9 @@ export namespace Prisma {
       organizacionalGestores: Prisma.$OrganizacionalGestorPayload<ExtArgs>[]
       organizacionalEnderecos: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>[]
       organizacionalTelefones: Prisma.$OrganizacionalTelefonePayload<ExtArgs>[]
+      servidoresCriados: Prisma.$ServidorPayload<ExtArgs>[]
+      servidorVinculosCriados: Prisma.$ServidorVinculoPayload<ExtArgs>[]
+      servidorRemuneracoesCriadas: Prisma.$ServidorRemuneracaoPayload<ExtArgs>[]
       enderecoOrgaos: Prisma.$EnderecoOrgaoPayload<ExtArgs>[]
       orgaosGestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
     }
@@ -5769,6 +6417,7 @@ export namespace Prisma {
   export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cargos<T extends Usuario$cargosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$cargosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     fale_conosco_config<T extends Usuario$fale_conosco_configArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$fale_conosco_configArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaleConoscoConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     faq<T extends Usuario$faqArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$faqArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FaqPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     credores<T extends Usuario$credoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$credoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CredorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5780,6 +6429,9 @@ export namespace Prisma {
     organizacionalGestores<T extends Usuario$organizacionalGestoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalGestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     organizacionalEnderecos<T extends Usuario$organizacionalEnderecosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalEnderecosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     organizacionalTelefones<T extends Usuario$organizacionalTelefonesArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$organizacionalTelefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    servidoresCriados<T extends Usuario$servidoresCriadosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$servidoresCriadosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    servidorVinculosCriados<T extends Usuario$servidorVinculosCriadosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$servidorVinculosCriadosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    servidorRemuneracoesCriadas<T extends Usuario$servidorRemuneracoesCriadasArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$servidorRemuneracoesCriadasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     enderecoOrgaos<T extends Usuario$enderecoOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$enderecoOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnderecoOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orgaosGestores<T extends Usuario$orgaosGestoresArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$orgaosGestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -6164,6 +6816,30 @@ export namespace Prisma {
   }
 
   /**
+   * Usuario.cargos
+   */
+  export type Usuario$cargosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    where?: CargoWhereInput
+    orderBy?: CargoOrderByWithRelationInput | CargoOrderByWithRelationInput[]
+    cursor?: CargoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CargoScalarFieldEnum | CargoScalarFieldEnum[]
+  }
+
+  /**
    * Usuario.fale_conosco_config
    */
   export type Usuario$fale_conosco_configArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6425,6 +7101,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.servidoresCriados
+   */
+  export type Usuario$servidoresCriadosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    where?: ServidorWhereInput
+    orderBy?: ServidorOrderByWithRelationInput | ServidorOrderByWithRelationInput[]
+    cursor?: ServidorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorScalarFieldEnum | ServidorScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.servidorVinculosCriados
+   */
+  export type Usuario$servidorVinculosCriadosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    where?: ServidorVinculoWhereInput
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    cursor?: ServidorVinculoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.servidorRemuneracoesCriadas
+   */
+  export type Usuario$servidorRemuneracoesCriadasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    where?: ServidorRemuneracaoWhereInput
+    orderBy?: ServidorRemuneracaoOrderByWithRelationInput | ServidorRemuneracaoOrderByWithRelationInput[]
+    cursor?: ServidorRemuneracaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorRemuneracaoScalarFieldEnum | ServidorRemuneracaoScalarFieldEnum[]
   }
 
   /**
@@ -39679,6 +40427,5341 @@ export namespace Prisma {
 
 
   /**
+   * Model Servidor
+   */
+
+  export type AggregateServidor = {
+    _count: ServidorCountAggregateOutputType | null
+    _min: ServidorMinAggregateOutputType | null
+    _max: ServidorMaxAggregateOutputType | null
+  }
+
+  export type ServidorMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    cpf: string | null
+    matricula: string | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+    excluidoEm: Date | null
+  }
+
+  export type ServidorMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    cpf: string | null
+    matricula: string | null
+    ativo: boolean | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+    excluidoEm: Date | null
+  }
+
+  export type ServidorCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    nome: number
+    cpf: number
+    matricula: number
+    ativo: number
+    criadoEm: number
+    atualizadoEm: number
+    excluidoEm: number
+    _all: number
+  }
+
+
+  export type ServidorMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    cpf?: true
+    matricula?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    excluidoEm?: true
+  }
+
+  export type ServidorMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    cpf?: true
+    matricula?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    excluidoEm?: true
+  }
+
+  export type ServidorCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    cpf?: true
+    matricula?: true
+    ativo?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    excluidoEm?: true
+    _all?: true
+  }
+
+  export type ServidorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Servidor to aggregate.
+     */
+    where?: ServidorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Servidors to fetch.
+     */
+    orderBy?: ServidorOrderByWithRelationInput | ServidorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ServidorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Servidors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Servidors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Servidors
+    **/
+    _count?: true | ServidorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ServidorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ServidorMaxAggregateInputType
+  }
+
+  export type GetServidorAggregateType<T extends ServidorAggregateArgs> = {
+        [P in keyof T & keyof AggregateServidor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateServidor[P]>
+      : GetScalarType<T[P], AggregateServidor[P]>
+  }
+
+
+
+
+  export type ServidorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorWhereInput
+    orderBy?: ServidorOrderByWithAggregationInput | ServidorOrderByWithAggregationInput[]
+    by: ServidorScalarFieldEnum[] | ServidorScalarFieldEnum
+    having?: ServidorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ServidorCountAggregateInputType | true
+    _min?: ServidorMinAggregateInputType
+    _max?: ServidorMaxAggregateInputType
+  }
+
+  export type ServidorGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    nome: string
+    cpf: string | null
+    matricula: string | null
+    ativo: boolean
+    criadoEm: Date
+    atualizadoEm: Date
+    excluidoEm: Date | null
+    _count: ServidorCountAggregateOutputType | null
+    _min: ServidorMinAggregateOutputType | null
+    _max: ServidorMaxAggregateOutputType | null
+  }
+
+  type GetServidorGroupByPayload<T extends ServidorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ServidorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ServidorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ServidorGroupByOutputType[P]>
+            : GetScalarType<T[P], ServidorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ServidorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    cpf?: boolean
+    matricula?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    excluidoEm?: boolean
+    usuario?: boolean | Servidor$usuarioArgs<ExtArgs>
+    vinculos?: boolean | Servidor$vinculosArgs<ExtArgs>
+    _count?: boolean | ServidorCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["servidor"]>
+
+
+
+  export type ServidorSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    cpf?: boolean
+    matricula?: boolean
+    ativo?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    excluidoEm?: boolean
+  }
+
+  export type ServidorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "cpf" | "matricula" | "ativo" | "criadoEm" | "atualizadoEm" | "excluidoEm", ExtArgs["result"]["servidor"]>
+  export type ServidorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | Servidor$usuarioArgs<ExtArgs>
+    vinculos?: boolean | Servidor$vinculosArgs<ExtArgs>
+    _count?: boolean | ServidorCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $ServidorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Servidor"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      vinculos: Prisma.$ServidorVinculoPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      nome: string
+      cpf: string | null
+      matricula: string | null
+      ativo: boolean
+      criadoEm: Date
+      atualizadoEm: Date
+      excluidoEm: Date | null
+    }, ExtArgs["result"]["servidor"]>
+    composites: {}
+  }
+
+  type ServidorGetPayload<S extends boolean | null | undefined | ServidorDefaultArgs> = $Result.GetResult<Prisma.$ServidorPayload, S>
+
+  type ServidorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ServidorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ServidorCountAggregateInputType | true
+    }
+
+  export interface ServidorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Servidor'], meta: { name: 'Servidor' } }
+    /**
+     * Find zero or one Servidor that matches the filter.
+     * @param {ServidorFindUniqueArgs} args - Arguments to find a Servidor
+     * @example
+     * // Get one Servidor
+     * const servidor = await prisma.servidor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ServidorFindUniqueArgs>(args: SelectSubset<T, ServidorFindUniqueArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Servidor that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ServidorFindUniqueOrThrowArgs} args - Arguments to find a Servidor
+     * @example
+     * // Get one Servidor
+     * const servidor = await prisma.servidor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ServidorFindUniqueOrThrowArgs>(args: SelectSubset<T, ServidorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Servidor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorFindFirstArgs} args - Arguments to find a Servidor
+     * @example
+     * // Get one Servidor
+     * const servidor = await prisma.servidor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ServidorFindFirstArgs>(args?: SelectSubset<T, ServidorFindFirstArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Servidor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorFindFirstOrThrowArgs} args - Arguments to find a Servidor
+     * @example
+     * // Get one Servidor
+     * const servidor = await prisma.servidor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ServidorFindFirstOrThrowArgs>(args?: SelectSubset<T, ServidorFindFirstOrThrowArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Servidors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Servidors
+     * const servidors = await prisma.servidor.findMany()
+     * 
+     * // Get first 10 Servidors
+     * const servidors = await prisma.servidor.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const servidorWithIdOnly = await prisma.servidor.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ServidorFindManyArgs>(args?: SelectSubset<T, ServidorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Servidor.
+     * @param {ServidorCreateArgs} args - Arguments to create a Servidor.
+     * @example
+     * // Create one Servidor
+     * const Servidor = await prisma.servidor.create({
+     *   data: {
+     *     // ... data to create a Servidor
+     *   }
+     * })
+     * 
+     */
+    create<T extends ServidorCreateArgs>(args: SelectSubset<T, ServidorCreateArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Servidors.
+     * @param {ServidorCreateManyArgs} args - Arguments to create many Servidors.
+     * @example
+     * // Create many Servidors
+     * const servidor = await prisma.servidor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ServidorCreateManyArgs>(args?: SelectSubset<T, ServidorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Servidor.
+     * @param {ServidorDeleteArgs} args - Arguments to delete one Servidor.
+     * @example
+     * // Delete one Servidor
+     * const Servidor = await prisma.servidor.delete({
+     *   where: {
+     *     // ... filter to delete one Servidor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ServidorDeleteArgs>(args: SelectSubset<T, ServidorDeleteArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Servidor.
+     * @param {ServidorUpdateArgs} args - Arguments to update one Servidor.
+     * @example
+     * // Update one Servidor
+     * const servidor = await prisma.servidor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ServidorUpdateArgs>(args: SelectSubset<T, ServidorUpdateArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Servidors.
+     * @param {ServidorDeleteManyArgs} args - Arguments to filter Servidors to delete.
+     * @example
+     * // Delete a few Servidors
+     * const { count } = await prisma.servidor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ServidorDeleteManyArgs>(args?: SelectSubset<T, ServidorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Servidors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Servidors
+     * const servidor = await prisma.servidor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ServidorUpdateManyArgs>(args: SelectSubset<T, ServidorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Servidor.
+     * @param {ServidorUpsertArgs} args - Arguments to update or create a Servidor.
+     * @example
+     * // Update or create a Servidor
+     * const servidor = await prisma.servidor.upsert({
+     *   create: {
+     *     // ... data to create a Servidor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Servidor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ServidorUpsertArgs>(args: SelectSubset<T, ServidorUpsertArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Servidors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorCountArgs} args - Arguments to filter Servidors to count.
+     * @example
+     * // Count the number of Servidors
+     * const count = await prisma.servidor.count({
+     *   where: {
+     *     // ... the filter for the Servidors we want to count
+     *   }
+     * })
+    **/
+    count<T extends ServidorCountArgs>(
+      args?: Subset<T, ServidorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ServidorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Servidor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ServidorAggregateArgs>(args: Subset<T, ServidorAggregateArgs>): Prisma.PrismaPromise<GetServidorAggregateType<T>>
+
+    /**
+     * Group by Servidor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ServidorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ServidorGroupByArgs['orderBy'] }
+        : { orderBy?: ServidorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ServidorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetServidorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Servidor model
+   */
+  readonly fields: ServidorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Servidor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ServidorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends Servidor$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, Servidor$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    vinculos<T extends Servidor$vinculosArgs<ExtArgs> = {}>(args?: Subset<T, Servidor$vinculosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Servidor model
+   */
+  interface ServidorFieldRefs {
+    readonly id: FieldRef<"Servidor", 'String'>
+    readonly clienteId: FieldRef<"Servidor", 'String'>
+    readonly usuarioId: FieldRef<"Servidor", 'String'>
+    readonly nome: FieldRef<"Servidor", 'String'>
+    readonly cpf: FieldRef<"Servidor", 'String'>
+    readonly matricula: FieldRef<"Servidor", 'String'>
+    readonly ativo: FieldRef<"Servidor", 'Boolean'>
+    readonly criadoEm: FieldRef<"Servidor", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"Servidor", 'DateTime'>
+    readonly excluidoEm: FieldRef<"Servidor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Servidor findUnique
+   */
+  export type ServidorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * Filter, which Servidor to fetch.
+     */
+    where: ServidorWhereUniqueInput
+  }
+
+  /**
+   * Servidor findUniqueOrThrow
+   */
+  export type ServidorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * Filter, which Servidor to fetch.
+     */
+    where: ServidorWhereUniqueInput
+  }
+
+  /**
+   * Servidor findFirst
+   */
+  export type ServidorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * Filter, which Servidor to fetch.
+     */
+    where?: ServidorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Servidors to fetch.
+     */
+    orderBy?: ServidorOrderByWithRelationInput | ServidorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Servidors.
+     */
+    cursor?: ServidorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Servidors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Servidors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Servidors.
+     */
+    distinct?: ServidorScalarFieldEnum | ServidorScalarFieldEnum[]
+  }
+
+  /**
+   * Servidor findFirstOrThrow
+   */
+  export type ServidorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * Filter, which Servidor to fetch.
+     */
+    where?: ServidorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Servidors to fetch.
+     */
+    orderBy?: ServidorOrderByWithRelationInput | ServidorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Servidors.
+     */
+    cursor?: ServidorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Servidors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Servidors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Servidors.
+     */
+    distinct?: ServidorScalarFieldEnum | ServidorScalarFieldEnum[]
+  }
+
+  /**
+   * Servidor findMany
+   */
+  export type ServidorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * Filter, which Servidors to fetch.
+     */
+    where?: ServidorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Servidors to fetch.
+     */
+    orderBy?: ServidorOrderByWithRelationInput | ServidorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Servidors.
+     */
+    cursor?: ServidorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Servidors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Servidors.
+     */
+    skip?: number
+    distinct?: ServidorScalarFieldEnum | ServidorScalarFieldEnum[]
+  }
+
+  /**
+   * Servidor create
+   */
+  export type ServidorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Servidor.
+     */
+    data: XOR<ServidorCreateInput, ServidorUncheckedCreateInput>
+  }
+
+  /**
+   * Servidor createMany
+   */
+  export type ServidorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Servidors.
+     */
+    data: ServidorCreateManyInput | ServidorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Servidor update
+   */
+  export type ServidorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Servidor.
+     */
+    data: XOR<ServidorUpdateInput, ServidorUncheckedUpdateInput>
+    /**
+     * Choose, which Servidor to update.
+     */
+    where: ServidorWhereUniqueInput
+  }
+
+  /**
+   * Servidor updateMany
+   */
+  export type ServidorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Servidors.
+     */
+    data: XOR<ServidorUpdateManyMutationInput, ServidorUncheckedUpdateManyInput>
+    /**
+     * Filter which Servidors to update
+     */
+    where?: ServidorWhereInput
+    /**
+     * Limit how many Servidors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Servidor upsert
+   */
+  export type ServidorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Servidor to update in case it exists.
+     */
+    where: ServidorWhereUniqueInput
+    /**
+     * In case the Servidor found by the `where` argument doesn't exist, create a new Servidor with this data.
+     */
+    create: XOR<ServidorCreateInput, ServidorUncheckedCreateInput>
+    /**
+     * In case the Servidor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ServidorUpdateInput, ServidorUncheckedUpdateInput>
+  }
+
+  /**
+   * Servidor delete
+   */
+  export type ServidorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+    /**
+     * Filter which Servidor to delete.
+     */
+    where: ServidorWhereUniqueInput
+  }
+
+  /**
+   * Servidor deleteMany
+   */
+  export type ServidorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Servidors to delete
+     */
+    where?: ServidorWhereInput
+    /**
+     * Limit how many Servidors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Servidor.usuario
+   */
+  export type Servidor$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * Servidor.vinculos
+   */
+  export type Servidor$vinculosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    where?: ServidorVinculoWhereInput
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    cursor?: ServidorVinculoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
+   * Servidor without action
+   */
+  export type ServidorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Servidor
+     */
+    select?: ServidorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Servidor
+     */
+    omit?: ServidorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ServidorVinculo
+   */
+
+  export type AggregateServidorVinculo = {
+    _count: ServidorVinculoCountAggregateOutputType | null
+    _avg: ServidorVinculoAvgAggregateOutputType | null
+    _sum: ServidorVinculoSumAggregateOutputType | null
+    _min: ServidorVinculoMinAggregateOutputType | null
+    _max: ServidorVinculoMaxAggregateOutputType | null
+  }
+
+  export type ServidorVinculoAvgAggregateOutputType = {
+    cargaHoraria: number | null
+  }
+
+  export type ServidorVinculoSumAggregateOutputType = {
+    cargaHoraria: number | null
+  }
+
+  export type ServidorVinculoMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    servidorId: string | null
+    orgaoId: string | null
+    cargoId: string | null
+    tipoVinculo: $Enums.TipoVinculo | null
+    cargaHoraria: number | null
+    inicio: Date | null
+    fim: Date | null
+    ativo: boolean | null
+  }
+
+  export type ServidorVinculoMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    servidorId: string | null
+    orgaoId: string | null
+    cargoId: string | null
+    tipoVinculo: $Enums.TipoVinculo | null
+    cargaHoraria: number | null
+    inicio: Date | null
+    fim: Date | null
+    ativo: boolean | null
+  }
+
+  export type ServidorVinculoCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    servidorId: number
+    orgaoId: number
+    cargoId: number
+    tipoVinculo: number
+    cargaHoraria: number
+    inicio: number
+    fim: number
+    ativo: number
+    _all: number
+  }
+
+
+  export type ServidorVinculoAvgAggregateInputType = {
+    cargaHoraria?: true
+  }
+
+  export type ServidorVinculoSumAggregateInputType = {
+    cargaHoraria?: true
+  }
+
+  export type ServidorVinculoMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    servidorId?: true
+    orgaoId?: true
+    cargoId?: true
+    tipoVinculo?: true
+    cargaHoraria?: true
+    inicio?: true
+    fim?: true
+    ativo?: true
+  }
+
+  export type ServidorVinculoMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    servidorId?: true
+    orgaoId?: true
+    cargoId?: true
+    tipoVinculo?: true
+    cargaHoraria?: true
+    inicio?: true
+    fim?: true
+    ativo?: true
+  }
+
+  export type ServidorVinculoCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    servidorId?: true
+    orgaoId?: true
+    cargoId?: true
+    tipoVinculo?: true
+    cargaHoraria?: true
+    inicio?: true
+    fim?: true
+    ativo?: true
+    _all?: true
+  }
+
+  export type ServidorVinculoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServidorVinculo to aggregate.
+     */
+    where?: ServidorVinculoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorVinculos to fetch.
+     */
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ServidorVinculoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorVinculos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorVinculos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ServidorVinculos
+    **/
+    _count?: true | ServidorVinculoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ServidorVinculoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ServidorVinculoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ServidorVinculoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ServidorVinculoMaxAggregateInputType
+  }
+
+  export type GetServidorVinculoAggregateType<T extends ServidorVinculoAggregateArgs> = {
+        [P in keyof T & keyof AggregateServidorVinculo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateServidorVinculo[P]>
+      : GetScalarType<T[P], AggregateServidorVinculo[P]>
+  }
+
+
+
+
+  export type ServidorVinculoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorVinculoWhereInput
+    orderBy?: ServidorVinculoOrderByWithAggregationInput | ServidorVinculoOrderByWithAggregationInput[]
+    by: ServidorVinculoScalarFieldEnum[] | ServidorVinculoScalarFieldEnum
+    having?: ServidorVinculoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ServidorVinculoCountAggregateInputType | true
+    _avg?: ServidorVinculoAvgAggregateInputType
+    _sum?: ServidorVinculoSumAggregateInputType
+    _min?: ServidorVinculoMinAggregateInputType
+    _max?: ServidorVinculoMaxAggregateInputType
+  }
+
+  export type ServidorVinculoGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    servidorId: string
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria: number | null
+    inicio: Date
+    fim: Date | null
+    ativo: boolean
+    _count: ServidorVinculoCountAggregateOutputType | null
+    _avg: ServidorVinculoAvgAggregateOutputType | null
+    _sum: ServidorVinculoSumAggregateOutputType | null
+    _min: ServidorVinculoMinAggregateOutputType | null
+    _max: ServidorVinculoMaxAggregateOutputType | null
+  }
+
+  type GetServidorVinculoGroupByPayload<T extends ServidorVinculoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ServidorVinculoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ServidorVinculoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ServidorVinculoGroupByOutputType[P]>
+            : GetScalarType<T[P], ServidorVinculoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ServidorVinculoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    servidorId?: boolean
+    orgaoId?: boolean
+    cargoId?: boolean
+    tipoVinculo?: boolean
+    cargaHoraria?: boolean
+    inicio?: boolean
+    fim?: boolean
+    ativo?: boolean
+    usuario?: boolean | ServidorVinculo$usuarioArgs<ExtArgs>
+    servidor?: boolean | ServidorDefaultArgs<ExtArgs>
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+    cargo?: boolean | CargoDefaultArgs<ExtArgs>
+    remuneracoes?: boolean | ServidorVinculo$remuneracoesArgs<ExtArgs>
+    _count?: boolean | ServidorVinculoCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["servidorVinculo"]>
+
+
+
+  export type ServidorVinculoSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    servidorId?: boolean
+    orgaoId?: boolean
+    cargoId?: boolean
+    tipoVinculo?: boolean
+    cargaHoraria?: boolean
+    inicio?: boolean
+    fim?: boolean
+    ativo?: boolean
+  }
+
+  export type ServidorVinculoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "servidorId" | "orgaoId" | "cargoId" | "tipoVinculo" | "cargaHoraria" | "inicio" | "fim" | "ativo", ExtArgs["result"]["servidorVinculo"]>
+  export type ServidorVinculoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | ServidorVinculo$usuarioArgs<ExtArgs>
+    servidor?: boolean | ServidorDefaultArgs<ExtArgs>
+    orgao?: boolean | OrganizacionalOrgaoDefaultArgs<ExtArgs>
+    cargo?: boolean | CargoDefaultArgs<ExtArgs>
+    remuneracoes?: boolean | ServidorVinculo$remuneracoesArgs<ExtArgs>
+    _count?: boolean | ServidorVinculoCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $ServidorVinculoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ServidorVinculo"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      servidor: Prisma.$ServidorPayload<ExtArgs>
+      orgao: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>
+      cargo: Prisma.$CargoPayload<ExtArgs>
+      remuneracoes: Prisma.$ServidorRemuneracaoPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      servidorId: string
+      orgaoId: string
+      cargoId: string
+      tipoVinculo: $Enums.TipoVinculo
+      cargaHoraria: number | null
+      inicio: Date
+      fim: Date | null
+      ativo: boolean
+    }, ExtArgs["result"]["servidorVinculo"]>
+    composites: {}
+  }
+
+  type ServidorVinculoGetPayload<S extends boolean | null | undefined | ServidorVinculoDefaultArgs> = $Result.GetResult<Prisma.$ServidorVinculoPayload, S>
+
+  type ServidorVinculoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ServidorVinculoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ServidorVinculoCountAggregateInputType | true
+    }
+
+  export interface ServidorVinculoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ServidorVinculo'], meta: { name: 'ServidorVinculo' } }
+    /**
+     * Find zero or one ServidorVinculo that matches the filter.
+     * @param {ServidorVinculoFindUniqueArgs} args - Arguments to find a ServidorVinculo
+     * @example
+     * // Get one ServidorVinculo
+     * const servidorVinculo = await prisma.servidorVinculo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ServidorVinculoFindUniqueArgs>(args: SelectSubset<T, ServidorVinculoFindUniqueArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ServidorVinculo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ServidorVinculoFindUniqueOrThrowArgs} args - Arguments to find a ServidorVinculo
+     * @example
+     * // Get one ServidorVinculo
+     * const servidorVinculo = await prisma.servidorVinculo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ServidorVinculoFindUniqueOrThrowArgs>(args: SelectSubset<T, ServidorVinculoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServidorVinculo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoFindFirstArgs} args - Arguments to find a ServidorVinculo
+     * @example
+     * // Get one ServidorVinculo
+     * const servidorVinculo = await prisma.servidorVinculo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ServidorVinculoFindFirstArgs>(args?: SelectSubset<T, ServidorVinculoFindFirstArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServidorVinculo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoFindFirstOrThrowArgs} args - Arguments to find a ServidorVinculo
+     * @example
+     * // Get one ServidorVinculo
+     * const servidorVinculo = await prisma.servidorVinculo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ServidorVinculoFindFirstOrThrowArgs>(args?: SelectSubset<T, ServidorVinculoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ServidorVinculos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ServidorVinculos
+     * const servidorVinculos = await prisma.servidorVinculo.findMany()
+     * 
+     * // Get first 10 ServidorVinculos
+     * const servidorVinculos = await prisma.servidorVinculo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const servidorVinculoWithIdOnly = await prisma.servidorVinculo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ServidorVinculoFindManyArgs>(args?: SelectSubset<T, ServidorVinculoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ServidorVinculo.
+     * @param {ServidorVinculoCreateArgs} args - Arguments to create a ServidorVinculo.
+     * @example
+     * // Create one ServidorVinculo
+     * const ServidorVinculo = await prisma.servidorVinculo.create({
+     *   data: {
+     *     // ... data to create a ServidorVinculo
+     *   }
+     * })
+     * 
+     */
+    create<T extends ServidorVinculoCreateArgs>(args: SelectSubset<T, ServidorVinculoCreateArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ServidorVinculos.
+     * @param {ServidorVinculoCreateManyArgs} args - Arguments to create many ServidorVinculos.
+     * @example
+     * // Create many ServidorVinculos
+     * const servidorVinculo = await prisma.servidorVinculo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ServidorVinculoCreateManyArgs>(args?: SelectSubset<T, ServidorVinculoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ServidorVinculo.
+     * @param {ServidorVinculoDeleteArgs} args - Arguments to delete one ServidorVinculo.
+     * @example
+     * // Delete one ServidorVinculo
+     * const ServidorVinculo = await prisma.servidorVinculo.delete({
+     *   where: {
+     *     // ... filter to delete one ServidorVinculo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ServidorVinculoDeleteArgs>(args: SelectSubset<T, ServidorVinculoDeleteArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ServidorVinculo.
+     * @param {ServidorVinculoUpdateArgs} args - Arguments to update one ServidorVinculo.
+     * @example
+     * // Update one ServidorVinculo
+     * const servidorVinculo = await prisma.servidorVinculo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ServidorVinculoUpdateArgs>(args: SelectSubset<T, ServidorVinculoUpdateArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ServidorVinculos.
+     * @param {ServidorVinculoDeleteManyArgs} args - Arguments to filter ServidorVinculos to delete.
+     * @example
+     * // Delete a few ServidorVinculos
+     * const { count } = await prisma.servidorVinculo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ServidorVinculoDeleteManyArgs>(args?: SelectSubset<T, ServidorVinculoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ServidorVinculos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ServidorVinculos
+     * const servidorVinculo = await prisma.servidorVinculo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ServidorVinculoUpdateManyArgs>(args: SelectSubset<T, ServidorVinculoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ServidorVinculo.
+     * @param {ServidorVinculoUpsertArgs} args - Arguments to update or create a ServidorVinculo.
+     * @example
+     * // Update or create a ServidorVinculo
+     * const servidorVinculo = await prisma.servidorVinculo.upsert({
+     *   create: {
+     *     // ... data to create a ServidorVinculo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ServidorVinculo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ServidorVinculoUpsertArgs>(args: SelectSubset<T, ServidorVinculoUpsertArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ServidorVinculos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoCountArgs} args - Arguments to filter ServidorVinculos to count.
+     * @example
+     * // Count the number of ServidorVinculos
+     * const count = await prisma.servidorVinculo.count({
+     *   where: {
+     *     // ... the filter for the ServidorVinculos we want to count
+     *   }
+     * })
+    **/
+    count<T extends ServidorVinculoCountArgs>(
+      args?: Subset<T, ServidorVinculoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ServidorVinculoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ServidorVinculo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ServidorVinculoAggregateArgs>(args: Subset<T, ServidorVinculoAggregateArgs>): Prisma.PrismaPromise<GetServidorVinculoAggregateType<T>>
+
+    /**
+     * Group by ServidorVinculo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorVinculoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ServidorVinculoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ServidorVinculoGroupByArgs['orderBy'] }
+        : { orderBy?: ServidorVinculoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ServidorVinculoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetServidorVinculoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ServidorVinculo model
+   */
+  readonly fields: ServidorVinculoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ServidorVinculo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ServidorVinculoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends ServidorVinculo$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, ServidorVinculo$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    servidor<T extends ServidorDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ServidorDefaultArgs<ExtArgs>>): Prisma__ServidorClient<$Result.GetResult<Prisma.$ServidorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    orgao<T extends OrganizacionalOrgaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgaoDefaultArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cargo<T extends CargoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CargoDefaultArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    remuneracoes<T extends ServidorVinculo$remuneracoesArgs<ExtArgs> = {}>(args?: Subset<T, ServidorVinculo$remuneracoesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ServidorVinculo model
+   */
+  interface ServidorVinculoFieldRefs {
+    readonly id: FieldRef<"ServidorVinculo", 'String'>
+    readonly clienteId: FieldRef<"ServidorVinculo", 'String'>
+    readonly usuarioId: FieldRef<"ServidorVinculo", 'String'>
+    readonly servidorId: FieldRef<"ServidorVinculo", 'String'>
+    readonly orgaoId: FieldRef<"ServidorVinculo", 'String'>
+    readonly cargoId: FieldRef<"ServidorVinculo", 'String'>
+    readonly tipoVinculo: FieldRef<"ServidorVinculo", 'TipoVinculo'>
+    readonly cargaHoraria: FieldRef<"ServidorVinculo", 'Int'>
+    readonly inicio: FieldRef<"ServidorVinculo", 'DateTime'>
+    readonly fim: FieldRef<"ServidorVinculo", 'DateTime'>
+    readonly ativo: FieldRef<"ServidorVinculo", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ServidorVinculo findUnique
+   */
+  export type ServidorVinculoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorVinculo to fetch.
+     */
+    where: ServidorVinculoWhereUniqueInput
+  }
+
+  /**
+   * ServidorVinculo findUniqueOrThrow
+   */
+  export type ServidorVinculoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorVinculo to fetch.
+     */
+    where: ServidorVinculoWhereUniqueInput
+  }
+
+  /**
+   * ServidorVinculo findFirst
+   */
+  export type ServidorVinculoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorVinculo to fetch.
+     */
+    where?: ServidorVinculoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorVinculos to fetch.
+     */
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServidorVinculos.
+     */
+    cursor?: ServidorVinculoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorVinculos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorVinculos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServidorVinculos.
+     */
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorVinculo findFirstOrThrow
+   */
+  export type ServidorVinculoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorVinculo to fetch.
+     */
+    where?: ServidorVinculoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorVinculos to fetch.
+     */
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServidorVinculos.
+     */
+    cursor?: ServidorVinculoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorVinculos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorVinculos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServidorVinculos.
+     */
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorVinculo findMany
+   */
+  export type ServidorVinculoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorVinculos to fetch.
+     */
+    where?: ServidorVinculoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorVinculos to fetch.
+     */
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ServidorVinculos.
+     */
+    cursor?: ServidorVinculoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorVinculos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorVinculos.
+     */
+    skip?: number
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorVinculo create
+   */
+  export type ServidorVinculoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ServidorVinculo.
+     */
+    data: XOR<ServidorVinculoCreateInput, ServidorVinculoUncheckedCreateInput>
+  }
+
+  /**
+   * ServidorVinculo createMany
+   */
+  export type ServidorVinculoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ServidorVinculos.
+     */
+    data: ServidorVinculoCreateManyInput | ServidorVinculoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ServidorVinculo update
+   */
+  export type ServidorVinculoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ServidorVinculo.
+     */
+    data: XOR<ServidorVinculoUpdateInput, ServidorVinculoUncheckedUpdateInput>
+    /**
+     * Choose, which ServidorVinculo to update.
+     */
+    where: ServidorVinculoWhereUniqueInput
+  }
+
+  /**
+   * ServidorVinculo updateMany
+   */
+  export type ServidorVinculoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ServidorVinculos.
+     */
+    data: XOR<ServidorVinculoUpdateManyMutationInput, ServidorVinculoUncheckedUpdateManyInput>
+    /**
+     * Filter which ServidorVinculos to update
+     */
+    where?: ServidorVinculoWhereInput
+    /**
+     * Limit how many ServidorVinculos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServidorVinculo upsert
+   */
+  export type ServidorVinculoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ServidorVinculo to update in case it exists.
+     */
+    where: ServidorVinculoWhereUniqueInput
+    /**
+     * In case the ServidorVinculo found by the `where` argument doesn't exist, create a new ServidorVinculo with this data.
+     */
+    create: XOR<ServidorVinculoCreateInput, ServidorVinculoUncheckedCreateInput>
+    /**
+     * In case the ServidorVinculo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ServidorVinculoUpdateInput, ServidorVinculoUncheckedUpdateInput>
+  }
+
+  /**
+   * ServidorVinculo delete
+   */
+  export type ServidorVinculoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    /**
+     * Filter which ServidorVinculo to delete.
+     */
+    where: ServidorVinculoWhereUniqueInput
+  }
+
+  /**
+   * ServidorVinculo deleteMany
+   */
+  export type ServidorVinculoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServidorVinculos to delete
+     */
+    where?: ServidorVinculoWhereInput
+    /**
+     * Limit how many ServidorVinculos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServidorVinculo.usuario
+   */
+  export type ServidorVinculo$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * ServidorVinculo.remuneracoes
+   */
+  export type ServidorVinculo$remuneracoesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    where?: ServidorRemuneracaoWhereInput
+    orderBy?: ServidorRemuneracaoOrderByWithRelationInput | ServidorRemuneracaoOrderByWithRelationInput[]
+    cursor?: ServidorRemuneracaoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorRemuneracaoScalarFieldEnum | ServidorRemuneracaoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorVinculo without action
+   */
+  export type ServidorVinculoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ServidorRemuneracao
+   */
+
+  export type AggregateServidorRemuneracao = {
+    _count: ServidorRemuneracaoCountAggregateOutputType | null
+    _avg: ServidorRemuneracaoAvgAggregateOutputType | null
+    _sum: ServidorRemuneracaoSumAggregateOutputType | null
+    _min: ServidorRemuneracaoMinAggregateOutputType | null
+    _max: ServidorRemuneracaoMaxAggregateOutputType | null
+  }
+
+  export type ServidorRemuneracaoAvgAggregateOutputType = {
+    ano: number | null
+    mes: number | null
+    remuneracaoBruta: Decimal | null
+    descontos: Decimal | null
+    remuneracaoLiquida: Decimal | null
+  }
+
+  export type ServidorRemuneracaoSumAggregateOutputType = {
+    ano: number | null
+    mes: number | null
+    remuneracaoBruta: Decimal | null
+    descontos: Decimal | null
+    remuneracaoLiquida: Decimal | null
+  }
+
+  export type ServidorRemuneracaoMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    vinculoId: string | null
+    ano: number | null
+    mes: number | null
+    remuneracaoBruta: Decimal | null
+    descontos: Decimal | null
+    remuneracaoLiquida: Decimal | null
+    publicado: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+  }
+
+  export type ServidorRemuneracaoMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    vinculoId: string | null
+    ano: number | null
+    mes: number | null
+    remuneracaoBruta: Decimal | null
+    descontos: Decimal | null
+    remuneracaoLiquida: Decimal | null
+    publicado: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+  }
+
+  export type ServidorRemuneracaoCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    vinculoId: number
+    ano: number
+    mes: number
+    remuneracaoBruta: number
+    descontos: number
+    remuneracaoLiquida: number
+    publicado: number
+    excluidoEm: number
+    criadoEm: number
+    _all: number
+  }
+
+
+  export type ServidorRemuneracaoAvgAggregateInputType = {
+    ano?: true
+    mes?: true
+    remuneracaoBruta?: true
+    descontos?: true
+    remuneracaoLiquida?: true
+  }
+
+  export type ServidorRemuneracaoSumAggregateInputType = {
+    ano?: true
+    mes?: true
+    remuneracaoBruta?: true
+    descontos?: true
+    remuneracaoLiquida?: true
+  }
+
+  export type ServidorRemuneracaoMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    vinculoId?: true
+    ano?: true
+    mes?: true
+    remuneracaoBruta?: true
+    descontos?: true
+    remuneracaoLiquida?: true
+    publicado?: true
+    excluidoEm?: true
+    criadoEm?: true
+  }
+
+  export type ServidorRemuneracaoMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    vinculoId?: true
+    ano?: true
+    mes?: true
+    remuneracaoBruta?: true
+    descontos?: true
+    remuneracaoLiquida?: true
+    publicado?: true
+    excluidoEm?: true
+    criadoEm?: true
+  }
+
+  export type ServidorRemuneracaoCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    vinculoId?: true
+    ano?: true
+    mes?: true
+    remuneracaoBruta?: true
+    descontos?: true
+    remuneracaoLiquida?: true
+    publicado?: true
+    excluidoEm?: true
+    criadoEm?: true
+    _all?: true
+  }
+
+  export type ServidorRemuneracaoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServidorRemuneracao to aggregate.
+     */
+    where?: ServidorRemuneracaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaos to fetch.
+     */
+    orderBy?: ServidorRemuneracaoOrderByWithRelationInput | ServidorRemuneracaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ServidorRemuneracaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ServidorRemuneracaos
+    **/
+    _count?: true | ServidorRemuneracaoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ServidorRemuneracaoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ServidorRemuneracaoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ServidorRemuneracaoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ServidorRemuneracaoMaxAggregateInputType
+  }
+
+  export type GetServidorRemuneracaoAggregateType<T extends ServidorRemuneracaoAggregateArgs> = {
+        [P in keyof T & keyof AggregateServidorRemuneracao]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateServidorRemuneracao[P]>
+      : GetScalarType<T[P], AggregateServidorRemuneracao[P]>
+  }
+
+
+
+
+  export type ServidorRemuneracaoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorRemuneracaoWhereInput
+    orderBy?: ServidorRemuneracaoOrderByWithAggregationInput | ServidorRemuneracaoOrderByWithAggregationInput[]
+    by: ServidorRemuneracaoScalarFieldEnum[] | ServidorRemuneracaoScalarFieldEnum
+    having?: ServidorRemuneracaoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ServidorRemuneracaoCountAggregateInputType | true
+    _avg?: ServidorRemuneracaoAvgAggregateInputType
+    _sum?: ServidorRemuneracaoSumAggregateInputType
+    _min?: ServidorRemuneracaoMinAggregateInputType
+    _max?: ServidorRemuneracaoMaxAggregateInputType
+  }
+
+  export type ServidorRemuneracaoGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    vinculoId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal
+    descontos: Decimal
+    remuneracaoLiquida: Decimal
+    publicado: boolean
+    excluidoEm: Date | null
+    criadoEm: Date
+    _count: ServidorRemuneracaoCountAggregateOutputType | null
+    _avg: ServidorRemuneracaoAvgAggregateOutputType | null
+    _sum: ServidorRemuneracaoSumAggregateOutputType | null
+    _min: ServidorRemuneracaoMinAggregateOutputType | null
+    _max: ServidorRemuneracaoMaxAggregateOutputType | null
+  }
+
+  type GetServidorRemuneracaoGroupByPayload<T extends ServidorRemuneracaoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ServidorRemuneracaoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ServidorRemuneracaoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ServidorRemuneracaoGroupByOutputType[P]>
+            : GetScalarType<T[P], ServidorRemuneracaoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ServidorRemuneracaoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    vinculoId?: boolean
+    ano?: boolean
+    mes?: boolean
+    remuneracaoBruta?: boolean
+    descontos?: boolean
+    remuneracaoLiquida?: boolean
+    publicado?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    usuario?: boolean | ServidorRemuneracao$usuarioArgs<ExtArgs>
+    vinculo?: boolean | ServidorVinculoDefaultArgs<ExtArgs>
+    itens?: boolean | ServidorRemuneracao$itensArgs<ExtArgs>
+    _count?: boolean | ServidorRemuneracaoCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["servidorRemuneracao"]>
+
+
+
+  export type ServidorRemuneracaoSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    vinculoId?: boolean
+    ano?: boolean
+    mes?: boolean
+    remuneracaoBruta?: boolean
+    descontos?: boolean
+    remuneracaoLiquida?: boolean
+    publicado?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+  }
+
+  export type ServidorRemuneracaoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "vinculoId" | "ano" | "mes" | "remuneracaoBruta" | "descontos" | "remuneracaoLiquida" | "publicado" | "excluidoEm" | "criadoEm", ExtArgs["result"]["servidorRemuneracao"]>
+  export type ServidorRemuneracaoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | ServidorRemuneracao$usuarioArgs<ExtArgs>
+    vinculo?: boolean | ServidorVinculoDefaultArgs<ExtArgs>
+    itens?: boolean | ServidorRemuneracao$itensArgs<ExtArgs>
+    _count?: boolean | ServidorRemuneracaoCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $ServidorRemuneracaoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ServidorRemuneracao"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      vinculo: Prisma.$ServidorVinculoPayload<ExtArgs>
+      itens: Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      usuarioId: string | null
+      vinculoId: string
+      ano: number
+      mes: number
+      remuneracaoBruta: Prisma.Decimal
+      descontos: Prisma.Decimal
+      remuneracaoLiquida: Prisma.Decimal
+      publicado: boolean
+      excluidoEm: Date | null
+      criadoEm: Date
+    }, ExtArgs["result"]["servidorRemuneracao"]>
+    composites: {}
+  }
+
+  type ServidorRemuneracaoGetPayload<S extends boolean | null | undefined | ServidorRemuneracaoDefaultArgs> = $Result.GetResult<Prisma.$ServidorRemuneracaoPayload, S>
+
+  type ServidorRemuneracaoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ServidorRemuneracaoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ServidorRemuneracaoCountAggregateInputType | true
+    }
+
+  export interface ServidorRemuneracaoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ServidorRemuneracao'], meta: { name: 'ServidorRemuneracao' } }
+    /**
+     * Find zero or one ServidorRemuneracao that matches the filter.
+     * @param {ServidorRemuneracaoFindUniqueArgs} args - Arguments to find a ServidorRemuneracao
+     * @example
+     * // Get one ServidorRemuneracao
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ServidorRemuneracaoFindUniqueArgs>(args: SelectSubset<T, ServidorRemuneracaoFindUniqueArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ServidorRemuneracao that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ServidorRemuneracaoFindUniqueOrThrowArgs} args - Arguments to find a ServidorRemuneracao
+     * @example
+     * // Get one ServidorRemuneracao
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ServidorRemuneracaoFindUniqueOrThrowArgs>(args: SelectSubset<T, ServidorRemuneracaoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServidorRemuneracao that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoFindFirstArgs} args - Arguments to find a ServidorRemuneracao
+     * @example
+     * // Get one ServidorRemuneracao
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ServidorRemuneracaoFindFirstArgs>(args?: SelectSubset<T, ServidorRemuneracaoFindFirstArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServidorRemuneracao that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoFindFirstOrThrowArgs} args - Arguments to find a ServidorRemuneracao
+     * @example
+     * // Get one ServidorRemuneracao
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ServidorRemuneracaoFindFirstOrThrowArgs>(args?: SelectSubset<T, ServidorRemuneracaoFindFirstOrThrowArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ServidorRemuneracaos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ServidorRemuneracaos
+     * const servidorRemuneracaos = await prisma.servidorRemuneracao.findMany()
+     * 
+     * // Get first 10 ServidorRemuneracaos
+     * const servidorRemuneracaos = await prisma.servidorRemuneracao.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const servidorRemuneracaoWithIdOnly = await prisma.servidorRemuneracao.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ServidorRemuneracaoFindManyArgs>(args?: SelectSubset<T, ServidorRemuneracaoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ServidorRemuneracao.
+     * @param {ServidorRemuneracaoCreateArgs} args - Arguments to create a ServidorRemuneracao.
+     * @example
+     * // Create one ServidorRemuneracao
+     * const ServidorRemuneracao = await prisma.servidorRemuneracao.create({
+     *   data: {
+     *     // ... data to create a ServidorRemuneracao
+     *   }
+     * })
+     * 
+     */
+    create<T extends ServidorRemuneracaoCreateArgs>(args: SelectSubset<T, ServidorRemuneracaoCreateArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ServidorRemuneracaos.
+     * @param {ServidorRemuneracaoCreateManyArgs} args - Arguments to create many ServidorRemuneracaos.
+     * @example
+     * // Create many ServidorRemuneracaos
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ServidorRemuneracaoCreateManyArgs>(args?: SelectSubset<T, ServidorRemuneracaoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ServidorRemuneracao.
+     * @param {ServidorRemuneracaoDeleteArgs} args - Arguments to delete one ServidorRemuneracao.
+     * @example
+     * // Delete one ServidorRemuneracao
+     * const ServidorRemuneracao = await prisma.servidorRemuneracao.delete({
+     *   where: {
+     *     // ... filter to delete one ServidorRemuneracao
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ServidorRemuneracaoDeleteArgs>(args: SelectSubset<T, ServidorRemuneracaoDeleteArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ServidorRemuneracao.
+     * @param {ServidorRemuneracaoUpdateArgs} args - Arguments to update one ServidorRemuneracao.
+     * @example
+     * // Update one ServidorRemuneracao
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ServidorRemuneracaoUpdateArgs>(args: SelectSubset<T, ServidorRemuneracaoUpdateArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ServidorRemuneracaos.
+     * @param {ServidorRemuneracaoDeleteManyArgs} args - Arguments to filter ServidorRemuneracaos to delete.
+     * @example
+     * // Delete a few ServidorRemuneracaos
+     * const { count } = await prisma.servidorRemuneracao.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ServidorRemuneracaoDeleteManyArgs>(args?: SelectSubset<T, ServidorRemuneracaoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ServidorRemuneracaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ServidorRemuneracaos
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ServidorRemuneracaoUpdateManyArgs>(args: SelectSubset<T, ServidorRemuneracaoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ServidorRemuneracao.
+     * @param {ServidorRemuneracaoUpsertArgs} args - Arguments to update or create a ServidorRemuneracao.
+     * @example
+     * // Update or create a ServidorRemuneracao
+     * const servidorRemuneracao = await prisma.servidorRemuneracao.upsert({
+     *   create: {
+     *     // ... data to create a ServidorRemuneracao
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ServidorRemuneracao we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ServidorRemuneracaoUpsertArgs>(args: SelectSubset<T, ServidorRemuneracaoUpsertArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ServidorRemuneracaos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoCountArgs} args - Arguments to filter ServidorRemuneracaos to count.
+     * @example
+     * // Count the number of ServidorRemuneracaos
+     * const count = await prisma.servidorRemuneracao.count({
+     *   where: {
+     *     // ... the filter for the ServidorRemuneracaos we want to count
+     *   }
+     * })
+    **/
+    count<T extends ServidorRemuneracaoCountArgs>(
+      args?: Subset<T, ServidorRemuneracaoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ServidorRemuneracaoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ServidorRemuneracao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ServidorRemuneracaoAggregateArgs>(args: Subset<T, ServidorRemuneracaoAggregateArgs>): Prisma.PrismaPromise<GetServidorRemuneracaoAggregateType<T>>
+
+    /**
+     * Group by ServidorRemuneracao.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ServidorRemuneracaoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ServidorRemuneracaoGroupByArgs['orderBy'] }
+        : { orderBy?: ServidorRemuneracaoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ServidorRemuneracaoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetServidorRemuneracaoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ServidorRemuneracao model
+   */
+  readonly fields: ServidorRemuneracaoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ServidorRemuneracao.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ServidorRemuneracaoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends ServidorRemuneracao$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, ServidorRemuneracao$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    vinculo<T extends ServidorVinculoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ServidorVinculoDefaultArgs<ExtArgs>>): Prisma__ServidorVinculoClient<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    itens<T extends ServidorRemuneracao$itensArgs<ExtArgs> = {}>(args?: Subset<T, ServidorRemuneracao$itensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ServidorRemuneracao model
+   */
+  interface ServidorRemuneracaoFieldRefs {
+    readonly id: FieldRef<"ServidorRemuneracao", 'String'>
+    readonly clienteId: FieldRef<"ServidorRemuneracao", 'String'>
+    readonly usuarioId: FieldRef<"ServidorRemuneracao", 'String'>
+    readonly vinculoId: FieldRef<"ServidorRemuneracao", 'String'>
+    readonly ano: FieldRef<"ServidorRemuneracao", 'Int'>
+    readonly mes: FieldRef<"ServidorRemuneracao", 'Int'>
+    readonly remuneracaoBruta: FieldRef<"ServidorRemuneracao", 'Decimal'>
+    readonly descontos: FieldRef<"ServidorRemuneracao", 'Decimal'>
+    readonly remuneracaoLiquida: FieldRef<"ServidorRemuneracao", 'Decimal'>
+    readonly publicado: FieldRef<"ServidorRemuneracao", 'Boolean'>
+    readonly excluidoEm: FieldRef<"ServidorRemuneracao", 'DateTime'>
+    readonly criadoEm: FieldRef<"ServidorRemuneracao", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ServidorRemuneracao findUnique
+   */
+  export type ServidorRemuneracaoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracao to fetch.
+     */
+    where: ServidorRemuneracaoWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracao findUniqueOrThrow
+   */
+  export type ServidorRemuneracaoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracao to fetch.
+     */
+    where: ServidorRemuneracaoWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracao findFirst
+   */
+  export type ServidorRemuneracaoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracao to fetch.
+     */
+    where?: ServidorRemuneracaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaos to fetch.
+     */
+    orderBy?: ServidorRemuneracaoOrderByWithRelationInput | ServidorRemuneracaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServidorRemuneracaos.
+     */
+    cursor?: ServidorRemuneracaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServidorRemuneracaos.
+     */
+    distinct?: ServidorRemuneracaoScalarFieldEnum | ServidorRemuneracaoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracao findFirstOrThrow
+   */
+  export type ServidorRemuneracaoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracao to fetch.
+     */
+    where?: ServidorRemuneracaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaos to fetch.
+     */
+    orderBy?: ServidorRemuneracaoOrderByWithRelationInput | ServidorRemuneracaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServidorRemuneracaos.
+     */
+    cursor?: ServidorRemuneracaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServidorRemuneracaos.
+     */
+    distinct?: ServidorRemuneracaoScalarFieldEnum | ServidorRemuneracaoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracao findMany
+   */
+  export type ServidorRemuneracaoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracaos to fetch.
+     */
+    where?: ServidorRemuneracaoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaos to fetch.
+     */
+    orderBy?: ServidorRemuneracaoOrderByWithRelationInput | ServidorRemuneracaoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ServidorRemuneracaos.
+     */
+    cursor?: ServidorRemuneracaoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaos.
+     */
+    skip?: number
+    distinct?: ServidorRemuneracaoScalarFieldEnum | ServidorRemuneracaoScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracao create
+   */
+  export type ServidorRemuneracaoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ServidorRemuneracao.
+     */
+    data: XOR<ServidorRemuneracaoCreateInput, ServidorRemuneracaoUncheckedCreateInput>
+  }
+
+  /**
+   * ServidorRemuneracao createMany
+   */
+  export type ServidorRemuneracaoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ServidorRemuneracaos.
+     */
+    data: ServidorRemuneracaoCreateManyInput | ServidorRemuneracaoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ServidorRemuneracao update
+   */
+  export type ServidorRemuneracaoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ServidorRemuneracao.
+     */
+    data: XOR<ServidorRemuneracaoUpdateInput, ServidorRemuneracaoUncheckedUpdateInput>
+    /**
+     * Choose, which ServidorRemuneracao to update.
+     */
+    where: ServidorRemuneracaoWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracao updateMany
+   */
+  export type ServidorRemuneracaoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ServidorRemuneracaos.
+     */
+    data: XOR<ServidorRemuneracaoUpdateManyMutationInput, ServidorRemuneracaoUncheckedUpdateManyInput>
+    /**
+     * Filter which ServidorRemuneracaos to update
+     */
+    where?: ServidorRemuneracaoWhereInput
+    /**
+     * Limit how many ServidorRemuneracaos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServidorRemuneracao upsert
+   */
+  export type ServidorRemuneracaoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ServidorRemuneracao to update in case it exists.
+     */
+    where: ServidorRemuneracaoWhereUniqueInput
+    /**
+     * In case the ServidorRemuneracao found by the `where` argument doesn't exist, create a new ServidorRemuneracao with this data.
+     */
+    create: XOR<ServidorRemuneracaoCreateInput, ServidorRemuneracaoUncheckedCreateInput>
+    /**
+     * In case the ServidorRemuneracao was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ServidorRemuneracaoUpdateInput, ServidorRemuneracaoUncheckedUpdateInput>
+  }
+
+  /**
+   * ServidorRemuneracao delete
+   */
+  export type ServidorRemuneracaoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+    /**
+     * Filter which ServidorRemuneracao to delete.
+     */
+    where: ServidorRemuneracaoWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracao deleteMany
+   */
+  export type ServidorRemuneracaoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServidorRemuneracaos to delete
+     */
+    where?: ServidorRemuneracaoWhereInput
+    /**
+     * Limit how many ServidorRemuneracaos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServidorRemuneracao.usuario
+   */
+  export type ServidorRemuneracao$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * ServidorRemuneracao.itens
+   */
+  export type ServidorRemuneracao$itensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    where?: ServidorRemuneracaoItemWhereInput
+    orderBy?: ServidorRemuneracaoItemOrderByWithRelationInput | ServidorRemuneracaoItemOrderByWithRelationInput[]
+    cursor?: ServidorRemuneracaoItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorRemuneracaoItemScalarFieldEnum | ServidorRemuneracaoItemScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracao without action
+   */
+  export type ServidorRemuneracaoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracao
+     */
+    select?: ServidorRemuneracaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracao
+     */
+    omit?: ServidorRemuneracaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ServidorRemuneracaoItem
+   */
+
+  export type AggregateServidorRemuneracaoItem = {
+    _count: ServidorRemuneracaoItemCountAggregateOutputType | null
+    _avg: ServidorRemuneracaoItemAvgAggregateOutputType | null
+    _sum: ServidorRemuneracaoItemSumAggregateOutputType | null
+    _min: ServidorRemuneracaoItemMinAggregateOutputType | null
+    _max: ServidorRemuneracaoItemMaxAggregateOutputType | null
+  }
+
+  export type ServidorRemuneracaoItemAvgAggregateOutputType = {
+    valor: Decimal | null
+  }
+
+  export type ServidorRemuneracaoItemSumAggregateOutputType = {
+    valor: Decimal | null
+  }
+
+  export type ServidorRemuneracaoItemMinAggregateOutputType = {
+    id: string | null
+    remuneracaoId: string | null
+    tipo: $Enums.TipoItemRemuneracao | null
+    nome: string | null
+    valor: Decimal | null
+  }
+
+  export type ServidorRemuneracaoItemMaxAggregateOutputType = {
+    id: string | null
+    remuneracaoId: string | null
+    tipo: $Enums.TipoItemRemuneracao | null
+    nome: string | null
+    valor: Decimal | null
+  }
+
+  export type ServidorRemuneracaoItemCountAggregateOutputType = {
+    id: number
+    remuneracaoId: number
+    tipo: number
+    nome: number
+    valor: number
+    _all: number
+  }
+
+
+  export type ServidorRemuneracaoItemAvgAggregateInputType = {
+    valor?: true
+  }
+
+  export type ServidorRemuneracaoItemSumAggregateInputType = {
+    valor?: true
+  }
+
+  export type ServidorRemuneracaoItemMinAggregateInputType = {
+    id?: true
+    remuneracaoId?: true
+    tipo?: true
+    nome?: true
+    valor?: true
+  }
+
+  export type ServidorRemuneracaoItemMaxAggregateInputType = {
+    id?: true
+    remuneracaoId?: true
+    tipo?: true
+    nome?: true
+    valor?: true
+  }
+
+  export type ServidorRemuneracaoItemCountAggregateInputType = {
+    id?: true
+    remuneracaoId?: true
+    tipo?: true
+    nome?: true
+    valor?: true
+    _all?: true
+  }
+
+  export type ServidorRemuneracaoItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServidorRemuneracaoItem to aggregate.
+     */
+    where?: ServidorRemuneracaoItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaoItems to fetch.
+     */
+    orderBy?: ServidorRemuneracaoItemOrderByWithRelationInput | ServidorRemuneracaoItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ServidorRemuneracaoItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaoItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaoItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ServidorRemuneracaoItems
+    **/
+    _count?: true | ServidorRemuneracaoItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ServidorRemuneracaoItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ServidorRemuneracaoItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ServidorRemuneracaoItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ServidorRemuneracaoItemMaxAggregateInputType
+  }
+
+  export type GetServidorRemuneracaoItemAggregateType<T extends ServidorRemuneracaoItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateServidorRemuneracaoItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateServidorRemuneracaoItem[P]>
+      : GetScalarType<T[P], AggregateServidorRemuneracaoItem[P]>
+  }
+
+
+
+
+  export type ServidorRemuneracaoItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ServidorRemuneracaoItemWhereInput
+    orderBy?: ServidorRemuneracaoItemOrderByWithAggregationInput | ServidorRemuneracaoItemOrderByWithAggregationInput[]
+    by: ServidorRemuneracaoItemScalarFieldEnum[] | ServidorRemuneracaoItemScalarFieldEnum
+    having?: ServidorRemuneracaoItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ServidorRemuneracaoItemCountAggregateInputType | true
+    _avg?: ServidorRemuneracaoItemAvgAggregateInputType
+    _sum?: ServidorRemuneracaoItemSumAggregateInputType
+    _min?: ServidorRemuneracaoItemMinAggregateInputType
+    _max?: ServidorRemuneracaoItemMaxAggregateInputType
+  }
+
+  export type ServidorRemuneracaoItemGroupByOutputType = {
+    id: string
+    remuneracaoId: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal
+    _count: ServidorRemuneracaoItemCountAggregateOutputType | null
+    _avg: ServidorRemuneracaoItemAvgAggregateOutputType | null
+    _sum: ServidorRemuneracaoItemSumAggregateOutputType | null
+    _min: ServidorRemuneracaoItemMinAggregateOutputType | null
+    _max: ServidorRemuneracaoItemMaxAggregateOutputType | null
+  }
+
+  type GetServidorRemuneracaoItemGroupByPayload<T extends ServidorRemuneracaoItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ServidorRemuneracaoItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ServidorRemuneracaoItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ServidorRemuneracaoItemGroupByOutputType[P]>
+            : GetScalarType<T[P], ServidorRemuneracaoItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ServidorRemuneracaoItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    remuneracaoId?: boolean
+    tipo?: boolean
+    nome?: boolean
+    valor?: boolean
+    remuneracao?: boolean | ServidorRemuneracaoDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["servidorRemuneracaoItem"]>
+
+
+
+  export type ServidorRemuneracaoItemSelectScalar = {
+    id?: boolean
+    remuneracaoId?: boolean
+    tipo?: boolean
+    nome?: boolean
+    valor?: boolean
+  }
+
+  export type ServidorRemuneracaoItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "remuneracaoId" | "tipo" | "nome" | "valor", ExtArgs["result"]["servidorRemuneracaoItem"]>
+  export type ServidorRemuneracaoItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    remuneracao?: boolean | ServidorRemuneracaoDefaultArgs<ExtArgs>
+  }
+
+  export type $ServidorRemuneracaoItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ServidorRemuneracaoItem"
+    objects: {
+      remuneracao: Prisma.$ServidorRemuneracaoPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      remuneracaoId: string
+      tipo: $Enums.TipoItemRemuneracao
+      nome: string
+      valor: Prisma.Decimal
+    }, ExtArgs["result"]["servidorRemuneracaoItem"]>
+    composites: {}
+  }
+
+  type ServidorRemuneracaoItemGetPayload<S extends boolean | null | undefined | ServidorRemuneracaoItemDefaultArgs> = $Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload, S>
+
+  type ServidorRemuneracaoItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ServidorRemuneracaoItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ServidorRemuneracaoItemCountAggregateInputType | true
+    }
+
+  export interface ServidorRemuneracaoItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ServidorRemuneracaoItem'], meta: { name: 'ServidorRemuneracaoItem' } }
+    /**
+     * Find zero or one ServidorRemuneracaoItem that matches the filter.
+     * @param {ServidorRemuneracaoItemFindUniqueArgs} args - Arguments to find a ServidorRemuneracaoItem
+     * @example
+     * // Get one ServidorRemuneracaoItem
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ServidorRemuneracaoItemFindUniqueArgs>(args: SelectSubset<T, ServidorRemuneracaoItemFindUniqueArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ServidorRemuneracaoItem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ServidorRemuneracaoItemFindUniqueOrThrowArgs} args - Arguments to find a ServidorRemuneracaoItem
+     * @example
+     * // Get one ServidorRemuneracaoItem
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ServidorRemuneracaoItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ServidorRemuneracaoItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServidorRemuneracaoItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemFindFirstArgs} args - Arguments to find a ServidorRemuneracaoItem
+     * @example
+     * // Get one ServidorRemuneracaoItem
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ServidorRemuneracaoItemFindFirstArgs>(args?: SelectSubset<T, ServidorRemuneracaoItemFindFirstArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ServidorRemuneracaoItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemFindFirstOrThrowArgs} args - Arguments to find a ServidorRemuneracaoItem
+     * @example
+     * // Get one ServidorRemuneracaoItem
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ServidorRemuneracaoItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ServidorRemuneracaoItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ServidorRemuneracaoItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ServidorRemuneracaoItems
+     * const servidorRemuneracaoItems = await prisma.servidorRemuneracaoItem.findMany()
+     * 
+     * // Get first 10 ServidorRemuneracaoItems
+     * const servidorRemuneracaoItems = await prisma.servidorRemuneracaoItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const servidorRemuneracaoItemWithIdOnly = await prisma.servidorRemuneracaoItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ServidorRemuneracaoItemFindManyArgs>(args?: SelectSubset<T, ServidorRemuneracaoItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ServidorRemuneracaoItem.
+     * @param {ServidorRemuneracaoItemCreateArgs} args - Arguments to create a ServidorRemuneracaoItem.
+     * @example
+     * // Create one ServidorRemuneracaoItem
+     * const ServidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.create({
+     *   data: {
+     *     // ... data to create a ServidorRemuneracaoItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends ServidorRemuneracaoItemCreateArgs>(args: SelectSubset<T, ServidorRemuneracaoItemCreateArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ServidorRemuneracaoItems.
+     * @param {ServidorRemuneracaoItemCreateManyArgs} args - Arguments to create many ServidorRemuneracaoItems.
+     * @example
+     * // Create many ServidorRemuneracaoItems
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ServidorRemuneracaoItemCreateManyArgs>(args?: SelectSubset<T, ServidorRemuneracaoItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a ServidorRemuneracaoItem.
+     * @param {ServidorRemuneracaoItemDeleteArgs} args - Arguments to delete one ServidorRemuneracaoItem.
+     * @example
+     * // Delete one ServidorRemuneracaoItem
+     * const ServidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.delete({
+     *   where: {
+     *     // ... filter to delete one ServidorRemuneracaoItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ServidorRemuneracaoItemDeleteArgs>(args: SelectSubset<T, ServidorRemuneracaoItemDeleteArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ServidorRemuneracaoItem.
+     * @param {ServidorRemuneracaoItemUpdateArgs} args - Arguments to update one ServidorRemuneracaoItem.
+     * @example
+     * // Update one ServidorRemuneracaoItem
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ServidorRemuneracaoItemUpdateArgs>(args: SelectSubset<T, ServidorRemuneracaoItemUpdateArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ServidorRemuneracaoItems.
+     * @param {ServidorRemuneracaoItemDeleteManyArgs} args - Arguments to filter ServidorRemuneracaoItems to delete.
+     * @example
+     * // Delete a few ServidorRemuneracaoItems
+     * const { count } = await prisma.servidorRemuneracaoItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ServidorRemuneracaoItemDeleteManyArgs>(args?: SelectSubset<T, ServidorRemuneracaoItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ServidorRemuneracaoItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ServidorRemuneracaoItems
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ServidorRemuneracaoItemUpdateManyArgs>(args: SelectSubset<T, ServidorRemuneracaoItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ServidorRemuneracaoItem.
+     * @param {ServidorRemuneracaoItemUpsertArgs} args - Arguments to update or create a ServidorRemuneracaoItem.
+     * @example
+     * // Update or create a ServidorRemuneracaoItem
+     * const servidorRemuneracaoItem = await prisma.servidorRemuneracaoItem.upsert({
+     *   create: {
+     *     // ... data to create a ServidorRemuneracaoItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ServidorRemuneracaoItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ServidorRemuneracaoItemUpsertArgs>(args: SelectSubset<T, ServidorRemuneracaoItemUpsertArgs<ExtArgs>>): Prisma__ServidorRemuneracaoItemClient<$Result.GetResult<Prisma.$ServidorRemuneracaoItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ServidorRemuneracaoItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemCountArgs} args - Arguments to filter ServidorRemuneracaoItems to count.
+     * @example
+     * // Count the number of ServidorRemuneracaoItems
+     * const count = await prisma.servidorRemuneracaoItem.count({
+     *   where: {
+     *     // ... the filter for the ServidorRemuneracaoItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends ServidorRemuneracaoItemCountArgs>(
+      args?: Subset<T, ServidorRemuneracaoItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ServidorRemuneracaoItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ServidorRemuneracaoItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ServidorRemuneracaoItemAggregateArgs>(args: Subset<T, ServidorRemuneracaoItemAggregateArgs>): Prisma.PrismaPromise<GetServidorRemuneracaoItemAggregateType<T>>
+
+    /**
+     * Group by ServidorRemuneracaoItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ServidorRemuneracaoItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ServidorRemuneracaoItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ServidorRemuneracaoItemGroupByArgs['orderBy'] }
+        : { orderBy?: ServidorRemuneracaoItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ServidorRemuneracaoItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetServidorRemuneracaoItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ServidorRemuneracaoItem model
+   */
+  readonly fields: ServidorRemuneracaoItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ServidorRemuneracaoItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ServidorRemuneracaoItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    remuneracao<T extends ServidorRemuneracaoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ServidorRemuneracaoDefaultArgs<ExtArgs>>): Prisma__ServidorRemuneracaoClient<$Result.GetResult<Prisma.$ServidorRemuneracaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ServidorRemuneracaoItem model
+   */
+  interface ServidorRemuneracaoItemFieldRefs {
+    readonly id: FieldRef<"ServidorRemuneracaoItem", 'String'>
+    readonly remuneracaoId: FieldRef<"ServidorRemuneracaoItem", 'String'>
+    readonly tipo: FieldRef<"ServidorRemuneracaoItem", 'TipoItemRemuneracao'>
+    readonly nome: FieldRef<"ServidorRemuneracaoItem", 'String'>
+    readonly valor: FieldRef<"ServidorRemuneracaoItem", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ServidorRemuneracaoItem findUnique
+   */
+  export type ServidorRemuneracaoItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracaoItem to fetch.
+     */
+    where: ServidorRemuneracaoItemWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracaoItem findUniqueOrThrow
+   */
+  export type ServidorRemuneracaoItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracaoItem to fetch.
+     */
+    where: ServidorRemuneracaoItemWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracaoItem findFirst
+   */
+  export type ServidorRemuneracaoItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracaoItem to fetch.
+     */
+    where?: ServidorRemuneracaoItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaoItems to fetch.
+     */
+    orderBy?: ServidorRemuneracaoItemOrderByWithRelationInput | ServidorRemuneracaoItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServidorRemuneracaoItems.
+     */
+    cursor?: ServidorRemuneracaoItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaoItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaoItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServidorRemuneracaoItems.
+     */
+    distinct?: ServidorRemuneracaoItemScalarFieldEnum | ServidorRemuneracaoItemScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracaoItem findFirstOrThrow
+   */
+  export type ServidorRemuneracaoItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracaoItem to fetch.
+     */
+    where?: ServidorRemuneracaoItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaoItems to fetch.
+     */
+    orderBy?: ServidorRemuneracaoItemOrderByWithRelationInput | ServidorRemuneracaoItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ServidorRemuneracaoItems.
+     */
+    cursor?: ServidorRemuneracaoItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaoItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaoItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ServidorRemuneracaoItems.
+     */
+    distinct?: ServidorRemuneracaoItemScalarFieldEnum | ServidorRemuneracaoItemScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracaoItem findMany
+   */
+  export type ServidorRemuneracaoItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ServidorRemuneracaoItems to fetch.
+     */
+    where?: ServidorRemuneracaoItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ServidorRemuneracaoItems to fetch.
+     */
+    orderBy?: ServidorRemuneracaoItemOrderByWithRelationInput | ServidorRemuneracaoItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ServidorRemuneracaoItems.
+     */
+    cursor?: ServidorRemuneracaoItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ServidorRemuneracaoItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ServidorRemuneracaoItems.
+     */
+    skip?: number
+    distinct?: ServidorRemuneracaoItemScalarFieldEnum | ServidorRemuneracaoItemScalarFieldEnum[]
+  }
+
+  /**
+   * ServidorRemuneracaoItem create
+   */
+  export type ServidorRemuneracaoItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ServidorRemuneracaoItem.
+     */
+    data: XOR<ServidorRemuneracaoItemCreateInput, ServidorRemuneracaoItemUncheckedCreateInput>
+  }
+
+  /**
+   * ServidorRemuneracaoItem createMany
+   */
+  export type ServidorRemuneracaoItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ServidorRemuneracaoItems.
+     */
+    data: ServidorRemuneracaoItemCreateManyInput | ServidorRemuneracaoItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ServidorRemuneracaoItem update
+   */
+  export type ServidorRemuneracaoItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ServidorRemuneracaoItem.
+     */
+    data: XOR<ServidorRemuneracaoItemUpdateInput, ServidorRemuneracaoItemUncheckedUpdateInput>
+    /**
+     * Choose, which ServidorRemuneracaoItem to update.
+     */
+    where: ServidorRemuneracaoItemWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracaoItem updateMany
+   */
+  export type ServidorRemuneracaoItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ServidorRemuneracaoItems.
+     */
+    data: XOR<ServidorRemuneracaoItemUpdateManyMutationInput, ServidorRemuneracaoItemUncheckedUpdateManyInput>
+    /**
+     * Filter which ServidorRemuneracaoItems to update
+     */
+    where?: ServidorRemuneracaoItemWhereInput
+    /**
+     * Limit how many ServidorRemuneracaoItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServidorRemuneracaoItem upsert
+   */
+  export type ServidorRemuneracaoItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ServidorRemuneracaoItem to update in case it exists.
+     */
+    where: ServidorRemuneracaoItemWhereUniqueInput
+    /**
+     * In case the ServidorRemuneracaoItem found by the `where` argument doesn't exist, create a new ServidorRemuneracaoItem with this data.
+     */
+    create: XOR<ServidorRemuneracaoItemCreateInput, ServidorRemuneracaoItemUncheckedCreateInput>
+    /**
+     * In case the ServidorRemuneracaoItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ServidorRemuneracaoItemUpdateInput, ServidorRemuneracaoItemUncheckedUpdateInput>
+  }
+
+  /**
+   * ServidorRemuneracaoItem delete
+   */
+  export type ServidorRemuneracaoItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+    /**
+     * Filter which ServidorRemuneracaoItem to delete.
+     */
+    where: ServidorRemuneracaoItemWhereUniqueInput
+  }
+
+  /**
+   * ServidorRemuneracaoItem deleteMany
+   */
+  export type ServidorRemuneracaoItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ServidorRemuneracaoItems to delete
+     */
+    where?: ServidorRemuneracaoItemWhereInput
+    /**
+     * Limit how many ServidorRemuneracaoItems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ServidorRemuneracaoItem without action
+   */
+  export type ServidorRemuneracaoItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorRemuneracaoItem
+     */
+    select?: ServidorRemuneracaoItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorRemuneracaoItem
+     */
+    omit?: ServidorRemuneracaoItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorRemuneracaoItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Cargo
+   */
+
+  export type AggregateCargo = {
+    _count: CargoCountAggregateOutputType | null
+    _avg: CargoAvgAggregateOutputType | null
+    _sum: CargoSumAggregateOutputType | null
+    _min: CargoMinAggregateOutputType | null
+    _max: CargoMaxAggregateOutputType | null
+  }
+
+  export type CargoAvgAggregateOutputType = {
+    cargaHoraria: number | null
+  }
+
+  export type CargoSumAggregateOutputType = {
+    cargaHoraria: number | null
+  }
+
+  export type CargoMinAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    simbolo: string | null
+    tipo: $Enums.TipoCargo | null
+    atribuicoes: string | null
+    baseLegal: string | null
+    cargaHoraria: number | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type CargoMaxAggregateOutputType = {
+    id: string | null
+    clienteId: string | null
+    usuarioId: string | null
+    nome: string | null
+    simbolo: string | null
+    tipo: $Enums.TipoCargo | null
+    atribuicoes: string | null
+    baseLegal: string | null
+    cargaHoraria: number | null
+    ativo: boolean | null
+    excluidoEm: Date | null
+    criadoEm: Date | null
+    atualizadoEm: Date | null
+  }
+
+  export type CargoCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    usuarioId: number
+    nome: number
+    simbolo: number
+    tipo: number
+    atribuicoes: number
+    baseLegal: number
+    cargaHoraria: number
+    ativo: number
+    excluidoEm: number
+    criadoEm: number
+    atualizadoEm: number
+    _all: number
+  }
+
+
+  export type CargoAvgAggregateInputType = {
+    cargaHoraria?: true
+  }
+
+  export type CargoSumAggregateInputType = {
+    cargaHoraria?: true
+  }
+
+  export type CargoMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    simbolo?: true
+    tipo?: true
+    atribuicoes?: true
+    baseLegal?: true
+    cargaHoraria?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type CargoMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    simbolo?: true
+    tipo?: true
+    atribuicoes?: true
+    baseLegal?: true
+    cargaHoraria?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+  }
+
+  export type CargoCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    usuarioId?: true
+    nome?: true
+    simbolo?: true
+    tipo?: true
+    atribuicoes?: true
+    baseLegal?: true
+    cargaHoraria?: true
+    ativo?: true
+    excluidoEm?: true
+    criadoEm?: true
+    atualizadoEm?: true
+    _all?: true
+  }
+
+  export type CargoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Cargo to aggregate.
+     */
+    where?: CargoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cargos to fetch.
+     */
+    orderBy?: CargoOrderByWithRelationInput | CargoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CargoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cargos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cargos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Cargos
+    **/
+    _count?: true | CargoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CargoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CargoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CargoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CargoMaxAggregateInputType
+  }
+
+  export type GetCargoAggregateType<T extends CargoAggregateArgs> = {
+        [P in keyof T & keyof AggregateCargo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCargo[P]>
+      : GetScalarType<T[P], AggregateCargo[P]>
+  }
+
+
+
+
+  export type CargoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CargoWhereInput
+    orderBy?: CargoOrderByWithAggregationInput | CargoOrderByWithAggregationInput[]
+    by: CargoScalarFieldEnum[] | CargoScalarFieldEnum
+    having?: CargoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CargoCountAggregateInputType | true
+    _avg?: CargoAvgAggregateInputType
+    _sum?: CargoSumAggregateInputType
+    _min?: CargoMinAggregateInputType
+    _max?: CargoMaxAggregateInputType
+  }
+
+  export type CargoGroupByOutputType = {
+    id: string
+    clienteId: string
+    usuarioId: string | null
+    nome: string
+    simbolo: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes: string | null
+    baseLegal: string | null
+    cargaHoraria: number | null
+    ativo: boolean
+    excluidoEm: Date | null
+    criadoEm: Date
+    atualizadoEm: Date
+    _count: CargoCountAggregateOutputType | null
+    _avg: CargoAvgAggregateOutputType | null
+    _sum: CargoSumAggregateOutputType | null
+    _min: CargoMinAggregateOutputType | null
+    _max: CargoMaxAggregateOutputType | null
+  }
+
+  type GetCargoGroupByPayload<T extends CargoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CargoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CargoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CargoGroupByOutputType[P]>
+            : GetScalarType<T[P], CargoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CargoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    simbolo?: boolean
+    tipo?: boolean
+    atribuicoes?: boolean
+    baseLegal?: boolean
+    cargaHoraria?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+    usuario?: boolean | Cargo$usuarioArgs<ExtArgs>
+    gestores?: boolean | Cargo$gestoresArgs<ExtArgs>
+    vinculos?: boolean | Cargo$vinculosArgs<ExtArgs>
+    _count?: boolean | CargoCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["cargo"]>
+
+
+
+  export type CargoSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    usuarioId?: boolean
+    nome?: boolean
+    simbolo?: boolean
+    tipo?: boolean
+    atribuicoes?: boolean
+    baseLegal?: boolean
+    cargaHoraria?: boolean
+    ativo?: boolean
+    excluidoEm?: boolean
+    criadoEm?: boolean
+    atualizadoEm?: boolean
+  }
+
+  export type CargoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "simbolo" | "tipo" | "atribuicoes" | "baseLegal" | "cargaHoraria" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["cargo"]>
+  export type CargoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    usuario?: boolean | Cargo$usuarioArgs<ExtArgs>
+    gestores?: boolean | Cargo$gestoresArgs<ExtArgs>
+    vinculos?: boolean | Cargo$vinculosArgs<ExtArgs>
+    _count?: boolean | CargoCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $CargoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Cargo"
+    objects: {
+      usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      /**
+       * *
+       *    * Relacionamentos
+       */
+      gestores: Prisma.$OrganizacionalGestorPayload<ExtArgs>[]
+      vinculos: Prisma.$ServidorVinculoPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clienteId: string
+      /**
+       * *
+       *    * Auditoria
+       */
+      usuarioId: string | null
+      nome: string
+      simbolo: string | null
+      tipo: $Enums.TipoCargo
+      atribuicoes: string | null
+      baseLegal: string | null
+      cargaHoraria: number | null
+      /**
+       * *
+       *    * Controle
+       */
+      ativo: boolean
+      excluidoEm: Date | null
+      criadoEm: Date
+      atualizadoEm: Date
+    }, ExtArgs["result"]["cargo"]>
+    composites: {}
+  }
+
+  type CargoGetPayload<S extends boolean | null | undefined | CargoDefaultArgs> = $Result.GetResult<Prisma.$CargoPayload, S>
+
+  type CargoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CargoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CargoCountAggregateInputType | true
+    }
+
+  export interface CargoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Cargo'], meta: { name: 'Cargo' } }
+    /**
+     * Find zero or one Cargo that matches the filter.
+     * @param {CargoFindUniqueArgs} args - Arguments to find a Cargo
+     * @example
+     * // Get one Cargo
+     * const cargo = await prisma.cargo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CargoFindUniqueArgs>(args: SelectSubset<T, CargoFindUniqueArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Cargo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CargoFindUniqueOrThrowArgs} args - Arguments to find a Cargo
+     * @example
+     * // Get one Cargo
+     * const cargo = await prisma.cargo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CargoFindUniqueOrThrowArgs>(args: SelectSubset<T, CargoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Cargo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoFindFirstArgs} args - Arguments to find a Cargo
+     * @example
+     * // Get one Cargo
+     * const cargo = await prisma.cargo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CargoFindFirstArgs>(args?: SelectSubset<T, CargoFindFirstArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Cargo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoFindFirstOrThrowArgs} args - Arguments to find a Cargo
+     * @example
+     * // Get one Cargo
+     * const cargo = await prisma.cargo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CargoFindFirstOrThrowArgs>(args?: SelectSubset<T, CargoFindFirstOrThrowArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Cargos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Cargos
+     * const cargos = await prisma.cargo.findMany()
+     * 
+     * // Get first 10 Cargos
+     * const cargos = await prisma.cargo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cargoWithIdOnly = await prisma.cargo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CargoFindManyArgs>(args?: SelectSubset<T, CargoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Cargo.
+     * @param {CargoCreateArgs} args - Arguments to create a Cargo.
+     * @example
+     * // Create one Cargo
+     * const Cargo = await prisma.cargo.create({
+     *   data: {
+     *     // ... data to create a Cargo
+     *   }
+     * })
+     * 
+     */
+    create<T extends CargoCreateArgs>(args: SelectSubset<T, CargoCreateArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Cargos.
+     * @param {CargoCreateManyArgs} args - Arguments to create many Cargos.
+     * @example
+     * // Create many Cargos
+     * const cargo = await prisma.cargo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CargoCreateManyArgs>(args?: SelectSubset<T, CargoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a Cargo.
+     * @param {CargoDeleteArgs} args - Arguments to delete one Cargo.
+     * @example
+     * // Delete one Cargo
+     * const Cargo = await prisma.cargo.delete({
+     *   where: {
+     *     // ... filter to delete one Cargo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CargoDeleteArgs>(args: SelectSubset<T, CargoDeleteArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Cargo.
+     * @param {CargoUpdateArgs} args - Arguments to update one Cargo.
+     * @example
+     * // Update one Cargo
+     * const cargo = await prisma.cargo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CargoUpdateArgs>(args: SelectSubset<T, CargoUpdateArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Cargos.
+     * @param {CargoDeleteManyArgs} args - Arguments to filter Cargos to delete.
+     * @example
+     * // Delete a few Cargos
+     * const { count } = await prisma.cargo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CargoDeleteManyArgs>(args?: SelectSubset<T, CargoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Cargos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Cargos
+     * const cargo = await prisma.cargo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CargoUpdateManyArgs>(args: SelectSubset<T, CargoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Cargo.
+     * @param {CargoUpsertArgs} args - Arguments to update or create a Cargo.
+     * @example
+     * // Update or create a Cargo
+     * const cargo = await prisma.cargo.upsert({
+     *   create: {
+     *     // ... data to create a Cargo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Cargo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CargoUpsertArgs>(args: SelectSubset<T, CargoUpsertArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Cargos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoCountArgs} args - Arguments to filter Cargos to count.
+     * @example
+     * // Count the number of Cargos
+     * const count = await prisma.cargo.count({
+     *   where: {
+     *     // ... the filter for the Cargos we want to count
+     *   }
+     * })
+    **/
+    count<T extends CargoCountArgs>(
+      args?: Subset<T, CargoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CargoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Cargo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CargoAggregateArgs>(args: Subset<T, CargoAggregateArgs>): Prisma.PrismaPromise<GetCargoAggregateType<T>>
+
+    /**
+     * Group by Cargo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CargoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CargoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CargoGroupByArgs['orderBy'] }
+        : { orderBy?: CargoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CargoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCargoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Cargo model
+   */
+  readonly fields: CargoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Cargo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CargoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    usuario<T extends Cargo$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, Cargo$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    gestores<T extends Cargo$gestoresArgs<ExtArgs> = {}>(args?: Subset<T, Cargo$gestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    vinculos<T extends Cargo$vinculosArgs<ExtArgs> = {}>(args?: Subset<T, Cargo$vinculosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Cargo model
+   */
+  interface CargoFieldRefs {
+    readonly id: FieldRef<"Cargo", 'String'>
+    readonly clienteId: FieldRef<"Cargo", 'String'>
+    readonly usuarioId: FieldRef<"Cargo", 'String'>
+    readonly nome: FieldRef<"Cargo", 'String'>
+    readonly simbolo: FieldRef<"Cargo", 'String'>
+    readonly tipo: FieldRef<"Cargo", 'TipoCargo'>
+    readonly atribuicoes: FieldRef<"Cargo", 'String'>
+    readonly baseLegal: FieldRef<"Cargo", 'String'>
+    readonly cargaHoraria: FieldRef<"Cargo", 'Int'>
+    readonly ativo: FieldRef<"Cargo", 'Boolean'>
+    readonly excluidoEm: FieldRef<"Cargo", 'DateTime'>
+    readonly criadoEm: FieldRef<"Cargo", 'DateTime'>
+    readonly atualizadoEm: FieldRef<"Cargo", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Cargo findUnique
+   */
+  export type CargoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * Filter, which Cargo to fetch.
+     */
+    where: CargoWhereUniqueInput
+  }
+
+  /**
+   * Cargo findUniqueOrThrow
+   */
+  export type CargoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * Filter, which Cargo to fetch.
+     */
+    where: CargoWhereUniqueInput
+  }
+
+  /**
+   * Cargo findFirst
+   */
+  export type CargoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * Filter, which Cargo to fetch.
+     */
+    where?: CargoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cargos to fetch.
+     */
+    orderBy?: CargoOrderByWithRelationInput | CargoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Cargos.
+     */
+    cursor?: CargoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cargos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cargos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Cargos.
+     */
+    distinct?: CargoScalarFieldEnum | CargoScalarFieldEnum[]
+  }
+
+  /**
+   * Cargo findFirstOrThrow
+   */
+  export type CargoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * Filter, which Cargo to fetch.
+     */
+    where?: CargoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cargos to fetch.
+     */
+    orderBy?: CargoOrderByWithRelationInput | CargoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Cargos.
+     */
+    cursor?: CargoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cargos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cargos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Cargos.
+     */
+    distinct?: CargoScalarFieldEnum | CargoScalarFieldEnum[]
+  }
+
+  /**
+   * Cargo findMany
+   */
+  export type CargoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * Filter, which Cargos to fetch.
+     */
+    where?: CargoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Cargos to fetch.
+     */
+    orderBy?: CargoOrderByWithRelationInput | CargoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Cargos.
+     */
+    cursor?: CargoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Cargos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Cargos.
+     */
+    skip?: number
+    distinct?: CargoScalarFieldEnum | CargoScalarFieldEnum[]
+  }
+
+  /**
+   * Cargo create
+   */
+  export type CargoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Cargo.
+     */
+    data: XOR<CargoCreateInput, CargoUncheckedCreateInput>
+  }
+
+  /**
+   * Cargo createMany
+   */
+  export type CargoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Cargos.
+     */
+    data: CargoCreateManyInput | CargoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Cargo update
+   */
+  export type CargoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Cargo.
+     */
+    data: XOR<CargoUpdateInput, CargoUncheckedUpdateInput>
+    /**
+     * Choose, which Cargo to update.
+     */
+    where: CargoWhereUniqueInput
+  }
+
+  /**
+   * Cargo updateMany
+   */
+  export type CargoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Cargos.
+     */
+    data: XOR<CargoUpdateManyMutationInput, CargoUncheckedUpdateManyInput>
+    /**
+     * Filter which Cargos to update
+     */
+    where?: CargoWhereInput
+    /**
+     * Limit how many Cargos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Cargo upsert
+   */
+  export type CargoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Cargo to update in case it exists.
+     */
+    where: CargoWhereUniqueInput
+    /**
+     * In case the Cargo found by the `where` argument doesn't exist, create a new Cargo with this data.
+     */
+    create: XOR<CargoCreateInput, CargoUncheckedCreateInput>
+    /**
+     * In case the Cargo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CargoUpdateInput, CargoUncheckedUpdateInput>
+  }
+
+  /**
+   * Cargo delete
+   */
+  export type CargoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+    /**
+     * Filter which Cargo to delete.
+     */
+    where: CargoWhereUniqueInput
+  }
+
+  /**
+   * Cargo deleteMany
+   */
+  export type CargoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Cargos to delete
+     */
+    where?: CargoWhereInput
+    /**
+     * Limit how many Cargos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Cargo.usuario
+   */
+  export type Cargo$usuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * Cargo.gestores
+   */
+  export type Cargo$gestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalGestor
+     */
+    select?: OrganizacionalGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalGestor
+     */
+    omit?: OrganizacionalGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalGestorInclude<ExtArgs> | null
+    where?: OrganizacionalGestorWhereInput
+    orderBy?: OrganizacionalGestorOrderByWithRelationInput | OrganizacionalGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalGestorScalarFieldEnum | OrganizacionalGestorScalarFieldEnum[]
+  }
+
+  /**
+   * Cargo.vinculos
+   */
+  export type Cargo$vinculosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    where?: ServidorVinculoWhereInput
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    cursor?: ServidorVinculoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
+   * Cargo without action
+   */
+  export type CargoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cargo
+     */
+    select?: CargoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cargo
+     */
+    omit?: CargoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CargoInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model OrganizacionalOrgao
    */
 
@@ -39926,9 +46009,10 @@ export namespace Prisma {
     orgaoPai?: boolean | OrganizacionalOrgao$orgaoPaiArgs<ExtArgs>
     subOrgaos?: boolean | OrganizacionalOrgao$subOrgaosArgs<ExtArgs>
     gestorAtual?: boolean | OrganizacionalOrgao$gestorAtualArgs<ExtArgs>
+    gestores?: boolean | OrganizacionalOrgao$gestoresArgs<ExtArgs>
+    servidorVinculos?: boolean | OrganizacionalOrgao$servidorVinculosArgs<ExtArgs>
     enderecos?: boolean | OrganizacionalOrgao$enderecosArgs<ExtArgs>
     telefones?: boolean | OrganizacionalOrgao$telefonesArgs<ExtArgs>
-    gestores?: boolean | OrganizacionalOrgao$gestoresArgs<ExtArgs>
     _count?: boolean | OrganizacionalOrgaoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organizacionalOrgao"]>
 
@@ -39958,9 +46042,10 @@ export namespace Prisma {
     orgaoPai?: boolean | OrganizacionalOrgao$orgaoPaiArgs<ExtArgs>
     subOrgaos?: boolean | OrganizacionalOrgao$subOrgaosArgs<ExtArgs>
     gestorAtual?: boolean | OrganizacionalOrgao$gestorAtualArgs<ExtArgs>
+    gestores?: boolean | OrganizacionalOrgao$gestoresArgs<ExtArgs>
+    servidorVinculos?: boolean | OrganizacionalOrgao$servidorVinculosArgs<ExtArgs>
     enderecos?: boolean | OrganizacionalOrgao$enderecosArgs<ExtArgs>
     telefones?: boolean | OrganizacionalOrgao$telefonesArgs<ExtArgs>
-    gestores?: boolean | OrganizacionalOrgao$gestoresArgs<ExtArgs>
     _count?: boolean | OrganizacionalOrgaoCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -39971,9 +46056,10 @@ export namespace Prisma {
       orgaoPai: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
       subOrgaos: Prisma.$OrganizacionalOrgaoPayload<ExtArgs>[]
       gestorAtual: Prisma.$OrganizacionalGestorPayload<ExtArgs> | null
+      gestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
+      servidorVinculos: Prisma.$ServidorVinculoPayload<ExtArgs>[]
       enderecos: Prisma.$OrganizacionalEnderecoPayload<ExtArgs>[]
       telefones: Prisma.$OrganizacionalTelefonePayload<ExtArgs>[]
-      gestores: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -40335,9 +46421,10 @@ export namespace Prisma {
     orgaoPai<T extends OrganizacionalOrgao$orgaoPaiArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$orgaoPaiArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     subOrgaos<T extends OrganizacionalOrgao$subOrgaosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$subOrgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     gestorAtual<T extends OrganizacionalOrgao$gestorAtualArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestorAtualArgs<ExtArgs>>): Prisma__OrganizacionalGestorClient<$Result.GetResult<Prisma.$OrganizacionalGestorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    gestores<T extends OrganizacionalOrgao$gestoresArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    servidorVinculos<T extends OrganizacionalOrgao$servidorVinculosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$servidorVinculosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServidorVinculoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     enderecos<T extends OrganizacionalOrgao$enderecosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$enderecosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalEnderecoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     telefones<T extends OrganizacionalOrgao$telefonesArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$telefonesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalTelefonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    gestores<T extends OrganizacionalOrgao$gestoresArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalOrgao$gestoresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -40806,6 +46893,54 @@ export namespace Prisma {
   }
 
   /**
+   * OrganizacionalOrgao.gestores
+   */
+  export type OrganizacionalOrgao$gestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
+     */
+    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgaoGestor
+     */
+    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoGestorWhereInput
+    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
+    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalOrgao.servidorVinculos
+   */
+  export type OrganizacionalOrgao$servidorVinculosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ServidorVinculo
+     */
+    select?: ServidorVinculoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ServidorVinculo
+     */
+    omit?: ServidorVinculoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServidorVinculoInclude<ExtArgs> | null
+    where?: ServidorVinculoWhereInput
+    orderBy?: ServidorVinculoOrderByWithRelationInput | ServidorVinculoOrderByWithRelationInput[]
+    cursor?: ServidorVinculoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ServidorVinculoScalarFieldEnum | ServidorVinculoScalarFieldEnum[]
+  }
+
+  /**
    * OrganizacionalOrgao.enderecos
    */
   export type OrganizacionalOrgao$enderecosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -40851,30 +46986,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrganizacionalTelefoneScalarFieldEnum | OrganizacionalTelefoneScalarFieldEnum[]
-  }
-
-  /**
-   * OrganizacionalOrgao.gestores
-   */
-  export type OrganizacionalOrgao$gestoresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrganizacionalOrgaoGestor
-     */
-    select?: OrganizacionalOrgaoGestorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrganizacionalOrgaoGestor
-     */
-    omit?: OrganizacionalOrgaoGestorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrganizacionalOrgaoGestorInclude<ExtArgs> | null
-    where?: OrganizacionalOrgaoGestorWhereInput
-    orderBy?: OrganizacionalOrgaoGestorOrderByWithRelationInput | OrganizacionalOrgaoGestorOrderByWithRelationInput[]
-    cursor?: OrganizacionalOrgaoGestorWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
   }
 
   /**
@@ -41900,7 +48011,7 @@ export namespace Prisma {
     clienteId: string | null
     usuarioId: string | null
     nome: string | null
-    cargo: string | null
+    cargoId: string | null
     email: string | null
     telefone: string | null
     fotoUrl: string | null
@@ -41917,7 +48028,7 @@ export namespace Prisma {
     clienteId: string | null
     usuarioId: string | null
     nome: string | null
-    cargo: string | null
+    cargoId: string | null
     email: string | null
     telefone: string | null
     fotoUrl: string | null
@@ -41934,7 +48045,7 @@ export namespace Prisma {
     clienteId: number
     usuarioId: number
     nome: number
-    cargo: number
+    cargoId: number
     email: number
     telefone: number
     fotoUrl: number
@@ -41953,7 +48064,7 @@ export namespace Prisma {
     clienteId?: true
     usuarioId?: true
     nome?: true
-    cargo?: true
+    cargoId?: true
     email?: true
     telefone?: true
     fotoUrl?: true
@@ -41970,7 +48081,7 @@ export namespace Prisma {
     clienteId?: true
     usuarioId?: true
     nome?: true
-    cargo?: true
+    cargoId?: true
     email?: true
     telefone?: true
     fotoUrl?: true
@@ -41987,7 +48098,7 @@ export namespace Prisma {
     clienteId?: true
     usuarioId?: true
     nome?: true
-    cargo?: true
+    cargoId?: true
     email?: true
     telefone?: true
     fotoUrl?: true
@@ -42077,7 +48188,7 @@ export namespace Prisma {
     clienteId: string
     usuarioId: string | null
     nome: string
-    cargo: string
+    cargoId: string
     email: string | null
     telefone: string | null
     fotoUrl: string | null
@@ -42111,7 +48222,7 @@ export namespace Prisma {
     clienteId?: boolean
     usuarioId?: boolean
     nome?: boolean
-    cargo?: boolean
+    cargoId?: boolean
     email?: boolean
     telefone?: boolean
     fotoUrl?: boolean
@@ -42122,8 +48233,9 @@ export namespace Prisma {
     criadoEm?: boolean
     atualizadoEm?: boolean
     usuario?: boolean | OrganizacionalGestor$usuarioArgs<ExtArgs>
-    orgaoResponsavel?: boolean | OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>
+    cargo?: boolean | CargoDefaultArgs<ExtArgs>
     orgaos?: boolean | OrganizacionalGestor$orgaosArgs<ExtArgs>
+    orgaoAtual?: boolean | OrganizacionalGestor$orgaoAtualArgs<ExtArgs>
     _count?: boolean | OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["organizacionalGestor"]>
 
@@ -42134,7 +48246,7 @@ export namespace Prisma {
     clienteId?: boolean
     usuarioId?: boolean
     nome?: boolean
-    cargo?: boolean
+    cargoId?: boolean
     email?: boolean
     telefone?: boolean
     fotoUrl?: boolean
@@ -42146,11 +48258,12 @@ export namespace Prisma {
     atualizadoEm?: boolean
   }
 
-  export type OrganizacionalGestorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "cargo" | "email" | "telefone" | "fotoUrl" | "inicioGestao" | "fimGestao" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalGestor"]>
+  export type OrganizacionalGestorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "nome" | "cargoId" | "email" | "telefone" | "fotoUrl" | "inicioGestao" | "fimGestao" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["organizacionalGestor"]>
   export type OrganizacionalGestorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | OrganizacionalGestor$usuarioArgs<ExtArgs>
-    orgaoResponsavel?: boolean | OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>
+    cargo?: boolean | CargoDefaultArgs<ExtArgs>
     orgaos?: boolean | OrganizacionalGestor$orgaosArgs<ExtArgs>
+    orgaoAtual?: boolean | OrganizacionalGestor$orgaoAtualArgs<ExtArgs>
     _count?: boolean | OrganizacionalGestorCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -42158,15 +48271,16 @@ export namespace Prisma {
     name: "OrganizacionalGestor"
     objects: {
       usuario: Prisma.$UsuarioPayload<ExtArgs> | null
-      orgaoResponsavel: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
+      cargo: Prisma.$CargoPayload<ExtArgs>
       orgaos: Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>[]
+      orgaoAtual: Prisma.$OrganizacionalOrgaoPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       clienteId: string
       usuarioId: string | null
       nome: string
-      cargo: string
+      cargoId: string
       email: string | null
       telefone: string | null
       fotoUrl: string | null
@@ -42517,8 +48631,9 @@ export namespace Prisma {
   export interface Prisma__OrganizacionalGestorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuario<T extends OrganizacionalGestor$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    orgaoResponsavel<T extends OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    cargo<T extends CargoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CargoDefaultArgs<ExtArgs>>): Prisma__CargoClient<$Result.GetResult<Prisma.$CargoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     orgaos<T extends OrganizacionalGestor$orgaosArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrganizacionalOrgaoGestorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orgaoAtual<T extends OrganizacionalGestor$orgaoAtualArgs<ExtArgs> = {}>(args?: Subset<T, OrganizacionalGestor$orgaoAtualArgs<ExtArgs>>): Prisma__OrganizacionalOrgaoClient<$Result.GetResult<Prisma.$OrganizacionalOrgaoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -42552,7 +48667,7 @@ export namespace Prisma {
     readonly clienteId: FieldRef<"OrganizacionalGestor", 'String'>
     readonly usuarioId: FieldRef<"OrganizacionalGestor", 'String'>
     readonly nome: FieldRef<"OrganizacionalGestor", 'String'>
-    readonly cargo: FieldRef<"OrganizacionalGestor", 'String'>
+    readonly cargoId: FieldRef<"OrganizacionalGestor", 'String'>
     readonly email: FieldRef<"OrganizacionalGestor", 'String'>
     readonly telefone: FieldRef<"OrganizacionalGestor", 'String'>
     readonly fotoUrl: FieldRef<"OrganizacionalGestor", 'String'>
@@ -42924,25 +49039,6 @@ export namespace Prisma {
   }
 
   /**
-   * OrganizacionalGestor.orgaoResponsavel
-   */
-  export type OrganizacionalGestor$orgaoResponsavelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the OrganizacionalOrgao
-     */
-    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the OrganizacionalOrgao
-     */
-    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
-    where?: OrganizacionalOrgaoWhereInput
-  }
-
-  /**
    * OrganizacionalGestor.orgaos
    */
   export type OrganizacionalGestor$orgaosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -42964,6 +49060,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrganizacionalOrgaoGestorScalarFieldEnum | OrganizacionalOrgaoGestorScalarFieldEnum[]
+  }
+
+  /**
+   * OrganizacionalGestor.orgaoAtual
+   */
+  export type OrganizacionalGestor$orgaoAtualArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrganizacionalOrgao
+     */
+    select?: OrganizacionalOrgaoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrganizacionalOrgao
+     */
+    omit?: OrganizacionalOrgaoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OrganizacionalOrgaoInclude<ExtArgs> | null
+    where?: OrganizacionalOrgaoWhereInput
   }
 
   /**
@@ -45588,6 +51703,87 @@ export namespace Prisma {
   export type PagamentoScalarFieldEnum = (typeof PagamentoScalarFieldEnum)[keyof typeof PagamentoScalarFieldEnum]
 
 
+  export const ServidorScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    cpf: 'cpf',
+    matricula: 'matricula',
+    ativo: 'ativo',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm',
+    excluidoEm: 'excluidoEm'
+  };
+
+  export type ServidorScalarFieldEnum = (typeof ServidorScalarFieldEnum)[keyof typeof ServidorScalarFieldEnum]
+
+
+  export const ServidorVinculoScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    servidorId: 'servidorId',
+    orgaoId: 'orgaoId',
+    cargoId: 'cargoId',
+    tipoVinculo: 'tipoVinculo',
+    cargaHoraria: 'cargaHoraria',
+    inicio: 'inicio',
+    fim: 'fim',
+    ativo: 'ativo'
+  };
+
+  export type ServidorVinculoScalarFieldEnum = (typeof ServidorVinculoScalarFieldEnum)[keyof typeof ServidorVinculoScalarFieldEnum]
+
+
+  export const ServidorRemuneracaoScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    vinculoId: 'vinculoId',
+    ano: 'ano',
+    mes: 'mes',
+    remuneracaoBruta: 'remuneracaoBruta',
+    descontos: 'descontos',
+    remuneracaoLiquida: 'remuneracaoLiquida',
+    publicado: 'publicado',
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm'
+  };
+
+  export type ServidorRemuneracaoScalarFieldEnum = (typeof ServidorRemuneracaoScalarFieldEnum)[keyof typeof ServidorRemuneracaoScalarFieldEnum]
+
+
+  export const ServidorRemuneracaoItemScalarFieldEnum: {
+    id: 'id',
+    remuneracaoId: 'remuneracaoId',
+    tipo: 'tipo',
+    nome: 'nome',
+    valor: 'valor'
+  };
+
+  export type ServidorRemuneracaoItemScalarFieldEnum = (typeof ServidorRemuneracaoItemScalarFieldEnum)[keyof typeof ServidorRemuneracaoItemScalarFieldEnum]
+
+
+  export const CargoScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    simbolo: 'simbolo',
+    tipo: 'tipo',
+    atribuicoes: 'atribuicoes',
+    baseLegal: 'baseLegal',
+    cargaHoraria: 'cargaHoraria',
+    ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
+    criadoEm: 'criadoEm',
+    atualizadoEm: 'atualizadoEm'
+  };
+
+  export type CargoScalarFieldEnum = (typeof CargoScalarFieldEnum)[keyof typeof CargoScalarFieldEnum]
+
+
   export const OrganizacionalOrgaoScalarFieldEnum: {
     id: 'id',
     clienteId: 'clienteId',
@@ -45628,7 +51824,7 @@ export namespace Prisma {
     clienteId: 'clienteId',
     usuarioId: 'usuarioId',
     nome: 'nome',
-    cargo: 'cargo',
+    cargoId: 'cargoId',
     email: 'email',
     telefone: 'telefone',
     fotoUrl: 'fotoUrl',
@@ -46113,6 +52309,62 @@ export namespace Prisma {
   export type PagamentoOrderByRelevanceFieldEnum = (typeof PagamentoOrderByRelevanceFieldEnum)[keyof typeof PagamentoOrderByRelevanceFieldEnum]
 
 
+  export const ServidorOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    cpf: 'cpf',
+    matricula: 'matricula'
+  };
+
+  export type ServidorOrderByRelevanceFieldEnum = (typeof ServidorOrderByRelevanceFieldEnum)[keyof typeof ServidorOrderByRelevanceFieldEnum]
+
+
+  export const ServidorVinculoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    servidorId: 'servidorId',
+    orgaoId: 'orgaoId',
+    cargoId: 'cargoId'
+  };
+
+  export type ServidorVinculoOrderByRelevanceFieldEnum = (typeof ServidorVinculoOrderByRelevanceFieldEnum)[keyof typeof ServidorVinculoOrderByRelevanceFieldEnum]
+
+
+  export const ServidorRemuneracaoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    vinculoId: 'vinculoId'
+  };
+
+  export type ServidorRemuneracaoOrderByRelevanceFieldEnum = (typeof ServidorRemuneracaoOrderByRelevanceFieldEnum)[keyof typeof ServidorRemuneracaoOrderByRelevanceFieldEnum]
+
+
+  export const ServidorRemuneracaoItemOrderByRelevanceFieldEnum: {
+    id: 'id',
+    remuneracaoId: 'remuneracaoId',
+    nome: 'nome'
+  };
+
+  export type ServidorRemuneracaoItemOrderByRelevanceFieldEnum = (typeof ServidorRemuneracaoItemOrderByRelevanceFieldEnum)[keyof typeof ServidorRemuneracaoItemOrderByRelevanceFieldEnum]
+
+
+  export const CargoOrderByRelevanceFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    usuarioId: 'usuarioId',
+    nome: 'nome',
+    simbolo: 'simbolo',
+    atribuicoes: 'atribuicoes',
+    baseLegal: 'baseLegal'
+  };
+
+  export type CargoOrderByRelevanceFieldEnum = (typeof CargoOrderByRelevanceFieldEnum)[keyof typeof CargoOrderByRelevanceFieldEnum]
+
+
   export const OrganizacionalOrgaoOrderByRelevanceFieldEnum: {
     id: 'id',
     clienteId: 'clienteId',
@@ -46145,7 +52397,7 @@ export namespace Prisma {
     clienteId: 'clienteId',
     usuarioId: 'usuarioId',
     nome: 'nome',
-    cargo: 'cargo',
+    cargoId: 'cargoId',
     email: 'email',
     telefone: 'telefone',
     fotoUrl: 'fotoUrl'
@@ -46358,6 +52610,27 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'TipoVinculo'
+   */
+  export type EnumTipoVinculoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoVinculo'>
+    
+
+
+  /**
+   * Reference to a field of type 'TipoItemRemuneracao'
+   */
+  export type EnumTipoItemRemuneracaoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoItemRemuneracao'>
+    
+
+
+  /**
+   * Reference to a field of type 'TipoCargo'
+   */
+  export type EnumTipoCargoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoCargo'>
+    
+
+
+  /**
    * Reference to a field of type 'OrganizacionalTipo'
    */
   export type EnumOrganizacionalTipoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrganizacionalTipo'>
@@ -46382,6 +52655,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Usuario"> | Date | string
     clienteId?: StringFilter<"Usuario"> | string
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    cargos?: CargoListRelationFilter
     fale_conosco_config?: FaleConoscoConfigListRelationFilter
     faq?: FaqListRelationFilter
     credores?: CredorListRelationFilter
@@ -46393,6 +52667,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorListRelationFilter
     organizacionalEnderecos?: OrganizacionalEnderecoListRelationFilter
     organizacionalTelefones?: OrganizacionalTelefoneListRelationFilter
+    servidoresCriados?: ServidorListRelationFilter
+    servidorVinculosCriados?: ServidorVinculoListRelationFilter
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoListRelationFilter
     enderecoOrgaos?: EnderecoOrgaoListRelationFilter
     orgaosGestores?: OrganizacionalOrgaoGestorListRelationFilter
   }
@@ -46409,6 +52686,7 @@ export namespace Prisma {
     atualizadoEm?: SortOrder
     clienteId?: SortOrder
     cliente?: ClienteOrderByWithRelationInput
+    cargos?: CargoOrderByRelationAggregateInput
     fale_conosco_config?: FaleConoscoConfigOrderByRelationAggregateInput
     faq?: FaqOrderByRelationAggregateInput
     credores?: CredorOrderByRelationAggregateInput
@@ -46420,6 +52698,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorOrderByRelationAggregateInput
     organizacionalEnderecos?: OrganizacionalEnderecoOrderByRelationAggregateInput
     organizacionalTelefones?: OrganizacionalTelefoneOrderByRelationAggregateInput
+    servidoresCriados?: ServidorOrderByRelationAggregateInput
+    servidorVinculosCriados?: ServidorVinculoOrderByRelationAggregateInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoOrderByRelationAggregateInput
     enderecoOrgaos?: EnderecoOrgaoOrderByRelationAggregateInput
     orgaosGestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
     _relevance?: UsuarioOrderByRelevanceInput
@@ -46442,6 +52723,7 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"Usuario"> | Date | string
     clienteId?: StringFilter<"Usuario"> | string
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    cargos?: CargoListRelationFilter
     fale_conosco_config?: FaleConoscoConfigListRelationFilter
     faq?: FaqListRelationFilter
     credores?: CredorListRelationFilter
@@ -46453,6 +52735,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorListRelationFilter
     organizacionalEnderecos?: OrganizacionalEnderecoListRelationFilter
     organizacionalTelefones?: OrganizacionalTelefoneListRelationFilter
+    servidoresCriados?: ServidorListRelationFilter
+    servidorVinculosCriados?: ServidorVinculoListRelationFilter
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoListRelationFilter
     enderecoOrgaos?: EnderecoOrgaoListRelationFilter
     orgaosGestores?: OrganizacionalOrgaoGestorListRelationFilter
   }, "id" | "clienteId_email" | "clienteId_cpf">
@@ -49190,6 +55475,452 @@ export namespace Prisma {
     atualizadoEm?: DateTimeWithAggregatesFilter<"Pagamento"> | Date | string
   }
 
+  export type ServidorWhereInput = {
+    AND?: ServidorWhereInput | ServidorWhereInput[]
+    OR?: ServidorWhereInput[]
+    NOT?: ServidorWhereInput | ServidorWhereInput[]
+    id?: StringFilter<"Servidor"> | string
+    clienteId?: StringFilter<"Servidor"> | string
+    usuarioId?: StringNullableFilter<"Servidor"> | string | null
+    nome?: StringFilter<"Servidor"> | string
+    cpf?: StringNullableFilter<"Servidor"> | string | null
+    matricula?: StringNullableFilter<"Servidor"> | string | null
+    ativo?: BoolFilter<"Servidor"> | boolean
+    criadoEm?: DateTimeFilter<"Servidor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Servidor"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Servidor"> | Date | string | null
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    vinculos?: ServidorVinculoListRelationFilter
+  }
+
+  export type ServidorOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    cpf?: SortOrderInput | SortOrder
+    matricula?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    vinculos?: ServidorVinculoOrderByRelationAggregateInput
+    _relevance?: ServidorOrderByRelevanceInput
+  }
+
+  export type ServidorWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ServidorWhereInput | ServidorWhereInput[]
+    OR?: ServidorWhereInput[]
+    NOT?: ServidorWhereInput | ServidorWhereInput[]
+    clienteId?: StringFilter<"Servidor"> | string
+    usuarioId?: StringNullableFilter<"Servidor"> | string | null
+    nome?: StringFilter<"Servidor"> | string
+    cpf?: StringNullableFilter<"Servidor"> | string | null
+    matricula?: StringNullableFilter<"Servidor"> | string | null
+    ativo?: BoolFilter<"Servidor"> | boolean
+    criadoEm?: DateTimeFilter<"Servidor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Servidor"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Servidor"> | Date | string | null
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    vinculos?: ServidorVinculoListRelationFilter
+  }, "id">
+
+  export type ServidorOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    cpf?: SortOrderInput | SortOrder
+    matricula?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    _count?: ServidorCountOrderByAggregateInput
+    _max?: ServidorMaxOrderByAggregateInput
+    _min?: ServidorMinOrderByAggregateInput
+  }
+
+  export type ServidorScalarWhereWithAggregatesInput = {
+    AND?: ServidorScalarWhereWithAggregatesInput | ServidorScalarWhereWithAggregatesInput[]
+    OR?: ServidorScalarWhereWithAggregatesInput[]
+    NOT?: ServidorScalarWhereWithAggregatesInput | ServidorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Servidor"> | string
+    clienteId?: StringWithAggregatesFilter<"Servidor"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"Servidor"> | string | null
+    nome?: StringWithAggregatesFilter<"Servidor"> | string
+    cpf?: StringNullableWithAggregatesFilter<"Servidor"> | string | null
+    matricula?: StringNullableWithAggregatesFilter<"Servidor"> | string | null
+    ativo?: BoolWithAggregatesFilter<"Servidor"> | boolean
+    criadoEm?: DateTimeWithAggregatesFilter<"Servidor"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"Servidor"> | Date | string
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Servidor"> | Date | string | null
+  }
+
+  export type ServidorVinculoWhereInput = {
+    AND?: ServidorVinculoWhereInput | ServidorVinculoWhereInput[]
+    OR?: ServidorVinculoWhereInput[]
+    NOT?: ServidorVinculoWhereInput | ServidorVinculoWhereInput[]
+    id?: StringFilter<"ServidorVinculo"> | string
+    clienteId?: StringFilter<"ServidorVinculo"> | string
+    usuarioId?: StringNullableFilter<"ServidorVinculo"> | string | null
+    servidorId?: StringFilter<"ServidorVinculo"> | string
+    orgaoId?: StringFilter<"ServidorVinculo"> | string
+    cargoId?: StringFilter<"ServidorVinculo"> | string
+    tipoVinculo?: EnumTipoVinculoFilter<"ServidorVinculo"> | $Enums.TipoVinculo
+    cargaHoraria?: IntNullableFilter<"ServidorVinculo"> | number | null
+    inicio?: DateTimeFilter<"ServidorVinculo"> | Date | string
+    fim?: DateTimeNullableFilter<"ServidorVinculo"> | Date | string | null
+    ativo?: BoolFilter<"ServidorVinculo"> | boolean
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    servidor?: XOR<ServidorScalarRelationFilter, ServidorWhereInput>
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+    cargo?: XOR<CargoScalarRelationFilter, CargoWhereInput>
+    remuneracoes?: ServidorRemuneracaoListRelationFilter
+  }
+
+  export type ServidorVinculoOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    servidorId?: SortOrder
+    orgaoId?: SortOrder
+    cargoId?: SortOrder
+    tipoVinculo?: SortOrder
+    cargaHoraria?: SortOrderInput | SortOrder
+    inicio?: SortOrder
+    fim?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    servidor?: ServidorOrderByWithRelationInput
+    orgao?: OrganizacionalOrgaoOrderByWithRelationInput
+    cargo?: CargoOrderByWithRelationInput
+    remuneracoes?: ServidorRemuneracaoOrderByRelationAggregateInput
+    _relevance?: ServidorVinculoOrderByRelevanceInput
+  }
+
+  export type ServidorVinculoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ServidorVinculoWhereInput | ServidorVinculoWhereInput[]
+    OR?: ServidorVinculoWhereInput[]
+    NOT?: ServidorVinculoWhereInput | ServidorVinculoWhereInput[]
+    clienteId?: StringFilter<"ServidorVinculo"> | string
+    usuarioId?: StringNullableFilter<"ServidorVinculo"> | string | null
+    servidorId?: StringFilter<"ServidorVinculo"> | string
+    orgaoId?: StringFilter<"ServidorVinculo"> | string
+    cargoId?: StringFilter<"ServidorVinculo"> | string
+    tipoVinculo?: EnumTipoVinculoFilter<"ServidorVinculo"> | $Enums.TipoVinculo
+    cargaHoraria?: IntNullableFilter<"ServidorVinculo"> | number | null
+    inicio?: DateTimeFilter<"ServidorVinculo"> | Date | string
+    fim?: DateTimeNullableFilter<"ServidorVinculo"> | Date | string | null
+    ativo?: BoolFilter<"ServidorVinculo"> | boolean
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    servidor?: XOR<ServidorScalarRelationFilter, ServidorWhereInput>
+    orgao?: XOR<OrganizacionalOrgaoScalarRelationFilter, OrganizacionalOrgaoWhereInput>
+    cargo?: XOR<CargoScalarRelationFilter, CargoWhereInput>
+    remuneracoes?: ServidorRemuneracaoListRelationFilter
+  }, "id">
+
+  export type ServidorVinculoOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    servidorId?: SortOrder
+    orgaoId?: SortOrder
+    cargoId?: SortOrder
+    tipoVinculo?: SortOrder
+    cargaHoraria?: SortOrderInput | SortOrder
+    inicio?: SortOrder
+    fim?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    _count?: ServidorVinculoCountOrderByAggregateInput
+    _avg?: ServidorVinculoAvgOrderByAggregateInput
+    _max?: ServidorVinculoMaxOrderByAggregateInput
+    _min?: ServidorVinculoMinOrderByAggregateInput
+    _sum?: ServidorVinculoSumOrderByAggregateInput
+  }
+
+  export type ServidorVinculoScalarWhereWithAggregatesInput = {
+    AND?: ServidorVinculoScalarWhereWithAggregatesInput | ServidorVinculoScalarWhereWithAggregatesInput[]
+    OR?: ServidorVinculoScalarWhereWithAggregatesInput[]
+    NOT?: ServidorVinculoScalarWhereWithAggregatesInput | ServidorVinculoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ServidorVinculo"> | string
+    clienteId?: StringWithAggregatesFilter<"ServidorVinculo"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"ServidorVinculo"> | string | null
+    servidorId?: StringWithAggregatesFilter<"ServidorVinculo"> | string
+    orgaoId?: StringWithAggregatesFilter<"ServidorVinculo"> | string
+    cargoId?: StringWithAggregatesFilter<"ServidorVinculo"> | string
+    tipoVinculo?: EnumTipoVinculoWithAggregatesFilter<"ServidorVinculo"> | $Enums.TipoVinculo
+    cargaHoraria?: IntNullableWithAggregatesFilter<"ServidorVinculo"> | number | null
+    inicio?: DateTimeWithAggregatesFilter<"ServidorVinculo"> | Date | string
+    fim?: DateTimeNullableWithAggregatesFilter<"ServidorVinculo"> | Date | string | null
+    ativo?: BoolWithAggregatesFilter<"ServidorVinculo"> | boolean
+  }
+
+  export type ServidorRemuneracaoWhereInput = {
+    AND?: ServidorRemuneracaoWhereInput | ServidorRemuneracaoWhereInput[]
+    OR?: ServidorRemuneracaoWhereInput[]
+    NOT?: ServidorRemuneracaoWhereInput | ServidorRemuneracaoWhereInput[]
+    id?: StringFilter<"ServidorRemuneracao"> | string
+    clienteId?: StringFilter<"ServidorRemuneracao"> | string
+    usuarioId?: StringNullableFilter<"ServidorRemuneracao"> | string | null
+    vinculoId?: StringFilter<"ServidorRemuneracao"> | string
+    ano?: IntFilter<"ServidorRemuneracao"> | number
+    mes?: IntFilter<"ServidorRemuneracao"> | number
+    remuneracaoBruta?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFilter<"ServidorRemuneracao"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"ServidorRemuneracao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"ServidorRemuneracao"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    vinculo?: XOR<ServidorVinculoScalarRelationFilter, ServidorVinculoWhereInput>
+    itens?: ServidorRemuneracaoItemListRelationFilter
+  }
+
+  export type ServidorRemuneracaoOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    vinculoId?: SortOrder
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+    publicado?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    vinculo?: ServidorVinculoOrderByWithRelationInput
+    itens?: ServidorRemuneracaoItemOrderByRelationAggregateInput
+    _relevance?: ServidorRemuneracaoOrderByRelevanceInput
+  }
+
+  export type ServidorRemuneracaoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    vinculoId_ano_mes?: ServidorRemuneracaoVinculoIdAnoMesCompoundUniqueInput
+    AND?: ServidorRemuneracaoWhereInput | ServidorRemuneracaoWhereInput[]
+    OR?: ServidorRemuneracaoWhereInput[]
+    NOT?: ServidorRemuneracaoWhereInput | ServidorRemuneracaoWhereInput[]
+    clienteId?: StringFilter<"ServidorRemuneracao"> | string
+    usuarioId?: StringNullableFilter<"ServidorRemuneracao"> | string | null
+    vinculoId?: StringFilter<"ServidorRemuneracao"> | string
+    ano?: IntFilter<"ServidorRemuneracao"> | number
+    mes?: IntFilter<"ServidorRemuneracao"> | number
+    remuneracaoBruta?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFilter<"ServidorRemuneracao"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"ServidorRemuneracao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"ServidorRemuneracao"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    vinculo?: XOR<ServidorVinculoScalarRelationFilter, ServidorVinculoWhereInput>
+    itens?: ServidorRemuneracaoItemListRelationFilter
+  }, "id" | "vinculoId_ano_mes">
+
+  export type ServidorRemuneracaoOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    vinculoId?: SortOrder
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+    publicado?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    _count?: ServidorRemuneracaoCountOrderByAggregateInput
+    _avg?: ServidorRemuneracaoAvgOrderByAggregateInput
+    _max?: ServidorRemuneracaoMaxOrderByAggregateInput
+    _min?: ServidorRemuneracaoMinOrderByAggregateInput
+    _sum?: ServidorRemuneracaoSumOrderByAggregateInput
+  }
+
+  export type ServidorRemuneracaoScalarWhereWithAggregatesInput = {
+    AND?: ServidorRemuneracaoScalarWhereWithAggregatesInput | ServidorRemuneracaoScalarWhereWithAggregatesInput[]
+    OR?: ServidorRemuneracaoScalarWhereWithAggregatesInput[]
+    NOT?: ServidorRemuneracaoScalarWhereWithAggregatesInput | ServidorRemuneracaoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ServidorRemuneracao"> | string
+    clienteId?: StringWithAggregatesFilter<"ServidorRemuneracao"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"ServidorRemuneracao"> | string | null
+    vinculoId?: StringWithAggregatesFilter<"ServidorRemuneracao"> | string
+    ano?: IntWithAggregatesFilter<"ServidorRemuneracao"> | number
+    mes?: IntWithAggregatesFilter<"ServidorRemuneracao"> | number
+    remuneracaoBruta?: DecimalWithAggregatesFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalWithAggregatesFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalWithAggregatesFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    publicado?: BoolWithAggregatesFilter<"ServidorRemuneracao"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"ServidorRemuneracao"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"ServidorRemuneracao"> | Date | string
+  }
+
+  export type ServidorRemuneracaoItemWhereInput = {
+    AND?: ServidorRemuneracaoItemWhereInput | ServidorRemuneracaoItemWhereInput[]
+    OR?: ServidorRemuneracaoItemWhereInput[]
+    NOT?: ServidorRemuneracaoItemWhereInput | ServidorRemuneracaoItemWhereInput[]
+    id?: StringFilter<"ServidorRemuneracaoItem"> | string
+    remuneracaoId?: StringFilter<"ServidorRemuneracaoItem"> | string
+    tipo?: EnumTipoItemRemuneracaoFilter<"ServidorRemuneracaoItem"> | $Enums.TipoItemRemuneracao
+    nome?: StringFilter<"ServidorRemuneracaoItem"> | string
+    valor?: DecimalFilter<"ServidorRemuneracaoItem"> | Decimal | DecimalJsLike | number | string
+    remuneracao?: XOR<ServidorRemuneracaoScalarRelationFilter, ServidorRemuneracaoWhereInput>
+  }
+
+  export type ServidorRemuneracaoItemOrderByWithRelationInput = {
+    id?: SortOrder
+    remuneracaoId?: SortOrder
+    tipo?: SortOrder
+    nome?: SortOrder
+    valor?: SortOrder
+    remuneracao?: ServidorRemuneracaoOrderByWithRelationInput
+    _relevance?: ServidorRemuneracaoItemOrderByRelevanceInput
+  }
+
+  export type ServidorRemuneracaoItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ServidorRemuneracaoItemWhereInput | ServidorRemuneracaoItemWhereInput[]
+    OR?: ServidorRemuneracaoItemWhereInput[]
+    NOT?: ServidorRemuneracaoItemWhereInput | ServidorRemuneracaoItemWhereInput[]
+    remuneracaoId?: StringFilter<"ServidorRemuneracaoItem"> | string
+    tipo?: EnumTipoItemRemuneracaoFilter<"ServidorRemuneracaoItem"> | $Enums.TipoItemRemuneracao
+    nome?: StringFilter<"ServidorRemuneracaoItem"> | string
+    valor?: DecimalFilter<"ServidorRemuneracaoItem"> | Decimal | DecimalJsLike | number | string
+    remuneracao?: XOR<ServidorRemuneracaoScalarRelationFilter, ServidorRemuneracaoWhereInput>
+  }, "id">
+
+  export type ServidorRemuneracaoItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    remuneracaoId?: SortOrder
+    tipo?: SortOrder
+    nome?: SortOrder
+    valor?: SortOrder
+    _count?: ServidorRemuneracaoItemCountOrderByAggregateInput
+    _avg?: ServidorRemuneracaoItemAvgOrderByAggregateInput
+    _max?: ServidorRemuneracaoItemMaxOrderByAggregateInput
+    _min?: ServidorRemuneracaoItemMinOrderByAggregateInput
+    _sum?: ServidorRemuneracaoItemSumOrderByAggregateInput
+  }
+
+  export type ServidorRemuneracaoItemScalarWhereWithAggregatesInput = {
+    AND?: ServidorRemuneracaoItemScalarWhereWithAggregatesInput | ServidorRemuneracaoItemScalarWhereWithAggregatesInput[]
+    OR?: ServidorRemuneracaoItemScalarWhereWithAggregatesInput[]
+    NOT?: ServidorRemuneracaoItemScalarWhereWithAggregatesInput | ServidorRemuneracaoItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ServidorRemuneracaoItem"> | string
+    remuneracaoId?: StringWithAggregatesFilter<"ServidorRemuneracaoItem"> | string
+    tipo?: EnumTipoItemRemuneracaoWithAggregatesFilter<"ServidorRemuneracaoItem"> | $Enums.TipoItemRemuneracao
+    nome?: StringWithAggregatesFilter<"ServidorRemuneracaoItem"> | string
+    valor?: DecimalWithAggregatesFilter<"ServidorRemuneracaoItem"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type CargoWhereInput = {
+    AND?: CargoWhereInput | CargoWhereInput[]
+    OR?: CargoWhereInput[]
+    NOT?: CargoWhereInput | CargoWhereInput[]
+    id?: StringFilter<"Cargo"> | string
+    clienteId?: StringFilter<"Cargo"> | string
+    usuarioId?: StringNullableFilter<"Cargo"> | string | null
+    nome?: StringFilter<"Cargo"> | string
+    simbolo?: StringNullableFilter<"Cargo"> | string | null
+    tipo?: EnumTipoCargoFilter<"Cargo"> | $Enums.TipoCargo
+    atribuicoes?: StringNullableFilter<"Cargo"> | string | null
+    baseLegal?: StringNullableFilter<"Cargo"> | string | null
+    cargaHoraria?: IntNullableFilter<"Cargo"> | number | null
+    ativo?: BoolFilter<"Cargo"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Cargo"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Cargo"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Cargo"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    gestores?: OrganizacionalGestorListRelationFilter
+    vinculos?: ServidorVinculoListRelationFilter
+  }
+
+  export type CargoOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    simbolo?: SortOrderInput | SortOrder
+    tipo?: SortOrder
+    atribuicoes?: SortOrderInput | SortOrder
+    baseLegal?: SortOrderInput | SortOrder
+    cargaHoraria?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    usuario?: UsuarioOrderByWithRelationInput
+    gestores?: OrganizacionalGestorOrderByRelationAggregateInput
+    vinculos?: ServidorVinculoOrderByRelationAggregateInput
+    _relevance?: CargoOrderByRelevanceInput
+  }
+
+  export type CargoWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CargoWhereInput | CargoWhereInput[]
+    OR?: CargoWhereInput[]
+    NOT?: CargoWhereInput | CargoWhereInput[]
+    clienteId?: StringFilter<"Cargo"> | string
+    usuarioId?: StringNullableFilter<"Cargo"> | string | null
+    nome?: StringFilter<"Cargo"> | string
+    simbolo?: StringNullableFilter<"Cargo"> | string | null
+    tipo?: EnumTipoCargoFilter<"Cargo"> | $Enums.TipoCargo
+    atribuicoes?: StringNullableFilter<"Cargo"> | string | null
+    baseLegal?: StringNullableFilter<"Cargo"> | string | null
+    cargaHoraria?: IntNullableFilter<"Cargo"> | number | null
+    ativo?: BoolFilter<"Cargo"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Cargo"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Cargo"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Cargo"> | Date | string
+    usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    gestores?: OrganizacionalGestorListRelationFilter
+    vinculos?: ServidorVinculoListRelationFilter
+  }, "id">
+
+  export type CargoOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrderInput | SortOrder
+    nome?: SortOrder
+    simbolo?: SortOrderInput | SortOrder
+    tipo?: SortOrder
+    atribuicoes?: SortOrderInput | SortOrder
+    baseLegal?: SortOrderInput | SortOrder
+    cargaHoraria?: SortOrderInput | SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    _count?: CargoCountOrderByAggregateInput
+    _avg?: CargoAvgOrderByAggregateInput
+    _max?: CargoMaxOrderByAggregateInput
+    _min?: CargoMinOrderByAggregateInput
+    _sum?: CargoSumOrderByAggregateInput
+  }
+
+  export type CargoScalarWhereWithAggregatesInput = {
+    AND?: CargoScalarWhereWithAggregatesInput | CargoScalarWhereWithAggregatesInput[]
+    OR?: CargoScalarWhereWithAggregatesInput[]
+    NOT?: CargoScalarWhereWithAggregatesInput | CargoScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Cargo"> | string
+    clienteId?: StringWithAggregatesFilter<"Cargo"> | string
+    usuarioId?: StringNullableWithAggregatesFilter<"Cargo"> | string | null
+    nome?: StringWithAggregatesFilter<"Cargo"> | string
+    simbolo?: StringNullableWithAggregatesFilter<"Cargo"> | string | null
+    tipo?: EnumTipoCargoWithAggregatesFilter<"Cargo"> | $Enums.TipoCargo
+    atribuicoes?: StringNullableWithAggregatesFilter<"Cargo"> | string | null
+    baseLegal?: StringNullableWithAggregatesFilter<"Cargo"> | string | null
+    cargaHoraria?: IntNullableWithAggregatesFilter<"Cargo"> | number | null
+    ativo?: BoolWithAggregatesFilter<"Cargo"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Cargo"> | Date | string | null
+    criadoEm?: DateTimeWithAggregatesFilter<"Cargo"> | Date | string
+    atualizadoEm?: DateTimeWithAggregatesFilter<"Cargo"> | Date | string
+  }
+
   export type OrganizacionalOrgaoWhereInput = {
     AND?: OrganizacionalOrgaoWhereInput | OrganizacionalOrgaoWhereInput[]
     OR?: OrganizacionalOrgaoWhereInput[]
@@ -49213,9 +55944,10 @@ export namespace Prisma {
     orgaoPai?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
     subOrgaos?: OrganizacionalOrgaoListRelationFilter
     gestorAtual?: XOR<OrganizacionalGestorNullableScalarRelationFilter, OrganizacionalGestorWhereInput> | null
+    gestores?: OrganizacionalOrgaoGestorListRelationFilter
+    servidorVinculos?: ServidorVinculoListRelationFilter
     enderecos?: OrganizacionalEnderecoListRelationFilter
     telefones?: OrganizacionalTelefoneListRelationFilter
-    gestores?: OrganizacionalOrgaoGestorListRelationFilter
   }
 
   export type OrganizacionalOrgaoOrderByWithRelationInput = {
@@ -49238,9 +55970,10 @@ export namespace Prisma {
     orgaoPai?: OrganizacionalOrgaoOrderByWithRelationInput
     subOrgaos?: OrganizacionalOrgaoOrderByRelationAggregateInput
     gestorAtual?: OrganizacionalGestorOrderByWithRelationInput
+    gestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
+    servidorVinculos?: ServidorVinculoOrderByRelationAggregateInput
     enderecos?: OrganizacionalEnderecoOrderByRelationAggregateInput
     telefones?: OrganizacionalTelefoneOrderByRelationAggregateInput
-    gestores?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
     _relevance?: OrganizacionalOrgaoOrderByRelevanceInput
   }
 
@@ -49267,9 +56000,10 @@ export namespace Prisma {
     orgaoPai?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
     subOrgaos?: OrganizacionalOrgaoListRelationFilter
     gestorAtual?: XOR<OrganizacionalGestorNullableScalarRelationFilter, OrganizacionalGestorWhereInput> | null
+    gestores?: OrganizacionalOrgaoGestorListRelationFilter
+    servidorVinculos?: ServidorVinculoListRelationFilter
     enderecos?: OrganizacionalEnderecoListRelationFilter
     telefones?: OrganizacionalTelefoneListRelationFilter
-    gestores?: OrganizacionalOrgaoGestorListRelationFilter
   }, "id" | "gestorAtualId">
 
   export type OrganizacionalOrgaoOrderByWithAggregationInput = {
@@ -49400,7 +56134,7 @@ export namespace Prisma {
     clienteId?: StringFilter<"OrganizacionalGestor"> | string
     usuarioId?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     nome?: StringFilter<"OrganizacionalGestor"> | string
-    cargo?: StringFilter<"OrganizacionalGestor"> | string
+    cargoId?: StringFilter<"OrganizacionalGestor"> | string
     email?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     telefone?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     fotoUrl?: StringNullableFilter<"OrganizacionalGestor"> | string | null
@@ -49411,8 +56145,9 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
-    orgaoResponsavel?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    cargo?: XOR<CargoScalarRelationFilter, CargoWhereInput>
     orgaos?: OrganizacionalOrgaoGestorListRelationFilter
+    orgaoAtual?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
   }
 
   export type OrganizacionalGestorOrderByWithRelationInput = {
@@ -49420,7 +56155,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     usuarioId?: SortOrderInput | SortOrder
     nome?: SortOrder
-    cargo?: SortOrder
+    cargoId?: SortOrder
     email?: SortOrderInput | SortOrder
     telefone?: SortOrderInput | SortOrder
     fotoUrl?: SortOrderInput | SortOrder
@@ -49431,8 +56166,9 @@ export namespace Prisma {
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     usuario?: UsuarioOrderByWithRelationInput
-    orgaoResponsavel?: OrganizacionalOrgaoOrderByWithRelationInput
+    cargo?: CargoOrderByWithRelationInput
     orgaos?: OrganizacionalOrgaoGestorOrderByRelationAggregateInput
+    orgaoAtual?: OrganizacionalOrgaoOrderByWithRelationInput
     _relevance?: OrganizacionalGestorOrderByRelevanceInput
   }
 
@@ -49444,7 +56180,7 @@ export namespace Prisma {
     clienteId?: StringFilter<"OrganizacionalGestor"> | string
     usuarioId?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     nome?: StringFilter<"OrganizacionalGestor"> | string
-    cargo?: StringFilter<"OrganizacionalGestor"> | string
+    cargoId?: StringFilter<"OrganizacionalGestor"> | string
     email?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     telefone?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     fotoUrl?: StringNullableFilter<"OrganizacionalGestor"> | string | null
@@ -49455,8 +56191,9 @@ export namespace Prisma {
     criadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     atualizadoEm?: DateTimeFilter<"OrganizacionalGestor"> | Date | string
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
-    orgaoResponsavel?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
+    cargo?: XOR<CargoScalarRelationFilter, CargoWhereInput>
     orgaos?: OrganizacionalOrgaoGestorListRelationFilter
+    orgaoAtual?: XOR<OrganizacionalOrgaoNullableScalarRelationFilter, OrganizacionalOrgaoWhereInput> | null
   }, "id">
 
   export type OrganizacionalGestorOrderByWithAggregationInput = {
@@ -49464,7 +56201,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     usuarioId?: SortOrderInput | SortOrder
     nome?: SortOrder
-    cargo?: SortOrder
+    cargoId?: SortOrder
     email?: SortOrderInput | SortOrder
     telefone?: SortOrderInput | SortOrder
     fotoUrl?: SortOrderInput | SortOrder
@@ -49487,7 +56224,7 @@ export namespace Prisma {
     clienteId?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
     usuarioId?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
     nome?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
-    cargo?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
+    cargoId?: StringWithAggregatesFilter<"OrganizacionalGestor"> | string
     email?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
     telefone?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
     fotoUrl?: StringNullableWithAggregatesFilter<"OrganizacionalGestor"> | string | null
@@ -49708,6 +56445,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -49719,6 +56457,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -49734,6 +56475,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -49745,6 +56487,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -49760,6 +56505,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -49771,6 +56517,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -49786,6 +56535,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -49797,6 +56547,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -52737,6 +59490,479 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ServidorCreateInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    usuario?: UsuarioCreateNestedOneWithoutServidoresCriadosInput
+    vinculos?: ServidorVinculoCreateNestedManyWithoutServidorInput
+  }
+
+  export type ServidorUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    vinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutServidorInput
+  }
+
+  export type ServidorUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usuario?: UsuarioUpdateOneWithoutServidoresCriadosNestedInput
+    vinculos?: ServidorVinculoUpdateManyWithoutServidorNestedInput
+  }
+
+  export type ServidorUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vinculos?: ServidorVinculoUncheckedUpdateManyWithoutServidorNestedInput
+  }
+
+  export type ServidorCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+  }
+
+  export type ServidorUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ServidorUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ServidorVinculoCreateInput = {
+    id?: string
+    clienteId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    usuario?: UsuarioCreateNestedOneWithoutServidorVinculosCriadosInput
+    servidor: ServidorCreateNestedOneWithoutVinculosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutServidorVinculosInput
+    cargo: CargoCreateNestedOneWithoutVinculosInput
+    remuneracoes?: ServidorRemuneracaoCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    usuario?: UsuarioUpdateOneWithoutServidorVinculosCriadosNestedInput
+    servidor?: ServidorUpdateOneRequiredWithoutVinculosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutServidorVinculosNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutVinculosNestedInput
+    remuneracoes?: ServidorRemuneracaoUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+  }
+
+  export type ServidorVinculoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ServidorRemuneracaoCreateInput = {
+    id?: string
+    clienteId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutServidorRemuneracoesCriadasInput
+    vinculo: ServidorVinculoCreateNestedOneWithoutRemuneracoesInput
+    itens?: ServidorRemuneracaoItemCreateNestedManyWithoutRemuneracaoInput
+  }
+
+  export type ServidorRemuneracaoUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    vinculoId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    itens?: ServidorRemuneracaoItemUncheckedCreateNestedManyWithoutRemuneracaoInput
+  }
+
+  export type ServidorRemuneracaoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutServidorRemuneracoesCriadasNestedInput
+    vinculo?: ServidorVinculoUpdateOneRequiredWithoutRemuneracoesNestedInput
+    itens?: ServidorRemuneracaoItemUpdateManyWithoutRemuneracaoNestedInput
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    vinculoId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    itens?: ServidorRemuneracaoItemUncheckedUpdateManyWithoutRemuneracaoNestedInput
+  }
+
+  export type ServidorRemuneracaoCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    vinculoId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+  }
+
+  export type ServidorRemuneracaoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    vinculoId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServidorRemuneracaoItemCreateInput = {
+    id?: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal | DecimalJsLike | number | string
+    remuneracao: ServidorRemuneracaoCreateNestedOneWithoutItensInput
+  }
+
+  export type ServidorRemuneracaoItemUncheckedCreateInput = {
+    id?: string
+    remuneracaoId: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracao?: ServidorRemuneracaoUpdateOneRequiredWithoutItensNestedInput
+  }
+
+  export type ServidorRemuneracaoItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    remuneracaoId?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemCreateManyInput = {
+    id?: string
+    remuneracaoId: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    remuneracaoId?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type CargoCreateInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutCargosInput
+    gestores?: OrganizacionalGestorCreateNestedManyWithoutCargoInput
+    vinculos?: ServidorVinculoCreateNestedManyWithoutCargoInput
+  }
+
+  export type CargoUncheckedCreateInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutCargoInput
+    vinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutCargoInput
+  }
+
+  export type CargoUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutCargosNestedInput
+    gestores?: OrganizacionalGestorUpdateManyWithoutCargoNestedInput
+    vinculos?: ServidorVinculoUpdateManyWithoutCargoNestedInput
+  }
+
+  export type CargoUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutCargoNestedInput
+    vinculos?: ServidorVinculoUncheckedUpdateManyWithoutCargoNestedInput
+  }
+
+  export type CargoCreateManyInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type CargoUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CargoUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrganizacionalOrgaoCreateInput = {
     id?: string
     clienteId: string
@@ -52753,10 +59979,11 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateInput = {
@@ -52776,9 +60003,10 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUpdateInput = {
@@ -52797,10 +60025,11 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateInput = {
@@ -52820,9 +60049,10 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoCreateManyInput = {
@@ -52954,7 +60184,6 @@ export namespace Prisma {
     id?: string
     clienteId: string
     nome: string
-    cargo: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -52965,8 +60194,9 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
-    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    cargo: CargoCreateNestedOneWithoutGestoresInput
     orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
+    orgaoAtual?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
   }
 
   export type OrganizacionalGestorUncheckedCreateInput = {
@@ -52974,7 +60204,7 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     nome: string
-    cargo: string
+    cargoId: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -52984,15 +60214,14 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
     orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
   }
 
   export type OrganizacionalGestorUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53003,8 +60232,9 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
-    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutGestoresNestedInput
     orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateInput = {
@@ -53012,7 +60242,7 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53022,8 +60252,8 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
     orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
   }
 
   export type OrganizacionalGestorCreateManyInput = {
@@ -53031,7 +60261,7 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     nome: string
-    cargo: string
+    cargoId: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -53047,7 +60277,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53064,7 +60293,7 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -53349,6 +60578,12 @@ export namespace Prisma {
     isNot?: ClienteWhereInput
   }
 
+  export type CargoListRelationFilter = {
+    every?: CargoWhereInput
+    some?: CargoWhereInput
+    none?: CargoWhereInput
+  }
+
   export type FaleConoscoConfigListRelationFilter = {
     every?: FaleConoscoConfigWhereInput
     some?: FaleConoscoConfigWhereInput
@@ -53415,6 +60650,24 @@ export namespace Prisma {
     none?: OrganizacionalTelefoneWhereInput
   }
 
+  export type ServidorListRelationFilter = {
+    every?: ServidorWhereInput
+    some?: ServidorWhereInput
+    none?: ServidorWhereInput
+  }
+
+  export type ServidorVinculoListRelationFilter = {
+    every?: ServidorVinculoWhereInput
+    some?: ServidorVinculoWhereInput
+    none?: ServidorVinculoWhereInput
+  }
+
+  export type ServidorRemuneracaoListRelationFilter = {
+    every?: ServidorRemuneracaoWhereInput
+    some?: ServidorRemuneracaoWhereInput
+    none?: ServidorRemuneracaoWhereInput
+  }
+
   export type EnderecoOrgaoListRelationFilter = {
     every?: EnderecoOrgaoWhereInput
     some?: EnderecoOrgaoWhereInput
@@ -53430,6 +60683,10 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type CargoOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type FaleConoscoConfigOrderByRelationAggregateInput = {
@@ -53473,6 +60730,18 @@ export namespace Prisma {
   }
 
   export type OrganizacionalTelefoneOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ServidorOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ServidorVinculoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ServidorRemuneracaoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -55892,6 +63161,366 @@ export namespace Prisma {
     valorPago?: SortOrder
   }
 
+  export type ServidorOrderByRelevanceInput = {
+    fields: ServidorOrderByRelevanceFieldEnum | ServidorOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ServidorCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    cpf?: SortOrder
+    matricula?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    excluidoEm?: SortOrder
+  }
+
+  export type ServidorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    cpf?: SortOrder
+    matricula?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    excluidoEm?: SortOrder
+  }
+
+  export type ServidorMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    cpf?: SortOrder
+    matricula?: SortOrder
+    ativo?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+    excluidoEm?: SortOrder
+  }
+
+  export type EnumTipoVinculoFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoVinculo | EnumTipoVinculoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoVinculo[]
+    notIn?: $Enums.TipoVinculo[]
+    not?: NestedEnumTipoVinculoFilter<$PrismaModel> | $Enums.TipoVinculo
+  }
+
+  export type ServidorScalarRelationFilter = {
+    is?: ServidorWhereInput
+    isNot?: ServidorWhereInput
+  }
+
+  export type OrganizacionalOrgaoScalarRelationFilter = {
+    is?: OrganizacionalOrgaoWhereInput
+    isNot?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type CargoScalarRelationFilter = {
+    is?: CargoWhereInput
+    isNot?: CargoWhereInput
+  }
+
+  export type ServidorVinculoOrderByRelevanceInput = {
+    fields: ServidorVinculoOrderByRelevanceFieldEnum | ServidorVinculoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ServidorVinculoCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    servidorId?: SortOrder
+    orgaoId?: SortOrder
+    cargoId?: SortOrder
+    tipoVinculo?: SortOrder
+    cargaHoraria?: SortOrder
+    inicio?: SortOrder
+    fim?: SortOrder
+    ativo?: SortOrder
+  }
+
+  export type ServidorVinculoAvgOrderByAggregateInput = {
+    cargaHoraria?: SortOrder
+  }
+
+  export type ServidorVinculoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    servidorId?: SortOrder
+    orgaoId?: SortOrder
+    cargoId?: SortOrder
+    tipoVinculo?: SortOrder
+    cargaHoraria?: SortOrder
+    inicio?: SortOrder
+    fim?: SortOrder
+    ativo?: SortOrder
+  }
+
+  export type ServidorVinculoMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    servidorId?: SortOrder
+    orgaoId?: SortOrder
+    cargoId?: SortOrder
+    tipoVinculo?: SortOrder
+    cargaHoraria?: SortOrder
+    inicio?: SortOrder
+    fim?: SortOrder
+    ativo?: SortOrder
+  }
+
+  export type ServidorVinculoSumOrderByAggregateInput = {
+    cargaHoraria?: SortOrder
+  }
+
+  export type EnumTipoVinculoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoVinculo | EnumTipoVinculoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoVinculo[]
+    notIn?: $Enums.TipoVinculo[]
+    not?: NestedEnumTipoVinculoWithAggregatesFilter<$PrismaModel> | $Enums.TipoVinculo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoVinculoFilter<$PrismaModel>
+    _max?: NestedEnumTipoVinculoFilter<$PrismaModel>
+  }
+
+  export type ServidorVinculoScalarRelationFilter = {
+    is?: ServidorVinculoWhereInput
+    isNot?: ServidorVinculoWhereInput
+  }
+
+  export type ServidorRemuneracaoItemListRelationFilter = {
+    every?: ServidorRemuneracaoItemWhereInput
+    some?: ServidorRemuneracaoItemWhereInput
+    none?: ServidorRemuneracaoItemWhereInput
+  }
+
+  export type ServidorRemuneracaoItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ServidorRemuneracaoOrderByRelevanceInput = {
+    fields: ServidorRemuneracaoOrderByRelevanceFieldEnum | ServidorRemuneracaoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ServidorRemuneracaoVinculoIdAnoMesCompoundUniqueInput = {
+    vinculoId: string
+    ano: number
+    mes: number
+  }
+
+  export type ServidorRemuneracaoCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    vinculoId?: SortOrder
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+    publicado?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type ServidorRemuneracaoAvgOrderByAggregateInput = {
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+  }
+
+  export type ServidorRemuneracaoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    vinculoId?: SortOrder
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+    publicado?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type ServidorRemuneracaoMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    vinculoId?: SortOrder
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+    publicado?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+  }
+
+  export type ServidorRemuneracaoSumOrderByAggregateInput = {
+    ano?: SortOrder
+    mes?: SortOrder
+    remuneracaoBruta?: SortOrder
+    descontos?: SortOrder
+    remuneracaoLiquida?: SortOrder
+  }
+
+  export type EnumTipoItemRemuneracaoFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoItemRemuneracao | EnumTipoItemRemuneracaoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoItemRemuneracao[]
+    notIn?: $Enums.TipoItemRemuneracao[]
+    not?: NestedEnumTipoItemRemuneracaoFilter<$PrismaModel> | $Enums.TipoItemRemuneracao
+  }
+
+  export type ServidorRemuneracaoScalarRelationFilter = {
+    is?: ServidorRemuneracaoWhereInput
+    isNot?: ServidorRemuneracaoWhereInput
+  }
+
+  export type ServidorRemuneracaoItemOrderByRelevanceInput = {
+    fields: ServidorRemuneracaoItemOrderByRelevanceFieldEnum | ServidorRemuneracaoItemOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type ServidorRemuneracaoItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    remuneracaoId?: SortOrder
+    tipo?: SortOrder
+    nome?: SortOrder
+    valor?: SortOrder
+  }
+
+  export type ServidorRemuneracaoItemAvgOrderByAggregateInput = {
+    valor?: SortOrder
+  }
+
+  export type ServidorRemuneracaoItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    remuneracaoId?: SortOrder
+    tipo?: SortOrder
+    nome?: SortOrder
+    valor?: SortOrder
+  }
+
+  export type ServidorRemuneracaoItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    remuneracaoId?: SortOrder
+    tipo?: SortOrder
+    nome?: SortOrder
+    valor?: SortOrder
+  }
+
+  export type ServidorRemuneracaoItemSumOrderByAggregateInput = {
+    valor?: SortOrder
+  }
+
+  export type EnumTipoItemRemuneracaoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoItemRemuneracao | EnumTipoItemRemuneracaoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoItemRemuneracao[]
+    notIn?: $Enums.TipoItemRemuneracao[]
+    not?: NestedEnumTipoItemRemuneracaoWithAggregatesFilter<$PrismaModel> | $Enums.TipoItemRemuneracao
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoItemRemuneracaoFilter<$PrismaModel>
+    _max?: NestedEnumTipoItemRemuneracaoFilter<$PrismaModel>
+  }
+
+  export type EnumTipoCargoFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoCargo | EnumTipoCargoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoCargo[]
+    notIn?: $Enums.TipoCargo[]
+    not?: NestedEnumTipoCargoFilter<$PrismaModel> | $Enums.TipoCargo
+  }
+
+  export type CargoOrderByRelevanceInput = {
+    fields: CargoOrderByRelevanceFieldEnum | CargoOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type CargoCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    simbolo?: SortOrder
+    tipo?: SortOrder
+    atribuicoes?: SortOrder
+    baseLegal?: SortOrder
+    cargaHoraria?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type CargoAvgOrderByAggregateInput = {
+    cargaHoraria?: SortOrder
+  }
+
+  export type CargoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    simbolo?: SortOrder
+    tipo?: SortOrder
+    atribuicoes?: SortOrder
+    baseLegal?: SortOrder
+    cargaHoraria?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type CargoMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    usuarioId?: SortOrder
+    nome?: SortOrder
+    simbolo?: SortOrder
+    tipo?: SortOrder
+    atribuicoes?: SortOrder
+    baseLegal?: SortOrder
+    cargaHoraria?: SortOrder
+    ativo?: SortOrder
+    excluidoEm?: SortOrder
+    criadoEm?: SortOrder
+    atualizadoEm?: SortOrder
+  }
+
+  export type CargoSumOrderByAggregateInput = {
+    cargaHoraria?: SortOrder
+  }
+
+  export type EnumTipoCargoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoCargo | EnumTipoCargoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoCargo[]
+    notIn?: $Enums.TipoCargo[]
+    not?: NestedEnumTipoCargoWithAggregatesFilter<$PrismaModel> | $Enums.TipoCargo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoCargoFilter<$PrismaModel>
+    _max?: NestedEnumTipoCargoFilter<$PrismaModel>
+  }
+
   export type EnumOrganizacionalTipoFilter<$PrismaModel = never> = {
     equals?: $Enums.OrganizacionalTipo | EnumOrganizacionalTipoFieldRefInput<$PrismaModel>
     in?: $Enums.OrganizacionalTipo[]
@@ -55979,11 +63608,6 @@ export namespace Prisma {
     _max?: NestedEnumOrganizacionalTipoFilter<$PrismaModel>
   }
 
-  export type OrganizacionalOrgaoScalarRelationFilter = {
-    is?: OrganizacionalOrgaoWhereInput
-    isNot?: OrganizacionalOrgaoWhereInput
-  }
-
   export type OrganizacionalGestorScalarRelationFilter = {
     is?: OrganizacionalGestorWhereInput
     isNot?: OrganizacionalGestorWhereInput
@@ -56044,7 +63668,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     usuarioId?: SortOrder
     nome?: SortOrder
-    cargo?: SortOrder
+    cargoId?: SortOrder
     email?: SortOrder
     telefone?: SortOrder
     fotoUrl?: SortOrder
@@ -56061,7 +63685,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     usuarioId?: SortOrder
     nome?: SortOrder
-    cargo?: SortOrder
+    cargoId?: SortOrder
     email?: SortOrder
     telefone?: SortOrder
     fotoUrl?: SortOrder
@@ -56078,7 +63702,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     usuarioId?: SortOrder
     nome?: SortOrder
-    cargo?: SortOrder
+    cargoId?: SortOrder
     email?: SortOrder
     telefone?: SortOrder
     fotoUrl?: SortOrder
@@ -56204,6 +63828,13 @@ export namespace Prisma {
     connect?: ClienteWhereUniqueInput
   }
 
+  export type CargoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<CargoCreateWithoutUsuarioInput, CargoUncheckedCreateWithoutUsuarioInput> | CargoCreateWithoutUsuarioInput[] | CargoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: CargoCreateOrConnectWithoutUsuarioInput | CargoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: CargoCreateManyUsuarioInputEnvelope
+    connect?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+  }
+
   export type FaleConoscoConfigCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<FaleConoscoConfigCreateWithoutUsuarioInput, FaleConoscoConfigUncheckedCreateWithoutUsuarioInput> | FaleConoscoConfigCreateWithoutUsuarioInput[] | FaleConoscoConfigUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: FaleConoscoConfigCreateOrConnectWithoutUsuarioInput | FaleConoscoConfigCreateOrConnectWithoutUsuarioInput[]
@@ -56281,6 +63912,27 @@ export namespace Prisma {
     connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
   }
 
+  export type ServidorCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<ServidorCreateWithoutUsuarioInput, ServidorUncheckedCreateWithoutUsuarioInput> | ServidorCreateWithoutUsuarioInput[] | ServidorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorCreateOrConnectWithoutUsuarioInput | ServidorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: ServidorCreateManyUsuarioInputEnvelope
+    connect?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+  }
+
+  export type ServidorVinculoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<ServidorVinculoCreateWithoutUsuarioInput, ServidorVinculoUncheckedCreateWithoutUsuarioInput> | ServidorVinculoCreateWithoutUsuarioInput[] | ServidorVinculoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutUsuarioInput | ServidorVinculoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: ServidorVinculoCreateManyUsuarioInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+  }
+
+  export type ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutUsuarioInput, ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput> | ServidorRemuneracaoCreateWithoutUsuarioInput[] | ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput | ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: ServidorRemuneracaoCreateManyUsuarioInputEnvelope
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+  }
+
   export type EnderecoOrgaoCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
@@ -56293,6 +63945,13 @@ export namespace Prisma {
     connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutUsuarioInput[]
     createMany?: OrganizacionalOrgaoGestorCreateManyUsuarioInputEnvelope
     connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
+  export type CargoUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<CargoCreateWithoutUsuarioInput, CargoUncheckedCreateWithoutUsuarioInput> | CargoCreateWithoutUsuarioInput[] | CargoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: CargoCreateOrConnectWithoutUsuarioInput | CargoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: CargoCreateManyUsuarioInputEnvelope
+    connect?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
   }
 
   export type FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput = {
@@ -56372,6 +64031,27 @@ export namespace Prisma {
     connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
   }
 
+  export type ServidorUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<ServidorCreateWithoutUsuarioInput, ServidorUncheckedCreateWithoutUsuarioInput> | ServidorCreateWithoutUsuarioInput[] | ServidorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorCreateOrConnectWithoutUsuarioInput | ServidorCreateOrConnectWithoutUsuarioInput[]
+    createMany?: ServidorCreateManyUsuarioInputEnvelope
+    connect?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+  }
+
+  export type ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<ServidorVinculoCreateWithoutUsuarioInput, ServidorVinculoUncheckedCreateWithoutUsuarioInput> | ServidorVinculoCreateWithoutUsuarioInput[] | ServidorVinculoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutUsuarioInput | ServidorVinculoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: ServidorVinculoCreateManyUsuarioInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+  }
+
+  export type ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutUsuarioInput, ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput> | ServidorRemuneracaoCreateWithoutUsuarioInput[] | ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput | ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: ServidorRemuneracaoCreateManyUsuarioInputEnvelope
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+  }
+
   export type EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
@@ -56408,6 +64088,20 @@ export namespace Prisma {
     upsert?: ClienteUpsertWithoutUsuariosInput
     connect?: ClienteWhereUniqueInput
     update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutUsuariosInput, ClienteUpdateWithoutUsuariosInput>, ClienteUncheckedUpdateWithoutUsuariosInput>
+  }
+
+  export type CargoUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<CargoCreateWithoutUsuarioInput, CargoUncheckedCreateWithoutUsuarioInput> | CargoCreateWithoutUsuarioInput[] | CargoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: CargoCreateOrConnectWithoutUsuarioInput | CargoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: CargoUpsertWithWhereUniqueWithoutUsuarioInput | CargoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: CargoCreateManyUsuarioInputEnvelope
+    set?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    disconnect?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    delete?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    connect?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    update?: CargoUpdateWithWhereUniqueWithoutUsuarioInput | CargoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: CargoUpdateManyWithWhereWithoutUsuarioInput | CargoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: CargoScalarWhereInput | CargoScalarWhereInput[]
   }
 
   export type FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput = {
@@ -56564,6 +64258,48 @@ export namespace Prisma {
     deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
   }
 
+  export type ServidorUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<ServidorCreateWithoutUsuarioInput, ServidorUncheckedCreateWithoutUsuarioInput> | ServidorCreateWithoutUsuarioInput[] | ServidorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorCreateOrConnectWithoutUsuarioInput | ServidorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: ServidorUpsertWithWhereUniqueWithoutUsuarioInput | ServidorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: ServidorCreateManyUsuarioInputEnvelope
+    set?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    disconnect?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    delete?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    connect?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    update?: ServidorUpdateWithWhereUniqueWithoutUsuarioInput | ServidorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: ServidorUpdateManyWithWhereWithoutUsuarioInput | ServidorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: ServidorScalarWhereInput | ServidorScalarWhereInput[]
+  }
+
+  export type ServidorVinculoUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutUsuarioInput, ServidorVinculoUncheckedCreateWithoutUsuarioInput> | ServidorVinculoCreateWithoutUsuarioInput[] | ServidorVinculoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutUsuarioInput | ServidorVinculoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutUsuarioInput | ServidorVinculoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: ServidorVinculoCreateManyUsuarioInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutUsuarioInput | ServidorVinculoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutUsuarioInput | ServidorVinculoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+  }
+
+  export type ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutUsuarioInput, ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput> | ServidorRemuneracaoCreateWithoutUsuarioInput[] | ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput | ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: ServidorRemuneracaoUpsertWithWhereUniqueWithoutUsuarioInput | ServidorRemuneracaoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: ServidorRemuneracaoCreateManyUsuarioInputEnvelope
+    set?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    disconnect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    delete?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    update?: ServidorRemuneracaoUpdateWithWhereUniqueWithoutUsuarioInput | ServidorRemuneracaoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: ServidorRemuneracaoUpdateManyWithWhereWithoutUsuarioInput | ServidorRemuneracaoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: ServidorRemuneracaoScalarWhereInput | ServidorRemuneracaoScalarWhereInput[]
+  }
+
   export type EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<EnderecoOrgaoCreateWithoutUsuarioInput, EnderecoOrgaoUncheckedCreateWithoutUsuarioInput> | EnderecoOrgaoCreateWithoutUsuarioInput[] | EnderecoOrgaoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: EnderecoOrgaoCreateOrConnectWithoutUsuarioInput | EnderecoOrgaoCreateOrConnectWithoutUsuarioInput[]
@@ -56590,6 +64326,20 @@ export namespace Prisma {
     update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type CargoUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<CargoCreateWithoutUsuarioInput, CargoUncheckedCreateWithoutUsuarioInput> | CargoCreateWithoutUsuarioInput[] | CargoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: CargoCreateOrConnectWithoutUsuarioInput | CargoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: CargoUpsertWithWhereUniqueWithoutUsuarioInput | CargoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: CargoCreateManyUsuarioInputEnvelope
+    set?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    disconnect?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    delete?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    connect?: CargoWhereUniqueInput | CargoWhereUniqueInput[]
+    update?: CargoUpdateWithWhereUniqueWithoutUsuarioInput | CargoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: CargoUpdateManyWithWhereWithoutUsuarioInput | CargoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: CargoScalarWhereInput | CargoScalarWhereInput[]
   }
 
   export type FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput = {
@@ -56744,6 +64494,48 @@ export namespace Prisma {
     update?: OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput | OrganizacionalTelefoneUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput | OrganizacionalTelefoneUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
+  }
+
+  export type ServidorUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<ServidorCreateWithoutUsuarioInput, ServidorUncheckedCreateWithoutUsuarioInput> | ServidorCreateWithoutUsuarioInput[] | ServidorUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorCreateOrConnectWithoutUsuarioInput | ServidorCreateOrConnectWithoutUsuarioInput[]
+    upsert?: ServidorUpsertWithWhereUniqueWithoutUsuarioInput | ServidorUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: ServidorCreateManyUsuarioInputEnvelope
+    set?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    disconnect?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    delete?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    connect?: ServidorWhereUniqueInput | ServidorWhereUniqueInput[]
+    update?: ServidorUpdateWithWhereUniqueWithoutUsuarioInput | ServidorUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: ServidorUpdateManyWithWhereWithoutUsuarioInput | ServidorUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: ServidorScalarWhereInput | ServidorScalarWhereInput[]
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutUsuarioInput, ServidorVinculoUncheckedCreateWithoutUsuarioInput> | ServidorVinculoCreateWithoutUsuarioInput[] | ServidorVinculoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutUsuarioInput | ServidorVinculoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutUsuarioInput | ServidorVinculoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: ServidorVinculoCreateManyUsuarioInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutUsuarioInput | ServidorVinculoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutUsuarioInput | ServidorVinculoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutUsuarioInput, ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput> | ServidorRemuneracaoCreateWithoutUsuarioInput[] | ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput | ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: ServidorRemuneracaoUpsertWithWhereUniqueWithoutUsuarioInput | ServidorRemuneracaoUpsertWithWhereUniqueWithoutUsuarioInput[]
+    createMany?: ServidorRemuneracaoCreateManyUsuarioInputEnvelope
+    set?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    disconnect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    delete?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    update?: ServidorRemuneracaoUpdateWithWhereUniqueWithoutUsuarioInput | ServidorRemuneracaoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: ServidorRemuneracaoUpdateManyWithWhereWithoutUsuarioInput | ServidorRemuneracaoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: ServidorRemuneracaoScalarWhereInput | ServidorRemuneracaoScalarWhereInput[]
   }
 
   export type EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput = {
@@ -59336,6 +67128,362 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutPagamentosInput, UsuarioUpdateWithoutPagamentosInput>, UsuarioUncheckedUpdateWithoutPagamentosInput>
   }
 
+  export type UsuarioCreateNestedOneWithoutServidoresCriadosInput = {
+    create?: XOR<UsuarioCreateWithoutServidoresCriadosInput, UsuarioUncheckedCreateWithoutServidoresCriadosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutServidoresCriadosInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type ServidorVinculoCreateNestedManyWithoutServidorInput = {
+    create?: XOR<ServidorVinculoCreateWithoutServidorInput, ServidorVinculoUncheckedCreateWithoutServidorInput> | ServidorVinculoCreateWithoutServidorInput[] | ServidorVinculoUncheckedCreateWithoutServidorInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutServidorInput | ServidorVinculoCreateOrConnectWithoutServidorInput[]
+    createMany?: ServidorVinculoCreateManyServidorInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+  }
+
+  export type ServidorVinculoUncheckedCreateNestedManyWithoutServidorInput = {
+    create?: XOR<ServidorVinculoCreateWithoutServidorInput, ServidorVinculoUncheckedCreateWithoutServidorInput> | ServidorVinculoCreateWithoutServidorInput[] | ServidorVinculoUncheckedCreateWithoutServidorInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutServidorInput | ServidorVinculoCreateOrConnectWithoutServidorInput[]
+    createMany?: ServidorVinculoCreateManyServidorInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+  }
+
+  export type UsuarioUpdateOneWithoutServidoresCriadosNestedInput = {
+    create?: XOR<UsuarioCreateWithoutServidoresCriadosInput, UsuarioUncheckedCreateWithoutServidoresCriadosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutServidoresCriadosInput
+    upsert?: UsuarioUpsertWithoutServidoresCriadosInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutServidoresCriadosInput, UsuarioUpdateWithoutServidoresCriadosInput>, UsuarioUncheckedUpdateWithoutServidoresCriadosInput>
+  }
+
+  export type ServidorVinculoUpdateManyWithoutServidorNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutServidorInput, ServidorVinculoUncheckedCreateWithoutServidorInput> | ServidorVinculoCreateWithoutServidorInput[] | ServidorVinculoUncheckedCreateWithoutServidorInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutServidorInput | ServidorVinculoCreateOrConnectWithoutServidorInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutServidorInput | ServidorVinculoUpsertWithWhereUniqueWithoutServidorInput[]
+    createMany?: ServidorVinculoCreateManyServidorInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutServidorInput | ServidorVinculoUpdateWithWhereUniqueWithoutServidorInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutServidorInput | ServidorVinculoUpdateManyWithWhereWithoutServidorInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutServidorNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutServidorInput, ServidorVinculoUncheckedCreateWithoutServidorInput> | ServidorVinculoCreateWithoutServidorInput[] | ServidorVinculoUncheckedCreateWithoutServidorInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutServidorInput | ServidorVinculoCreateOrConnectWithoutServidorInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutServidorInput | ServidorVinculoUpsertWithWhereUniqueWithoutServidorInput[]
+    createMany?: ServidorVinculoCreateManyServidorInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutServidorInput | ServidorVinculoUpdateWithWhereUniqueWithoutServidorInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutServidorInput | ServidorVinculoUpdateManyWithWhereWithoutServidorInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+  }
+
+  export type UsuarioCreateNestedOneWithoutServidorVinculosCriadosInput = {
+    create?: XOR<UsuarioCreateWithoutServidorVinculosCriadosInput, UsuarioUncheckedCreateWithoutServidorVinculosCriadosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutServidorVinculosCriadosInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type ServidorCreateNestedOneWithoutVinculosInput = {
+    create?: XOR<ServidorCreateWithoutVinculosInput, ServidorUncheckedCreateWithoutVinculosInput>
+    connectOrCreate?: ServidorCreateOrConnectWithoutVinculosInput
+    connect?: ServidorWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoCreateNestedOneWithoutServidorVinculosInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutServidorVinculosInput, OrganizacionalOrgaoUncheckedCreateWithoutServidorVinculosInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutServidorVinculosInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
+  export type CargoCreateNestedOneWithoutVinculosInput = {
+    create?: XOR<CargoCreateWithoutVinculosInput, CargoUncheckedCreateWithoutVinculosInput>
+    connectOrCreate?: CargoCreateOrConnectWithoutVinculosInput
+    connect?: CargoWhereUniqueInput
+  }
+
+  export type ServidorRemuneracaoCreateNestedManyWithoutVinculoInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutVinculoInput, ServidorRemuneracaoUncheckedCreateWithoutVinculoInput> | ServidorRemuneracaoCreateWithoutVinculoInput[] | ServidorRemuneracaoUncheckedCreateWithoutVinculoInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutVinculoInput | ServidorRemuneracaoCreateOrConnectWithoutVinculoInput[]
+    createMany?: ServidorRemuneracaoCreateManyVinculoInputEnvelope
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+  }
+
+  export type ServidorRemuneracaoUncheckedCreateNestedManyWithoutVinculoInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutVinculoInput, ServidorRemuneracaoUncheckedCreateWithoutVinculoInput> | ServidorRemuneracaoCreateWithoutVinculoInput[] | ServidorRemuneracaoUncheckedCreateWithoutVinculoInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutVinculoInput | ServidorRemuneracaoCreateOrConnectWithoutVinculoInput[]
+    createMany?: ServidorRemuneracaoCreateManyVinculoInputEnvelope
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+  }
+
+  export type EnumTipoVinculoFieldUpdateOperationsInput = {
+    set?: $Enums.TipoVinculo
+  }
+
+  export type UsuarioUpdateOneWithoutServidorVinculosCriadosNestedInput = {
+    create?: XOR<UsuarioCreateWithoutServidorVinculosCriadosInput, UsuarioUncheckedCreateWithoutServidorVinculosCriadosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutServidorVinculosCriadosInput
+    upsert?: UsuarioUpsertWithoutServidorVinculosCriadosInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutServidorVinculosCriadosInput, UsuarioUpdateWithoutServidorVinculosCriadosInput>, UsuarioUncheckedUpdateWithoutServidorVinculosCriadosInput>
+  }
+
+  export type ServidorUpdateOneRequiredWithoutVinculosNestedInput = {
+    create?: XOR<ServidorCreateWithoutVinculosInput, ServidorUncheckedCreateWithoutVinculosInput>
+    connectOrCreate?: ServidorCreateOrConnectWithoutVinculosInput
+    upsert?: ServidorUpsertWithoutVinculosInput
+    connect?: ServidorWhereUniqueInput
+    update?: XOR<XOR<ServidorUpdateToOneWithWhereWithoutVinculosInput, ServidorUpdateWithoutVinculosInput>, ServidorUncheckedUpdateWithoutVinculosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateOneRequiredWithoutServidorVinculosNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutServidorVinculosInput, OrganizacionalOrgaoUncheckedCreateWithoutServidorVinculosInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutServidorVinculosInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutServidorVinculosInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutServidorVinculosInput, OrganizacionalOrgaoUpdateWithoutServidorVinculosInput>, OrganizacionalOrgaoUncheckedUpdateWithoutServidorVinculosInput>
+  }
+
+  export type CargoUpdateOneRequiredWithoutVinculosNestedInput = {
+    create?: XOR<CargoCreateWithoutVinculosInput, CargoUncheckedCreateWithoutVinculosInput>
+    connectOrCreate?: CargoCreateOrConnectWithoutVinculosInput
+    upsert?: CargoUpsertWithoutVinculosInput
+    connect?: CargoWhereUniqueInput
+    update?: XOR<XOR<CargoUpdateToOneWithWhereWithoutVinculosInput, CargoUpdateWithoutVinculosInput>, CargoUncheckedUpdateWithoutVinculosInput>
+  }
+
+  export type ServidorRemuneracaoUpdateManyWithoutVinculoNestedInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutVinculoInput, ServidorRemuneracaoUncheckedCreateWithoutVinculoInput> | ServidorRemuneracaoCreateWithoutVinculoInput[] | ServidorRemuneracaoUncheckedCreateWithoutVinculoInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutVinculoInput | ServidorRemuneracaoCreateOrConnectWithoutVinculoInput[]
+    upsert?: ServidorRemuneracaoUpsertWithWhereUniqueWithoutVinculoInput | ServidorRemuneracaoUpsertWithWhereUniqueWithoutVinculoInput[]
+    createMany?: ServidorRemuneracaoCreateManyVinculoInputEnvelope
+    set?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    disconnect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    delete?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    update?: ServidorRemuneracaoUpdateWithWhereUniqueWithoutVinculoInput | ServidorRemuneracaoUpdateWithWhereUniqueWithoutVinculoInput[]
+    updateMany?: ServidorRemuneracaoUpdateManyWithWhereWithoutVinculoInput | ServidorRemuneracaoUpdateManyWithWhereWithoutVinculoInput[]
+    deleteMany?: ServidorRemuneracaoScalarWhereInput | ServidorRemuneracaoScalarWhereInput[]
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoNestedInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutVinculoInput, ServidorRemuneracaoUncheckedCreateWithoutVinculoInput> | ServidorRemuneracaoCreateWithoutVinculoInput[] | ServidorRemuneracaoUncheckedCreateWithoutVinculoInput[]
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutVinculoInput | ServidorRemuneracaoCreateOrConnectWithoutVinculoInput[]
+    upsert?: ServidorRemuneracaoUpsertWithWhereUniqueWithoutVinculoInput | ServidorRemuneracaoUpsertWithWhereUniqueWithoutVinculoInput[]
+    createMany?: ServidorRemuneracaoCreateManyVinculoInputEnvelope
+    set?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    disconnect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    delete?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    connect?: ServidorRemuneracaoWhereUniqueInput | ServidorRemuneracaoWhereUniqueInput[]
+    update?: ServidorRemuneracaoUpdateWithWhereUniqueWithoutVinculoInput | ServidorRemuneracaoUpdateWithWhereUniqueWithoutVinculoInput[]
+    updateMany?: ServidorRemuneracaoUpdateManyWithWhereWithoutVinculoInput | ServidorRemuneracaoUpdateManyWithWhereWithoutVinculoInput[]
+    deleteMany?: ServidorRemuneracaoScalarWhereInput | ServidorRemuneracaoScalarWhereInput[]
+  }
+
+  export type UsuarioCreateNestedOneWithoutServidorRemuneracoesCriadasInput = {
+    create?: XOR<UsuarioCreateWithoutServidorRemuneracoesCriadasInput, UsuarioUncheckedCreateWithoutServidorRemuneracoesCriadasInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutServidorRemuneracoesCriadasInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type ServidorVinculoCreateNestedOneWithoutRemuneracoesInput = {
+    create?: XOR<ServidorVinculoCreateWithoutRemuneracoesInput, ServidorVinculoUncheckedCreateWithoutRemuneracoesInput>
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutRemuneracoesInput
+    connect?: ServidorVinculoWhereUniqueInput
+  }
+
+  export type ServidorRemuneracaoItemCreateNestedManyWithoutRemuneracaoInput = {
+    create?: XOR<ServidorRemuneracaoItemCreateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput> | ServidorRemuneracaoItemCreateWithoutRemuneracaoInput[] | ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput[]
+    connectOrCreate?: ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput | ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput[]
+    createMany?: ServidorRemuneracaoItemCreateManyRemuneracaoInputEnvelope
+    connect?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+  }
+
+  export type ServidorRemuneracaoItemUncheckedCreateNestedManyWithoutRemuneracaoInput = {
+    create?: XOR<ServidorRemuneracaoItemCreateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput> | ServidorRemuneracaoItemCreateWithoutRemuneracaoInput[] | ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput[]
+    connectOrCreate?: ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput | ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput[]
+    createMany?: ServidorRemuneracaoItemCreateManyRemuneracaoInputEnvelope
+    connect?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+  }
+
+  export type UsuarioUpdateOneWithoutServidorRemuneracoesCriadasNestedInput = {
+    create?: XOR<UsuarioCreateWithoutServidorRemuneracoesCriadasInput, UsuarioUncheckedCreateWithoutServidorRemuneracoesCriadasInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutServidorRemuneracoesCriadasInput
+    upsert?: UsuarioUpsertWithoutServidorRemuneracoesCriadasInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutServidorRemuneracoesCriadasInput, UsuarioUpdateWithoutServidorRemuneracoesCriadasInput>, UsuarioUncheckedUpdateWithoutServidorRemuneracoesCriadasInput>
+  }
+
+  export type ServidorVinculoUpdateOneRequiredWithoutRemuneracoesNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutRemuneracoesInput, ServidorVinculoUncheckedCreateWithoutRemuneracoesInput>
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutRemuneracoesInput
+    upsert?: ServidorVinculoUpsertWithoutRemuneracoesInput
+    connect?: ServidorVinculoWhereUniqueInput
+    update?: XOR<XOR<ServidorVinculoUpdateToOneWithWhereWithoutRemuneracoesInput, ServidorVinculoUpdateWithoutRemuneracoesInput>, ServidorVinculoUncheckedUpdateWithoutRemuneracoesInput>
+  }
+
+  export type ServidorRemuneracaoItemUpdateManyWithoutRemuneracaoNestedInput = {
+    create?: XOR<ServidorRemuneracaoItemCreateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput> | ServidorRemuneracaoItemCreateWithoutRemuneracaoInput[] | ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput[]
+    connectOrCreate?: ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput | ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput[]
+    upsert?: ServidorRemuneracaoItemUpsertWithWhereUniqueWithoutRemuneracaoInput | ServidorRemuneracaoItemUpsertWithWhereUniqueWithoutRemuneracaoInput[]
+    createMany?: ServidorRemuneracaoItemCreateManyRemuneracaoInputEnvelope
+    set?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    disconnect?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    delete?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    connect?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    update?: ServidorRemuneracaoItemUpdateWithWhereUniqueWithoutRemuneracaoInput | ServidorRemuneracaoItemUpdateWithWhereUniqueWithoutRemuneracaoInput[]
+    updateMany?: ServidorRemuneracaoItemUpdateManyWithWhereWithoutRemuneracaoInput | ServidorRemuneracaoItemUpdateManyWithWhereWithoutRemuneracaoInput[]
+    deleteMany?: ServidorRemuneracaoItemScalarWhereInput | ServidorRemuneracaoItemScalarWhereInput[]
+  }
+
+  export type ServidorRemuneracaoItemUncheckedUpdateManyWithoutRemuneracaoNestedInput = {
+    create?: XOR<ServidorRemuneracaoItemCreateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput> | ServidorRemuneracaoItemCreateWithoutRemuneracaoInput[] | ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput[]
+    connectOrCreate?: ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput | ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput[]
+    upsert?: ServidorRemuneracaoItemUpsertWithWhereUniqueWithoutRemuneracaoInput | ServidorRemuneracaoItemUpsertWithWhereUniqueWithoutRemuneracaoInput[]
+    createMany?: ServidorRemuneracaoItemCreateManyRemuneracaoInputEnvelope
+    set?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    disconnect?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    delete?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    connect?: ServidorRemuneracaoItemWhereUniqueInput | ServidorRemuneracaoItemWhereUniqueInput[]
+    update?: ServidorRemuneracaoItemUpdateWithWhereUniqueWithoutRemuneracaoInput | ServidorRemuneracaoItemUpdateWithWhereUniqueWithoutRemuneracaoInput[]
+    updateMany?: ServidorRemuneracaoItemUpdateManyWithWhereWithoutRemuneracaoInput | ServidorRemuneracaoItemUpdateManyWithWhereWithoutRemuneracaoInput[]
+    deleteMany?: ServidorRemuneracaoItemScalarWhereInput | ServidorRemuneracaoItemScalarWhereInput[]
+  }
+
+  export type ServidorRemuneracaoCreateNestedOneWithoutItensInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutItensInput, ServidorRemuneracaoUncheckedCreateWithoutItensInput>
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutItensInput
+    connect?: ServidorRemuneracaoWhereUniqueInput
+  }
+
+  export type EnumTipoItemRemuneracaoFieldUpdateOperationsInput = {
+    set?: $Enums.TipoItemRemuneracao
+  }
+
+  export type ServidorRemuneracaoUpdateOneRequiredWithoutItensNestedInput = {
+    create?: XOR<ServidorRemuneracaoCreateWithoutItensInput, ServidorRemuneracaoUncheckedCreateWithoutItensInput>
+    connectOrCreate?: ServidorRemuneracaoCreateOrConnectWithoutItensInput
+    upsert?: ServidorRemuneracaoUpsertWithoutItensInput
+    connect?: ServidorRemuneracaoWhereUniqueInput
+    update?: XOR<XOR<ServidorRemuneracaoUpdateToOneWithWhereWithoutItensInput, ServidorRemuneracaoUpdateWithoutItensInput>, ServidorRemuneracaoUncheckedUpdateWithoutItensInput>
+  }
+
+  export type UsuarioCreateNestedOneWithoutCargosInput = {
+    create?: XOR<UsuarioCreateWithoutCargosInput, UsuarioUncheckedCreateWithoutCargosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutCargosInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type OrganizacionalGestorCreateNestedManyWithoutCargoInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutCargoInput, OrganizacionalGestorUncheckedCreateWithoutCargoInput> | OrganizacionalGestorCreateWithoutCargoInput[] | OrganizacionalGestorUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutCargoInput | OrganizacionalGestorCreateOrConnectWithoutCargoInput[]
+    createMany?: OrganizacionalGestorCreateManyCargoInputEnvelope
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+  }
+
+  export type ServidorVinculoCreateNestedManyWithoutCargoInput = {
+    create?: XOR<ServidorVinculoCreateWithoutCargoInput, ServidorVinculoUncheckedCreateWithoutCargoInput> | ServidorVinculoCreateWithoutCargoInput[] | ServidorVinculoUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutCargoInput | ServidorVinculoCreateOrConnectWithoutCargoInput[]
+    createMany?: ServidorVinculoCreateManyCargoInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalGestorUncheckedCreateNestedManyWithoutCargoInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutCargoInput, OrganizacionalGestorUncheckedCreateWithoutCargoInput> | OrganizacionalGestorCreateWithoutCargoInput[] | OrganizacionalGestorUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutCargoInput | OrganizacionalGestorCreateOrConnectWithoutCargoInput[]
+    createMany?: OrganizacionalGestorCreateManyCargoInputEnvelope
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+  }
+
+  export type ServidorVinculoUncheckedCreateNestedManyWithoutCargoInput = {
+    create?: XOR<ServidorVinculoCreateWithoutCargoInput, ServidorVinculoUncheckedCreateWithoutCargoInput> | ServidorVinculoCreateWithoutCargoInput[] | ServidorVinculoUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutCargoInput | ServidorVinculoCreateOrConnectWithoutCargoInput[]
+    createMany?: ServidorVinculoCreateManyCargoInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+  }
+
+  export type EnumTipoCargoFieldUpdateOperationsInput = {
+    set?: $Enums.TipoCargo
+  }
+
+  export type UsuarioUpdateOneWithoutCargosNestedInput = {
+    create?: XOR<UsuarioCreateWithoutCargosInput, UsuarioUncheckedCreateWithoutCargosInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutCargosInput
+    upsert?: UsuarioUpsertWithoutCargosInput
+    disconnect?: UsuarioWhereInput | boolean
+    delete?: UsuarioWhereInput | boolean
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutCargosInput, UsuarioUpdateWithoutCargosInput>, UsuarioUncheckedUpdateWithoutCargosInput>
+  }
+
+  export type OrganizacionalGestorUpdateManyWithoutCargoNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutCargoInput, OrganizacionalGestorUncheckedCreateWithoutCargoInput> | OrganizacionalGestorCreateWithoutCargoInput[] | OrganizacionalGestorUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutCargoInput | OrganizacionalGestorCreateOrConnectWithoutCargoInput[]
+    upsert?: OrganizacionalGestorUpsertWithWhereUniqueWithoutCargoInput | OrganizacionalGestorUpsertWithWhereUniqueWithoutCargoInput[]
+    createMany?: OrganizacionalGestorCreateManyCargoInputEnvelope
+    set?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    delete?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    update?: OrganizacionalGestorUpdateWithWhereUniqueWithoutCargoInput | OrganizacionalGestorUpdateWithWhereUniqueWithoutCargoInput[]
+    updateMany?: OrganizacionalGestorUpdateManyWithWhereWithoutCargoInput | OrganizacionalGestorUpdateManyWithWhereWithoutCargoInput[]
+    deleteMany?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+  }
+
+  export type ServidorVinculoUpdateManyWithoutCargoNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutCargoInput, ServidorVinculoUncheckedCreateWithoutCargoInput> | ServidorVinculoCreateWithoutCargoInput[] | ServidorVinculoUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutCargoInput | ServidorVinculoCreateOrConnectWithoutCargoInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutCargoInput | ServidorVinculoUpsertWithWhereUniqueWithoutCargoInput[]
+    createMany?: ServidorVinculoCreateManyCargoInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutCargoInput | ServidorVinculoUpdateWithWhereUniqueWithoutCargoInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutCargoInput | ServidorVinculoUpdateManyWithWhereWithoutCargoInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateManyWithoutCargoNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutCargoInput, OrganizacionalGestorUncheckedCreateWithoutCargoInput> | OrganizacionalGestorCreateWithoutCargoInput[] | OrganizacionalGestorUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutCargoInput | OrganizacionalGestorCreateOrConnectWithoutCargoInput[]
+    upsert?: OrganizacionalGestorUpsertWithWhereUniqueWithoutCargoInput | OrganizacionalGestorUpsertWithWhereUniqueWithoutCargoInput[]
+    createMany?: OrganizacionalGestorCreateManyCargoInputEnvelope
+    set?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    delete?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    connect?: OrganizacionalGestorWhereUniqueInput | OrganizacionalGestorWhereUniqueInput[]
+    update?: OrganizacionalGestorUpdateWithWhereUniqueWithoutCargoInput | OrganizacionalGestorUpdateWithWhereUniqueWithoutCargoInput[]
+    updateMany?: OrganizacionalGestorUpdateManyWithWhereWithoutCargoInput | OrganizacionalGestorUpdateManyWithWhereWithoutCargoInput[]
+    deleteMany?: OrganizacionalGestorScalarWhereInput | OrganizacionalGestorScalarWhereInput[]
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutCargoNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutCargoInput, ServidorVinculoUncheckedCreateWithoutCargoInput> | ServidorVinculoCreateWithoutCargoInput[] | ServidorVinculoUncheckedCreateWithoutCargoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutCargoInput | ServidorVinculoCreateOrConnectWithoutCargoInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutCargoInput | ServidorVinculoUpsertWithWhereUniqueWithoutCargoInput[]
+    createMany?: ServidorVinculoCreateManyCargoInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutCargoInput | ServidorVinculoUpdateWithWhereUniqueWithoutCargoInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutCargoInput | ServidorVinculoUpdateManyWithWhereWithoutCargoInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+  }
+
   export type UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput = {
     create?: XOR<UsuarioCreateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput>
     connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalOrgaosInput
@@ -59355,10 +67503,24 @@ export namespace Prisma {
     connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
   }
 
-  export type OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput
+  export type OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoAtualInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoAtualInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoAtualInput
     connect?: OrganizacionalGestorWhereUniqueInput
+  }
+
+  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+  }
+
+  export type ServidorVinculoCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<ServidorVinculoCreateWithoutOrgaoInput, ServidorVinculoUncheckedCreateWithoutOrgaoInput> | ServidorVinculoCreateWithoutOrgaoInput[] | ServidorVinculoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutOrgaoInput | ServidorVinculoCreateOrConnectWithoutOrgaoInput[]
+    createMany?: ServidorVinculoCreateManyOrgaoInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
   }
 
   export type OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput = {
@@ -59375,18 +67537,25 @@ export namespace Prisma {
     connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
   }
 
-  export type OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput = {
+  export type OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
+    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput = {
     create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
     connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
     createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
     connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
-  export type OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
-    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
-    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+  export type ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput = {
+    create?: XOR<ServidorVinculoCreateWithoutOrgaoInput, ServidorVinculoUncheckedCreateWithoutOrgaoInput> | ServidorVinculoCreateWithoutOrgaoInput[] | ServidorVinculoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutOrgaoInput | ServidorVinculoCreateOrConnectWithoutOrgaoInput[]
+    createMany?: ServidorVinculoCreateManyOrgaoInputEnvelope
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
   }
 
   export type OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput = {
@@ -59401,13 +67570,6 @@ export namespace Prisma {
     connectOrCreate?: OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput | OrganizacionalTelefoneCreateOrConnectWithoutOrgaoInput[]
     createMany?: OrganizacionalTelefoneCreateManyOrgaoInputEnvelope
     connect?: OrganizacionalTelefoneWhereUniqueInput | OrganizacionalTelefoneWhereUniqueInput[]
-  }
-
-  export type OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput = {
-    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
-    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
-    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
-    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
   export type EnumOrganizacionalTipoFieldUpdateOperationsInput = {
@@ -59448,14 +67610,42 @@ export namespace Prisma {
     deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
   }
 
-  export type OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput = {
-    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
-    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput
-    upsert?: OrganizacionalGestorUpsertWithoutOrgaoResponsavelInput
+  export type OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput = {
+    create?: XOR<OrganizacionalGestorCreateWithoutOrgaoAtualInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoAtualInput>
+    connectOrCreate?: OrganizacionalGestorCreateOrConnectWithoutOrgaoAtualInput
+    upsert?: OrganizacionalGestorUpsertWithoutOrgaoAtualInput
     disconnect?: OrganizacionalGestorWhereInput | boolean
     delete?: OrganizacionalGestorWhereInput | boolean
     connect?: OrganizacionalGestorWhereUniqueInput
-    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoResponsavelInput, OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput>, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
+    update?: XOR<XOR<OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoAtualInput, OrganizacionalGestorUpdateWithoutOrgaoAtualInput>, OrganizacionalGestorUncheckedUpdateWithoutOrgaoAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
+    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
+    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
+    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type ServidorVinculoUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutOrgaoInput, ServidorVinculoUncheckedCreateWithoutOrgaoInput> | ServidorVinculoCreateWithoutOrgaoInput[] | ServidorVinculoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutOrgaoInput | ServidorVinculoCreateOrConnectWithoutOrgaoInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutOrgaoInput | ServidorVinculoUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: ServidorVinculoCreateManyOrgaoInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutOrgaoInput | ServidorVinculoUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutOrgaoInput | ServidorVinculoUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
   }
 
   export type OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput = {
@@ -59486,7 +67676,21 @@ export namespace Prisma {
     deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
   }
 
-  export type OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput = {
+  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
+    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput[]
+    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
+    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
+    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput[]
+    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput[]
+    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput = {
     create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
     connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
     upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
@@ -59500,18 +67704,18 @@ export namespace Prisma {
     deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
-  export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutOrgaoPaiInput, OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput> | OrganizacionalOrgaoCreateWithoutOrgaoPaiInput[] | OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput[]
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput | OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput[]
-    upsert?: OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput[]
-    createMany?: OrganizacionalOrgaoCreateManyOrgaoPaiInputEnvelope
-    set?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    disconnect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    delete?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    connect?: OrganizacionalOrgaoWhereUniqueInput | OrganizacionalOrgaoWhereUniqueInput[]
-    update?: OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateWithWhereUniqueWithoutOrgaoPaiInput[]
-    updateMany?: OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput | OrganizacionalOrgaoUpdateManyWithWhereWithoutOrgaoPaiInput[]
-    deleteMany?: OrganizacionalOrgaoScalarWhereInput | OrganizacionalOrgaoScalarWhereInput[]
+  export type ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput = {
+    create?: XOR<ServidorVinculoCreateWithoutOrgaoInput, ServidorVinculoUncheckedCreateWithoutOrgaoInput> | ServidorVinculoCreateWithoutOrgaoInput[] | ServidorVinculoUncheckedCreateWithoutOrgaoInput[]
+    connectOrCreate?: ServidorVinculoCreateOrConnectWithoutOrgaoInput | ServidorVinculoCreateOrConnectWithoutOrgaoInput[]
+    upsert?: ServidorVinculoUpsertWithWhereUniqueWithoutOrgaoInput | ServidorVinculoUpsertWithWhereUniqueWithoutOrgaoInput[]
+    createMany?: ServidorVinculoCreateManyOrgaoInputEnvelope
+    set?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    disconnect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    delete?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    connect?: ServidorVinculoWhereUniqueInput | ServidorVinculoWhereUniqueInput[]
+    update?: ServidorVinculoUpdateWithWhereUniqueWithoutOrgaoInput | ServidorVinculoUpdateWithWhereUniqueWithoutOrgaoInput[]
+    updateMany?: ServidorVinculoUpdateManyWithWhereWithoutOrgaoInput | ServidorVinculoUpdateManyWithWhereWithoutOrgaoInput[]
+    deleteMany?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
   }
 
   export type OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput = {
@@ -59540,20 +67744,6 @@ export namespace Prisma {
     update?: OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalTelefoneUpdateWithWhereUniqueWithoutOrgaoInput[]
     updateMany?: OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalTelefoneUpdateManyWithWhereWithoutOrgaoInput[]
     deleteMany?: OrganizacionalTelefoneScalarWhereInput | OrganizacionalTelefoneScalarWhereInput[]
-  }
-
-  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput = {
-    create?: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput> | OrganizacionalOrgaoGestorCreateWithoutOrgaoInput[] | OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput[]
-    connectOrCreate?: OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput | OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput[]
-    upsert?: OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput[]
-    createMany?: OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope
-    set?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
-    disconnect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
-    delete?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
-    connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
-    update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput[]
-    updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput[]
-    deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
   export type OrganizacionalOrgaoCreateNestedOneWithoutGestoresInput = {
@@ -59606,10 +67796,10 @@ export namespace Prisma {
     connect?: UsuarioWhereUniqueInput
   }
 
-  export type OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
-    connect?: OrganizacionalOrgaoWhereUniqueInput
+  export type CargoCreateNestedOneWithoutGestoresInput = {
+    create?: XOR<CargoCreateWithoutGestoresInput, CargoUncheckedCreateWithoutGestoresInput>
+    connectOrCreate?: CargoCreateOrConnectWithoutGestoresInput
+    connect?: CargoWhereUniqueInput
   }
 
   export type OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput = {
@@ -59619,7 +67809,7 @@ export namespace Prisma {
     connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
-  export type OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput = {
+  export type OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput = {
     create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
     connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
     connect?: OrganizacionalOrgaoWhereUniqueInput
@@ -59632,6 +67822,12 @@ export namespace Prisma {
     connect?: OrganizacionalOrgaoGestorWhereUniqueInput | OrganizacionalOrgaoGestorWhereUniqueInput[]
   }
 
+  export type OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+  }
+
   export type UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput = {
     create?: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
     connectOrCreate?: UsuarioCreateOrConnectWithoutOrganizacionalGestoresInput
@@ -59642,14 +67838,12 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutOrganizacionalGestoresInput, UsuarioUpdateWithoutOrganizacionalGestoresInput>, UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput>
   }
 
-  export type OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput = {
-    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
-    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
-    upsert?: OrganizacionalOrgaoUpsertWithoutGestorAtualInput
-    disconnect?: OrganizacionalOrgaoWhereInput | boolean
-    delete?: OrganizacionalOrgaoWhereInput | boolean
-    connect?: OrganizacionalOrgaoWhereUniqueInput
-    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput, OrganizacionalOrgaoUpdateWithoutGestorAtualInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
+  export type CargoUpdateOneRequiredWithoutGestoresNestedInput = {
+    create?: XOR<CargoCreateWithoutGestoresInput, CargoUncheckedCreateWithoutGestoresInput>
+    connectOrCreate?: CargoCreateOrConnectWithoutGestoresInput
+    upsert?: CargoUpsertWithoutGestoresInput
+    connect?: CargoWhereUniqueInput
+    update?: XOR<XOR<CargoUpdateToOneWithWhereWithoutGestoresInput, CargoUpdateWithoutGestoresInput>, CargoUncheckedUpdateWithoutGestoresInput>
   }
 
   export type OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput = {
@@ -59666,7 +67860,7 @@ export namespace Prisma {
     deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
   }
 
-  export type OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput = {
+  export type OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput = {
     create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
     connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
     upsert?: OrganizacionalOrgaoUpsertWithoutGestorAtualInput
@@ -59688,6 +67882,16 @@ export namespace Prisma {
     update?: OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput | OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput[]
     updateMany?: OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput | OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput[]
     deleteMany?: OrganizacionalOrgaoGestorScalarWhereInput | OrganizacionalOrgaoGestorScalarWhereInput[]
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput = {
+    create?: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+    connectOrCreate?: OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput
+    upsert?: OrganizacionalOrgaoUpsertWithoutGestorAtualInput
+    disconnect?: OrganizacionalOrgaoWhereInput | boolean
+    delete?: OrganizacionalOrgaoWhereInput | boolean
+    connect?: OrganizacionalOrgaoWhereUniqueInput
+    update?: XOR<XOR<OrganizacionalOrgaoUpdateToOneWithWhereWithoutGestorAtualInput, OrganizacionalOrgaoUpdateWithoutGestorAtualInput>, OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput>
   }
 
   export type UsuarioCreateNestedOneWithoutOrganizacionalEnderecosInput = {
@@ -60333,6 +68537,57 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type NestedEnumTipoVinculoFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoVinculo | EnumTipoVinculoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoVinculo[]
+    notIn?: $Enums.TipoVinculo[]
+    not?: NestedEnumTipoVinculoFilter<$PrismaModel> | $Enums.TipoVinculo
+  }
+
+  export type NestedEnumTipoVinculoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoVinculo | EnumTipoVinculoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoVinculo[]
+    notIn?: $Enums.TipoVinculo[]
+    not?: NestedEnumTipoVinculoWithAggregatesFilter<$PrismaModel> | $Enums.TipoVinculo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoVinculoFilter<$PrismaModel>
+    _max?: NestedEnumTipoVinculoFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTipoItemRemuneracaoFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoItemRemuneracao | EnumTipoItemRemuneracaoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoItemRemuneracao[]
+    notIn?: $Enums.TipoItemRemuneracao[]
+    not?: NestedEnumTipoItemRemuneracaoFilter<$PrismaModel> | $Enums.TipoItemRemuneracao
+  }
+
+  export type NestedEnumTipoItemRemuneracaoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoItemRemuneracao | EnumTipoItemRemuneracaoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoItemRemuneracao[]
+    notIn?: $Enums.TipoItemRemuneracao[]
+    not?: NestedEnumTipoItemRemuneracaoWithAggregatesFilter<$PrismaModel> | $Enums.TipoItemRemuneracao
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoItemRemuneracaoFilter<$PrismaModel>
+    _max?: NestedEnumTipoItemRemuneracaoFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTipoCargoFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoCargo | EnumTipoCargoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoCargo[]
+    notIn?: $Enums.TipoCargo[]
+    not?: NestedEnumTipoCargoFilter<$PrismaModel> | $Enums.TipoCargo
+  }
+
+  export type NestedEnumTipoCargoWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TipoCargo | EnumTipoCargoFieldRefInput<$PrismaModel>
+    in?: $Enums.TipoCargo[]
+    notIn?: $Enums.TipoCargo[]
+    not?: NestedEnumTipoCargoWithAggregatesFilter<$PrismaModel> | $Enums.TipoCargo
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTipoCargoFilter<$PrismaModel>
+    _max?: NestedEnumTipoCargoFilter<$PrismaModel>
+  }
+
   export type NestedEnumOrganizacionalTipoFilter<$PrismaModel = never> = {
     equals?: $Enums.OrganizacionalTipo | EnumOrganizacionalTipoFieldRefInput<$PrismaModel>
     in?: $Enums.OrganizacionalTipo[]
@@ -60395,6 +68650,50 @@ export namespace Prisma {
   export type ClienteCreateOrConnectWithoutUsuariosInput = {
     where: ClienteWhereUniqueInput
     create: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+  }
+
+  export type CargoCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    gestores?: OrganizacionalGestorCreateNestedManyWithoutCargoInput
+    vinculos?: ServidorVinculoCreateNestedManyWithoutCargoInput
+  }
+
+  export type CargoUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutCargoInput
+    vinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutCargoInput
+  }
+
+  export type CargoCreateOrConnectWithoutUsuarioInput = {
+    where: CargoWhereUniqueInput
+    create: XOR<CargoCreateWithoutUsuarioInput, CargoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type CargoCreateManyUsuarioInputEnvelope = {
+    data: CargoCreateManyUsuarioInput | CargoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
   }
 
   export type FaleConoscoConfigCreateWithoutUsuarioInput = {
@@ -60724,10 +69023,11 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutUsuarioInput = {
@@ -60746,9 +69046,10 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutUsuarioInput = {
@@ -60765,7 +69066,6 @@ export namespace Prisma {
     id?: string
     clienteId: string
     nome: string
-    cargo: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -60775,15 +69075,16 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    cargo: CargoCreateNestedOneWithoutGestoresInput
     orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
+    orgaoAtual?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
   }
 
   export type OrganizacionalGestorUncheckedCreateWithoutUsuarioInput = {
     id?: string
     clienteId: string
     nome: string
-    cargo: string
+    cargoId: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -60793,8 +69094,8 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
     orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
   }
 
   export type OrganizacionalGestorCreateOrConnectWithoutUsuarioInput = {
@@ -60884,6 +69185,120 @@ export namespace Prisma {
 
   export type OrganizacionalTelefoneCreateManyUsuarioInputEnvelope = {
     data: OrganizacionalTelefoneCreateManyUsuarioInput | OrganizacionalTelefoneCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ServidorCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    vinculos?: ServidorVinculoCreateNestedManyWithoutServidorInput
+  }
+
+  export type ServidorUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    vinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutServidorInput
+  }
+
+  export type ServidorCreateOrConnectWithoutUsuarioInput = {
+    where: ServidorWhereUniqueInput
+    create: XOR<ServidorCreateWithoutUsuarioInput, ServidorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type ServidorCreateManyUsuarioInputEnvelope = {
+    data: ServidorCreateManyUsuarioInput | ServidorCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ServidorVinculoCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    servidor: ServidorCreateNestedOneWithoutVinculosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutServidorVinculosInput
+    cargo: CargoCreateNestedOneWithoutVinculosInput
+    remuneracoes?: ServidorRemuneracaoCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    servidorId: string
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoCreateOrConnectWithoutUsuarioInput = {
+    where: ServidorVinculoWhereUniqueInput
+    create: XOR<ServidorVinculoCreateWithoutUsuarioInput, ServidorVinculoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type ServidorVinculoCreateManyUsuarioInputEnvelope = {
+    data: ServidorVinculoCreateManyUsuarioInput | ServidorVinculoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ServidorRemuneracaoCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    vinculo: ServidorVinculoCreateNestedOneWithoutRemuneracoesInput
+    itens?: ServidorRemuneracaoItemCreateNestedManyWithoutRemuneracaoInput
+  }
+
+  export type ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput = {
+    id?: string
+    clienteId: string
+    vinculoId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    itens?: ServidorRemuneracaoItemUncheckedCreateNestedManyWithoutRemuneracaoInput
+  }
+
+  export type ServidorRemuneracaoCreateOrConnectWithoutUsuarioInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    create: XOR<ServidorRemuneracaoCreateWithoutUsuarioInput, ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type ServidorRemuneracaoCreateManyUsuarioInputEnvelope = {
+    data: ServidorRemuneracaoCreateManyUsuarioInput | ServidorRemuneracaoCreateManyUsuarioInput[]
     skipDuplicates?: boolean
   }
 
@@ -61006,6 +69421,41 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedUpdateManyWithoutClienteNestedInput
     liquidacores?: LiquidacaoUncheckedUpdateManyWithoutClienteNestedInput
     despesas?: DespesaUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type CargoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: CargoWhereUniqueInput
+    update: XOR<CargoUpdateWithoutUsuarioInput, CargoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<CargoCreateWithoutUsuarioInput, CargoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type CargoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: CargoWhereUniqueInput
+    data: XOR<CargoUpdateWithoutUsuarioInput, CargoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type CargoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: CargoScalarWhereInput
+    data: XOR<CargoUpdateManyMutationInput, CargoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type CargoScalarWhereInput = {
+    AND?: CargoScalarWhereInput | CargoScalarWhereInput[]
+    OR?: CargoScalarWhereInput[]
+    NOT?: CargoScalarWhereInput | CargoScalarWhereInput[]
+    id?: StringFilter<"Cargo"> | string
+    clienteId?: StringFilter<"Cargo"> | string
+    usuarioId?: StringNullableFilter<"Cargo"> | string | null
+    nome?: StringFilter<"Cargo"> | string
+    simbolo?: StringNullableFilter<"Cargo"> | string | null
+    tipo?: EnumTipoCargoFilter<"Cargo"> | $Enums.TipoCargo
+    atribuicoes?: StringNullableFilter<"Cargo"> | string | null
+    baseLegal?: StringNullableFilter<"Cargo"> | string | null
+    cargaHoraria?: IntNullableFilter<"Cargo"> | number | null
+    ativo?: BoolFilter<"Cargo"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Cargo"> | Date | string | null
+    criadoEm?: DateTimeFilter<"Cargo"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Cargo"> | Date | string
   }
 
   export type FaleConoscoConfigUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -61323,7 +69773,7 @@ export namespace Prisma {
     clienteId?: StringFilter<"OrganizacionalGestor"> | string
     usuarioId?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     nome?: StringFilter<"OrganizacionalGestor"> | string
-    cargo?: StringFilter<"OrganizacionalGestor"> | string
+    cargoId?: StringFilter<"OrganizacionalGestor"> | string
     email?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     telefone?: StringNullableFilter<"OrganizacionalGestor"> | string | null
     fotoUrl?: StringNullableFilter<"OrganizacionalGestor"> | string | null
@@ -61405,6 +69855,105 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFilter<"OrganizacionalTelefone"> | Date | string
   }
 
+  export type ServidorUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: ServidorWhereUniqueInput
+    update: XOR<ServidorUpdateWithoutUsuarioInput, ServidorUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<ServidorCreateWithoutUsuarioInput, ServidorUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type ServidorUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: ServidorWhereUniqueInput
+    data: XOR<ServidorUpdateWithoutUsuarioInput, ServidorUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type ServidorUpdateManyWithWhereWithoutUsuarioInput = {
+    where: ServidorScalarWhereInput
+    data: XOR<ServidorUpdateManyMutationInput, ServidorUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type ServidorScalarWhereInput = {
+    AND?: ServidorScalarWhereInput | ServidorScalarWhereInput[]
+    OR?: ServidorScalarWhereInput[]
+    NOT?: ServidorScalarWhereInput | ServidorScalarWhereInput[]
+    id?: StringFilter<"Servidor"> | string
+    clienteId?: StringFilter<"Servidor"> | string
+    usuarioId?: StringNullableFilter<"Servidor"> | string | null
+    nome?: StringFilter<"Servidor"> | string
+    cpf?: StringNullableFilter<"Servidor"> | string | null
+    matricula?: StringNullableFilter<"Servidor"> | string | null
+    ativo?: BoolFilter<"Servidor"> | boolean
+    criadoEm?: DateTimeFilter<"Servidor"> | Date | string
+    atualizadoEm?: DateTimeFilter<"Servidor"> | Date | string
+    excluidoEm?: DateTimeNullableFilter<"Servidor"> | Date | string | null
+  }
+
+  export type ServidorVinculoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: ServidorVinculoWhereUniqueInput
+    update: XOR<ServidorVinculoUpdateWithoutUsuarioInput, ServidorVinculoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<ServidorVinculoCreateWithoutUsuarioInput, ServidorVinculoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type ServidorVinculoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: ServidorVinculoWhereUniqueInput
+    data: XOR<ServidorVinculoUpdateWithoutUsuarioInput, ServidorVinculoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type ServidorVinculoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: ServidorVinculoScalarWhereInput
+    data: XOR<ServidorVinculoUpdateManyMutationInput, ServidorVinculoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type ServidorVinculoScalarWhereInput = {
+    AND?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+    OR?: ServidorVinculoScalarWhereInput[]
+    NOT?: ServidorVinculoScalarWhereInput | ServidorVinculoScalarWhereInput[]
+    id?: StringFilter<"ServidorVinculo"> | string
+    clienteId?: StringFilter<"ServidorVinculo"> | string
+    usuarioId?: StringNullableFilter<"ServidorVinculo"> | string | null
+    servidorId?: StringFilter<"ServidorVinculo"> | string
+    orgaoId?: StringFilter<"ServidorVinculo"> | string
+    cargoId?: StringFilter<"ServidorVinculo"> | string
+    tipoVinculo?: EnumTipoVinculoFilter<"ServidorVinculo"> | $Enums.TipoVinculo
+    cargaHoraria?: IntNullableFilter<"ServidorVinculo"> | number | null
+    inicio?: DateTimeFilter<"ServidorVinculo"> | Date | string
+    fim?: DateTimeNullableFilter<"ServidorVinculo"> | Date | string | null
+    ativo?: BoolFilter<"ServidorVinculo"> | boolean
+  }
+
+  export type ServidorRemuneracaoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    update: XOR<ServidorRemuneracaoUpdateWithoutUsuarioInput, ServidorRemuneracaoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<ServidorRemuneracaoCreateWithoutUsuarioInput, ServidorRemuneracaoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type ServidorRemuneracaoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    data: XOR<ServidorRemuneracaoUpdateWithoutUsuarioInput, ServidorRemuneracaoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type ServidorRemuneracaoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: ServidorRemuneracaoScalarWhereInput
+    data: XOR<ServidorRemuneracaoUpdateManyMutationInput, ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type ServidorRemuneracaoScalarWhereInput = {
+    AND?: ServidorRemuneracaoScalarWhereInput | ServidorRemuneracaoScalarWhereInput[]
+    OR?: ServidorRemuneracaoScalarWhereInput[]
+    NOT?: ServidorRemuneracaoScalarWhereInput | ServidorRemuneracaoScalarWhereInput[]
+    id?: StringFilter<"ServidorRemuneracao"> | string
+    clienteId?: StringFilter<"ServidorRemuneracao"> | string
+    usuarioId?: StringNullableFilter<"ServidorRemuneracao"> | string | null
+    vinculoId?: StringFilter<"ServidorRemuneracao"> | string
+    ano?: IntFilter<"ServidorRemuneracao"> | number
+    mes?: IntFilter<"ServidorRemuneracao"> | number
+    remuneracaoBruta?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFilter<"ServidorRemuneracao"> | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFilter<"ServidorRemuneracao"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"ServidorRemuneracao"> | Date | string | null
+    criadoEm?: DateTimeFilter<"ServidorRemuneracao"> | Date | string
+  }
+
   export type EnderecoOrgaoUpsertWithWhereUniqueWithoutUsuarioInput = {
     where: EnderecoOrgaoWhereUniqueInput
     update: XOR<EnderecoOrgaoUpdateWithoutUsuarioInput, EnderecoOrgaoUncheckedUpdateWithoutUsuarioInput>
@@ -61479,6 +70028,7 @@ export namespace Prisma {
     perfil?: $Enums.PerfilUsuario
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -61490,6 +70040,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -61504,6 +70057,7 @@ export namespace Prisma {
     perfil?: $Enums.PerfilUsuario
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -61515,6 +70069,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -62177,6 +70734,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -62188,6 +70746,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
@@ -62202,6 +70763,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -62213,6 +70775,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
@@ -62296,6 +70861,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -62307,6 +70873,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -62321,6 +70890,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -62332,6 +70902,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -62883,6 +71456,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
@@ -62893,6 +71467,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -62908,6 +71485,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
@@ -62918,6 +71496,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -63136,6 +71717,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
@@ -63146,6 +71728,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -63161,6 +71746,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -63171,6 +71757,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -63265,6 +71854,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -63275,6 +71865,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -63290,6 +71883,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -63300,6 +71894,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -63505,6 +72102,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -63515,6 +72113,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -63530,6 +72131,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -63540,6 +72142,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -66711,6 +75316,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
@@ -66721,6 +75327,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -66736,6 +75345,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
@@ -66746,6 +75356,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -66830,6 +75443,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
@@ -66840,6 +75454,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -66855,6 +75472,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -66865,6 +75483,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -66927,6 +75548,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
@@ -66937,6 +75559,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -66952,6 +75577,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
     empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
@@ -66962,6 +75588,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -67076,6 +75705,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
@@ -67086,6 +75716,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -67101,6 +75734,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
     empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -67111,6 +75745,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -67267,6 +75904,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -67277,6 +75915,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -67292,6 +75933,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -67302,6 +75944,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -67576,6 +76221,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -67586,6 +76232,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -67601,6 +76250,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -67611,6 +76261,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -67870,6 +76523,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -67880,6 +76534,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -67895,6 +76552,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -67905,6 +76563,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -68076,6 +76737,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -68086,6 +76748,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -68101,6 +76766,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -68111,6 +76777,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -68263,6 +76932,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -68273,6 +76943,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -68288,6 +76961,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -68298,6 +76972,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -68468,6 +77145,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -68478,6 +77156,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -68493,6 +77174,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -68503,11 +77185,975 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
-  export type UsuarioCreateWithoutOrganizacionalOrgaosInput = {
+  export type UsuarioCreateWithoutServidoresCriadosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutServidoresCriadosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutServidoresCriadosInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutServidoresCriadosInput, UsuarioUncheckedCreateWithoutServidoresCriadosInput>
+  }
+
+  export type ServidorVinculoCreateWithoutServidorInput = {
+    id?: string
+    clienteId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    usuario?: UsuarioCreateNestedOneWithoutServidorVinculosCriadosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutServidorVinculosInput
+    cargo: CargoCreateNestedOneWithoutVinculosInput
+    remuneracoes?: ServidorRemuneracaoCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoUncheckedCreateWithoutServidorInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoCreateOrConnectWithoutServidorInput = {
+    where: ServidorVinculoWhereUniqueInput
+    create: XOR<ServidorVinculoCreateWithoutServidorInput, ServidorVinculoUncheckedCreateWithoutServidorInput>
+  }
+
+  export type ServidorVinculoCreateManyServidorInputEnvelope = {
+    data: ServidorVinculoCreateManyServidorInput | ServidorVinculoCreateManyServidorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioUpsertWithoutServidoresCriadosInput = {
+    update: XOR<UsuarioUpdateWithoutServidoresCriadosInput, UsuarioUncheckedUpdateWithoutServidoresCriadosInput>
+    create: XOR<UsuarioCreateWithoutServidoresCriadosInput, UsuarioUncheckedCreateWithoutServidoresCriadosInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutServidoresCriadosInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutServidoresCriadosInput, UsuarioUncheckedUpdateWithoutServidoresCriadosInput>
+  }
+
+  export type UsuarioUpdateWithoutServidoresCriadosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutServidoresCriadosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type ServidorVinculoUpsertWithWhereUniqueWithoutServidorInput = {
+    where: ServidorVinculoWhereUniqueInput
+    update: XOR<ServidorVinculoUpdateWithoutServidorInput, ServidorVinculoUncheckedUpdateWithoutServidorInput>
+    create: XOR<ServidorVinculoCreateWithoutServidorInput, ServidorVinculoUncheckedCreateWithoutServidorInput>
+  }
+
+  export type ServidorVinculoUpdateWithWhereUniqueWithoutServidorInput = {
+    where: ServidorVinculoWhereUniqueInput
+    data: XOR<ServidorVinculoUpdateWithoutServidorInput, ServidorVinculoUncheckedUpdateWithoutServidorInput>
+  }
+
+  export type ServidorVinculoUpdateManyWithWhereWithoutServidorInput = {
+    where: ServidorVinculoScalarWhereInput
+    data: XOR<ServidorVinculoUpdateManyMutationInput, ServidorVinculoUncheckedUpdateManyWithoutServidorInput>
+  }
+
+  export type UsuarioCreateWithoutServidorVinculosCriadosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutServidorVinculosCriadosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutServidorVinculosCriadosInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutServidorVinculosCriadosInput, UsuarioUncheckedCreateWithoutServidorVinculosCriadosInput>
+  }
+
+  export type ServidorCreateWithoutVinculosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+    usuario?: UsuarioCreateNestedOneWithoutServidoresCriadosInput
+  }
+
+  export type ServidorUncheckedCreateWithoutVinculosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+  }
+
+  export type ServidorCreateOrConnectWithoutVinculosInput = {
+    where: ServidorWhereUniqueInput
+    create: XOR<ServidorCreateWithoutVinculosInput, ServidorUncheckedCreateWithoutVinculosInput>
+  }
+
+  export type OrganizacionalOrgaoCreateWithoutServidorVinculosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutServidorVinculosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    gestorAtualId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutServidorVinculosInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutServidorVinculosInput, OrganizacionalOrgaoUncheckedCreateWithoutServidorVinculosInput>
+  }
+
+  export type CargoCreateWithoutVinculosInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutCargosInput
+    gestores?: OrganizacionalGestorCreateNestedManyWithoutCargoInput
+  }
+
+  export type CargoUncheckedCreateWithoutVinculosInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    gestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutCargoInput
+  }
+
+  export type CargoCreateOrConnectWithoutVinculosInput = {
+    where: CargoWhereUniqueInput
+    create: XOR<CargoCreateWithoutVinculosInput, CargoUncheckedCreateWithoutVinculosInput>
+  }
+
+  export type ServidorRemuneracaoCreateWithoutVinculoInput = {
+    id?: string
+    clienteId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutServidorRemuneracoesCriadasInput
+    itens?: ServidorRemuneracaoItemCreateNestedManyWithoutRemuneracaoInput
+  }
+
+  export type ServidorRemuneracaoUncheckedCreateWithoutVinculoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    itens?: ServidorRemuneracaoItemUncheckedCreateNestedManyWithoutRemuneracaoInput
+  }
+
+  export type ServidorRemuneracaoCreateOrConnectWithoutVinculoInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    create: XOR<ServidorRemuneracaoCreateWithoutVinculoInput, ServidorRemuneracaoUncheckedCreateWithoutVinculoInput>
+  }
+
+  export type ServidorRemuneracaoCreateManyVinculoInputEnvelope = {
+    data: ServidorRemuneracaoCreateManyVinculoInput | ServidorRemuneracaoCreateManyVinculoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioUpsertWithoutServidorVinculosCriadosInput = {
+    update: XOR<UsuarioUpdateWithoutServidorVinculosCriadosInput, UsuarioUncheckedUpdateWithoutServidorVinculosCriadosInput>
+    create: XOR<UsuarioCreateWithoutServidorVinculosCriadosInput, UsuarioUncheckedCreateWithoutServidorVinculosCriadosInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutServidorVinculosCriadosInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutServidorVinculosCriadosInput, UsuarioUncheckedUpdateWithoutServidorVinculosCriadosInput>
+  }
+
+  export type UsuarioUpdateWithoutServidorVinculosCriadosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutServidorVinculosCriadosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type ServidorUpsertWithoutVinculosInput = {
+    update: XOR<ServidorUpdateWithoutVinculosInput, ServidorUncheckedUpdateWithoutVinculosInput>
+    create: XOR<ServidorCreateWithoutVinculosInput, ServidorUncheckedCreateWithoutVinculosInput>
+    where?: ServidorWhereInput
+  }
+
+  export type ServidorUpdateToOneWithWhereWithoutVinculosInput = {
+    where?: ServidorWhereInput
+    data: XOR<ServidorUpdateWithoutVinculosInput, ServidorUncheckedUpdateWithoutVinculosInput>
+  }
+
+  export type ServidorUpdateWithoutVinculosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    usuario?: UsuarioUpdateOneWithoutServidoresCriadosNestedInput
+  }
+
+  export type ServidorUncheckedUpdateWithoutVinculosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type OrganizacionalOrgaoUpsertWithoutServidorVinculosInput = {
+    update: XOR<OrganizacionalOrgaoUpdateWithoutServidorVinculosInput, OrganizacionalOrgaoUncheckedUpdateWithoutServidorVinculosInput>
+    create: XOR<OrganizacionalOrgaoCreateWithoutServidorVinculosInput, OrganizacionalOrgaoUncheckedCreateWithoutServidorVinculosInput>
+    where?: OrganizacionalOrgaoWhereInput
+  }
+
+  export type OrganizacionalOrgaoUpdateToOneWithWhereWithoutServidorVinculosInput = {
+    where?: OrganizacionalOrgaoWhereInput
+    data: XOR<OrganizacionalOrgaoUpdateWithoutServidorVinculosInput, OrganizacionalOrgaoUncheckedUpdateWithoutServidorVinculosInput>
+  }
+
+  export type OrganizacionalOrgaoUpdateWithoutServidorVinculosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
+    orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
+    subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedUpdateWithoutServidorVinculosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    sigla?: NullableStringFieldUpdateOperationsInput | string | null
+    descricao?: NullableStringFieldUpdateOperationsInput | string | null
+    competencias?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumOrganizacionalTipoFieldUpdateOperationsInput | $Enums.OrganizacionalTipo
+    orgaoPaiId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorAtualId?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type CargoUpsertWithoutVinculosInput = {
+    update: XOR<CargoUpdateWithoutVinculosInput, CargoUncheckedUpdateWithoutVinculosInput>
+    create: XOR<CargoCreateWithoutVinculosInput, CargoUncheckedCreateWithoutVinculosInput>
+    where?: CargoWhereInput
+  }
+
+  export type CargoUpdateToOneWithWhereWithoutVinculosInput = {
+    where?: CargoWhereInput
+    data: XOR<CargoUpdateWithoutVinculosInput, CargoUncheckedUpdateWithoutVinculosInput>
+  }
+
+  export type CargoUpdateWithoutVinculosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutCargosNestedInput
+    gestores?: OrganizacionalGestorUpdateManyWithoutCargoNestedInput
+  }
+
+  export type CargoUncheckedUpdateWithoutVinculosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutCargoNestedInput
+  }
+
+  export type ServidorRemuneracaoUpsertWithWhereUniqueWithoutVinculoInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    update: XOR<ServidorRemuneracaoUpdateWithoutVinculoInput, ServidorRemuneracaoUncheckedUpdateWithoutVinculoInput>
+    create: XOR<ServidorRemuneracaoCreateWithoutVinculoInput, ServidorRemuneracaoUncheckedCreateWithoutVinculoInput>
+  }
+
+  export type ServidorRemuneracaoUpdateWithWhereUniqueWithoutVinculoInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    data: XOR<ServidorRemuneracaoUpdateWithoutVinculoInput, ServidorRemuneracaoUncheckedUpdateWithoutVinculoInput>
+  }
+
+  export type ServidorRemuneracaoUpdateManyWithWhereWithoutVinculoInput = {
+    where: ServidorRemuneracaoScalarWhereInput
+    data: XOR<ServidorRemuneracaoUpdateManyMutationInput, ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoInput>
+  }
+
+  export type UsuarioCreateWithoutServidorRemuneracoesCriadasInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutServidorRemuneracoesCriadasInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutServidorRemuneracoesCriadasInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutServidorRemuneracoesCriadasInput, UsuarioUncheckedCreateWithoutServidorRemuneracoesCriadasInput>
+  }
+
+  export type ServidorVinculoCreateWithoutRemuneracoesInput = {
+    id?: string
+    clienteId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    usuario?: UsuarioCreateNestedOneWithoutServidorVinculosCriadosInput
+    servidor: ServidorCreateNestedOneWithoutVinculosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutServidorVinculosInput
+    cargo: CargoCreateNestedOneWithoutVinculosInput
+  }
+
+  export type ServidorVinculoUncheckedCreateWithoutRemuneracoesInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+  }
+
+  export type ServidorVinculoCreateOrConnectWithoutRemuneracoesInput = {
+    where: ServidorVinculoWhereUniqueInput
+    create: XOR<ServidorVinculoCreateWithoutRemuneracoesInput, ServidorVinculoUncheckedCreateWithoutRemuneracoesInput>
+  }
+
+  export type ServidorRemuneracaoItemCreateWithoutRemuneracaoInput = {
+    id?: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput = {
+    id?: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemCreateOrConnectWithoutRemuneracaoInput = {
+    where: ServidorRemuneracaoItemWhereUniqueInput
+    create: XOR<ServidorRemuneracaoItemCreateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput>
+  }
+
+  export type ServidorRemuneracaoItemCreateManyRemuneracaoInputEnvelope = {
+    data: ServidorRemuneracaoItemCreateManyRemuneracaoInput | ServidorRemuneracaoItemCreateManyRemuneracaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioUpsertWithoutServidorRemuneracoesCriadasInput = {
+    update: XOR<UsuarioUpdateWithoutServidorRemuneracoesCriadasInput, UsuarioUncheckedUpdateWithoutServidorRemuneracoesCriadasInput>
+    create: XOR<UsuarioCreateWithoutServidorRemuneracoesCriadasInput, UsuarioUncheckedCreateWithoutServidorRemuneracoesCriadasInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutServidorRemuneracoesCriadasInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutServidorRemuneracoesCriadasInput, UsuarioUncheckedUpdateWithoutServidorRemuneracoesCriadasInput>
+  }
+
+  export type UsuarioUpdateWithoutServidorRemuneracoesCriadasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutServidorRemuneracoesCriadasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type ServidorVinculoUpsertWithoutRemuneracoesInput = {
+    update: XOR<ServidorVinculoUpdateWithoutRemuneracoesInput, ServidorVinculoUncheckedUpdateWithoutRemuneracoesInput>
+    create: XOR<ServidorVinculoCreateWithoutRemuneracoesInput, ServidorVinculoUncheckedCreateWithoutRemuneracoesInput>
+    where?: ServidorVinculoWhereInput
+  }
+
+  export type ServidorVinculoUpdateToOneWithWhereWithoutRemuneracoesInput = {
+    where?: ServidorVinculoWhereInput
+    data: XOR<ServidorVinculoUpdateWithoutRemuneracoesInput, ServidorVinculoUncheckedUpdateWithoutRemuneracoesInput>
+  }
+
+  export type ServidorVinculoUpdateWithoutRemuneracoesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    usuario?: UsuarioUpdateOneWithoutServidorVinculosCriadosNestedInput
+    servidor?: ServidorUpdateOneRequiredWithoutVinculosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutServidorVinculosNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutVinculosNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateWithoutRemuneracoesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ServidorRemuneracaoItemUpsertWithWhereUniqueWithoutRemuneracaoInput = {
+    where: ServidorRemuneracaoItemWhereUniqueInput
+    update: XOR<ServidorRemuneracaoItemUpdateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedUpdateWithoutRemuneracaoInput>
+    create: XOR<ServidorRemuneracaoItemCreateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedCreateWithoutRemuneracaoInput>
+  }
+
+  export type ServidorRemuneracaoItemUpdateWithWhereUniqueWithoutRemuneracaoInput = {
+    where: ServidorRemuneracaoItemWhereUniqueInput
+    data: XOR<ServidorRemuneracaoItemUpdateWithoutRemuneracaoInput, ServidorRemuneracaoItemUncheckedUpdateWithoutRemuneracaoInput>
+  }
+
+  export type ServidorRemuneracaoItemUpdateManyWithWhereWithoutRemuneracaoInput = {
+    where: ServidorRemuneracaoItemScalarWhereInput
+    data: XOR<ServidorRemuneracaoItemUpdateManyMutationInput, ServidorRemuneracaoItemUncheckedUpdateManyWithoutRemuneracaoInput>
+  }
+
+  export type ServidorRemuneracaoItemScalarWhereInput = {
+    AND?: ServidorRemuneracaoItemScalarWhereInput | ServidorRemuneracaoItemScalarWhereInput[]
+    OR?: ServidorRemuneracaoItemScalarWhereInput[]
+    NOT?: ServidorRemuneracaoItemScalarWhereInput | ServidorRemuneracaoItemScalarWhereInput[]
+    id?: StringFilter<"ServidorRemuneracaoItem"> | string
+    remuneracaoId?: StringFilter<"ServidorRemuneracaoItem"> | string
+    tipo?: EnumTipoItemRemuneracaoFilter<"ServidorRemuneracaoItem"> | $Enums.TipoItemRemuneracao
+    nome?: StringFilter<"ServidorRemuneracaoItem"> | string
+    valor?: DecimalFilter<"ServidorRemuneracaoItem"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoCreateWithoutItensInput = {
+    id?: string
+    clienteId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutServidorRemuneracoesCriadasInput
+    vinculo: ServidorVinculoCreateNestedOneWithoutRemuneracoesInput
+  }
+
+  export type ServidorRemuneracaoUncheckedCreateWithoutItensInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    vinculoId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+  }
+
+  export type ServidorRemuneracaoCreateOrConnectWithoutItensInput = {
+    where: ServidorRemuneracaoWhereUniqueInput
+    create: XOR<ServidorRemuneracaoCreateWithoutItensInput, ServidorRemuneracaoUncheckedCreateWithoutItensInput>
+  }
+
+  export type ServidorRemuneracaoUpsertWithoutItensInput = {
+    update: XOR<ServidorRemuneracaoUpdateWithoutItensInput, ServidorRemuneracaoUncheckedUpdateWithoutItensInput>
+    create: XOR<ServidorRemuneracaoCreateWithoutItensInput, ServidorRemuneracaoUncheckedCreateWithoutItensInput>
+    where?: ServidorRemuneracaoWhereInput
+  }
+
+  export type ServidorRemuneracaoUpdateToOneWithWhereWithoutItensInput = {
+    where?: ServidorRemuneracaoWhereInput
+    data: XOR<ServidorRemuneracaoUpdateWithoutItensInput, ServidorRemuneracaoUncheckedUpdateWithoutItensInput>
+  }
+
+  export type ServidorRemuneracaoUpdateWithoutItensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutServidorRemuneracoesCriadasNestedInput
+    vinculo?: ServidorVinculoUpdateOneRequiredWithoutRemuneracoesNestedInput
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateWithoutItensInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    vinculoId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsuarioCreateWithoutCargosInput = {
     id?: string
     nome?: string | null
     email?: string | null
@@ -68525,14 +78171,18 @@ export namespace Prisma {
     pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
 
-  export type UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput = {
+  export type UsuarioUncheckedCreateWithoutCargosInput = {
     id?: string
     nome?: string | null
     email?: string | null
@@ -68550,9 +78200,261 @@ export namespace Prisma {
     pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
     liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
     despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutCargosInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutCargosInput, UsuarioUncheckedCreateWithoutCargosInput>
+  }
+
+  export type OrganizacionalGestorCreateWithoutCargoInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
+    orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
+    orgaoAtual?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+  }
+
+  export type OrganizacionalGestorUncheckedCreateWithoutCargoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+  }
+
+  export type OrganizacionalGestorCreateOrConnectWithoutCargoInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    create: XOR<OrganizacionalGestorCreateWithoutCargoInput, OrganizacionalGestorUncheckedCreateWithoutCargoInput>
+  }
+
+  export type OrganizacionalGestorCreateManyCargoInputEnvelope = {
+    data: OrganizacionalGestorCreateManyCargoInput | OrganizacionalGestorCreateManyCargoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ServidorVinculoCreateWithoutCargoInput = {
+    id?: string
+    clienteId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    usuario?: UsuarioCreateNestedOneWithoutServidorVinculosCriadosInput
+    servidor: ServidorCreateNestedOneWithoutVinculosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutServidorVinculosInput
+    remuneracoes?: ServidorRemuneracaoCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoUncheckedCreateWithoutCargoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    orgaoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoCreateOrConnectWithoutCargoInput = {
+    where: ServidorVinculoWhereUniqueInput
+    create: XOR<ServidorVinculoCreateWithoutCargoInput, ServidorVinculoUncheckedCreateWithoutCargoInput>
+  }
+
+  export type ServidorVinculoCreateManyCargoInputEnvelope = {
+    data: ServidorVinculoCreateManyCargoInput | ServidorVinculoCreateManyCargoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioUpsertWithoutCargosInput = {
+    update: XOR<UsuarioUpdateWithoutCargosInput, UsuarioUncheckedUpdateWithoutCargosInput>
+    create: XOR<UsuarioCreateWithoutCargosInput, UsuarioUncheckedCreateWithoutCargosInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutCargosInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutCargosInput, UsuarioUncheckedUpdateWithoutCargosInput>
+  }
+
+  export type UsuarioUpdateWithoutCargosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutCargosInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    nome?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    senhaHash?: StringFieldUpdateOperationsInput | string
+    perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
+    faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
+    credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
+    empenhos?: EmpenhoUncheckedUpdateManyWithoutUsuarioNestedInput
+    pagamentos?: PagamentoUncheckedUpdateManyWithoutUsuarioNestedInput
+    liquidacores?: LiquidacaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    despesas?: DespesaUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
+    orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type OrganizacionalGestorUpsertWithWhereUniqueWithoutCargoInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    update: XOR<OrganizacionalGestorUpdateWithoutCargoInput, OrganizacionalGestorUncheckedUpdateWithoutCargoInput>
+    create: XOR<OrganizacionalGestorCreateWithoutCargoInput, OrganizacionalGestorUncheckedCreateWithoutCargoInput>
+  }
+
+  export type OrganizacionalGestorUpdateWithWhereUniqueWithoutCargoInput = {
+    where: OrganizacionalGestorWhereUniqueInput
+    data: XOR<OrganizacionalGestorUpdateWithoutCargoInput, OrganizacionalGestorUncheckedUpdateWithoutCargoInput>
+  }
+
+  export type OrganizacionalGestorUpdateManyWithWhereWithoutCargoInput = {
+    where: OrganizacionalGestorScalarWhereInput
+    data: XOR<OrganizacionalGestorUpdateManyMutationInput, OrganizacionalGestorUncheckedUpdateManyWithoutCargoInput>
+  }
+
+  export type ServidorVinculoUpsertWithWhereUniqueWithoutCargoInput = {
+    where: ServidorVinculoWhereUniqueInput
+    update: XOR<ServidorVinculoUpdateWithoutCargoInput, ServidorVinculoUncheckedUpdateWithoutCargoInput>
+    create: XOR<ServidorVinculoCreateWithoutCargoInput, ServidorVinculoUncheckedCreateWithoutCargoInput>
+  }
+
+  export type ServidorVinculoUpdateWithWhereUniqueWithoutCargoInput = {
+    where: ServidorVinculoWhereUniqueInput
+    data: XOR<ServidorVinculoUpdateWithoutCargoInput, ServidorVinculoUncheckedUpdateWithoutCargoInput>
+  }
+
+  export type ServidorVinculoUpdateManyWithWhereWithoutCargoInput = {
+    where: ServidorVinculoScalarWhereInput
+    data: XOR<ServidorVinculoUpdateManyMutationInput, ServidorVinculoUncheckedUpdateManyWithoutCargoInput>
+  }
+
+  export type UsuarioCreateWithoutOrganizacionalOrgaosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
+    faq?: FaqCreateNestedManyWithoutUsuarioInput
+    credores?: CredorCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
+    enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
+    orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput = {
+    id?: string
+    nome?: string | null
+    email?: string | null
+    cpf?: string | null
+    telefone?: string | null
+    senhaHash: string
+    perfil?: $Enums.PerfilUsuario
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
+    fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
+    faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
+    credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
+    empenhos?: EmpenhoUncheckedCreateNestedManyWithoutUsuarioInput
+    pagamentos?: PagamentoUncheckedCreateNestedManyWithoutUsuarioInput
+    liquidacores?: LiquidacaoUncheckedCreateNestedManyWithoutUsuarioInput
+    despesas?: DespesaUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -68577,10 +78479,11 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutSubOrgaosInput = {
@@ -68599,9 +78502,10 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutSubOrgaosInput = {
@@ -68624,10 +78528,11 @@ export namespace Prisma {
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutOrgaoPaiInput = {
@@ -68646,9 +78551,10 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutOrgaoPaiInput = {
@@ -68661,11 +78567,10 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type OrganizacionalGestorCreateWithoutOrgaoResponsavelInput = {
+  export type OrganizacionalGestorCreateWithoutOrgaoAtualInput = {
     id?: string
     clienteId: string
     nome: string
-    cargo: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -68676,15 +78581,16 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
+    cargo: CargoCreateNestedOneWithoutGestoresInput
     orgaos?: OrganizacionalOrgaoGestorCreateNestedManyWithoutGestorInput
   }
 
-  export type OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput = {
+  export type OrganizacionalGestorUncheckedCreateWithoutOrgaoAtualInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
     nome: string
-    cargo: string
+    cargoId: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -68697,9 +78603,77 @@ export namespace Prisma {
     orgaos?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutGestorInput
   }
 
-  export type OrganizacionalGestorCreateOrConnectWithoutOrgaoResponsavelInput = {
+  export type OrganizacionalGestorCreateOrConnectWithoutOrgaoAtualInput = {
     where: OrganizacionalGestorWhereUniqueInput
-    create: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaoAtualInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoAtualInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
+    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope = {
+    data: OrganizacionalOrgaoGestorCreateManyOrgaoInput | OrganizacionalOrgaoGestorCreateManyOrgaoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ServidorVinculoCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    usuario?: UsuarioCreateNestedOneWithoutServidorVinculosCriadosInput
+    servidor: ServidorCreateNestedOneWithoutVinculosInput
+    cargo: CargoCreateNestedOneWithoutVinculosInput
+    remuneracoes?: ServidorRemuneracaoCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoUncheckedCreateWithoutOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutVinculoInput
+  }
+
+  export type ServidorVinculoCreateOrConnectWithoutOrgaoInput = {
+    where: ServidorVinculoWhereUniqueInput
+    create: XOR<ServidorVinculoCreateWithoutOrgaoInput, ServidorVinculoUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type ServidorVinculoCreateManyOrgaoInputEnvelope = {
+    data: ServidorVinculoCreateManyOrgaoInput | ServidorVinculoCreateManyOrgaoInput[]
+    skipDuplicates?: boolean
   }
 
   export type OrganizacionalEnderecoCreateWithoutOrgaoInput = {
@@ -68782,36 +78756,6 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type OrganizacionalOrgaoGestorCreateWithoutOrgaoInput = {
-    id?: string
-    clienteId: string
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    usuario?: UsuarioCreateNestedOneWithoutOrgaosGestoresInput
-    gestor: OrganizacionalGestorCreateNestedOneWithoutOrgaosInput
-  }
-
-  export type OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput = {
-    id?: string
-    clienteId: string
-    usuarioId?: string | null
-    gestorId: string
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-  }
-
-  export type OrganizacionalOrgaoGestorCreateOrConnectWithoutOrgaoInput = {
-    where: OrganizacionalOrgaoGestorWhereUniqueInput
-    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
-  }
-
-  export type OrganizacionalOrgaoGestorCreateManyOrgaoInputEnvelope = {
-    data: OrganizacionalOrgaoGestorCreateManyOrgaoInput | OrganizacionalOrgaoGestorCreateManyOrgaoInput[]
-    skipDuplicates?: boolean
-  }
-
   export type UsuarioUpsertWithoutOrganizacionalOrgaosInput = {
     update: XOR<UsuarioUpdateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedUpdateWithoutOrganizacionalOrgaosInput>
     create: XOR<UsuarioCreateWithoutOrganizacionalOrgaosInput, UsuarioUncheckedCreateWithoutOrganizacionalOrgaosInput>
@@ -68834,6 +78778,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -68844,6 +78789,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -68859,6 +78807,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -68869,6 +78818,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -68899,10 +78851,11 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutSubOrgaosInput = {
@@ -68921,9 +78874,10 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUpsertWithWhereUniqueWithoutOrgaoPaiInput = {
@@ -68942,22 +78896,21 @@ export namespace Prisma {
     data: XOR<OrganizacionalOrgaoUpdateManyMutationInput, OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiInput>
   }
 
-  export type OrganizacionalGestorUpsertWithoutOrgaoResponsavelInput = {
-    update: XOR<OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
-    create: XOR<OrganizacionalGestorCreateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoResponsavelInput>
+  export type OrganizacionalGestorUpsertWithoutOrgaoAtualInput = {
+    update: XOR<OrganizacionalGestorUpdateWithoutOrgaoAtualInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoAtualInput>
+    create: XOR<OrganizacionalGestorCreateWithoutOrgaoAtualInput, OrganizacionalGestorUncheckedCreateWithoutOrgaoAtualInput>
     where?: OrganizacionalGestorWhereInput
   }
 
-  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoResponsavelInput = {
+  export type OrganizacionalGestorUpdateToOneWithWhereWithoutOrgaoAtualInput = {
     where?: OrganizacionalGestorWhereInput
-    data: XOR<OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput>
+    data: XOR<OrganizacionalGestorUpdateWithoutOrgaoAtualInput, OrganizacionalGestorUncheckedUpdateWithoutOrgaoAtualInput>
   }
 
-  export type OrganizacionalGestorUpdateWithoutOrgaoResponsavelInput = {
+  export type OrganizacionalGestorUpdateWithoutOrgaoAtualInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68968,15 +78921,16 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutGestoresNestedInput
     orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
   }
 
-  export type OrganizacionalGestorUncheckedUpdateWithoutOrgaoResponsavelInput = {
+  export type OrganizacionalGestorUncheckedUpdateWithoutOrgaoAtualInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68987,6 +78941,38 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput>
+  }
+
+  export type ServidorVinculoUpsertWithWhereUniqueWithoutOrgaoInput = {
+    where: ServidorVinculoWhereUniqueInput
+    update: XOR<ServidorVinculoUpdateWithoutOrgaoInput, ServidorVinculoUncheckedUpdateWithoutOrgaoInput>
+    create: XOR<ServidorVinculoCreateWithoutOrgaoInput, ServidorVinculoUncheckedCreateWithoutOrgaoInput>
+  }
+
+  export type ServidorVinculoUpdateWithWhereUniqueWithoutOrgaoInput = {
+    where: ServidorVinculoWhereUniqueInput
+    data: XOR<ServidorVinculoUpdateWithoutOrgaoInput, ServidorVinculoUncheckedUpdateWithoutOrgaoInput>
+  }
+
+  export type ServidorVinculoUpdateManyWithWhereWithoutOrgaoInput = {
+    where: ServidorVinculoScalarWhereInput
+    data: XOR<ServidorVinculoUpdateManyMutationInput, ServidorVinculoUncheckedUpdateManyWithoutOrgaoInput>
   }
 
   export type OrganizacionalEnderecoUpsertWithWhereUniqueWithoutOrgaoInput = {
@@ -69021,22 +79007,6 @@ export namespace Prisma {
     data: XOR<OrganizacionalTelefoneUpdateManyMutationInput, OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoInput>
   }
 
-  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutOrgaoInput = {
-    where: OrganizacionalOrgaoGestorWhereUniqueInput
-    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
-    create: XOR<OrganizacionalOrgaoGestorCreateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutOrgaoInput>
-  }
-
-  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutOrgaoInput = {
-    where: OrganizacionalOrgaoGestorWhereUniqueInput
-    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput>
-  }
-
-  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutOrgaoInput = {
-    where: OrganizacionalOrgaoGestorScalarWhereInput
-    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput>
-  }
-
   export type OrganizacionalOrgaoCreateWithoutGestoresInput = {
     id?: string
     clienteId: string
@@ -69053,7 +79023,8 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
   }
@@ -69075,6 +79046,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
     enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
   }
@@ -69095,6 +79067,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -69106,6 +79079,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
   }
 
@@ -69120,6 +79096,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -69131,6 +79108,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
@@ -69143,7 +79123,6 @@ export namespace Prisma {
     id?: string
     clienteId: string
     nome: string
-    cargo: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -69154,7 +79133,8 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalGestoresInput
-    orgaoResponsavel?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
+    cargo: CargoCreateNestedOneWithoutGestoresInput
+    orgaoAtual?: OrganizacionalOrgaoCreateNestedOneWithoutGestorAtualInput
   }
 
   export type OrganizacionalGestorUncheckedCreateWithoutOrgaosInput = {
@@ -69162,7 +79142,7 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     nome: string
-    cargo: string
+    cargoId: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -69172,7 +79152,7 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedCreateNestedOneWithoutGestorAtualInput
   }
 
   export type OrganizacionalGestorCreateOrConnectWithoutOrgaosInput = {
@@ -69207,7 +79187,8 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
   }
@@ -69229,6 +79210,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
   }
@@ -69255,6 +79237,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -69266,6 +79249,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -69280,6 +79266,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -69291,6 +79278,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
@@ -69309,7 +79299,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -69320,7 +79309,8 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
-    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutGestoresNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateWithoutOrgaosInput = {
@@ -69328,7 +79318,7 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -69338,7 +79328,7 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
   }
 
   export type UsuarioCreateWithoutOrganizacionalGestoresInput = {
@@ -69352,6 +79342,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -69362,6 +79353,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -69377,6 +79371,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -69387,6 +79382,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -69396,51 +79394,43 @@ export namespace Prisma {
     create: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
   }
 
-  export type OrganizacionalOrgaoCreateWithoutGestorAtualInput = {
+  export type CargoCreateWithoutGestoresInput = {
     id?: string
     clienteId: string
     nome: string
-    sigla?: string | null
-    descricao?: string | null
-    competencias?: string | null
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
     baseLegal?: string | null
-    tipo: $Enums.OrganizacionalTipo
+    cargaHoraria?: number | null
     ativo?: boolean
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
-    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
-    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
-    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    usuario?: UsuarioCreateNestedOneWithoutCargosInput
+    vinculos?: ServidorVinculoCreateNestedManyWithoutCargoInput
   }
 
-  export type OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput = {
+  export type CargoUncheckedCreateWithoutGestoresInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
     nome: string
-    sigla?: string | null
-    descricao?: string | null
-    competencias?: string | null
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
     baseLegal?: string | null
-    tipo: $Enums.OrganizacionalTipo
-    orgaoPaiId?: string | null
+    cargaHoraria?: number | null
     ativo?: boolean
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
-    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
-    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
-    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    vinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutCargoInput
   }
 
-  export type OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput = {
-    where: OrganizacionalOrgaoWhereUniqueInput
-    create: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+  export type CargoCreateOrConnectWithoutGestoresInput = {
+    where: CargoWhereUniqueInput
+    create: XOR<CargoCreateWithoutGestoresInput, CargoUncheckedCreateWithoutGestoresInput>
   }
 
   export type OrganizacionalOrgaoGestorCreateWithoutGestorInput = {
@@ -69473,6 +79463,55 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type OrganizacionalOrgaoCreateWithoutGestorAtualInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
+    orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
+    subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
+    gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    sigla?: string | null
+    descricao?: string | null
+    competencias?: string | null
+    baseLegal?: string | null
+    tipo: $Enums.OrganizacionalTipo
+    orgaoPaiId?: string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
+  }
+
+  export type OrganizacionalOrgaoCreateOrConnectWithoutGestorAtualInput = {
+    where: OrganizacionalOrgaoWhereUniqueInput
+    create: XOR<OrganizacionalOrgaoCreateWithoutGestorAtualInput, OrganizacionalOrgaoUncheckedCreateWithoutGestorAtualInput>
+  }
+
   export type UsuarioUpsertWithoutOrganizacionalGestoresInput = {
     update: XOR<UsuarioUpdateWithoutOrganizacionalGestoresInput, UsuarioUncheckedUpdateWithoutOrganizacionalGestoresInput>
     create: XOR<UsuarioCreateWithoutOrganizacionalGestoresInput, UsuarioUncheckedCreateWithoutOrganizacionalGestoresInput>
@@ -69495,6 +79534,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -69505,6 +79545,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -69520,6 +79563,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -69530,8 +79574,72 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type CargoUpsertWithoutGestoresInput = {
+    update: XOR<CargoUpdateWithoutGestoresInput, CargoUncheckedUpdateWithoutGestoresInput>
+    create: XOR<CargoCreateWithoutGestoresInput, CargoUncheckedCreateWithoutGestoresInput>
+    where?: CargoWhereInput
+  }
+
+  export type CargoUpdateToOneWithWhereWithoutGestoresInput = {
+    where?: CargoWhereInput
+    data: XOR<CargoUpdateWithoutGestoresInput, CargoUncheckedUpdateWithoutGestoresInput>
+  }
+
+  export type CargoUpdateWithoutGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutCargosNestedInput
+    vinculos?: ServidorVinculoUpdateManyWithoutCargoNestedInput
+  }
+
+  export type CargoUncheckedUpdateWithoutGestoresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    vinculos?: ServidorVinculoUncheckedUpdateManyWithoutCargoNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
+    create: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorWhereUniqueInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput = {
+    where: OrganizacionalOrgaoGestorScalarWhereInput
+    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorInput>
   }
 
   export type OrganizacionalOrgaoUpsertWithoutGestorAtualInput = {
@@ -69561,9 +79669,10 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutGestorAtualInput = {
@@ -69582,25 +79691,10 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
-  }
-
-  export type OrganizacionalOrgaoGestorUpsertWithWhereUniqueWithoutGestorInput = {
-    where: OrganizacionalOrgaoGestorWhereUniqueInput
-    update: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
-    create: XOR<OrganizacionalOrgaoGestorCreateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedCreateWithoutGestorInput>
-  }
-
-  export type OrganizacionalOrgaoGestorUpdateWithWhereUniqueWithoutGestorInput = {
-    where: OrganizacionalOrgaoGestorWhereUniqueInput
-    data: XOR<OrganizacionalOrgaoGestorUpdateWithoutGestorInput, OrganizacionalOrgaoGestorUncheckedUpdateWithoutGestorInput>
-  }
-
-  export type OrganizacionalOrgaoGestorUpdateManyWithWhereWithoutGestorInput = {
-    where: OrganizacionalOrgaoGestorScalarWhereInput
-    data: XOR<OrganizacionalOrgaoGestorUpdateManyMutationInput, OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorInput>
   }
 
   export type UsuarioCreateWithoutOrganizacionalEnderecosInput = {
@@ -69614,6 +79708,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -69624,6 +79719,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -69639,6 +79737,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -69649,6 +79748,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -69674,9 +79776,10 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
-    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
     gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutEnderecosInput = {
@@ -69696,8 +79799,9 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
-    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
     gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
+    telefones?: OrganizacionalTelefoneUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutEnderecosInput = {
@@ -69727,6 +79831,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -69737,6 +79842,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -69752,6 +79860,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -69762,6 +79871,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -69793,9 +79905,10 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
-    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
     gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutEnderecosInput = {
@@ -69815,8 +79928,9 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
-    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
     gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
+    telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type UsuarioCreateWithoutOrganizacionalTelefonesInput = {
@@ -69830,6 +79944,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cargos?: CargoCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigCreateNestedManyWithoutUsuarioInput
     faq?: FaqCreateNestedManyWithoutUsuarioInput
     credores?: CredorCreateNestedManyWithoutUsuarioInput
@@ -69840,6 +79955,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutUsuarioInput
     organizacionalGestores?: OrganizacionalGestorCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutUsuarioInput
   }
@@ -69855,6 +79973,7 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     clienteId: string
+    cargos?: CargoUncheckedCreateNestedManyWithoutUsuarioInput
     fale_conosco_config?: FaleConoscoConfigUncheckedCreateNestedManyWithoutUsuarioInput
     faq?: FaqUncheckedCreateNestedManyWithoutUsuarioInput
     credores?: CredorUncheckedCreateNestedManyWithoutUsuarioInput
@@ -69865,6 +79984,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalGestores?: OrganizacionalGestorUncheckedCreateNestedManyWithoutUsuarioInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidoresCriados?: ServidorUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedCreateNestedManyWithoutUsuarioInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedCreateNestedManyWithoutUsuarioInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedCreateNestedManyWithoutUsuarioInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutUsuarioInput
   }
@@ -69890,9 +80012,10 @@ export namespace Prisma {
     usuario?: UsuarioCreateNestedOneWithoutOrganizacionalOrgaosInput
     orgaoPai?: OrganizacionalOrgaoCreateNestedOneWithoutSubOrgaosInput
     subOrgaos?: OrganizacionalOrgaoCreateNestedManyWithoutOrgaoPaiInput
-    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoResponsavelInput
-    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
+    gestorAtual?: OrganizacionalGestorCreateNestedOneWithoutOrgaoAtualInput
     gestores?: OrganizacionalOrgaoGestorCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoCreateNestedManyWithoutOrgaoInput
+    enderecos?: OrganizacionalEnderecoCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoUncheckedCreateWithoutTelefonesInput = {
@@ -69912,8 +80035,9 @@ export namespace Prisma {
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedCreateNestedManyWithoutOrgaoPaiInput
-    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
     gestores?: OrganizacionalOrgaoGestorUncheckedCreateNestedManyWithoutOrgaoInput
+    servidorVinculos?: ServidorVinculoUncheckedCreateNestedManyWithoutOrgaoInput
+    enderecos?: OrganizacionalEnderecoUncheckedCreateNestedManyWithoutOrgaoInput
   }
 
   export type OrganizacionalOrgaoCreateOrConnectWithoutTelefonesInput = {
@@ -69943,6 +80067,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -69953,6 +80078,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUpdateManyWithoutUsuarioNestedInput
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -69968,6 +80096,7 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -69978,6 +80107,9 @@ export namespace Prisma {
     organizacionalOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -70009,9 +80141,10 @@ export namespace Prisma {
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
-    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
     gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
+    enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutTelefonesInput = {
@@ -70031,8 +80164,24 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
-    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
+    enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
+  }
+
+  export type CargoCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    simbolo?: string | null
+    tipo: $Enums.TipoCargo
+    atribuicoes?: string | null
+    baseLegal?: string | null
+    cargaHoraria?: number | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
   }
 
   export type FaleConoscoConfigCreateManyUsuarioInput = {
@@ -70170,7 +80319,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     nome: string
-    cargo: string
+    cargoId: string
     email?: string | null
     telefone?: string | null
     fotoUrl?: string | null
@@ -70212,6 +80361,45 @@ export namespace Prisma {
     atualizadoEm?: Date | string
   }
 
+  export type ServidorCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    nome: string
+    cpf?: string | null
+    matricula?: string | null
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    excluidoEm?: Date | string | null
+  }
+
+  export type ServidorVinculoCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    servidorId: string
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+  }
+
+  export type ServidorRemuneracaoCreateManyUsuarioInput = {
+    id?: string
+    clienteId: string
+    vinculoId: string
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+  }
+
   export type EnderecoOrgaoCreateManyUsuarioInput = {
     id?: string
     logradouro: string
@@ -70234,6 +80422,55 @@ export namespace Prisma {
     ativo?: boolean
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+  }
+
+  export type CargoUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    gestores?: OrganizacionalGestorUpdateManyWithoutCargoNestedInput
+    vinculos?: ServidorVinculoUpdateManyWithoutCargoNestedInput
+  }
+
+  export type CargoUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    gestores?: OrganizacionalGestorUncheckedUpdateManyWithoutCargoNestedInput
+    vinculos?: ServidorVinculoUncheckedUpdateManyWithoutCargoNestedInput
+  }
+
+  export type CargoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    simbolo?: NullableStringFieldUpdateOperationsInput | string | null
+    tipo?: EnumTipoCargoFieldUpdateOperationsInput | $Enums.TipoCargo
+    atribuicoes?: NullableStringFieldUpdateOperationsInput | string | null
+    baseLegal?: NullableStringFieldUpdateOperationsInput | string | null
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type FaleConoscoConfigUpdateWithoutUsuarioInput = {
@@ -70607,10 +80844,11 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     orgaoPai?: OrganizacionalOrgaoUpdateOneWithoutSubOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutUsuarioInput = {
@@ -70629,9 +80867,10 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -70655,7 +80894,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70665,15 +80903,16 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutGestoresNestedInput
     orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70683,15 +80922,15 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    orgaoResponsavel?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
     orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
   }
 
   export type OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     nome?: StringFieldUpdateOperationsInput | string
-    cargo?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
     email?: NullableStringFieldUpdateOperationsInput | string | null
     telefone?: NullableStringFieldUpdateOperationsInput | string | null
     fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
@@ -70791,6 +81030,129 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServidorUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vinculos?: ServidorVinculoUpdateManyWithoutServidorNestedInput
+  }
+
+  export type ServidorUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vinculos?: ServidorVinculoUncheckedUpdateManyWithoutServidorNestedInput
+  }
+
+  export type ServidorUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    cpf?: NullableStringFieldUpdateOperationsInput | string | null
+    matricula?: NullableStringFieldUpdateOperationsInput | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ServidorVinculoUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    servidor?: ServidorUpdateOneRequiredWithoutVinculosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutServidorVinculosNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutVinculosNestedInput
+    remuneracoes?: ServidorRemuneracaoUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ServidorRemuneracaoUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    vinculo?: ServidorVinculoUpdateOneRequiredWithoutRemuneracoesNestedInput
+    itens?: ServidorRemuneracaoItemUpdateManyWithoutRemuneracaoNestedInput
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    vinculoId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    itens?: ServidorRemuneracaoItemUncheckedUpdateManyWithoutRemuneracaoNestedInput
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    vinculoId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EnderecoOrgaoUpdateWithoutUsuarioInput = {
@@ -70996,6 +81358,7 @@ export namespace Prisma {
     perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cargos?: CargoUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUpdateManyWithoutUsuarioNestedInput
@@ -71007,6 +81370,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUpdateManyWithoutUsuarioNestedInput
   }
@@ -71021,6 +81387,7 @@ export namespace Prisma {
     perfil?: EnumPerfilUsuarioFieldUpdateOperationsInput | $Enums.PerfilUsuario
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    cargos?: CargoUncheckedUpdateManyWithoutUsuarioNestedInput
     fale_conosco_config?: FaleConoscoConfigUncheckedUpdateManyWithoutUsuarioNestedInput
     faq?: FaqUncheckedUpdateManyWithoutUsuarioNestedInput
     credores?: CredorUncheckedUpdateManyWithoutUsuarioNestedInput
@@ -71032,6 +81399,9 @@ export namespace Prisma {
     organizacionalGestores?: OrganizacionalGestorUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalEnderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutUsuarioNestedInput
     organizacionalTelefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidoresCriados?: ServidorUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorVinculosCriados?: ServidorVinculoUncheckedUpdateManyWithoutUsuarioNestedInput
+    servidorRemuneracoesCriadas?: ServidorRemuneracaoUncheckedUpdateManyWithoutUsuarioNestedInput
     enderecoOrgaos?: EnderecoOrgaoUncheckedUpdateManyWithoutUsuarioNestedInput
     orgaosGestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutUsuarioNestedInput
   }
@@ -73025,6 +83395,268 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ServidorVinculoCreateManyServidorInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    orgaoId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+  }
+
+  export type ServidorVinculoUpdateWithoutServidorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    usuario?: UsuarioUpdateOneWithoutServidorVinculosCriadosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutServidorVinculosNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutVinculosNestedInput
+    remuneracoes?: ServidorRemuneracaoUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateWithoutServidorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutServidorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ServidorRemuneracaoCreateManyVinculoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    ano: number
+    mes: number
+    remuneracaoBruta: Decimal | DecimalJsLike | number | string
+    descontos: Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida: Decimal | DecimalJsLike | number | string
+    publicado?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+  }
+
+  export type ServidorRemuneracaoUpdateWithoutVinculoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutServidorRemuneracoesCriadasNestedInput
+    itens?: ServidorRemuneracaoItemUpdateManyWithoutRemuneracaoNestedInput
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateWithoutVinculoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    itens?: ServidorRemuneracaoItemUncheckedUpdateManyWithoutRemuneracaoNestedInput
+  }
+
+  export type ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    ano?: IntFieldUpdateOperationsInput | number
+    mes?: IntFieldUpdateOperationsInput | number
+    remuneracaoBruta?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    descontos?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remuneracaoLiquida?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    publicado?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServidorRemuneracaoItemCreateManyRemuneracaoInput = {
+    id?: string
+    tipo: $Enums.TipoItemRemuneracao
+    nome: string
+    valor: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUpdateWithoutRemuneracaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUncheckedUpdateWithoutRemuneracaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type ServidorRemuneracaoItemUncheckedUpdateManyWithoutRemuneracaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tipo?: EnumTipoItemRemuneracaoFieldUpdateOperationsInput | $Enums.TipoItemRemuneracao
+    nome?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type OrganizacionalGestorCreateManyCargoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    nome: string
+    email?: string | null
+    telefone?: string | null
+    fotoUrl?: string | null
+    inicioGestao?: Date | string | null
+    fimGestao?: Date | string | null
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type ServidorVinculoCreateManyCargoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    orgaoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
+  }
+
+  export type OrganizacionalGestorUpdateWithoutCargoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    nome?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrganizacionalGestoresNestedInput
+    orgaos?: OrganizacionalOrgaoGestorUpdateManyWithoutGestorNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUpdateOneWithoutGestorAtualNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateWithoutCargoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    orgaos?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutGestorNestedInput
+    orgaoAtual?: OrganizacionalOrgaoUncheckedUpdateOneWithoutGestorAtualNestedInput
+  }
+
+  export type OrganizacionalGestorUncheckedUpdateManyWithoutCargoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    nome?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telefone?: NullableStringFieldUpdateOperationsInput | string | null
+    fotoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    inicioGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    fimGestao?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServidorVinculoUpdateWithoutCargoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    usuario?: UsuarioUpdateOneWithoutServidorVinculosCriadosNestedInput
+    servidor?: ServidorUpdateOneRequiredWithoutVinculosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutServidorVinculosNestedInput
+    remuneracoes?: ServidorRemuneracaoUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateWithoutCargoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutCargoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+  }
+
   export type OrganizacionalOrgaoCreateManyOrgaoPaiInput = {
     id?: string
     clienteId: string
@@ -73040,6 +83672,29 @@ export namespace Prisma {
     excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorCreateManyOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    gestorId: string
+    ativo?: boolean
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+  }
+
+  export type ServidorVinculoCreateManyOrgaoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    servidorId: string
+    cargoId: string
+    tipoVinculo: $Enums.TipoVinculo
+    cargaHoraria?: number | null
+    inicio: Date | string
+    fim?: Date | string | null
+    ativo?: boolean
   }
 
   export type OrganizacionalEnderecoCreateManyOrgaoInput = {
@@ -73072,16 +83727,6 @@ export namespace Prisma {
     atualizadoEm?: Date | string
   }
 
-  export type OrganizacionalOrgaoGestorCreateManyOrgaoInput = {
-    id?: string
-    clienteId: string
-    usuarioId?: string | null
-    gestorId: string
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-  }
-
   export type OrganizacionalOrgaoUpdateWithoutOrgaoPaiInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
@@ -73097,10 +83742,11 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutOrganizacionalOrgaosNestedInput
     subOrgaos?: OrganizacionalOrgaoUpdateManyWithoutOrgaoPaiNestedInput
-    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoResponsavelNestedInput
+    gestorAtual?: OrganizacionalGestorUpdateOneWithoutOrgaoAtualNestedInput
+    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateWithoutOrgaoPaiInput = {
@@ -73119,9 +83765,10 @@ export namespace Prisma {
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     subOrgaos?: OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiNestedInput
+    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
+    servidorVinculos?: ServidorVinculoUncheckedUpdateManyWithoutOrgaoNestedInput
     enderecos?: OrganizacionalEnderecoUncheckedUpdateManyWithoutOrgaoNestedInput
     telefones?: OrganizacionalTelefoneUncheckedUpdateManyWithoutOrgaoNestedInput
-    gestores?: OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoNestedInput
   }
 
   export type OrganizacionalOrgaoUncheckedUpdateManyWithoutOrgaoPaiInput = {
@@ -73139,6 +83786,77 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
+    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    gestorId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServidorVinculoUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    usuario?: UsuarioUpdateOneWithoutServidorVinculosCriadosNestedInput
+    servidor?: ServidorUpdateOneRequiredWithoutVinculosNestedInput
+    cargo?: CargoUpdateOneRequiredWithoutVinculosNestedInput
+    remuneracoes?: ServidorRemuneracaoUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    remuneracoes?: ServidorRemuneracaoUncheckedUpdateManyWithoutVinculoNestedInput
+  }
+
+  export type ServidorVinculoUncheckedUpdateManyWithoutOrgaoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    servidorId?: StringFieldUpdateOperationsInput | string
+    cargoId?: StringFieldUpdateOperationsInput | string
+    tipoVinculo?: EnumTipoVinculoFieldUpdateOperationsInput | $Enums.TipoVinculo
+    cargaHoraria?: NullableIntFieldUpdateOperationsInput | number | null
+    inicio?: DateTimeFieldUpdateOperationsInput | Date | string
+    fim?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ativo?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type OrganizacionalEnderecoUpdateWithoutOrgaoInput = {
@@ -73227,36 +83945,6 @@ export namespace Prisma {
     tipo?: NullableStringFieldUpdateOperationsInput | string | null
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type OrganizacionalOrgaoGestorUpdateWithoutOrgaoInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    clienteId?: StringFieldUpdateOperationsInput | string
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuario?: UsuarioUpdateOneWithoutOrgaosGestoresNestedInput
-    gestor?: OrganizacionalGestorUpdateOneRequiredWithoutOrgaosNestedInput
-  }
-
-  export type OrganizacionalOrgaoGestorUncheckedUpdateWithoutOrgaoInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    clienteId?: StringFieldUpdateOperationsInput | string
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    gestorId?: StringFieldUpdateOperationsInput | string
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type OrganizacionalOrgaoGestorUncheckedUpdateManyWithoutOrgaoInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    clienteId?: StringFieldUpdateOperationsInput | string
-    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    gestorId?: StringFieldUpdateOperationsInput | string
-    ativo?: BoolFieldUpdateOperationsInput | boolean
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }

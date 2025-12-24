@@ -85,12 +85,15 @@ export async function PUT(
       fotoUrl = uploaded.url;
     }
 
+    const cargoId = form.get("cargoId")?.toString();
+
+
     const gestor = await prisma.organizacionalGestor.update({
       where: { id },
       data: {
         usuarioId,
         nome: nome || undefined,
-        cargo: cargo || undefined,
+        cargoId,
         email,
         telefone,
         fotoUrl,
