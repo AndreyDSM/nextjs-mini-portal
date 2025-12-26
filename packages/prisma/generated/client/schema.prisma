@@ -261,12 +261,15 @@ model Fornecedor {
   propostas LicitacaoProposta[]
   contratos ContratoPNCP[]
 
-  ativo        Boolean  @default(true)
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
   @@unique([clienteId, pessoaId])
-  @@map("fornecedores")
+  @@index([clienteId])
+  @@map("fornecedor")
 }
 
 model Despesa {
@@ -1012,10 +1015,11 @@ model LicitacaoProcesso {
   contratos     ContratoPNCP[]
 
   // Soft delete
-  ativo        Boolean   @default(true)
-  excluidoEm   DateTime?
-  criadoEm     DateTime  @default(now())
-  atualizadoEm DateTime  @updatedAt
+  ativo              Boolean             @default(true)
+  excluidoEm         DateTime?
+  criadoEm           DateTime            @default(now())
+  atualizadoEm       DateTime            @updatedAt
+  licitacaoPropostas LicitacaoProposta[]
 
   @@unique([clienteId, numeroProcesso, ano])
   @@index([pncpId])
@@ -1133,11 +1137,11 @@ model LicitacaoProposta {
   usuarioId String?
   usuario   Usuario? @relation("UsuarioLicitacaoProposta", fields: [usuarioId], references: [id])
 
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
   participanteId String
   participante   LicitacaoParticipante @relation(fields: [participanteId], references: [id])
-
-  fornecedorId String?
-  fornecedor   Fornecedor? @relation(fields: [fornecedorId], references: [id])
 
   itemId String?
   item   LicitacaoItem? @relation(fields: [itemId], references: [id])
@@ -1148,8 +1152,11 @@ model LicitacaoProposta {
   valor     Decimal @db.Decimal(15, 2)
   vencedora Boolean @default(false)
 
-  criadaEm DateTime @default(now())
+  criadaEm     DateTime    @default(now())
+  fornecedor   Fornecedor? @relation(fields: [fornecedorId], references: [id])
+  fornecedorId String?
 
+  @@index([processoId])
   @@map("licitacao_proposta")
 }
 

@@ -46,61 +46,79 @@ export async function GET(
 }
 
 export async function PATCH(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-  ) {
-    try {
-      const tenant = await requireTenantAdmin(req);
-      if (tenant instanceof NextResponse) return tenant;
-  
-      const { clienteId } = tenant;
-      const body = await req.json();
-  
-      const processo = await prisma.licitacaoProcesso.findFirst({
-        where: {
-          id: params.id,
-          clienteId,
-          ativo: true,
-        },
-      });
-  
-      if (!processo) {
-        return NextResponse.json(
-          { sucesso: false, erro: "Processo não encontrado" },
-          { status: 404 }
-        );
-      }
-  
-      if (processo.status !== "RASCUNHO") {
-        return NextResponse.json(
-          {
-            sucesso: false,
-            erro: "Processo não pode ser editado após publicação",
-          },
-          { status: 422 }
-        );
-      }
-  
-      const atualizado = await prisma.licitacaoProcesso.update({
-        where: { id: params.id },
-        data: body,
-      });
-  
-      return NextResponse.json({ sucesso: true, data: atualizado });
-    } catch (err: any) {
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const tenant = await requireTenantAdmin(req);
+    if (tenant instanceof NextResponse) return tenant;
+
+    const { clienteId } = tenant;
+
+    const { id } = await context.params;
+
+    if (!id) {
       return NextResponse.json(
-        { sucesso: false, erro: err.message },
-        { status: 500 }
+        { sucesso: false, erro: "ID do processo não informado." },
+        { status: 400 }
       );
     }
+
+    const body = await req.json();
+
+    const processo = await prisma.licitacaoProcesso.findFirst({
+      where: {
+        id,
+        clienteId,
+        ativo: true,
+        excluidoEm: null,
+      },
+    });
+
+    if (!processo) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Processo não encontrado." },
+        { status: 404 }
+      );
+    }
+
+    const atualizado = await prisma.licitacaoProcesso.update({
+      where: { id },
+      data: {
+        objeto: body.objeto,
+        valorEstimado: body.valorEstimado,
+        dataAbertura: body.dataAbertura
+          ? new Date(body.dataAbertura)
+          : undefined,
+            status: body.status,
+        dataPublicacaoLocal: body.dataPublicacaoLocal
+          ? new Date(body.dataPublicacaoLocal)
+          : undefined,
+      },
+    });
+    
+
+    return NextResponse.json({
+      sucesso: true,
+      data: atualizado,
+    });
+  } catch (err: any) {
+    console.error(err);
+    return NextResponse.json(
+      { sucesso: false, erro: err.message },
+      { status: 500 }
+    );
   }
+}
 
   
   export async function DELETE(
     req: NextRequest,
-    { params }: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
   ) {
     try {
+      const { id } = await context.params;
+
       const tenant = await requireTenantAdmin(req);
       if (tenant instanceof NextResponse) return tenant;
   
@@ -108,7 +126,7 @@ export async function PATCH(
   
       const processo = await prisma.licitacaoProcesso.findFirst({
         where: {
-          id: params.id,
+          id: id,
           clienteId,
           ativo: true,
         },
@@ -122,7 +140,7 @@ export async function PATCH(
       }
   
       await prisma.licitacaoProcesso.update({
-        where: { id: params.id },
+        where: { id: id },
         data: {
           ativo: false,
           excluidoEm: new Date(),

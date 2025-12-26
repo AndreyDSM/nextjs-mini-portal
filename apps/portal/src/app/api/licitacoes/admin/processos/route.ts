@@ -70,6 +70,7 @@ export async function POST(req: NextRequest) {
 
     const {
       orgaoId,
+      orgaoCnpj,
       numeroProcesso,
       ano,
       objeto,
@@ -78,11 +79,31 @@ export async function POST(req: NextRequest) {
       valorEstimado,
       dataAbertura,
     } = body;
-
-    if (!orgaoId || !numeroProcesso || !ano || !objeto) {
+    
+    if (!orgaoId || !orgaoCnpj) {
       return NextResponse.json(
-        { sucesso: false, erro: "Campos obrigatórios não informados" },
+        { sucesso: false, erro: "Órgão e CNPJ são obrigatórios." },
         { status: 400 }
+      );
+    }
+    
+    const orgao = await prisma.organizacionalOrgao.findFirst({
+      where: {
+        id: orgaoId,
+        clienteId,
+        ativo: true,
+        excluidoEm: null,
+      },
+      select: {
+        id: true,
+        nome: true,
+      },
+    });
+    
+    if (!orgao) {
+      return NextResponse.json(
+        { sucesso: false, erro: "Órgão não encontrado." },
+        { status: 404 }
       );
     }
 
@@ -91,22 +112,37 @@ export async function POST(req: NextRequest) {
         clienteId,
         numeroProcesso,
         ano,
-        ativo: true,
       },
     });
-
+    
     if (existente) {
+      if (existente.excluidoEm) {
+        return NextResponse.json(
+          {
+            sucesso: false,
+            erro: "Processo já existe e está excluído. Utilize a restauração.",
+            processoId: existente.id,
+          },
+          { status: 409 }
+        );
+      }
+    
       return NextResponse.json(
-        { sucesso: false, erro: "Processo já cadastrado para este ano" },
+        { sucesso: false, erro: "Processo já cadastrado para este ano." },
         { status: 409 }
       );
     }
-
+    
+    
     const processo = await prisma.licitacaoProcesso.create({
       data: {
         clienteId,
         usuarioId,
-        orgaoId,
+    
+        orgaoId: orgao.id,
+        orgaoNome: orgao.nome,
+        orgaoCnpj,
+    
         numeroProcesso,
         ano,
         objeto,
@@ -114,17 +150,20 @@ export async function POST(req: NextRequest) {
         criterioJulgamento,
         valorEstimado,
         dataAbertura: new Date(dataAbertura),
+    
         status: "RASCUNHO",
       },
     });
-
-    return NextResponse.json({
-      sucesso: true,
-      data: processo,
-    });
-  } catch (err: any) {
+    
     return NextResponse.json(
-      { sucesso: false, erro: err.message },
+      { sucesso: true, data: processo },
+      { status: 201 }
+    );
+  } catch (err: any) {
+    console.error("Erro ao criar processo:", err);
+
+    return NextResponse.json(
+      { sucesso: false, erro: "Erro inesperado ao criar processo." },
       { status: 500 }
     );
   }

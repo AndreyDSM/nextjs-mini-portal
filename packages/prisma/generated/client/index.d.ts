@@ -6393,6 +6393,7 @@ export namespace Prisma {
     documentos: number
     atas: number
     contratos: number
+    licitacaoPropostas: number
   }
 
   export type LicitacaoProcessoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6403,6 +6404,7 @@ export namespace Prisma {
     documentos?: boolean | LicitacaoProcessoCountOutputTypeCountDocumentosArgs
     atas?: boolean | LicitacaoProcessoCountOutputTypeCountAtasArgs
     contratos?: boolean | LicitacaoProcessoCountOutputTypeCountContratosArgs
+    licitacaoPropostas?: boolean | LicitacaoProcessoCountOutputTypeCountLicitacaoPropostasArgs
   }
 
   // Custom InputTypes
@@ -6463,6 +6465,13 @@ export namespace Prisma {
    */
   export type LicitacaoProcessoCountOutputTypeCountContratosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ContratoPNCPWhereInput
+  }
+
+  /**
+   * LicitacaoProcessoCountOutputType without action
+   */
+  export type LicitacaoProcessoCountOutputTypeCountLicitacaoPropostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LicitacaoPropostaWhereInput
   }
 
 
@@ -16510,6 +16519,7 @@ export namespace Prisma {
     clienteId: string | null
     pessoaId: string | null
     ativo: boolean | null
+    excluidoEm: Date | null
     criadoEm: Date | null
     atualizadoEm: Date | null
   }
@@ -16519,6 +16529,7 @@ export namespace Prisma {
     clienteId: string | null
     pessoaId: string | null
     ativo: boolean | null
+    excluidoEm: Date | null
     criadoEm: Date | null
     atualizadoEm: Date | null
   }
@@ -16528,6 +16539,7 @@ export namespace Prisma {
     clienteId: number
     pessoaId: number
     ativo: number
+    excluidoEm: number
     criadoEm: number
     atualizadoEm: number
     _all: number
@@ -16539,6 +16551,7 @@ export namespace Prisma {
     clienteId?: true
     pessoaId?: true
     ativo?: true
+    excluidoEm?: true
     criadoEm?: true
     atualizadoEm?: true
   }
@@ -16548,6 +16561,7 @@ export namespace Prisma {
     clienteId?: true
     pessoaId?: true
     ativo?: true
+    excluidoEm?: true
     criadoEm?: true
     atualizadoEm?: true
   }
@@ -16557,6 +16571,7 @@ export namespace Prisma {
     clienteId?: true
     pessoaId?: true
     ativo?: true
+    excluidoEm?: true
     criadoEm?: true
     atualizadoEm?: true
     _all?: true
@@ -16639,6 +16654,7 @@ export namespace Prisma {
     clienteId: string
     pessoaId: string
     ativo: boolean
+    excluidoEm: Date | null
     criadoEm: Date
     atualizadoEm: Date
     _count: FornecedorCountAggregateOutputType | null
@@ -16665,6 +16681,7 @@ export namespace Prisma {
     clienteId?: boolean
     pessoaId?: boolean
     ativo?: boolean
+    excluidoEm?: boolean
     criadoEm?: boolean
     atualizadoEm?: boolean
     pessoa?: boolean | PessoaDefaultArgs<ExtArgs>
@@ -16680,11 +16697,12 @@ export namespace Prisma {
     clienteId?: boolean
     pessoaId?: boolean
     ativo?: boolean
+    excluidoEm?: boolean
     criadoEm?: boolean
     atualizadoEm?: boolean
   }
 
-  export type FornecedorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "pessoaId" | "ativo" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["fornecedor"]>
+  export type FornecedorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "pessoaId" | "ativo" | "excluidoEm" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["fornecedor"]>
   export type FornecedorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pessoa?: boolean | PessoaDefaultArgs<ExtArgs>
     propostas?: boolean | Fornecedor$propostasArgs<ExtArgs>
@@ -16704,6 +16722,7 @@ export namespace Prisma {
       clienteId: string
       pessoaId: string
       ativo: boolean
+      excluidoEm: Date | null
       criadoEm: Date
       atualizadoEm: Date
     }, ExtArgs["result"]["fornecedor"]>
@@ -17082,6 +17101,7 @@ export namespace Prisma {
     readonly clienteId: FieldRef<"Fornecedor", 'String'>
     readonly pessoaId: FieldRef<"Fornecedor", 'String'>
     readonly ativo: FieldRef<"Fornecedor", 'Boolean'>
+    readonly excluidoEm: FieldRef<"Fornecedor", 'DateTime'>
     readonly criadoEm: FieldRef<"Fornecedor", 'DateTime'>
     readonly atualizadoEm: FieldRef<"Fornecedor", 'DateTime'>
   }
@@ -43946,6 +43966,7 @@ export namespace Prisma {
     documentos?: boolean | LicitacaoProcesso$documentosArgs<ExtArgs>
     atas?: boolean | LicitacaoProcesso$atasArgs<ExtArgs>
     contratos?: boolean | LicitacaoProcesso$contratosArgs<ExtArgs>
+    licitacaoPropostas?: boolean | LicitacaoProcesso$licitacaoPropostasArgs<ExtArgs>
     _count?: boolean | LicitacaoProcessoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["licitacaoProcesso"]>
 
@@ -43990,6 +44011,7 @@ export namespace Prisma {
     documentos?: boolean | LicitacaoProcesso$documentosArgs<ExtArgs>
     atas?: boolean | LicitacaoProcesso$atasArgs<ExtArgs>
     contratos?: boolean | LicitacaoProcesso$contratosArgs<ExtArgs>
+    licitacaoPropostas?: boolean | LicitacaoProcesso$licitacaoPropostasArgs<ExtArgs>
     _count?: boolean | LicitacaoProcessoCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -44005,6 +44027,7 @@ export namespace Prisma {
       documentos: Prisma.$LicitacaoDocumentoPayload<ExtArgs>[]
       atas: Prisma.$LicitacaoAtaSRPPayload<ExtArgs>[]
       contratos: Prisma.$ContratoPNCPPayload<ExtArgs>[]
+      licitacaoPropostas: Prisma.$LicitacaoPropostaPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -44381,6 +44404,7 @@ export namespace Prisma {
     documentos<T extends LicitacaoProcesso$documentosArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProcesso$documentosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LicitacaoDocumentoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     atas<T extends LicitacaoProcesso$atasArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProcesso$atasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LicitacaoAtaSRPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     contratos<T extends LicitacaoProcesso$contratosArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProcesso$contratosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ContratoPNCPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    licitacaoPropostas<T extends LicitacaoProcesso$licitacaoPropostasArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProcesso$licitacaoPropostasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LicitacaoPropostaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -44962,6 +44986,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ContratoPNCPScalarFieldEnum | ContratoPNCPScalarFieldEnum[]
+  }
+
+  /**
+   * LicitacaoProcesso.licitacaoPropostas
+   */
+  export type LicitacaoProcesso$licitacaoPropostasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LicitacaoProposta
+     */
+    select?: LicitacaoPropostaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LicitacaoProposta
+     */
+    omit?: LicitacaoPropostaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LicitacaoPropostaInclude<ExtArgs> | null
+    where?: LicitacaoPropostaWhereInput
+    orderBy?: LicitacaoPropostaOrderByWithRelationInput | LicitacaoPropostaOrderByWithRelationInput[]
+    cursor?: LicitacaoPropostaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: LicitacaoPropostaScalarFieldEnum | LicitacaoPropostaScalarFieldEnum[]
   }
 
   /**
@@ -49324,39 +49372,42 @@ export namespace Prisma {
     id: string | null
     clienteId: string | null
     usuarioId: string | null
+    processoId: string | null
     participanteId: string | null
-    fornecedorId: string | null
     itemId: string | null
     loteId: string | null
     valor: Decimal | null
     vencedora: boolean | null
     criadaEm: Date | null
+    fornecedorId: string | null
   }
 
   export type LicitacaoPropostaMaxAggregateOutputType = {
     id: string | null
     clienteId: string | null
     usuarioId: string | null
+    processoId: string | null
     participanteId: string | null
-    fornecedorId: string | null
     itemId: string | null
     loteId: string | null
     valor: Decimal | null
     vencedora: boolean | null
     criadaEm: Date | null
+    fornecedorId: string | null
   }
 
   export type LicitacaoPropostaCountAggregateOutputType = {
     id: number
     clienteId: number
     usuarioId: number
+    processoId: number
     participanteId: number
-    fornecedorId: number
     itemId: number
     loteId: number
     valor: number
     vencedora: number
     criadaEm: number
+    fornecedorId: number
     _all: number
   }
 
@@ -49373,39 +49424,42 @@ export namespace Prisma {
     id?: true
     clienteId?: true
     usuarioId?: true
+    processoId?: true
     participanteId?: true
-    fornecedorId?: true
     itemId?: true
     loteId?: true
     valor?: true
     vencedora?: true
     criadaEm?: true
+    fornecedorId?: true
   }
 
   export type LicitacaoPropostaMaxAggregateInputType = {
     id?: true
     clienteId?: true
     usuarioId?: true
+    processoId?: true
     participanteId?: true
-    fornecedorId?: true
     itemId?: true
     loteId?: true
     valor?: true
     vencedora?: true
     criadaEm?: true
+    fornecedorId?: true
   }
 
   export type LicitacaoPropostaCountAggregateInputType = {
     id?: true
     clienteId?: true
     usuarioId?: true
+    processoId?: true
     participanteId?: true
-    fornecedorId?: true
     itemId?: true
     loteId?: true
     valor?: true
     vencedora?: true
     criadaEm?: true
+    fornecedorId?: true
     _all?: true
   }
 
@@ -49499,13 +49553,14 @@ export namespace Prisma {
     id: string
     clienteId: string
     usuarioId: string | null
+    processoId: string
     participanteId: string
-    fornecedorId: string | null
     itemId: string | null
     loteId: string | null
     valor: Decimal
     vencedora: boolean
     criadaEm: Date
+    fornecedorId: string | null
     _count: LicitacaoPropostaCountAggregateOutputType | null
     _avg: LicitacaoPropostaAvgAggregateOutputType | null
     _sum: LicitacaoPropostaSumAggregateOutputType | null
@@ -49531,18 +49586,20 @@ export namespace Prisma {
     id?: boolean
     clienteId?: boolean
     usuarioId?: boolean
+    processoId?: boolean
     participanteId?: boolean
-    fornecedorId?: boolean
     itemId?: boolean
     loteId?: boolean
     valor?: boolean
     vencedora?: boolean
     criadaEm?: boolean
+    fornecedorId?: boolean
     usuario?: boolean | LicitacaoProposta$usuarioArgs<ExtArgs>
+    processo?: boolean | LicitacaoProcessoDefaultArgs<ExtArgs>
     participante?: boolean | LicitacaoParticipanteDefaultArgs<ExtArgs>
-    fornecedor?: boolean | LicitacaoProposta$fornecedorArgs<ExtArgs>
     item?: boolean | LicitacaoProposta$itemArgs<ExtArgs>
     lote?: boolean | LicitacaoProposta$loteArgs<ExtArgs>
+    fornecedor?: boolean | LicitacaoProposta$fornecedorArgs<ExtArgs>
   }, ExtArgs["result"]["licitacaoProposta"]>
 
 
@@ -49551,44 +49608,48 @@ export namespace Prisma {
     id?: boolean
     clienteId?: boolean
     usuarioId?: boolean
+    processoId?: boolean
     participanteId?: boolean
-    fornecedorId?: boolean
     itemId?: boolean
     loteId?: boolean
     valor?: boolean
     vencedora?: boolean
     criadaEm?: boolean
+    fornecedorId?: boolean
   }
 
-  export type LicitacaoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "participanteId" | "fornecedorId" | "itemId" | "loteId" | "valor" | "vencedora" | "criadaEm", ExtArgs["result"]["licitacaoProposta"]>
+  export type LicitacaoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "processoId" | "participanteId" | "itemId" | "loteId" | "valor" | "vencedora" | "criadaEm" | "fornecedorId", ExtArgs["result"]["licitacaoProposta"]>
   export type LicitacaoPropostaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | LicitacaoProposta$usuarioArgs<ExtArgs>
+    processo?: boolean | LicitacaoProcessoDefaultArgs<ExtArgs>
     participante?: boolean | LicitacaoParticipanteDefaultArgs<ExtArgs>
-    fornecedor?: boolean | LicitacaoProposta$fornecedorArgs<ExtArgs>
     item?: boolean | LicitacaoProposta$itemArgs<ExtArgs>
     lote?: boolean | LicitacaoProposta$loteArgs<ExtArgs>
+    fornecedor?: boolean | LicitacaoProposta$fornecedorArgs<ExtArgs>
   }
 
   export type $LicitacaoPropostaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "LicitacaoProposta"
     objects: {
       usuario: Prisma.$UsuarioPayload<ExtArgs> | null
+      processo: Prisma.$LicitacaoProcessoPayload<ExtArgs>
       participante: Prisma.$LicitacaoParticipantePayload<ExtArgs>
-      fornecedor: Prisma.$FornecedorPayload<ExtArgs> | null
       item: Prisma.$LicitacaoItemPayload<ExtArgs> | null
       lote: Prisma.$LicitacaoLotePayload<ExtArgs> | null
+      fornecedor: Prisma.$FornecedorPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       clienteId: string
       usuarioId: string | null
+      processoId: string
       participanteId: string
-      fornecedorId: string | null
       itemId: string | null
       loteId: string | null
       valor: Prisma.Decimal
       vencedora: boolean
       criadaEm: Date
+      fornecedorId: string | null
     }, ExtArgs["result"]["licitacaoProposta"]>
     composites: {}
   }
@@ -49930,10 +49991,11 @@ export namespace Prisma {
   export interface Prisma__LicitacaoPropostaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     usuario<T extends LicitacaoProposta$usuarioArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProposta$usuarioArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    processo<T extends LicitacaoProcessoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProcessoDefaultArgs<ExtArgs>>): Prisma__LicitacaoProcessoClient<$Result.GetResult<Prisma.$LicitacaoProcessoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     participante<T extends LicitacaoParticipanteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoParticipanteDefaultArgs<ExtArgs>>): Prisma__LicitacaoParticipanteClient<$Result.GetResult<Prisma.$LicitacaoParticipantePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    fornecedor<T extends LicitacaoProposta$fornecedorArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProposta$fornecedorArgs<ExtArgs>>): Prisma__FornecedorClient<$Result.GetResult<Prisma.$FornecedorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     item<T extends LicitacaoProposta$itemArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProposta$itemArgs<ExtArgs>>): Prisma__LicitacaoItemClient<$Result.GetResult<Prisma.$LicitacaoItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     lote<T extends LicitacaoProposta$loteArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProposta$loteArgs<ExtArgs>>): Prisma__LicitacaoLoteClient<$Result.GetResult<Prisma.$LicitacaoLotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    fornecedor<T extends LicitacaoProposta$fornecedorArgs<ExtArgs> = {}>(args?: Subset<T, LicitacaoProposta$fornecedorArgs<ExtArgs>>): Prisma__FornecedorClient<$Result.GetResult<Prisma.$FornecedorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -49966,13 +50028,14 @@ export namespace Prisma {
     readonly id: FieldRef<"LicitacaoProposta", 'String'>
     readonly clienteId: FieldRef<"LicitacaoProposta", 'String'>
     readonly usuarioId: FieldRef<"LicitacaoProposta", 'String'>
+    readonly processoId: FieldRef<"LicitacaoProposta", 'String'>
     readonly participanteId: FieldRef<"LicitacaoProposta", 'String'>
-    readonly fornecedorId: FieldRef<"LicitacaoProposta", 'String'>
     readonly itemId: FieldRef<"LicitacaoProposta", 'String'>
     readonly loteId: FieldRef<"LicitacaoProposta", 'String'>
     readonly valor: FieldRef<"LicitacaoProposta", 'Decimal'>
     readonly vencedora: FieldRef<"LicitacaoProposta", 'Boolean'>
     readonly criadaEm: FieldRef<"LicitacaoProposta", 'DateTime'>
+    readonly fornecedorId: FieldRef<"LicitacaoProposta", 'String'>
   }
     
 
@@ -50335,25 +50398,6 @@ export namespace Prisma {
   }
 
   /**
-   * LicitacaoProposta.fornecedor
-   */
-  export type LicitacaoProposta$fornecedorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Fornecedor
-     */
-    select?: FornecedorSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Fornecedor
-     */
-    omit?: FornecedorOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: FornecedorInclude<ExtArgs> | null
-    where?: FornecedorWhereInput
-  }
-
-  /**
    * LicitacaoProposta.item
    */
   export type LicitacaoProposta$itemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -50389,6 +50433,25 @@ export namespace Prisma {
      */
     include?: LicitacaoLoteInclude<ExtArgs> | null
     where?: LicitacaoLoteWhereInput
+  }
+
+  /**
+   * LicitacaoProposta.fornecedor
+   */
+  export type LicitacaoProposta$fornecedorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Fornecedor
+     */
+    select?: FornecedorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Fornecedor
+     */
+    omit?: FornecedorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FornecedorInclude<ExtArgs> | null
+    where?: FornecedorWhereInput
   }
 
   /**
@@ -61164,6 +61227,7 @@ export namespace Prisma {
     clienteId: 'clienteId',
     pessoaId: 'pessoaId',
     ativo: 'ativo',
+    excluidoEm: 'excluidoEm',
     criadoEm: 'criadoEm',
     atualizadoEm: 'atualizadoEm'
   };
@@ -61679,13 +61743,14 @@ export namespace Prisma {
     id: 'id',
     clienteId: 'clienteId',
     usuarioId: 'usuarioId',
+    processoId: 'processoId',
     participanteId: 'participanteId',
-    fornecedorId: 'fornecedorId',
     itemId: 'itemId',
     loteId: 'loteId',
     valor: 'valor',
     vencedora: 'vencedora',
-    criadaEm: 'criadaEm'
+    criadaEm: 'criadaEm',
+    fornecedorId: 'fornecedorId'
   };
 
   export type LicitacaoPropostaScalarFieldEnum = (typeof LicitacaoPropostaScalarFieldEnum)[keyof typeof LicitacaoPropostaScalarFieldEnum]
@@ -62386,10 +62451,11 @@ export namespace Prisma {
     id: 'id',
     clienteId: 'clienteId',
     usuarioId: 'usuarioId',
+    processoId: 'processoId',
     participanteId: 'participanteId',
-    fornecedorId: 'fornecedorId',
     itemId: 'itemId',
-    loteId: 'loteId'
+    loteId: 'loteId',
+    fornecedorId: 'fornecedorId'
   };
 
   export type LicitacaoPropostaOrderByRelevanceFieldEnum = (typeof LicitacaoPropostaOrderByRelevanceFieldEnum)[keyof typeof LicitacaoPropostaOrderByRelevanceFieldEnum]
@@ -63492,6 +63558,7 @@ export namespace Prisma {
     clienteId?: StringFilter<"Fornecedor"> | string
     pessoaId?: StringFilter<"Fornecedor"> | string
     ativo?: BoolFilter<"Fornecedor"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Fornecedor"> | Date | string | null
     criadoEm?: DateTimeFilter<"Fornecedor"> | Date | string
     atualizadoEm?: DateTimeFilter<"Fornecedor"> | Date | string
     pessoa?: XOR<PessoaScalarRelationFilter, PessoaWhereInput>
@@ -63504,6 +63571,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     pessoaId?: SortOrder
     ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     pessoa?: PessoaOrderByWithRelationInput
@@ -63521,6 +63589,7 @@ export namespace Prisma {
     clienteId?: StringFilter<"Fornecedor"> | string
     pessoaId?: StringFilter<"Fornecedor"> | string
     ativo?: BoolFilter<"Fornecedor"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Fornecedor"> | Date | string | null
     criadoEm?: DateTimeFilter<"Fornecedor"> | Date | string
     atualizadoEm?: DateTimeFilter<"Fornecedor"> | Date | string
     pessoa?: XOR<PessoaScalarRelationFilter, PessoaWhereInput>
@@ -63533,6 +63602,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     pessoaId?: SortOrder
     ativo?: SortOrder
+    excluidoEm?: SortOrderInput | SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
     _count?: FornecedorCountOrderByAggregateInput
@@ -63548,6 +63618,7 @@ export namespace Prisma {
     clienteId?: StringWithAggregatesFilter<"Fornecedor"> | string
     pessoaId?: StringWithAggregatesFilter<"Fornecedor"> | string
     ativo?: BoolWithAggregatesFilter<"Fornecedor"> | boolean
+    excluidoEm?: DateTimeNullableWithAggregatesFilter<"Fornecedor"> | Date | string | null
     criadoEm?: DateTimeWithAggregatesFilter<"Fornecedor"> | Date | string
     atualizadoEm?: DateTimeWithAggregatesFilter<"Fornecedor"> | Date | string
   }
@@ -65795,6 +65866,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoListRelationFilter
     atas?: LicitacaoAtaSRPListRelationFilter
     contratos?: ContratoPNCPListRelationFilter
+    licitacaoPropostas?: LicitacaoPropostaListRelationFilter
   }
 
   export type LicitacaoProcessoOrderByWithRelationInput = {
@@ -65832,6 +65904,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoOrderByRelationAggregateInput
     atas?: LicitacaoAtaSRPOrderByRelationAggregateInput
     contratos?: ContratoPNCPOrderByRelationAggregateInput
+    licitacaoPropostas?: LicitacaoPropostaOrderByRelationAggregateInput
     _relevance?: LicitacaoProcessoOrderByRelevanceInput
   }
 
@@ -65874,6 +65947,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoListRelationFilter
     atas?: LicitacaoAtaSRPListRelationFilter
     contratos?: ContratoPNCPListRelationFilter
+    licitacaoPropostas?: LicitacaoPropostaListRelationFilter
   }, "id" | "clienteId_numeroProcesso_ano">
 
   export type LicitacaoProcessoOrderByWithAggregationInput = {
@@ -66328,36 +66402,40 @@ export namespace Prisma {
     id?: StringFilter<"LicitacaoProposta"> | string
     clienteId?: StringFilter<"LicitacaoProposta"> | string
     usuarioId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    processoId?: StringFilter<"LicitacaoProposta"> | string
     participanteId?: StringFilter<"LicitacaoProposta"> | string
-    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     itemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     loteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFilter<"LicitacaoProposta"> | boolean
     criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
+    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    processo?: XOR<LicitacaoProcessoScalarRelationFilter, LicitacaoProcessoWhereInput>
     participante?: XOR<LicitacaoParticipanteScalarRelationFilter, LicitacaoParticipanteWhereInput>
-    fornecedor?: XOR<FornecedorNullableScalarRelationFilter, FornecedorWhereInput> | null
     item?: XOR<LicitacaoItemNullableScalarRelationFilter, LicitacaoItemWhereInput> | null
     lote?: XOR<LicitacaoLoteNullableScalarRelationFilter, LicitacaoLoteWhereInput> | null
+    fornecedor?: XOR<FornecedorNullableScalarRelationFilter, FornecedorWhereInput> | null
   }
 
   export type LicitacaoPropostaOrderByWithRelationInput = {
     id?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrderInput | SortOrder
+    processoId?: SortOrder
     participanteId?: SortOrder
-    fornecedorId?: SortOrderInput | SortOrder
     itemId?: SortOrderInput | SortOrder
     loteId?: SortOrderInput | SortOrder
     valor?: SortOrder
     vencedora?: SortOrder
     criadaEm?: SortOrder
+    fornecedorId?: SortOrderInput | SortOrder
     usuario?: UsuarioOrderByWithRelationInput
+    processo?: LicitacaoProcessoOrderByWithRelationInput
     participante?: LicitacaoParticipanteOrderByWithRelationInput
-    fornecedor?: FornecedorOrderByWithRelationInput
     item?: LicitacaoItemOrderByWithRelationInput
     lote?: LicitacaoLoteOrderByWithRelationInput
+    fornecedor?: FornecedorOrderByWithRelationInput
     _relevance?: LicitacaoPropostaOrderByRelevanceInput
   }
 
@@ -66368,31 +66446,34 @@ export namespace Prisma {
     NOT?: LicitacaoPropostaWhereInput | LicitacaoPropostaWhereInput[]
     clienteId?: StringFilter<"LicitacaoProposta"> | string
     usuarioId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    processoId?: StringFilter<"LicitacaoProposta"> | string
     participanteId?: StringFilter<"LicitacaoProposta"> | string
-    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     itemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     loteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFilter<"LicitacaoProposta"> | boolean
     criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
+    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
+    processo?: XOR<LicitacaoProcessoScalarRelationFilter, LicitacaoProcessoWhereInput>
     participante?: XOR<LicitacaoParticipanteScalarRelationFilter, LicitacaoParticipanteWhereInput>
-    fornecedor?: XOR<FornecedorNullableScalarRelationFilter, FornecedorWhereInput> | null
     item?: XOR<LicitacaoItemNullableScalarRelationFilter, LicitacaoItemWhereInput> | null
     lote?: XOR<LicitacaoLoteNullableScalarRelationFilter, LicitacaoLoteWhereInput> | null
+    fornecedor?: XOR<FornecedorNullableScalarRelationFilter, FornecedorWhereInput> | null
   }, "id">
 
   export type LicitacaoPropostaOrderByWithAggregationInput = {
     id?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrderInput | SortOrder
+    processoId?: SortOrder
     participanteId?: SortOrder
-    fornecedorId?: SortOrderInput | SortOrder
     itemId?: SortOrderInput | SortOrder
     loteId?: SortOrderInput | SortOrder
     valor?: SortOrder
     vencedora?: SortOrder
     criadaEm?: SortOrder
+    fornecedorId?: SortOrderInput | SortOrder
     _count?: LicitacaoPropostaCountOrderByAggregateInput
     _avg?: LicitacaoPropostaAvgOrderByAggregateInput
     _max?: LicitacaoPropostaMaxOrderByAggregateInput
@@ -66407,13 +66488,14 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"LicitacaoProposta"> | string
     clienteId?: StringWithAggregatesFilter<"LicitacaoProposta"> | string
     usuarioId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
+    processoId?: StringWithAggregatesFilter<"LicitacaoProposta"> | string
     participanteId?: StringWithAggregatesFilter<"LicitacaoProposta"> | string
-    fornecedorId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
     itemId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
     loteId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
     valor?: DecimalWithAggregatesFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
     vencedora?: BoolWithAggregatesFilter<"LicitacaoProposta"> | boolean
     criadaEm?: DateTimeWithAggregatesFilter<"LicitacaoProposta"> | Date | string
+    fornecedorId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
   }
 
   export type LicitacaoDocumentoWhereInput = {
@@ -68174,6 +68256,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     pessoa: PessoaCreateNestedOneWithoutFornecedoresInput
@@ -68186,6 +68269,7 @@ export namespace Prisma {
     clienteId: string
     pessoaId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     propostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutFornecedorInput
@@ -68196,6 +68280,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     pessoa?: PessoaUpdateOneRequiredWithoutFornecedoresNestedInput
@@ -68208,6 +68293,7 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     pessoaId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: LicitacaoPropostaUncheckedUpdateManyWithoutFornecedorNestedInput
@@ -68219,6 +68305,7 @@ export namespace Prisma {
     clienteId: string
     pessoaId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
   }
@@ -68227,6 +68314,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -68236,6 +68324,7 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     pessoaId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -70645,6 +70734,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateInput = {
@@ -70680,6 +70770,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUpdateInput = {
@@ -70715,6 +70806,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateInput = {
@@ -70750,6 +70842,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoCreateManyInput = {
@@ -71244,23 +71337,25 @@ export namespace Prisma {
     vencedora?: boolean
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
+    processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
-    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
     item?: LicitacaoItemCreateNestedOneWithoutPropostasInput
     lote?: LicitacaoLoteCreateNestedOneWithoutPropostasInput
+    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
   }
 
   export type LicitacaoPropostaUncheckedCreateInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     itemId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaUpdateInput = {
@@ -71270,36 +71365,39 @@ export namespace Prisma {
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
+    processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
-    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
     item?: LicitacaoItemUpdateOneWithoutPropostasNestedInput
     lote?: LicitacaoLoteUpdateOneWithoutPropostasNestedInput
+    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
   }
 
   export type LicitacaoPropostaUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoPropostaCreateManyInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     itemId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaUpdateManyMutationInput = {
@@ -71314,13 +71412,14 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoDocumentoCreateInput = {
@@ -73195,6 +73294,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     pessoaId?: SortOrder
     ativo?: SortOrder
+    excluidoEm?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
   }
@@ -73204,6 +73304,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     pessoaId?: SortOrder
     ativo?: SortOrder
+    excluidoEm?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
   }
@@ -73213,6 +73314,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     pessoaId?: SortOrder
     ativo?: SortOrder
+    excluidoEm?: SortOrder
     criadoEm?: SortOrder
     atualizadoEm?: SortOrder
   }
@@ -75599,14 +75701,14 @@ export namespace Prisma {
     isNot?: LicitacaoParticipanteWhereInput
   }
 
-  export type FornecedorNullableScalarRelationFilter = {
-    is?: FornecedorWhereInput | null
-    isNot?: FornecedorWhereInput | null
-  }
-
   export type LicitacaoItemNullableScalarRelationFilter = {
     is?: LicitacaoItemWhereInput | null
     isNot?: LicitacaoItemWhereInput | null
+  }
+
+  export type FornecedorNullableScalarRelationFilter = {
+    is?: FornecedorWhereInput | null
+    isNot?: FornecedorWhereInput | null
   }
 
   export type LicitacaoPropostaOrderByRelevanceInput = {
@@ -75619,13 +75721,14 @@ export namespace Prisma {
     id?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
+    processoId?: SortOrder
     participanteId?: SortOrder
-    fornecedorId?: SortOrder
     itemId?: SortOrder
     loteId?: SortOrder
     valor?: SortOrder
     vencedora?: SortOrder
     criadaEm?: SortOrder
+    fornecedorId?: SortOrder
   }
 
   export type LicitacaoPropostaAvgOrderByAggregateInput = {
@@ -75636,26 +75739,28 @@ export namespace Prisma {
     id?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
+    processoId?: SortOrder
     participanteId?: SortOrder
-    fornecedorId?: SortOrder
     itemId?: SortOrder
     loteId?: SortOrder
     valor?: SortOrder
     vencedora?: SortOrder
     criadaEm?: SortOrder
+    fornecedorId?: SortOrder
   }
 
   export type LicitacaoPropostaMinOrderByAggregateInput = {
     id?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
+    processoId?: SortOrder
     participanteId?: SortOrder
-    fornecedorId?: SortOrder
     itemId?: SortOrder
     loteId?: SortOrder
     valor?: SortOrder
     vencedora?: SortOrder
     criadaEm?: SortOrder
+    fornecedorId?: SortOrder
   }
 
   export type LicitacaoPropostaSumOrderByAggregateInput = {
@@ -80037,6 +80142,13 @@ export namespace Prisma {
     connect?: ContratoPNCPWhereUniqueInput | ContratoPNCPWhereUniqueInput[]
   }
 
+  export type LicitacaoPropostaCreateNestedManyWithoutProcessoInput = {
+    create?: XOR<LicitacaoPropostaCreateWithoutProcessoInput, LicitacaoPropostaUncheckedCreateWithoutProcessoInput> | LicitacaoPropostaCreateWithoutProcessoInput[] | LicitacaoPropostaUncheckedCreateWithoutProcessoInput[]
+    connectOrCreate?: LicitacaoPropostaCreateOrConnectWithoutProcessoInput | LicitacaoPropostaCreateOrConnectWithoutProcessoInput[]
+    createMany?: LicitacaoPropostaCreateManyProcessoInputEnvelope
+    connect?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+  }
+
   export type LicitacaoFaseUncheckedCreateNestedManyWithoutProcessoInput = {
     create?: XOR<LicitacaoFaseCreateWithoutProcessoInput, LicitacaoFaseUncheckedCreateWithoutProcessoInput> | LicitacaoFaseCreateWithoutProcessoInput[] | LicitacaoFaseUncheckedCreateWithoutProcessoInput[]
     connectOrCreate?: LicitacaoFaseCreateOrConnectWithoutProcessoInput | LicitacaoFaseCreateOrConnectWithoutProcessoInput[]
@@ -80084,6 +80196,13 @@ export namespace Prisma {
     connectOrCreate?: ContratoPNCPCreateOrConnectWithoutProcessoInput | ContratoPNCPCreateOrConnectWithoutProcessoInput[]
     createMany?: ContratoPNCPCreateManyProcessoInputEnvelope
     connect?: ContratoPNCPWhereUniqueInput | ContratoPNCPWhereUniqueInput[]
+  }
+
+  export type LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput = {
+    create?: XOR<LicitacaoPropostaCreateWithoutProcessoInput, LicitacaoPropostaUncheckedCreateWithoutProcessoInput> | LicitacaoPropostaCreateWithoutProcessoInput[] | LicitacaoPropostaUncheckedCreateWithoutProcessoInput[]
+    connectOrCreate?: LicitacaoPropostaCreateOrConnectWithoutProcessoInput | LicitacaoPropostaCreateOrConnectWithoutProcessoInput[]
+    createMany?: LicitacaoPropostaCreateManyProcessoInputEnvelope
+    connect?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
   }
 
   export type EnumPNCPModalidadeFieldUpdateOperationsInput = {
@@ -80214,6 +80333,20 @@ export namespace Prisma {
     deleteMany?: ContratoPNCPScalarWhereInput | ContratoPNCPScalarWhereInput[]
   }
 
+  export type LicitacaoPropostaUpdateManyWithoutProcessoNestedInput = {
+    create?: XOR<LicitacaoPropostaCreateWithoutProcessoInput, LicitacaoPropostaUncheckedCreateWithoutProcessoInput> | LicitacaoPropostaCreateWithoutProcessoInput[] | LicitacaoPropostaUncheckedCreateWithoutProcessoInput[]
+    connectOrCreate?: LicitacaoPropostaCreateOrConnectWithoutProcessoInput | LicitacaoPropostaCreateOrConnectWithoutProcessoInput[]
+    upsert?: LicitacaoPropostaUpsertWithWhereUniqueWithoutProcessoInput | LicitacaoPropostaUpsertWithWhereUniqueWithoutProcessoInput[]
+    createMany?: LicitacaoPropostaCreateManyProcessoInputEnvelope
+    set?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    disconnect?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    delete?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    connect?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    update?: LicitacaoPropostaUpdateWithWhereUniqueWithoutProcessoInput | LicitacaoPropostaUpdateWithWhereUniqueWithoutProcessoInput[]
+    updateMany?: LicitacaoPropostaUpdateManyWithWhereWithoutProcessoInput | LicitacaoPropostaUpdateManyWithWhereWithoutProcessoInput[]
+    deleteMany?: LicitacaoPropostaScalarWhereInput | LicitacaoPropostaScalarWhereInput[]
+  }
+
   export type LicitacaoFaseUncheckedUpdateManyWithoutProcessoNestedInput = {
     create?: XOR<LicitacaoFaseCreateWithoutProcessoInput, LicitacaoFaseUncheckedCreateWithoutProcessoInput> | LicitacaoFaseCreateWithoutProcessoInput[] | LicitacaoFaseUncheckedCreateWithoutProcessoInput[]
     connectOrCreate?: LicitacaoFaseCreateOrConnectWithoutProcessoInput | LicitacaoFaseCreateOrConnectWithoutProcessoInput[]
@@ -80310,6 +80443,20 @@ export namespace Prisma {
     update?: ContratoPNCPUpdateWithWhereUniqueWithoutProcessoInput | ContratoPNCPUpdateWithWhereUniqueWithoutProcessoInput[]
     updateMany?: ContratoPNCPUpdateManyWithWhereWithoutProcessoInput | ContratoPNCPUpdateManyWithWhereWithoutProcessoInput[]
     deleteMany?: ContratoPNCPScalarWhereInput | ContratoPNCPScalarWhereInput[]
+  }
+
+  export type LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput = {
+    create?: XOR<LicitacaoPropostaCreateWithoutProcessoInput, LicitacaoPropostaUncheckedCreateWithoutProcessoInput> | LicitacaoPropostaCreateWithoutProcessoInput[] | LicitacaoPropostaUncheckedCreateWithoutProcessoInput[]
+    connectOrCreate?: LicitacaoPropostaCreateOrConnectWithoutProcessoInput | LicitacaoPropostaCreateOrConnectWithoutProcessoInput[]
+    upsert?: LicitacaoPropostaUpsertWithWhereUniqueWithoutProcessoInput | LicitacaoPropostaUpsertWithWhereUniqueWithoutProcessoInput[]
+    createMany?: LicitacaoPropostaCreateManyProcessoInputEnvelope
+    set?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    disconnect?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    delete?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    connect?: LicitacaoPropostaWhereUniqueInput | LicitacaoPropostaWhereUniqueInput[]
+    update?: LicitacaoPropostaUpdateWithWhereUniqueWithoutProcessoInput | LicitacaoPropostaUpdateWithWhereUniqueWithoutProcessoInput[]
+    updateMany?: LicitacaoPropostaUpdateManyWithWhereWithoutProcessoInput | LicitacaoPropostaUpdateManyWithWhereWithoutProcessoInput[]
+    deleteMany?: LicitacaoPropostaScalarWhereInput | LicitacaoPropostaScalarWhereInput[]
   }
 
   export type UsuarioCreateNestedOneWithoutLicitacaoFasesInput = {
@@ -80668,16 +80815,16 @@ export namespace Prisma {
     connect?: UsuarioWhereUniqueInput
   }
 
+  export type LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput = {
+    create?: XOR<LicitacaoProcessoCreateWithoutLicitacaoPropostasInput, LicitacaoProcessoUncheckedCreateWithoutLicitacaoPropostasInput>
+    connectOrCreate?: LicitacaoProcessoCreateOrConnectWithoutLicitacaoPropostasInput
+    connect?: LicitacaoProcessoWhereUniqueInput
+  }
+
   export type LicitacaoParticipanteCreateNestedOneWithoutPropostasInput = {
     create?: XOR<LicitacaoParticipanteCreateWithoutPropostasInput, LicitacaoParticipanteUncheckedCreateWithoutPropostasInput>
     connectOrCreate?: LicitacaoParticipanteCreateOrConnectWithoutPropostasInput
     connect?: LicitacaoParticipanteWhereUniqueInput
-  }
-
-  export type FornecedorCreateNestedOneWithoutPropostasInput = {
-    create?: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
-    connectOrCreate?: FornecedorCreateOrConnectWithoutPropostasInput
-    connect?: FornecedorWhereUniqueInput
   }
 
   export type LicitacaoItemCreateNestedOneWithoutPropostasInput = {
@@ -80692,6 +80839,12 @@ export namespace Prisma {
     connect?: LicitacaoLoteWhereUniqueInput
   }
 
+  export type FornecedorCreateNestedOneWithoutPropostasInput = {
+    create?: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
+    connectOrCreate?: FornecedorCreateOrConnectWithoutPropostasInput
+    connect?: FornecedorWhereUniqueInput
+  }
+
   export type UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput = {
     create?: XOR<UsuarioCreateWithoutLicitacaoPropostasInput, UsuarioUncheckedCreateWithoutLicitacaoPropostasInput>
     connectOrCreate?: UsuarioCreateOrConnectWithoutLicitacaoPropostasInput
@@ -80702,22 +80855,20 @@ export namespace Prisma {
     update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutLicitacaoPropostasInput, UsuarioUpdateWithoutLicitacaoPropostasInput>, UsuarioUncheckedUpdateWithoutLicitacaoPropostasInput>
   }
 
+  export type LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput = {
+    create?: XOR<LicitacaoProcessoCreateWithoutLicitacaoPropostasInput, LicitacaoProcessoUncheckedCreateWithoutLicitacaoPropostasInput>
+    connectOrCreate?: LicitacaoProcessoCreateOrConnectWithoutLicitacaoPropostasInput
+    upsert?: LicitacaoProcessoUpsertWithoutLicitacaoPropostasInput
+    connect?: LicitacaoProcessoWhereUniqueInput
+    update?: XOR<XOR<LicitacaoProcessoUpdateToOneWithWhereWithoutLicitacaoPropostasInput, LicitacaoProcessoUpdateWithoutLicitacaoPropostasInput>, LicitacaoProcessoUncheckedUpdateWithoutLicitacaoPropostasInput>
+  }
+
   export type LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput = {
     create?: XOR<LicitacaoParticipanteCreateWithoutPropostasInput, LicitacaoParticipanteUncheckedCreateWithoutPropostasInput>
     connectOrCreate?: LicitacaoParticipanteCreateOrConnectWithoutPropostasInput
     upsert?: LicitacaoParticipanteUpsertWithoutPropostasInput
     connect?: LicitacaoParticipanteWhereUniqueInput
     update?: XOR<XOR<LicitacaoParticipanteUpdateToOneWithWhereWithoutPropostasInput, LicitacaoParticipanteUpdateWithoutPropostasInput>, LicitacaoParticipanteUncheckedUpdateWithoutPropostasInput>
-  }
-
-  export type FornecedorUpdateOneWithoutPropostasNestedInput = {
-    create?: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
-    connectOrCreate?: FornecedorCreateOrConnectWithoutPropostasInput
-    upsert?: FornecedorUpsertWithoutPropostasInput
-    disconnect?: FornecedorWhereInput | boolean
-    delete?: FornecedorWhereInput | boolean
-    connect?: FornecedorWhereUniqueInput
-    update?: XOR<XOR<FornecedorUpdateToOneWithWhereWithoutPropostasInput, FornecedorUpdateWithoutPropostasInput>, FornecedorUncheckedUpdateWithoutPropostasInput>
   }
 
   export type LicitacaoItemUpdateOneWithoutPropostasNestedInput = {
@@ -80738,6 +80889,16 @@ export namespace Prisma {
     delete?: LicitacaoLoteWhereInput | boolean
     connect?: LicitacaoLoteWhereUniqueInput
     update?: XOR<XOR<LicitacaoLoteUpdateToOneWithWhereWithoutPropostasInput, LicitacaoLoteUpdateWithoutPropostasInput>, LicitacaoLoteUncheckedUpdateWithoutPropostasInput>
+  }
+
+  export type FornecedorUpdateOneWithoutPropostasNestedInput = {
+    create?: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
+    connectOrCreate?: FornecedorCreateOrConnectWithoutPropostasInput
+    upsert?: FornecedorUpsertWithoutPropostasInput
+    disconnect?: FornecedorWhereInput | boolean
+    delete?: FornecedorWhereInput | boolean
+    connect?: FornecedorWhereUniqueInput
+    update?: XOR<XOR<FornecedorUpdateToOneWithWhereWithoutPropostasInput, FornecedorUpdateWithoutPropostasInput>, FornecedorUncheckedUpdateWithoutPropostasInput>
   }
 
   export type UsuarioCreateNestedOneWithoutLicitacaoDocumentosInput = {
@@ -82168,6 +82329,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     propostas?: LicitacaoPropostaCreateNestedManyWithoutFornecedorInput
@@ -82178,6 +82340,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     propostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutFornecedorInput
@@ -82246,6 +82409,7 @@ export namespace Prisma {
     clienteId?: StringFilter<"Fornecedor"> | string
     pessoaId?: StringFilter<"Fornecedor"> | string
     ativo?: BoolFilter<"Fornecedor"> | boolean
+    excluidoEm?: DateTimeNullableFilter<"Fornecedor"> | Date | string | null
     criadoEm?: DateTimeFilter<"Fornecedor"> | Date | string
     atualizadoEm?: DateTimeFilter<"Fornecedor"> | Date | string
   }
@@ -82885,6 +83049,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutUsuarioInput = {
@@ -82919,6 +83084,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutUsuarioInput = {
@@ -83091,22 +83257,24 @@ export namespace Prisma {
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
-    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
     item?: LicitacaoItemCreateNestedOneWithoutPropostasInput
     lote?: LicitacaoLoteCreateNestedOneWithoutPropostasInput
+    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
   }
 
   export type LicitacaoPropostaUncheckedCreateWithoutUsuarioInput = {
     id?: string
     clienteId: string
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     itemId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutUsuarioInput = {
@@ -83943,13 +84111,14 @@ export namespace Prisma {
     id?: StringFilter<"LicitacaoProposta"> | string
     clienteId?: StringFilter<"LicitacaoProposta"> | string
     usuarioId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    processoId?: StringFilter<"LicitacaoProposta"> | string
     participanteId?: StringFilter<"LicitacaoProposta"> | string
-    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     itemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     loteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFilter<"LicitacaoProposta"> | boolean
     criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
+    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
   }
 
   export type LicitacaoDocumentoUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -86004,6 +86173,7 @@ export namespace Prisma {
     vencedora?: boolean
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
+    processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
     item?: LicitacaoItemCreateNestedOneWithoutPropostasInput
     lote?: LicitacaoLoteCreateNestedOneWithoutPropostasInput
@@ -86013,6 +86183,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
     itemId?: string | null
     loteId?: string | null
@@ -92056,6 +92227,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type LicitacaoPropostaCreateWithoutProcessoInput = {
+    id?: string
+    clienteId: string
+    valor: Decimal | DecimalJsLike | number | string
+    vencedora?: boolean
+    criadaEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
+    participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
+    item?: LicitacaoItemCreateNestedOneWithoutPropostasInput
+    lote?: LicitacaoLoteCreateNestedOneWithoutPropostasInput
+    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
+  }
+
+  export type LicitacaoPropostaUncheckedCreateWithoutProcessoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    participanteId: string
+    itemId?: string | null
+    loteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    vencedora?: boolean
+    criadaEm?: Date | string
+    fornecedorId?: string | null
+  }
+
+  export type LicitacaoPropostaCreateOrConnectWithoutProcessoInput = {
+    where: LicitacaoPropostaWhereUniqueInput
+    create: XOR<LicitacaoPropostaCreateWithoutProcessoInput, LicitacaoPropostaUncheckedCreateWithoutProcessoInput>
+  }
+
+  export type LicitacaoPropostaCreateManyProcessoInputEnvelope = {
+    data: LicitacaoPropostaCreateManyProcessoInput | LicitacaoPropostaCreateManyProcessoInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UsuarioUpsertWithoutLicitacaoProcessosInput = {
     update: XOR<UsuarioUpdateWithoutLicitacaoProcessosInput, UsuarioUncheckedUpdateWithoutLicitacaoProcessosInput>
     create: XOR<UsuarioCreateWithoutLicitacaoProcessosInput, UsuarioUncheckedCreateWithoutLicitacaoProcessosInput>
@@ -92302,6 +92509,22 @@ export namespace Prisma {
     data: XOR<ContratoPNCPUpdateManyMutationInput, ContratoPNCPUncheckedUpdateManyWithoutProcessoInput>
   }
 
+  export type LicitacaoPropostaUpsertWithWhereUniqueWithoutProcessoInput = {
+    where: LicitacaoPropostaWhereUniqueInput
+    update: XOR<LicitacaoPropostaUpdateWithoutProcessoInput, LicitacaoPropostaUncheckedUpdateWithoutProcessoInput>
+    create: XOR<LicitacaoPropostaCreateWithoutProcessoInput, LicitacaoPropostaUncheckedCreateWithoutProcessoInput>
+  }
+
+  export type LicitacaoPropostaUpdateWithWhereUniqueWithoutProcessoInput = {
+    where: LicitacaoPropostaWhereUniqueInput
+    data: XOR<LicitacaoPropostaUpdateWithoutProcessoInput, LicitacaoPropostaUncheckedUpdateWithoutProcessoInput>
+  }
+
+  export type LicitacaoPropostaUpdateManyWithWhereWithoutProcessoInput = {
+    where: LicitacaoPropostaScalarWhereInput
+    data: XOR<LicitacaoPropostaUpdateManyMutationInput, LicitacaoPropostaUncheckedUpdateManyWithoutProcessoInput>
+  }
+
   export type UsuarioCreateWithoutLicitacaoFasesInput = {
     id?: string
     nome?: string | null
@@ -92407,6 +92630,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutFasesInput = {
@@ -92441,6 +92665,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutFasesInput = {
@@ -92570,6 +92795,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutFasesInput = {
@@ -92604,6 +92830,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type UsuarioCreateWithoutLicitacaoLotesInput = {
@@ -92711,6 +92938,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutLotesInput = {
@@ -92745,6 +92973,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutLotesInput = {
@@ -92801,21 +93030,23 @@ export namespace Prisma {
     vencedora?: boolean
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
+    processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
-    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
     item?: LicitacaoItemCreateNestedOneWithoutPropostasInput
+    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
   }
 
   export type LicitacaoPropostaUncheckedCreateWithoutLoteInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     itemId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutLoteInput = {
@@ -92950,6 +93181,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutLotesInput = {
@@ -92984,6 +93216,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoItemUpsertWithWhereUniqueWithoutLoteInput = {
@@ -93123,6 +93356,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutItensInput = {
@@ -93157,6 +93391,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutItensInput = {
@@ -93204,21 +93439,23 @@ export namespace Prisma {
     vencedora?: boolean
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
+    processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
-    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
     lote?: LicitacaoLoteCreateNestedOneWithoutPropostasInput
+    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
   }
 
   export type LicitacaoPropostaUncheckedCreateWithoutItemInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutItemInput = {
@@ -93379,6 +93616,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutItensInput = {
@@ -93413,6 +93651,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoLoteUpsertWithoutItensInput = {
@@ -93603,6 +93842,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutParticipantesInput = {
@@ -93637,6 +93877,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutParticipantesInput = {
@@ -93651,21 +93892,23 @@ export namespace Prisma {
     vencedora?: boolean
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
-    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
+    processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     item?: LicitacaoItemCreateNestedOneWithoutPropostasInput
     lote?: LicitacaoLoteCreateNestedOneWithoutPropostasInput
+    fornecedor?: FornecedorCreateNestedOneWithoutPropostasInput
   }
 
   export type LicitacaoPropostaUncheckedCreateWithoutParticipanteInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
-    fornecedorId?: string | null
+    processoId: string
     itemId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutParticipanteInput = {
@@ -93800,6 +94043,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutParticipantesInput = {
@@ -93834,6 +94078,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoPropostaUpsertWithWhereUniqueWithoutParticipanteInput = {
@@ -93925,6 +94170,81 @@ export namespace Prisma {
     create: XOR<UsuarioCreateWithoutLicitacaoPropostasInput, UsuarioUncheckedCreateWithoutLicitacaoPropostasInput>
   }
 
+  export type LicitacaoProcessoCreateWithoutLicitacaoPropostasInput = {
+    id?: string
+    clienteId: string
+    pncpId?: string | null
+    sequencialPNCP?: number | null
+    publicadoPNCP?: boolean
+    tentativasPNCP?: number
+    ultimaTentativaPNCP?: Date | string | null
+    orgaoCnpj: string
+    orgaoNome: string
+    numeroProcesso: string
+    ano: number
+    objeto: string
+    modalidade: $Enums.PNCPModalidade
+    criterioJulgamento: $Enums.PNCPCriterioJulgamento
+    valorEstimado: Decimal | DecimalJsLike | number | string
+    dataAbertura: Date | string
+    dataPublicacaoLocal?: Date | string | null
+    dataPublicacaoPNCP?: Date | string | null
+    status?: $Enums.PNCPStatusProcesso
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    usuario?: UsuarioCreateNestedOneWithoutLicitacaoProcessosInput
+    orgao: OrganizacionalOrgaoCreateNestedOneWithoutLicitacoesInput
+    fases?: LicitacaoFaseCreateNestedManyWithoutProcessoInput
+    itens?: LicitacaoItemCreateNestedManyWithoutProcessoInput
+    lotes?: LicitacaoLoteCreateNestedManyWithoutProcessoInput
+    participantes?: LicitacaoParticipanteCreateNestedManyWithoutProcessoInput
+    documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
+    atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
+    contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+  }
+
+  export type LicitacaoProcessoUncheckedCreateWithoutLicitacaoPropostasInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    pncpId?: string | null
+    sequencialPNCP?: number | null
+    publicadoPNCP?: boolean
+    tentativasPNCP?: number
+    ultimaTentativaPNCP?: Date | string | null
+    orgaoId: string
+    orgaoCnpj: string
+    orgaoNome: string
+    numeroProcesso: string
+    ano: number
+    objeto: string
+    modalidade: $Enums.PNCPModalidade
+    criterioJulgamento: $Enums.PNCPCriterioJulgamento
+    valorEstimado: Decimal | DecimalJsLike | number | string
+    dataAbertura: Date | string
+    dataPublicacaoLocal?: Date | string | null
+    dataPublicacaoPNCP?: Date | string | null
+    status?: $Enums.PNCPStatusProcesso
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    fases?: LicitacaoFaseUncheckedCreateNestedManyWithoutProcessoInput
+    itens?: LicitacaoItemUncheckedCreateNestedManyWithoutProcessoInput
+    lotes?: LicitacaoLoteUncheckedCreateNestedManyWithoutProcessoInput
+    participantes?: LicitacaoParticipanteUncheckedCreateNestedManyWithoutProcessoInput
+    documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
+    atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
+    contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+  }
+
+  export type LicitacaoProcessoCreateOrConnectWithoutLicitacaoPropostasInput = {
+    where: LicitacaoProcessoWhereUniqueInput
+    create: XOR<LicitacaoProcessoCreateWithoutLicitacaoPropostasInput, LicitacaoProcessoUncheckedCreateWithoutLicitacaoPropostasInput>
+  }
+
   export type LicitacaoParticipanteCreateWithoutPropostasInput = {
     id?: string
     clienteId: string
@@ -93960,31 +94280,6 @@ export namespace Prisma {
   export type LicitacaoParticipanteCreateOrConnectWithoutPropostasInput = {
     where: LicitacaoParticipanteWhereUniqueInput
     create: XOR<LicitacaoParticipanteCreateWithoutPropostasInput, LicitacaoParticipanteUncheckedCreateWithoutPropostasInput>
-  }
-
-  export type FornecedorCreateWithoutPropostasInput = {
-    id?: string
-    clienteId: string
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    pessoa: PessoaCreateNestedOneWithoutFornecedoresInput
-    contratos?: ContratoPNCPCreateNestedManyWithoutFornecedorInput
-  }
-
-  export type FornecedorUncheckedCreateWithoutPropostasInput = {
-    id?: string
-    clienteId: string
-    pessoaId: string
-    ativo?: boolean
-    criadoEm?: Date | string
-    atualizadoEm?: Date | string
-    contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutFornecedorInput
-  }
-
-  export type FornecedorCreateOrConnectWithoutPropostasInput = {
-    where: FornecedorWhereUniqueInput
-    create: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
   }
 
   export type LicitacaoItemCreateWithoutPropostasInput = {
@@ -94055,6 +94350,33 @@ export namespace Prisma {
   export type LicitacaoLoteCreateOrConnectWithoutPropostasInput = {
     where: LicitacaoLoteWhereUniqueInput
     create: XOR<LicitacaoLoteCreateWithoutPropostasInput, LicitacaoLoteUncheckedCreateWithoutPropostasInput>
+  }
+
+  export type FornecedorCreateWithoutPropostasInput = {
+    id?: string
+    clienteId: string
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    pessoa: PessoaCreateNestedOneWithoutFornecedoresInput
+    contratos?: ContratoPNCPCreateNestedManyWithoutFornecedorInput
+  }
+
+  export type FornecedorUncheckedCreateWithoutPropostasInput = {
+    id?: string
+    clienteId: string
+    pessoaId: string
+    ativo?: boolean
+    excluidoEm?: Date | string | null
+    criadoEm?: Date | string
+    atualizadoEm?: Date | string
+    contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutFornecedorInput
+  }
+
+  export type FornecedorCreateOrConnectWithoutPropostasInput = {
+    where: FornecedorWhereUniqueInput
+    create: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
   }
 
   export type UsuarioUpsertWithoutLicitacaoPropostasInput = {
@@ -94136,6 +94458,87 @@ export namespace Prisma {
     contratosPNCP?: ContratoPNCPUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
+  export type LicitacaoProcessoUpsertWithoutLicitacaoPropostasInput = {
+    update: XOR<LicitacaoProcessoUpdateWithoutLicitacaoPropostasInput, LicitacaoProcessoUncheckedUpdateWithoutLicitacaoPropostasInput>
+    create: XOR<LicitacaoProcessoCreateWithoutLicitacaoPropostasInput, LicitacaoProcessoUncheckedCreateWithoutLicitacaoPropostasInput>
+    where?: LicitacaoProcessoWhereInput
+  }
+
+  export type LicitacaoProcessoUpdateToOneWithWhereWithoutLicitacaoPropostasInput = {
+    where?: LicitacaoProcessoWhereInput
+    data: XOR<LicitacaoProcessoUpdateWithoutLicitacaoPropostasInput, LicitacaoProcessoUncheckedUpdateWithoutLicitacaoPropostasInput>
+  }
+
+  export type LicitacaoProcessoUpdateWithoutLicitacaoPropostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    pncpId?: NullableStringFieldUpdateOperationsInput | string | null
+    sequencialPNCP?: NullableIntFieldUpdateOperationsInput | number | null
+    publicadoPNCP?: BoolFieldUpdateOperationsInput | boolean
+    tentativasPNCP?: IntFieldUpdateOperationsInput | number
+    ultimaTentativaPNCP?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    orgaoCnpj?: StringFieldUpdateOperationsInput | string
+    orgaoNome?: StringFieldUpdateOperationsInput | string
+    numeroProcesso?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    objeto?: StringFieldUpdateOperationsInput | string
+    modalidade?: EnumPNCPModalidadeFieldUpdateOperationsInput | $Enums.PNCPModalidade
+    criterioJulgamento?: EnumPNCPCriterioJulgamentoFieldUpdateOperationsInput | $Enums.PNCPCriterioJulgamento
+    valorEstimado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dataAbertura?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataPublicacaoLocal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPublicacaoPNCP?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumPNCPStatusProcessoFieldUpdateOperationsInput | $Enums.PNCPStatusProcesso
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutLicitacaoProcessosNestedInput
+    orgao?: OrganizacionalOrgaoUpdateOneRequiredWithoutLicitacoesNestedInput
+    fases?: LicitacaoFaseUpdateManyWithoutProcessoNestedInput
+    itens?: LicitacaoItemUpdateManyWithoutProcessoNestedInput
+    lotes?: LicitacaoLoteUpdateManyWithoutProcessoNestedInput
+    participantes?: LicitacaoParticipanteUpdateManyWithoutProcessoNestedInput
+    documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
+    atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
+    contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+  }
+
+  export type LicitacaoProcessoUncheckedUpdateWithoutLicitacaoPropostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    pncpId?: NullableStringFieldUpdateOperationsInput | string | null
+    sequencialPNCP?: NullableIntFieldUpdateOperationsInput | number | null
+    publicadoPNCP?: BoolFieldUpdateOperationsInput | boolean
+    tentativasPNCP?: IntFieldUpdateOperationsInput | number
+    ultimaTentativaPNCP?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    orgaoId?: StringFieldUpdateOperationsInput | string
+    orgaoCnpj?: StringFieldUpdateOperationsInput | string
+    orgaoNome?: StringFieldUpdateOperationsInput | string
+    numeroProcesso?: StringFieldUpdateOperationsInput | string
+    ano?: IntFieldUpdateOperationsInput | number
+    objeto?: StringFieldUpdateOperationsInput | string
+    modalidade?: EnumPNCPModalidadeFieldUpdateOperationsInput | $Enums.PNCPModalidade
+    criterioJulgamento?: EnumPNCPCriterioJulgamentoFieldUpdateOperationsInput | $Enums.PNCPCriterioJulgamento
+    valorEstimado?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dataAbertura?: DateTimeFieldUpdateOperationsInput | Date | string
+    dataPublicacaoLocal?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dataPublicacaoPNCP?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumPNCPStatusProcessoFieldUpdateOperationsInput | $Enums.PNCPStatusProcesso
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fases?: LicitacaoFaseUncheckedUpdateManyWithoutProcessoNestedInput
+    itens?: LicitacaoItemUncheckedUpdateManyWithoutProcessoNestedInput
+    lotes?: LicitacaoLoteUncheckedUpdateManyWithoutProcessoNestedInput
+    participantes?: LicitacaoParticipanteUncheckedUpdateManyWithoutProcessoNestedInput
+    documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
+    atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
+    contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+  }
+
   export type LicitacaoParticipanteUpsertWithoutPropostasInput = {
     update: XOR<LicitacaoParticipanteUpdateWithoutPropostasInput, LicitacaoParticipanteUncheckedUpdateWithoutPropostasInput>
     create: XOR<LicitacaoParticipanteCreateWithoutPropostasInput, LicitacaoParticipanteUncheckedCreateWithoutPropostasInput>
@@ -94177,37 +94580,6 @@ export namespace Prisma {
     ativo?: BoolFieldUpdateOperationsInput | boolean
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type FornecedorUpsertWithoutPropostasInput = {
-    update: XOR<FornecedorUpdateWithoutPropostasInput, FornecedorUncheckedUpdateWithoutPropostasInput>
-    create: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
-    where?: FornecedorWhereInput
-  }
-
-  export type FornecedorUpdateToOneWithWhereWithoutPropostasInput = {
-    where?: FornecedorWhereInput
-    data: XOR<FornecedorUpdateWithoutPropostasInput, FornecedorUncheckedUpdateWithoutPropostasInput>
-  }
-
-  export type FornecedorUpdateWithoutPropostasInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    clienteId?: StringFieldUpdateOperationsInput | string
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    pessoa?: PessoaUpdateOneRequiredWithoutFornecedoresNestedInput
-    contratos?: ContratoPNCPUpdateManyWithoutFornecedorNestedInput
-  }
-
-  export type FornecedorUncheckedUpdateWithoutPropostasInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    clienteId?: StringFieldUpdateOperationsInput | string
-    pessoaId?: StringFieldUpdateOperationsInput | string
-    ativo?: BoolFieldUpdateOperationsInput | boolean
-    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    contratos?: ContratoPNCPUncheckedUpdateManyWithoutFornecedorNestedInput
   }
 
   export type LicitacaoItemUpsertWithoutPropostasInput = {
@@ -94290,6 +94662,39 @@ export namespace Prisma {
     excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     itens?: LicitacaoItemUncheckedUpdateManyWithoutLoteNestedInput
+  }
+
+  export type FornecedorUpsertWithoutPropostasInput = {
+    update: XOR<FornecedorUpdateWithoutPropostasInput, FornecedorUncheckedUpdateWithoutPropostasInput>
+    create: XOR<FornecedorCreateWithoutPropostasInput, FornecedorUncheckedCreateWithoutPropostasInput>
+    where?: FornecedorWhereInput
+  }
+
+  export type FornecedorUpdateToOneWithWhereWithoutPropostasInput = {
+    where?: FornecedorWhereInput
+    data: XOR<FornecedorUpdateWithoutPropostasInput, FornecedorUncheckedUpdateWithoutPropostasInput>
+  }
+
+  export type FornecedorUpdateWithoutPropostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    pessoa?: PessoaUpdateOneRequiredWithoutFornecedoresNestedInput
+    contratos?: ContratoPNCPUpdateManyWithoutFornecedorNestedInput
+  }
+
+  export type FornecedorUncheckedUpdateWithoutPropostasInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    pessoaId?: StringFieldUpdateOperationsInput | string
+    ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    contratos?: ContratoPNCPUncheckedUpdateManyWithoutFornecedorNestedInput
   }
 
   export type UsuarioCreateWithoutLicitacaoDocumentosInput = {
@@ -94397,6 +94802,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutDocumentosInput = {
@@ -94431,6 +94837,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutDocumentosInput = {
@@ -94560,6 +94967,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutDocumentosInput = {
@@ -94594,6 +95002,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type UsuarioCreateWithoutLicitacaoAtasInput = {
@@ -94701,6 +95110,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteCreateNestedManyWithoutProcessoInput
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutAtasInput = {
@@ -94735,6 +95145,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUncheckedCreateNestedManyWithoutProcessoInput
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutAtasInput = {
@@ -94890,6 +95301,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUpdateManyWithoutProcessoNestedInput
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutAtasInput = {
@@ -94924,6 +95336,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUncheckedUpdateManyWithoutProcessoNestedInput
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoAtaItemUpsertWithWhereUniqueWithoutAtaInput = {
@@ -95191,6 +95604,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteCreateNestedManyWithoutProcessoInput
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutContratosInput = {
@@ -95225,6 +95639,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUncheckedCreateNestedManyWithoutProcessoInput
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutContratosInput = {
@@ -95236,6 +95651,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     pessoa: PessoaCreateNestedOneWithoutFornecedoresInput
@@ -95247,6 +95663,7 @@ export namespace Prisma {
     clienteId: string
     pessoaId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
     propostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutFornecedorInput
@@ -95409,6 +95826,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUpdateManyWithoutProcessoNestedInput
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutContratosInput = {
@@ -95443,6 +95861,7 @@ export namespace Prisma {
     participantes?: LicitacaoParticipanteUncheckedUpdateManyWithoutProcessoNestedInput
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type FornecedorUpsertWithoutContratosInput = {
@@ -95460,6 +95879,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     pessoa?: PessoaUpdateOneRequiredWithoutFornecedoresNestedInput
@@ -95471,6 +95891,7 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     pessoaId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: LicitacaoPropostaUncheckedUpdateManyWithoutFornecedorNestedInput
@@ -95965,6 +96386,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoUncheckedCreateWithoutOrgaoInput = {
@@ -95999,6 +96421,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedCreateNestedManyWithoutProcessoInput
     atas?: LicitacaoAtaSRPUncheckedCreateNestedManyWithoutProcessoInput
     contratos?: ContratoPNCPUncheckedCreateNestedManyWithoutProcessoInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedCreateNestedManyWithoutProcessoInput
   }
 
   export type LicitacaoProcessoCreateOrConnectWithoutOrgaoInput = {
@@ -97442,6 +97865,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     ativo?: boolean
+    excluidoEm?: Date | string | null
     criadoEm?: Date | string
     atualizadoEm?: Date | string
   }
@@ -97478,6 +97902,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: LicitacaoPropostaUpdateManyWithoutFornecedorNestedInput
@@ -97488,6 +97913,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     propostas?: LicitacaoPropostaUncheckedUpdateManyWithoutFornecedorNestedInput
@@ -97498,6 +97924,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     ativo?: BoolFieldUpdateOperationsInput | boolean
+    excluidoEm?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     criadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -97783,13 +98210,14 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateManyUsuarioInput = {
     id?: string
     clienteId: string
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     itemId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoDocumentoCreateManyUsuarioInput = {
@@ -98493,6 +98921,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutUsuarioInput = {
@@ -98527,6 +98956,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -98728,34 +99158,37 @@ export namespace Prisma {
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
-    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
     item?: LicitacaoItemUpdateOneWithoutPropostasNestedInput
     lote?: LicitacaoLoteUpdateOneWithoutPropostasNestedInput
+    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
   }
 
   export type LicitacaoPropostaUncheckedUpdateWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoDocumentoUpdateWithoutUsuarioInput = {
@@ -100018,6 +100451,7 @@ export namespace Prisma {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
     itemId?: string | null
     loteId?: string | null
@@ -100053,6 +100487,7 @@ export namespace Prisma {
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
+    processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
     item?: LicitacaoItemUpdateOneWithoutPropostasNestedInput
     lote?: LicitacaoLoteUpdateOneWithoutPropostasNestedInput
@@ -100062,6 +100497,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -100074,6 +100510,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -101290,6 +101727,19 @@ export namespace Prisma {
     atualizadoEm?: Date | string
   }
 
+  export type LicitacaoPropostaCreateManyProcessoInput = {
+    id?: string
+    clienteId: string
+    usuarioId?: string | null
+    participanteId: string
+    itemId?: string | null
+    loteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    vencedora?: boolean
+    criadaEm?: Date | string
+    fornecedorId?: string | null
+  }
+
   export type LicitacaoFaseUpdateWithoutProcessoInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
@@ -101592,6 +102042,45 @@ export namespace Prisma {
     atualizadoEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LicitacaoPropostaUpdateWithoutProcessoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
+    participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
+    item?: LicitacaoItemUpdateOneWithoutPropostasNestedInput
+    lote?: LicitacaoLoteUpdateOneWithoutPropostasNestedInput
+    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
+  }
+
+  export type LicitacaoPropostaUncheckedUpdateWithoutProcessoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    participanteId?: StringFieldUpdateOperationsInput | string
+    itemId?: NullableStringFieldUpdateOperationsInput | string | null
+    loteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type LicitacaoPropostaUncheckedUpdateManyWithoutProcessoInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clienteId?: StringFieldUpdateOperationsInput | string
+    usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    participanteId?: StringFieldUpdateOperationsInput | string
+    itemId?: NullableStringFieldUpdateOperationsInput | string | null
+    loteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
   export type LicitacaoItemCreateManyLoteInput = {
     id?: string
     clienteId: string
@@ -101610,12 +102099,13 @@ export namespace Prisma {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     itemId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoItemUpdateWithoutLoteInput = {
@@ -101671,45 +102161,49 @@ export namespace Prisma {
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
+    processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
-    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
     item?: LicitacaoItemUpdateOneWithoutPropostasNestedInput
+    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
   }
 
   export type LicitacaoPropostaUncheckedUpdateWithoutLoteInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutLoteInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoPropostaCreateManyItemInput = {
     id?: string
     clienteId: string
     usuarioId?: string | null
+    processoId: string
     participanteId: string
-    fornecedorId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoAtaItemCreateManyItemInput = {
@@ -101727,33 +102221,36 @@ export namespace Prisma {
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
+    processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
-    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
     lote?: LicitacaoLoteUpdateOneWithoutPropostasNestedInput
+    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
   }
 
   export type LicitacaoPropostaUncheckedUpdateWithoutItemInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutItemInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoAtaItemUpdateWithoutItemInput = {
@@ -101784,12 +102281,13 @@ export namespace Prisma {
     id?: string
     clienteId: string
     usuarioId?: string | null
-    fornecedorId?: string | null
+    processoId: string
     itemId?: string | null
     loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
     vencedora?: boolean
     criadaEm?: Date | string
+    fornecedorId?: string | null
   }
 
   export type LicitacaoPropostaUpdateWithoutParticipanteInput = {
@@ -101799,33 +102297,36 @@ export namespace Prisma {
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
-    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
+    processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     item?: LicitacaoItemUpdateOneWithoutPropostasNestedInput
     lote?: LicitacaoLoteUpdateOneWithoutPropostasNestedInput
+    fornecedor?: FornecedorUpdateOneWithoutPropostasNestedInput
   }
 
   export type LicitacaoPropostaUncheckedUpdateWithoutParticipanteInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutParticipanteInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    processoId?: StringFieldUpdateOperationsInput | string
     itemId?: NullableStringFieldUpdateOperationsInput | string | null
     loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vencedora?: BoolFieldUpdateOperationsInput | boolean
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type LicitacaoAtaItemCreateManyAtaInput = {
@@ -102197,6 +102698,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateWithoutOrgaoInput = {
@@ -102231,6 +102733,7 @@ export namespace Prisma {
     documentos?: LicitacaoDocumentoUncheckedUpdateManyWithoutProcessoNestedInput
     atas?: LicitacaoAtaSRPUncheckedUpdateManyWithoutProcessoNestedInput
     contratos?: ContratoPNCPUncheckedUpdateManyWithoutProcessoNestedInput
+    licitacaoPropostas?: LicitacaoPropostaUncheckedUpdateManyWithoutProcessoNestedInput
   }
 
   export type LicitacaoProcessoUncheckedUpdateManyWithoutOrgaoInput = {

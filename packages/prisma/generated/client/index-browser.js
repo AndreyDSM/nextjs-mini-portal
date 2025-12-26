@@ -219,6 +219,7 @@ exports.Prisma.FornecedorScalarFieldEnum = {
   clienteId: 'clienteId',
   pessoaId: 'pessoaId',
   ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 };
@@ -641,13 +642,14 @@ exports.Prisma.LicitacaoPropostaScalarFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
+  processoId: 'processoId',
   participanteId: 'participanteId',
-  fornecedorId: 'fornecedorId',
   itemId: 'itemId',
   loteId: 'loteId',
   valor: 'valor',
   vencedora: 'vencedora',
-  criadaEm: 'criadaEm'
+  criadaEm: 'criadaEm',
+  fornecedorId: 'fornecedorId'
 };
 
 exports.Prisma.LicitacaoDocumentoScalarFieldEnum = {
@@ -1180,10 +1182,11 @@ exports.Prisma.LicitacaoPropostaOrderByRelevanceFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
+  processoId: 'processoId',
   participanteId: 'participanteId',
-  fornecedorId: 'fornecedorId',
   itemId: 'itemId',
-  loteId: 'loteId'
+  loteId: 'loteId',
+  fornecedorId: 'fornecedorId'
 };
 
 exports.Prisma.LicitacaoDocumentoOrderByRelevanceFieldEnum = {
