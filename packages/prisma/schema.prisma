@@ -270,9 +270,6 @@ model Despesa {
   credorId String? @map("credor_id")
   credor   Credor? @relation(fields: [credorId], references: [id])
 
-  cpfCnpjFavorecido String? @map("cpf_cnpj_favorecido")
-  nomeFavorecido    String? @map("nome_favorecido")
-
   modalidadeLicitacao String? @map("modalidade_licitacao")
   numeroLicitacao     String? @map("numero_licitacao")
   anoLicitacao        Int?    @map("ano_licitacao")
@@ -281,7 +278,6 @@ model Despesa {
   atualizadoEm DateTime @updatedAt @map("atualizado_em")
 
   @@index([exercicio, fase, dataRegistro])
-  @@index([cpfCnpjFavorecido])
   @@index([orgaoSuperiorId])
   @@map("despesas_despesas")
 }
