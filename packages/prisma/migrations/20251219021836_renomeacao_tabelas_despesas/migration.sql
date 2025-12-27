@@ -47,6 +47,8 @@ ALTER TABLE `liquidacoes` DROP FOREIGN KEY `liquidacoes_empenhoId_fkey`;
 -- DropForeignKey
 ALTER TABLE `liquidacoes` DROP FOREIGN KEY `liquidacoes_usuarioId_fkey`;
 
+ALTER TABLE `liquidacoes` DROP FOREIGN KEY `liquidacoes_credorId_fkey`;
+
 -- DropForeignKey
 ALTER TABLE `pagamentos` DROP FOREIGN KEY `pagamentos_clienteId_fkey`;
 
@@ -55,6 +57,8 @@ ALTER TABLE `pagamentos` DROP FOREIGN KEY `pagamentos_empenhoId_fkey`;
 
 -- DropForeignKey
 ALTER TABLE `pagamentos` DROP FOREIGN KEY `pagamentos_usuarioId_fkey`;
+
+ALTER TABLE `pagamentos` DROP FOREIGN KEY `pagamentos_credorId_fkey`;
 
 -- DropTable
 DROP TABLE `credor`;
