@@ -9,6 +9,7 @@ import {
   FiMenu,
   FiHelpCircle,
   FiSettings,
+  FiUsers,
   FiLayers
 } from "react-icons/fi";
 import { useTenant } from "@/src/hooks/useTenant";
@@ -29,7 +30,8 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
     { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" },
     { nome: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" },
-    { nome: "LICITACOES_CONTRATOS", icon: <FiLayers />, label: "Licitações e Contratos", link: "/dashboard/licitacoes_contratos" }
+    { nome: "LICITACOES_CONTRATOS", icon: <FiLayers />, label: "Licitações e Contratos", link: "/dashboard/licitacoes_contratos" },
+    { nome: "SERVIDORES_REMUNERACAO", icon: <FiUsers />, label: "Servidores & Remuneração", link: "/dashboard/servidores_remuneracao" }
 
 
 

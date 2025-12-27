@@ -24,8 +24,8 @@ export async function GET(req: NextRequest) {
       excluidoEm: null,
     };
 
-    if (nome) where.nome = { contains: nome, mode: "insensitive" };
-    if (cargo) where.cargo = { contains: cargo, mode: "insensitive" };
+    if (nome) where.nome = { contains: nome, };
+    if (cargo) where.cargo = { contains: cargo,  };
     if (orgaoId) where.gestorOrgaos = { some: { orgaoId } };
 
     const [gestores, total] = await prisma.$transaction([

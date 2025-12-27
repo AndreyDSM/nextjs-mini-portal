@@ -753,7 +753,7 @@ exports.Prisma.OrganizacionalGestorScalarFieldEnum = {
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   nome: 'nome',
-  cargo: 'cargo',
+  cargoId: 'cargoId',
   email: 'email',
   telefone: 'telefone',
   fotoUrl: 'fotoUrl',
@@ -1259,7 +1259,7 @@ exports.Prisma.OrganizacionalGestorOrderByRelevanceFieldEnum = {
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   nome: 'nome',
-  cargo: 'cargo',
+  cargoId: 'cargoId',
   email: 'email',
   telefone: 'telefone',
   fotoUrl: 'fotoUrl'

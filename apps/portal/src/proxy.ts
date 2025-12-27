@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { validarToken } from "@/src/core/lib/token";
 
-export const runtime = "nodejs";
 
 export default async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -97,6 +96,7 @@ export default async function middleware(req: NextRequest) {
       "/portal",
       "/estrutura_organizacional",
       "/licitacoes_contratos",
+      "/servidores_remuneracao"
     ];
 
     if (portalPublico.some((p) => pathname.startsWith(p))) {

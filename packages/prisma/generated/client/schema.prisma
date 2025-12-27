@@ -82,6 +82,8 @@ model Usuario {
   clienteId String
   cliente   Cliente @relation(fields: [clienteId], references: [id])
 
+  cargos Cargo[]
+
   fale_conosco_config     FaleConoscoConfig[]
   faq                     Faq[]
   credores                Credor[]
@@ -93,6 +95,10 @@ model Usuario {
   organizacionalGestores  OrganizacionalGestor[]
   organizacionalEnderecos OrganizacionalEndereco[]
   organizacionalTelefones OrganizacionalTelefone[]
+
+  servidoresCriados           Servidor[]            @relation("ServidorCriadoPor")
+  servidorVinculosCriados     ServidorVinculo[]     @relation("ServidorVinculoCriadoPor")
+  servidorRemuneracoesCriadas ServidorRemuneracao[] @relation("ServidorRemuneracaoCriadoPor")
 
   enderecoOrgaos EnderecoOrgao[]
   orgaosGestores OrganizacionalOrgaoGestor[]
@@ -1314,9 +1320,11 @@ model OrganizacionalOrgao {
   gestorAtualId String?               @unique
   gestorAtual   OrganizacionalGestor? @relation("GestorAtualOrgao", fields: [gestorAtualId], references: [id])
 
+  gestores         OrganizacionalOrgaoGestor[]
+  servidorVinculos ServidorVinculo[]
+
   enderecos OrganizacionalEndereco[]
   telefones OrganizacionalTelefone[]
-  gestores  OrganizacionalOrgaoGestor[]
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?
@@ -1362,8 +1370,11 @@ model OrganizacionalGestor {
   usuarioId String?
   usuario   Usuario? @relation(fields: [usuarioId], references: [id])
 
-  nome     String
-  cargo    String
+  nome String
+
+  cargoId String
+  cargo   Cargo  @relation(fields: [cargoId], references: [id])
+
   email    String?
   telefone String?
   fotoUrl  String?
@@ -1371,9 +1382,8 @@ model OrganizacionalGestor {
   inicioGestao DateTime?
   fimGestao    DateTime?
 
-  orgaoResponsavel OrganizacionalOrgao? @relation("GestorAtualOrgao")
-
-  orgaos OrganizacionalOrgaoGestor[]
+  orgaos     OrganizacionalOrgaoGestor[]
+  orgaoAtual OrganizacionalOrgao?        @relation("GestorAtualOrgao")
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?
@@ -1382,6 +1392,7 @@ model OrganizacionalGestor {
 
   @@index([clienteId])
   @@index([usuarioId])
+  @@index([cargoId])
   @@map("organizacional_gestor")
 }
 

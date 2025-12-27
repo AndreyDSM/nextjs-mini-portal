@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
       excluidoEm: null,
     };
 
-    if (nome) where.nome = { contains: nome, mode: "insensitive" };
+    if (nome) where.nome = { contains: nome, };
     if (orgaoPaiId) where.orgaoPaiId = orgaoPaiId;
 
     const orgaos = await prisma.organizacionalOrgao.findMany({

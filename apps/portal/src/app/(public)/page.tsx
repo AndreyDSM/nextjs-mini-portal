@@ -15,6 +15,7 @@ export default function PublicHome() {
     { nome: "FAQ", label: "FAQ", cor: "#D1FAE5", icone: "/icons/faq.svg", link: "/faq" },
     { nome: "ESTRUTURA_ORGANIZACIONAL", label: "Estrutura Organizacional", cor: "#D1FAE5", icone: "/icons/estrutura.svg", link: "/estrutura_organizacional" },
     { nome: "LICITACOES_CONTRATOS", label: "Licitações e Contratos", cor: "#D1FAE5", icone: "/icons/licitacoes.svg", link: "/licitacoes_contratos" },
+    { nome: "SERVIDORES_REMUNERACAO", label: "Servidores & Remuneração", cor: "#D1FAE5", icone: "/icons/servidores.svg", link: "/servidores_remuneracao" },
 
   ];
 

@@ -725,7 +725,7 @@ exports.Prisma.OrganizacionalGestorScalarFieldEnum = {
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   nome: 'nome',
-  cargo: 'cargo',
+  cargoId: 'cargoId',
   email: 'email',
   telefone: 'telefone',
   fotoUrl: 'fotoUrl',
@@ -1231,7 +1231,7 @@ exports.Prisma.OrganizacionalGestorOrderByRelevanceFieldEnum = {
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
   nome: 'nome',
-  cargo: 'cargo',
+  cargoId: 'cargoId',
   email: 'email',
   telefone: 'telefone',
   fotoUrl: 'fotoUrl'
@@ -1522,6 +1522,7 @@ const config = {
     "db"
   ],
   "activeProvider": "mysql",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
