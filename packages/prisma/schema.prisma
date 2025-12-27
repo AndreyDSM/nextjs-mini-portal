@@ -727,7 +727,7 @@ model Empenho {
   numero         String
   ano            Int
   descricao      String
-  valorEmpenhado Float
+  valorEmpenhado Decimal
   Credor         Credor   @relation(fields: [credorId], references: [id])
   dataEmpenho    DateTime
   credorId       String
@@ -754,7 +754,7 @@ model Liquidacao {
   Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
   usuarioId      String
   dataLiquidacao DateTime
-  valorLiquidado Float
+  valorLiquidado Decimal
   descricao      String?
   Credor         Credor   @relation(fields: [credorId], references: [id])
   credorId       String
@@ -779,7 +779,7 @@ model Pagamento {
   Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
   usuarioId      String
   dataPagamento  DateTime
-  valorPago      Float
+  valorPago      Decimal
   tipoPagamento  String
   fonteRecurso   String?
   Credor         Credor   @relation(fields: [credorId], references: [id])
