@@ -28,7 +28,9 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     { nome: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
     { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
     { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" },
-    { nome: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" }
+    { nome: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" },
+    { nome: "LICITACOES_CONTRATOS", icon: <FiLayers />, label: "Licitações e Contratos", link: "/dashboard/licitacoes_contratos" }
+
 
 
   ];

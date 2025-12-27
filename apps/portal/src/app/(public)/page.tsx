@@ -14,6 +14,8 @@ export default function PublicHome() {
     { nome: "TRANSPARENCIA", label: "Transparência", cor: "#D1FAE5", icone: "/icons/transparencia.svg", link: "/transparencia" },
     { nome: "FAQ", label: "FAQ", cor: "#D1FAE5", icone: "/icons/faq.svg", link: "/faq" },
     { nome: "ESTRUTURA_ORGANIZACIONAL", label: "Estrutura Organizacional", cor: "#D1FAE5", icone: "/icons/estrutura.svg", link: "/estrutura_organizacional" },
+    { nome: "LICITACOES_CONTRATOS", label: "Licitações e Contratos", cor: "#D1FAE5", icone: "/icons/licitacoes.svg", link: "/licitacoes_contratos" },
+
   ];
 
   if (loading) return <p>Carregando...</p>;

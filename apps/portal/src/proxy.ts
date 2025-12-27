@@ -96,6 +96,7 @@ export default async function middleware(req: NextRequest) {
       "/ouvidoria",
       "/portal",
       "/estrutura_organizacional",
+      "/licitacoes_contratos",
     ];
 
     if (portalPublico.some((p) => pathname.startsWith(p))) {
