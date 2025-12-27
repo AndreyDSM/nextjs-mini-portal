@@ -780,19 +780,22 @@ model Liquidacao {
 }
 
 model Pagamento {
-  id            String   @id @default(uuid())
-  Empenho       Empenho  @relation(fields: [empenhoId], references: [id])
-  empenhoId     String
-  Cliente       Cliente  @relation(fields: [clienteId], references: [id])
-  clienteId     String
-  Usuario       Usuario  @relation(fields: [usuarioId], references: [id])
-  usuarioId     String
-  dataPagamento DateTime
-  valorPago     Float
-  tipoPagamento String
-  fonteRecurso  String?
-  Credor        Credor   @relation(fields: [credorId], references: [id])
-  credorId      String
+  id             String   @id @default(uuid())
+  Empenho        Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId      String
+  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId      String
+  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId      String
+  dataPagamento  DateTime
+  valorPago      Float
+  tipoPagamento  String
+  fonteRecurso   String?
+  Credor         Credor   @relation(fields: [credorId], references: [id])
+  credorId       String
+  ordemBancaria  String?
+  contaPagamento String?
+  comprovanteUrl String?
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
