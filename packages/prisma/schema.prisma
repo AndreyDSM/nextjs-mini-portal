@@ -160,12 +160,6 @@ model ClienteModulo {
 // ===========================================================
 //
 
-enum FaseDespesa {
-  EMPENHO
-  LIQUIDACAO
-  PAGAMENTO
-}
-
 model Orgao {
   id     String @id @default(uuid())
   codigo String @unique
@@ -228,24 +222,16 @@ model Credor {
 }
 
 model Despesa {
-  id             String    @id @default(uuid())
-  exercicio      Int
-  dataRegistro   DateTime  @map("data_registro")
-  dataEmpenho    DateTime? @map("data_empenho")
-  dataLiquidacao DateTime? @map("data_liquidacao")
-  dataPagamento  DateTime? @map("data_pagamento")
-
-  numeroEmpenho    String? @map("numero_empenho")
-  numeroLiquidacao String? @map("numero_liquidacao")
-  numeroPagamento  String? @map("numero_pagamento")
-
-  fase FaseDespesa
-
-  valorEmpenhado Decimal @default(0) @map("valor_empenhado")
-  valorLiquidado Decimal @default(0) @map("valor_liquidado")
-  valorPago      Decimal @default(0) @map("valor_pago")
-
-  descricao String
+  id           String    @id @default(uuid())
+  exercicio    Int
+  dataRegistro DateTime  @map("data_registro")
+  descricao    String
+  contratoId   String?
+  Contrato     Contrato? @relation(fields: [contratoId], references: [id])
+  processoId   String?
+  Processo     Processo? @relation(fields: [processoId], references: [id])
+  tipoDespesa  String?
+  observacoes  String?
 
   Cliente   Cliente  @relation(fields: [clienteId], references: [id])
   clienteId String
@@ -278,7 +264,6 @@ model Despesa {
   criadoEm     DateTime @default(now()) @map("criado_em")
   atualizadoEm DateTime @updatedAt @map("atualizado_em")
 
-  @@index([exercicio, fase, dataRegistro])
   @@index([orgaoSuperiorId])
   @@map("despesas_despesas")
 }
@@ -506,6 +491,7 @@ model Processo {
   documentos       Documento[]
   ataRegistroPreco AtaRegistroPreco?
   contratos        Contrato[]
+  despesas         Despesa[]
 
   @@unique([clienteId, numeroProcesso])
   @@index([clienteId, situacao])
@@ -659,6 +645,7 @@ model Contrato {
   processo   Processo?   @relation(fields: [processoId], references: [id])
   aditivos   Aditivo[]
   documentos Documento[]
+  despesas   Despesa[]
 
   @@unique([clienteId, numero])
   @@index([clienteId, status])
