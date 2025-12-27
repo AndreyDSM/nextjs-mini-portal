@@ -234,7 +234,6 @@ model Despesa {
   dataLiquidacao DateTime? @map("data_liquidacao")
   dataPagamento  DateTime? @map("data_pagamento")
 
-  numeroEmpenho    String? @map("numero_empenho")
   numeroLiquidacao String? @map("numero_liquidacao")
   numeroPagamento  String? @map("numero_pagamento")
 
@@ -267,8 +266,8 @@ model Despesa {
   subelemento         String?
   fonteRecurso        String? @map("fonte_recurso")
 
-  credorId String? @map("credor_id")
-  credor   Credor? @relation(fields: [credorId], references: [id])
+  credorId String @map("credor_id")
+  credor   Credor @relation(fields: [credorId], references: [id])
 
   cpfCnpjFavorecido String? @map("cpf_cnpj_favorecido")
   nomeFavorecido    String? @map("nome_favorecido")
@@ -747,6 +746,10 @@ model Empenho {
   Credor         Credor   @relation(fields: [credorId], references: [id])
   dataEmpenho    DateTime
   credorId       String
+  tipoEmpenho    String
+  saldoEmpenho   Decimal
+  fonteRecurso   String?
+  unidadeGestora String?
 
   Liquidacoes Liquidacao[]
   Pagamentos  Pagamento[]
