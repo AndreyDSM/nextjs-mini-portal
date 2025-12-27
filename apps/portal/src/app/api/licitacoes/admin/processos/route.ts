@@ -70,7 +70,6 @@ export async function POST(req: NextRequest) {
 
     const {
       orgaoId,
-      orgaoCnpj,
       numeroProcesso,
       ano,
       objeto,
@@ -80,7 +79,7 @@ export async function POST(req: NextRequest) {
       dataAbertura,
     } = body;
     
-    if (!orgaoId || !orgaoCnpj) {
+    if (!orgaoId ) {
       return NextResponse.json(
         { sucesso: false, erro: "Órgão e CNPJ são obrigatórios." },
         { status: 400 }
@@ -132,7 +131,24 @@ export async function POST(req: NextRequest) {
         { status: 409 }
       );
     }
+
+    const cliente = await prisma.cliente.findFirst({
+      where: {
+        id: clienteId,
+        ativo: true,
+      },
+      select: {
+        cnpj: true,
+        nome: true,
+      },
+    });
     
+    if (!cliente?.cnpj) {
+      return NextResponse.json(
+        { sucesso: false, erro: "CNPJ do órgão principal não configurado." },
+        { status: 400 }
+      );
+    }
     
     const processo = await prisma.licitacaoProcesso.create({
       data: {
@@ -141,7 +157,7 @@ export async function POST(req: NextRequest) {
     
         orgaoId: orgao.id,
         orgaoNome: orgao.nome,
-        orgaoCnpj,
+        orgaoCnpj: cliente.cnpj,
     
         numeroProcesso,
         ano,

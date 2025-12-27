@@ -5,6 +5,7 @@ import { createProcessoAdmin } from "@/src/services/licitacoesAdmin";
 import { listOrgaosAdmin } from "@/src/services/organizacional";
 import { useToast } from "@/src/components/ui/Toast/ToastProvider";
 import { Input } from "@/src/components/ui/Input/input";
+import { CurrencyInput } from "@/src/components/ui/Input/CurrencyInput";
 
 type Orgao = {
   id: string;
@@ -27,6 +28,7 @@ export function CriarProcessoModal({
   const [form, setForm] = useState({
     orgaoId: "",
     orgaoNome: "",
+    orgaoCnpj: "",
 
     numeroProcesso: "",
     ano: new Date().getFullYear(),
@@ -36,7 +38,7 @@ export function CriarProcessoModal({
     modalidade: "PREGAO",
     criterioJulgamento: "MENOR_PRECO",
 
-    valorEstimado: "",
+    valorEstimado: 0,
     dataAbertura: "",
   });
 
@@ -59,6 +61,7 @@ export function CriarProcessoModal({
       ...prev,
       orgaoId: orgao.id,
       orgaoNome: orgao.nome,
+
     }));
   }
 
@@ -72,9 +75,9 @@ export function CriarProcessoModal({
 
     const payload = {
       ...form,
-      valorEstimado: Number(form.valorEstimado),
       dataAbertura: new Date(form.dataAbertura).toISOString(),
     };
+
 
     const resp = await createProcessoAdmin(payload);
 
@@ -123,6 +126,7 @@ export function CriarProcessoModal({
           }
         />
 
+
         <Input
           label="Ano *"
           type="number"
@@ -167,14 +171,14 @@ export function CriarProcessoModal({
           </select>
         </div>
 
-        <Input
+        <CurrencyInput
           label="Valor Estimado (R$)"
-          type="number"
           value={form.valorEstimado}
-          onChange={(e) =>
-            setForm({ ...form, valorEstimado: e.target.value })
+          onChange={(value) =>
+            setForm({ ...form, valorEstimado: value })
           }
         />
+
 
         <Input
           label="Data de Abertura *"
