@@ -210,10 +210,11 @@ model Credor {
   inscricaoMunicipal String?
   inscricaoEstadual  String?
 
-  despesas    Despesa[]
-  Empenhos    Empenho[]
-  liquidacoes Liquidacao[]
-  pagamentos  Pagamento[]
+  despesas        Despesa[]
+  Empenhos        Empenho[]
+  liquidacoes     Liquidacao[]
+  pagamentos      Pagamento[]
+  documentoFiscal DocumentoFiscal[]
 
   criadoEm       DateTime         @default(now()) @map("criado_em")
   atualizadoEm   DateTime         @updatedAt @map("atualizado_em")
@@ -748,8 +749,9 @@ model Empenho {
   dataEmpenho    DateTime
   credorId       String
 
-  Liquidacoes Liquidacao[]
-  Pagamentos  Pagamento[]
+  Liquidacoes     Liquidacao[]
+  Pagamentos      Pagamento[]
+  documentoFiscal DocumentoFiscal[]
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -777,6 +779,8 @@ model Liquidacao {
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
+
+  documentoFiscal DocumentoFiscal[]
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -861,4 +865,28 @@ model Endereco {
 
   @@index([entidadeTipo, entidadeId])
   @@map("enderecos")
+}
+
+model DocumentoFiscal {
+  id          String   @id @default(uuid())
+  tipo        String
+  numero      String
+  serie       String?
+  chaveAcesso String?
+  dataEmissao DateTime
+  valor       Decimal
+  urlArquivo  String
+  observacoes String?
+  ativo       Boolean  @default(true)
+
+  credorId     String
+  Credor       Credor      @relation(fields: [credorId], references: [id])
+  empenhoId    String?
+  Empenho      Empenho?    @relation(fields: [empenhoId], references: [id])
+  liquidacaoId String?
+  Liquidacao   Liquidacao? @relation(fields: [liquidacaoId], references: [id])
+
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
 }
