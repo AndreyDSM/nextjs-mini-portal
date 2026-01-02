@@ -78,14 +78,14 @@ export async function POST(req: NextRequest) {
       valorEstimado,
       dataAbertura,
     } = body;
-    
-    if (!orgaoId ) {
+
+    if (!orgaoId) {
       return NextResponse.json(
         { sucesso: false, erro: "Órgão e CNPJ são obrigatórios." },
         { status: 400 }
       );
     }
-    
+
     const orgao = await prisma.organizacionalOrgao.findFirst({
       where: {
         id: orgaoId,
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
         nome: true,
       },
     });
-    
+
     if (!orgao) {
       return NextResponse.json(
         { sucesso: false, erro: "Órgão não encontrado." },
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
         ano,
       },
     });
-    
+
     if (existente) {
       if (existente.excluidoEm) {
         return NextResponse.json(
@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
           { status: 409 }
         );
       }
-    
+
       return NextResponse.json(
         { sucesso: false, erro: "Processo já cadastrado para este ano." },
         { status: 409 }
@@ -142,35 +142,73 @@ export async function POST(req: NextRequest) {
         nome: true,
       },
     });
-    
+
     if (!cliente?.cnpj) {
       return NextResponse.json(
         { sucesso: false, erro: "CNPJ do órgão principal não configurado." },
         { status: 400 }
       );
     }
-    
+
+    if (!valorEstimado || Number(valorEstimado) <= 0) {
+      return NextResponse.json(
+        { sucesso: false, erro: "O valor estimado deve ser maior que zero." },
+        { status: 400 }
+      );
+    }
+
+    const dataAberturaDate = new Date(dataAbertura);
+    const hoje = new Date();
+
+    hoje.setHours(0, 0, 0, 0);
+    dataAberturaDate.setHours(0, 0, 0, 0);
+
+    if (dataAberturaDate > hoje) {
+      return NextResponse.json(
+        {
+          sucesso: false,
+          erro: "A data de abertura não pode ser posterior à data atual.",
+        },
+        { status: 400 }
+      );
+    }
+
+    const inicioAnoProcesso = new Date(ano, 0, 1);
+
+    if (dataAberturaDate < inicioAnoProcesso) {
+      return NextResponse.json(
+        {
+          sucesso: false,
+          erro: `A data de abertura deve estar dentro do ano do processo (${ano}).`,
+        },
+        { status: 400 }
+      );
+    }
+
+
+
     const processo = await prisma.licitacaoProcesso.create({
       data: {
         clienteId,
         usuarioId,
-    
+
         orgaoId: orgao.id,
         orgaoNome: orgao.nome,
         orgaoCnpj: cliente.cnpj,
-    
+
         numeroProcesso,
         ano,
         objeto,
         modalidade,
         criterioJulgamento,
         valorEstimado,
-        dataAbertura: new Date(dataAbertura),
-    
+        dataAbertura: dataAberturaDate,
+
         status: "RASCUNHO",
       },
     });
-    
+
+
     return NextResponse.json(
       { sucesso: true, data: processo },
       { status: 201 }

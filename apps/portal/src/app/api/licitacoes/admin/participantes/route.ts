@@ -4,14 +4,23 @@ import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 export async function GET(
   req: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{}> }
 ) {
   try {
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;
-    const { id: processoId } = await context.params;
+
+    const { searchParams } = new URL(req.url);
+    const processoId = searchParams.get("processoId");
+
+    if (!processoId) {
+      return NextResponse.json(
+        { sucesso: false, erro: "processoId é obrigatório." },
+        { status: 400 }
+      );
+    }
 
     const participantes = await prisma.licitacaoParticipante.findMany({
       where: {
@@ -23,10 +32,7 @@ export async function GET(
       orderBy: { razaoSocial: "asc" },
     });
 
-    return NextResponse.json({
-      sucesso: true,
-      data: participantes,
-    });
+    return NextResponse.json({ sucesso: true, data: participantes });
   } catch (err: any) {
     return NextResponse.json(
       { sucesso: false, erro: err.message },
@@ -37,26 +43,29 @@ export async function GET(
 
 export async function POST(
   req: NextRequest,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{}> }
 ) {
   try {
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId, usuarioId } = tenant;
-    const { id: processoId } = await context.params;
     const body = await req.json();
 
     const {
+      processoId,
       razaoSocial,
       documento,
       email,
       telefone,
     } = body;
 
-    if (!razaoSocial || !documento) {
+    if (!processoId || !razaoSocial || !documento) {
       return NextResponse.json(
-        { sucesso: false, erro: "Razão social e documento são obrigatórios." },
+        {
+          sucesso: false,
+          erro: "processoId, razão social e documento são obrigatórios.",
+        },
         { status: 400 }
       );
     }

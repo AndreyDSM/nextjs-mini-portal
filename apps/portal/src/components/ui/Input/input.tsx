@@ -2,12 +2,13 @@
 
 import { InputMasked } from "./input-masked";
 import { cn } from "@/src/core/utils/utils";
+import type { FactoryArg } from "imask";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
-  mask?: string;
-  className?: string; 
+  mask?: FactoryArg;
+  className?: string;
 }
 
 export function Input({ label, error, mask, className, ...rest }: InputProps) {
@@ -35,7 +36,9 @@ export function Input({ label, error, mask, className, ...rest }: InputProps) {
   return (
     <div className={cn("flex flex-col w-full", className)}>
       {label && (
-        <label className="mb-1 text-sm font-medium text-gray-700">{label}</label>
+        <label className="mb-1 text-sm font-medium text-gray-700">
+          {label}
+        </label>
       )}
 
       <input {...rest} className={inputClass} />

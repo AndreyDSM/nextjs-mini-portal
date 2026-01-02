@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Modal } from "@/src/components/ui/Modal";
+import { Button } from "@/src/components/ui//Button/Button";
 import { useToast } from "@/src/components/ui/Toast/ToastProvider";
 import { getProcessoAdmin } from "@/src/services/licitacoesAdmin";
+import { formatCurrencyBR } from "@/src/core/utils/utils";
 
 import {
   GerenciarFasesModal,
@@ -14,19 +16,23 @@ import {
   PublicarProcessoModal,
 } from "../modals";
 
-//import "./style.css";
+import {
+  FiLayers,
+  FiBox,
+  FiList,
+  FiFileText,
+  FiUpload,
+} from "react-icons/fi";
+import { ParticipantesModal } from "../modals/ParticipantesModal";
 
 export default function LicitacaoDetalhesPage() {
   const { id } = useParams<{ id: string }>();
   const { showToast } = useToast();
 
   const [processo, setProcesso] = useState<any>(null);
-
-  const [modalFases, setModalFases] = useState(false);
-  const [modalLotes, setModalLotes] = useState(false);
-  const [modalItens, setModalItens] = useState(false);
-  const [modalDocs, setModalDocs] = useState(false);
-  const [modalPublicar, setModalPublicar] = useState(false);
+  const [modal, setModal] = useState<
+    null | "fases" | "lotes" | "itens" | "docs" | "publicar" | "participantes"
+  >(null);
 
   async function carregar() {
     const json = await getProcessoAdmin(id);
@@ -37,90 +43,173 @@ export default function LicitacaoDetalhesPage() {
     }
   }
 
+  function money(value: unknown): string {
+    const n = Number(value ?? 0);
+    return formatCurrencyBR(Number.isNaN(n) ? 0 : n);
+  }
+
   useEffect(() => {
     carregar();
   }, []);
 
-  if (!processo) return <p>Carregando...</p>;
+  if (!processo) {
+    return <p className="text-slate-500">Carregando processo...</p>;
+  }
 
   return (
-    <div className="licitacao-detalhes">
-      <h1>
-        Processo {processo.numeroProcesso}/{processo.ano}
-      </h1>
+    <div className="space-y-2">
+      {/* 🔹 CABEÇALHO */}
+      <header className="space-y-1">
+        <h1 className="text-2xl font-semibold text-slate-800">
+          Processo {processo.numeroProcesso}/{processo.ano}
+        </h1>
 
-      <p className="objeto">{processo.objeto}</p>
+        <p className="text-sm text-slate-500">
+          {processo.orgaoNome}
+        </p>
 
-      <div className="info-grid">
-        <div><strong>Status:</strong> {processo.status}</div>
-        <div><strong>Modalidade:</strong> {processo.modalidade}</div>
-        <div><strong>Critério:</strong> {processo.criterioJulgamento}</div>
-        <div><strong>Valor estimado:</strong> R$ {processo.valorEstimado}</div>
-        <div>
-          <strong>Data de abertura:</strong>{" "}
-          {new Date(processo.dataAbertura).toLocaleDateString("pt-BR")}
+        <span
+          className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
+            processo.status === "RASCUNHO"
+              ? "bg-yellow-100 text-yellow-800"
+              : "bg-green-100 text-green-800"
+          }`}
+        >
+          {processo.status}
+        </span>
+      </header>
+
+      {/* 🔹 MENU DE AÇÕES */}
+      <div className="rounded-lg flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => setModal("fases")}>
+            <FiLayers /> Fases
+          </Button>
+
+          <Button onClick={() => setModal("lotes")}>
+            <FiBox /> Lotes
+          </Button>
+
+          <Button onClick={() => setModal("itens")}>
+            <FiList /> Itens
+          </Button>
+
+          <Button onClick={() => setModal("docs")}>
+            <FiFileText /> Documentos
+          </Button>
+
+          <Button onClick={() => setModal("participantes")}>
+            👥 Participantes
+          </Button>
+
+          
         </div>
-      </div>
-
-      <div className="actions-row">
-        <button onClick={() => setModalFases(true)}>Fases</button>
-        <button onClick={() => setModalLotes(true)}>Lotes</button>
-        <button onClick={() => setModalItens(true)}>Itens</button>
-        <button onClick={() => setModalDocs(true)}>Documentos</button>
 
         {processo.status === "RASCUNHO" && (
-          <button className="btn-primary" onClick={() => setModalPublicar(true)}>
-            Publicar
-          </button>
+          <Button
+            className="btn-primary"
+            onClick={() => setModal("publicar")}
+          >
+            <FiUpload /> Publicar
+          </Button>
         )}
       </div>
 
-      {/* MODAIS */}
-      {modalFases && (
-        <Modal open onClose={() => setModalFases(false)}>
+      {/* 🔹 INFORMAÇÕES DO PROCESSO */}
+      <section className="rounded-lg border bg-white p-1">
+        <h2 className="text-lg font-semibold mb-3">
+          Informações do Processo
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <strong>Status:</strong> {processo.status}
+          </div>
+
+          <div>
+            <strong>Modalidade:</strong> {processo.modalidade}
+          </div>
+
+          <div>
+            <strong>Critério de Julgamento:</strong>{" "}
+            {processo.criterioJulgamento}
+          </div>
+
+          <div>
+            <strong>Valor Estimado:</strong>{" "}
+            {money(processo.valorEstimado)}
+          </div>
+
+          <div>
+            <strong>Data de Abertura:</strong>{" "}
+            {new Date(processo.dataAbertura).toLocaleDateString("pt-BR")}
+          </div>
+
+          <div className="md:col-span-2">
+            <strong>Objeto:</strong>
+            <p className="mt-1 text-slate-600">
+              {processo.objeto}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 🔹 MODAIS */}
+      {modal === "fases" && (
+        <Modal open onClose={() => setModal(null)}>
           <GerenciarFasesModal
             processo={processo}
-            onClose={() => setModalFases(false)}
+            onClose={() => setModal(null)}
             onSuccess={carregar}
           />
         </Modal>
       )}
 
-      {modalLotes && (
-        <Modal open onClose={() => setModalLotes(false)}>
+      {modal === "lotes" && (
+        <Modal open onClose={() => setModal(null)}>
           <LotesModal
             processo={processo}
-            onClose={() => setModalLotes(false)}
+            onClose={() => setModal(null)}
             onSuccess={carregar}
           />
         </Modal>
       )}
 
-      {modalItens && (
-        <Modal open onClose={() => setModalItens(false)}>
+      {modal === "itens" && (
+        <Modal open onClose={() => setModal(null)}>
           <ItensModal
             processo={processo}
-            onClose={() => setModalItens(false)}
+            onClose={() => setModal(null)}
             onSuccess={carregar}
           />
         </Modal>
       )}
 
-      {modalDocs && (
-        <Modal open onClose={() => setModalDocs(false)}>
+      {modal === "docs" && (
+        <Modal open onClose={() => setModal(null)}>
           <DocumentosModal
             processo={processo}
-            onClose={() => setModalDocs(false)}
+            onClose={() => setModal(null)}
             onSuccess={carregar}
           />
         </Modal>
       )}
 
-      {modalPublicar && (
-        <Modal open onClose={() => setModalPublicar(false)}>
+        {modal === "participantes" && (
+          <Modal open onClose={() => setModal(null)}>
+            <ParticipantesModal
+              processo={processo}
+              onClose={() => setModal(null)}
+            />
+          </Modal>
+        )}
+
+
+      {modal === "publicar" && (
+        <Modal open onClose={() => setModal(null)}>
           <PublicarProcessoModal
             processo={processo}
-            onClose={() => setModalPublicar(false)}
+            onClose={() => setModal(null)}
             onSuccess={carregar}
           />
         </Modal>

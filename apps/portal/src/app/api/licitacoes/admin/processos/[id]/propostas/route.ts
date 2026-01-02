@@ -4,14 +4,17 @@ import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
+    const { id } = await context.params;
+
+
     const { clienteId } = tenant;
-    const processoId = params.id;
+    const processoId = id;
 
     const propostas = await prisma.licitacaoProposta.findMany({
       where: {

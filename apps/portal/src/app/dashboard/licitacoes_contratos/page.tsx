@@ -9,7 +9,10 @@ import {
   deleteProcessoAdmin,
 } from "@/src/services/licitacoesAdmin";
 import { CriarProcessoModal } from "./modals/CriarProcessoModal";
-//import "./style.css";
+import Link from "next/link";
+import { Button } from "@/src/components/ui/Button/Button";
+import { Pagination } from "@/src/components/ui/Pagination/Pagination";
+
 
 export default function LicitacoesAdminPage() {
   const { showToast } = useToast();
@@ -20,11 +23,13 @@ export default function LicitacoesAdminPage() {
   const [totalPaginas, setTotalPaginas] = useState(1);
 
   const [modalCriar, setModalCriar] = useState(false);
+  const [modalExcluir, setModalExcluir] = useState(false);
+  const [processoSelecionado, setProcessoSelecionado] = useState<any | null>(null);
 
   async function carregar() {
     const json = await listProcessosAdmin({ page: pagina, limit: limite });
 
-    if (json.sucesso) {
+    if (json?.sucesso) {
       setProcessos(json.data);
       setTotalPaginas(json.pagination.totalPages);
     }
@@ -36,6 +41,7 @@ export default function LicitacoesAdminPage() {
 
   async function publicar(id: string) {
     const resp = await publicarProcessoAdmin(id);
+
     if (resp.sucesso) {
       showToast("Processo publicado com sucesso", "success");
       carregar();
@@ -44,29 +50,40 @@ export default function LicitacoesAdminPage() {
     }
   }
 
-  async function excluir(id: string) {
-    if (!confirm("Deseja remover este processo?")) return;
+  function solicitarExclusao(processo: any) {
+    setProcessoSelecionado(processo);
+    setModalExcluir(true);
+  }
 
-    const resp = await deleteProcessoAdmin(id);
+  async function excluirConfirmado() {
+    if (!processoSelecionado) return;
+
+    const resp = await deleteProcessoAdmin(processoSelecionado.id);
+
     if (resp.sucesso) {
-      showToast("Processo removido", "success");
+      showToast("Processo removido com sucesso", "success");
+      setModalExcluir(false);
+      setProcessoSelecionado(null);
       carregar();
     } else {
-      showToast("Erro ao remover", "error");
+      showToast(resp.erro || "Erro ao remover processo", "error");
     }
   }
 
   return (
-    <div className="licitacoes-admin">
-      <div className="header">
-        <h1>Licitações & Contratos</h1>
+    <div className="licitacoes-admin space-y-4">
+      {/* HEADER */}
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-semibold">Licitações & Contratos</h1>
+
         <button className="btn-primary" onClick={() => setModalCriar(true)}>
           Nova Licitação
         </button>
       </div>
 
+      {/* LISTA */}
       {processos.length === 0 && (
-        <p className="empty">Nenhum processo encontrado.</p>
+        <p className="text-sm text-gray-500">Nenhum processo encontrado.</p>
       )}
 
       {processos.length > 0 && (
@@ -77,7 +94,7 @@ export default function LicitacoesAdminPage() {
               <th>Ano</th>
               <th>Objeto</th>
               <th>Status</th>
-              <th>Ações</th>
+              <th className="text-right">Ações</th>
             </tr>
           </thead>
 
@@ -92,61 +109,94 @@ export default function LicitacoesAdminPage() {
                     {p.status}
                   </span>
                 </td>
-                <td className="actions">
-                  <a href={`/licitacoes/${p.id}`}>Detalhes</a>
+
+                <td className="flex gap-2 justify-end">
+                  <Link href={`/dashboard/licitacoes_contratos/${p.id}`}>
+                    <Button variant="outline">
+                      Detalhes
+                    </Button>
+                  </Link>
+
+
 
                   {p.status === "RASCUNHO" && (
-                    <button onClick={() => publicar(p.id)}>Publicar</button>
+                    <Button variant="outline" onClick={() => publicar(p.id)}>Publicar</Button>
                   )}
 
-                  <button className="btn-danger" onClick={() => excluir(p.id)}>
+                  <Button
+                    variant="danger"
+                    onClick={() => solicitarExclusao(p)}
+                  >
                     Excluir
-                  </button>
+                  </Button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+
       )}
+      {processos.length > 0 && (
+        <>
+          <table className="table">
+            {/* tabela */}
+          </table>
 
-      {/* Paginação */}
-      {totalPaginas > 1 && (
-        <div className="pagination">
-          <button disabled={pagina <= 1} onClick={() => setPagina(pagina - 1)}>
-            ◀
-          </button>
-
-          <span>
-            {pagina} / {totalPaginas}
-          </span>
-
-          <button
-            disabled={pagina >= totalPaginas}
-            onClick={() => setPagina(pagina + 1)}
-          >
-            ▶
-          </button>
-
-          <select
-            value={limite}
-            onChange={(e) => {
+          <Pagination
+            pagina={pagina}
+            totalPaginas={totalPaginas}
+            limite={limite}
+            onPageChange={(novaPagina) => setPagina(novaPagina)}
+            onLimitChange={(novoLimite) => {
               setPagina(1);
-              setLimite(Number(e.target.value));
+              setLimite(novoLimite);
             }}
-          >
-            <option value={10}>10</option>
-            <option value={20}>20</option>
-            <option value={50}>50</option>
-          </select>
-        </div>
+          />
+        </>
       )}
 
+
+
+      {/* MODAL CRIAR */}
       {modalCriar && (
         <Modal open onClose={() => setModalCriar(false)}>
           <CriarProcessoModal
             onClose={() => setModalCriar(false)}
             onSuccess={carregar}
           />
+        </Modal>
+      )}
+
+      {/* MODAL CONFIRMAR EXCLUSÃO */}
+      {modalExcluir && processoSelecionado && (
+        <Modal open onClose={() => setModalExcluir(false)} width="420px">
+          <h2 className="text-lg font-semibold mb-2">
+            Confirmar exclusão
+          </h2>
+
+          <p className="text-sm text-gray-600 mb-4">
+            Tem certeza que deseja excluir o processo{" "}
+            <strong>
+              {processoSelecionado.numeroProcesso}/{processoSelecionado.ano}
+            </strong>
+            ?
+          </p>
+
+          <div className="flex justify-end gap-2">
+            <button
+              className="btn-cancel"
+              onClick={() => setModalExcluir(false)}
+            >
+              Cancelar
+            </button>
+
+            <button
+              className="btn-danger"
+              onClick={excluirConfirmado}
+            >
+              Excluir
+            </button>
+          </div>
         </Modal>
       )}
     </div>

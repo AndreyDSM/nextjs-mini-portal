@@ -71,13 +71,42 @@ export function CriarProcessoModal({
       return;
     }
 
+    if (!form.valorEstimado || form.valorEstimado <= 0) {
+      showToast("O valor estimado deve ser maior que zero.", "error");
+      return;
+    }
+
+    const dataAbertura = new Date(form.dataAbertura);
+    const hoje = new Date();
+
+    hoje.setHours(0, 0, 0, 0);
+    dataAbertura.setHours(0, 0, 0, 0);
+
+    if (dataAbertura > hoje) {
+      showToast(
+        "A data de abertura não pode ser posterior à data atual.",
+        "error"
+      );
+      return;
+    }
+
+    const inicioAno = new Date(form.ano, 0, 1);
+
+    if (dataAbertura < inicioAno) {
+      showToast(
+        `A data de abertura deve estar dentro do ano ${form.ano}.`,
+        "error"
+      );
+      return;
+    }
+
+
     setLoading(true);
 
     const payload = {
       ...form,
-      dataAbertura: new Date(form.dataAbertura).toISOString(),
+      dataAbertura: dataAbertura.toISOString(),
     };
-
 
     const resp = await createProcessoAdmin(payload);
 
@@ -91,6 +120,7 @@ export function CriarProcessoModal({
       showToast(resp.erro || "Erro ao criar licitação", "error");
     }
   }
+
 
   return (
     <>
@@ -183,11 +213,15 @@ export function CriarProcessoModal({
         <Input
           label="Data de Abertura *"
           type="date"
+          min={`${form.ano}-01-01`}
+          max={new Date().toISOString().split("T")[0]}
           value={form.dataAbertura}
           onChange={(e) =>
             setForm({ ...form, dataAbertura: e.target.value })
           }
         />
+
+
 
         {/* OBJETO — ocupa as duas colunas */}
         <div className="md:col-span-2">
