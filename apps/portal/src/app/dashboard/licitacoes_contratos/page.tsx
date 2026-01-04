@@ -8,7 +8,7 @@ import {
   publicarProcessoAdmin,
   deleteProcessoAdmin,
 } from "@/src/services/licitacoesAdmin";
-import { CriarProcessoModal } from "./modals/CriarProcessoModal";
+import { CriarProcessoModal } from "../../../components/modules/licitacoes/CriarProcessoModal";
 import Link from "next/link";
 import { Button } from "@/src/components/ui/Button/Button";
 import { Pagination } from "@/src/components/ui/Pagination/Pagination";

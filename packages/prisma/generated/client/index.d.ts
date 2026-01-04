@@ -524,6 +524,16 @@ export const PNCPDocumentoTipo: {
 export type PNCPDocumentoTipo = (typeof PNCPDocumentoTipo)[keyof typeof PNCPDocumentoTipo]
 
 
+export const SituacaoProposta: {
+  PENDENTE: 'PENDENTE',
+  CLASSIFICADA: 'CLASSIFICADA',
+  DESCLASSIFICADA: 'DESCLASSIFICADA',
+  VENCEDORA: 'VENCEDORA'
+};
+
+export type SituacaoProposta = (typeof SituacaoProposta)[keyof typeof SituacaoProposta]
+
+
 export const TipoVinculo: {
   EFETIVO: 'EFETIVO',
   COMISSIONADO: 'COMISSIONADO',
@@ -656,6 +666,10 @@ export const LicitacaoFaseTipo: typeof $Enums.LicitacaoFaseTipo
 export type PNCPDocumentoTipo = $Enums.PNCPDocumentoTipo
 
 export const PNCPDocumentoTipo: typeof $Enums.PNCPDocumentoTipo
+
+export type SituacaoProposta = $Enums.SituacaoProposta
+
+export const SituacaoProposta: typeof $Enums.SituacaoProposta
 
 export type TipoVinculo = $Enums.TipoVinculo
 
@@ -50131,14 +50145,12 @@ export namespace Prisma {
     usuarioId: string | null
     processoId: string | null
     participanteId: string | null
-    itemId: string | null
-    loteId: string | null
-    valor: Decimal | null
-    vencedora: boolean | null
-    criadaEm: Date | null
-    fornecedorId: string | null
     licitacaoItemId: string | null
     licitacaoLoteId: string | null
+    valor: Decimal | null
+    situacao: $Enums.SituacaoProposta | null
+    fornecedorId: string | null
+    criadaEm: Date | null
   }
 
   export type LicitacaoPropostaMaxAggregateOutputType = {
@@ -50147,14 +50159,12 @@ export namespace Prisma {
     usuarioId: string | null
     processoId: string | null
     participanteId: string | null
-    itemId: string | null
-    loteId: string | null
-    valor: Decimal | null
-    vencedora: boolean | null
-    criadaEm: Date | null
-    fornecedorId: string | null
     licitacaoItemId: string | null
     licitacaoLoteId: string | null
+    valor: Decimal | null
+    situacao: $Enums.SituacaoProposta | null
+    fornecedorId: string | null
+    criadaEm: Date | null
   }
 
   export type LicitacaoPropostaCountAggregateOutputType = {
@@ -50163,14 +50173,12 @@ export namespace Prisma {
     usuarioId: number
     processoId: number
     participanteId: number
-    itemId: number
-    loteId: number
-    valor: number
-    vencedora: number
-    criadaEm: number
-    fornecedorId: number
     licitacaoItemId: number
     licitacaoLoteId: number
+    valor: number
+    situacao: number
+    fornecedorId: number
+    criadaEm: number
     _all: number
   }
 
@@ -50189,14 +50197,12 @@ export namespace Prisma {
     usuarioId?: true
     processoId?: true
     participanteId?: true
-    itemId?: true
-    loteId?: true
-    valor?: true
-    vencedora?: true
-    criadaEm?: true
-    fornecedorId?: true
     licitacaoItemId?: true
     licitacaoLoteId?: true
+    valor?: true
+    situacao?: true
+    fornecedorId?: true
+    criadaEm?: true
   }
 
   export type LicitacaoPropostaMaxAggregateInputType = {
@@ -50205,14 +50211,12 @@ export namespace Prisma {
     usuarioId?: true
     processoId?: true
     participanteId?: true
-    itemId?: true
-    loteId?: true
-    valor?: true
-    vencedora?: true
-    criadaEm?: true
-    fornecedorId?: true
     licitacaoItemId?: true
     licitacaoLoteId?: true
+    valor?: true
+    situacao?: true
+    fornecedorId?: true
+    criadaEm?: true
   }
 
   export type LicitacaoPropostaCountAggregateInputType = {
@@ -50221,14 +50225,12 @@ export namespace Prisma {
     usuarioId?: true
     processoId?: true
     participanteId?: true
-    itemId?: true
-    loteId?: true
-    valor?: true
-    vencedora?: true
-    criadaEm?: true
-    fornecedorId?: true
     licitacaoItemId?: true
     licitacaoLoteId?: true
+    valor?: true
+    situacao?: true
+    fornecedorId?: true
+    criadaEm?: true
     _all?: true
   }
 
@@ -50324,14 +50326,12 @@ export namespace Prisma {
     usuarioId: string | null
     processoId: string
     participanteId: string
-    itemId: string | null
-    loteId: string | null
-    valor: Decimal
-    vencedora: boolean
-    criadaEm: Date
-    fornecedorId: string | null
     licitacaoItemId: string | null
     licitacaoLoteId: string | null
+    valor: Decimal
+    situacao: $Enums.SituacaoProposta
+    fornecedorId: string | null
+    criadaEm: Date
     _count: LicitacaoPropostaCountAggregateOutputType | null
     _avg: LicitacaoPropostaAvgAggregateOutputType | null
     _sum: LicitacaoPropostaSumAggregateOutputType | null
@@ -50359,14 +50359,12 @@ export namespace Prisma {
     usuarioId?: boolean
     processoId?: boolean
     participanteId?: boolean
-    itemId?: boolean
-    loteId?: boolean
-    valor?: boolean
-    vencedora?: boolean
-    criadaEm?: boolean
-    fornecedorId?: boolean
     licitacaoItemId?: boolean
     licitacaoLoteId?: boolean
+    valor?: boolean
+    situacao?: boolean
+    fornecedorId?: boolean
+    criadaEm?: boolean
     usuario?: boolean | LicitacaoProposta$usuarioArgs<ExtArgs>
     processo?: boolean | LicitacaoProcessoDefaultArgs<ExtArgs>
     participante?: boolean | LicitacaoParticipanteDefaultArgs<ExtArgs>
@@ -50383,17 +50381,15 @@ export namespace Prisma {
     usuarioId?: boolean
     processoId?: boolean
     participanteId?: boolean
-    itemId?: boolean
-    loteId?: boolean
-    valor?: boolean
-    vencedora?: boolean
-    criadaEm?: boolean
-    fornecedorId?: boolean
     licitacaoItemId?: boolean
     licitacaoLoteId?: boolean
+    valor?: boolean
+    situacao?: boolean
+    fornecedorId?: boolean
+    criadaEm?: boolean
   }
 
-  export type LicitacaoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "processoId" | "participanteId" | "itemId" | "loteId" | "valor" | "vencedora" | "criadaEm" | "fornecedorId" | "licitacaoItemId" | "licitacaoLoteId", ExtArgs["result"]["licitacaoProposta"]>
+  export type LicitacaoPropostaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "usuarioId" | "processoId" | "participanteId" | "licitacaoItemId" | "licitacaoLoteId" | "valor" | "situacao" | "fornecedorId" | "criadaEm", ExtArgs["result"]["licitacaoProposta"]>
   export type LicitacaoPropostaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     usuario?: boolean | LicitacaoProposta$usuarioArgs<ExtArgs>
     processo?: boolean | LicitacaoProcessoDefaultArgs<ExtArgs>
@@ -50419,14 +50415,12 @@ export namespace Prisma {
       usuarioId: string | null
       processoId: string
       participanteId: string
-      itemId: string | null
-      loteId: string | null
-      valor: Prisma.Decimal
-      vencedora: boolean
-      criadaEm: Date
-      fornecedorId: string | null
       licitacaoItemId: string | null
       licitacaoLoteId: string | null
+      valor: Prisma.Decimal
+      situacao: $Enums.SituacaoProposta
+      fornecedorId: string | null
+      criadaEm: Date
     }, ExtArgs["result"]["licitacaoProposta"]>
     composites: {}
   }
@@ -50807,14 +50801,12 @@ export namespace Prisma {
     readonly usuarioId: FieldRef<"LicitacaoProposta", 'String'>
     readonly processoId: FieldRef<"LicitacaoProposta", 'String'>
     readonly participanteId: FieldRef<"LicitacaoProposta", 'String'>
-    readonly itemId: FieldRef<"LicitacaoProposta", 'String'>
-    readonly loteId: FieldRef<"LicitacaoProposta", 'String'>
-    readonly valor: FieldRef<"LicitacaoProposta", 'Decimal'>
-    readonly vencedora: FieldRef<"LicitacaoProposta", 'Boolean'>
-    readonly criadaEm: FieldRef<"LicitacaoProposta", 'DateTime'>
-    readonly fornecedorId: FieldRef<"LicitacaoProposta", 'String'>
     readonly licitacaoItemId: FieldRef<"LicitacaoProposta", 'String'>
     readonly licitacaoLoteId: FieldRef<"LicitacaoProposta", 'String'>
+    readonly valor: FieldRef<"LicitacaoProposta", 'Decimal'>
+    readonly situacao: FieldRef<"LicitacaoProposta", 'SituacaoProposta'>
+    readonly fornecedorId: FieldRef<"LicitacaoProposta", 'String'>
+    readonly criadaEm: FieldRef<"LicitacaoProposta", 'DateTime'>
   }
     
 
@@ -67896,14 +67888,12 @@ export namespace Prisma {
     usuarioId: 'usuarioId',
     processoId: 'processoId',
     participanteId: 'participanteId',
-    itemId: 'itemId',
-    loteId: 'loteId',
-    valor: 'valor',
-    vencedora: 'vencedora',
-    criadaEm: 'criadaEm',
-    fornecedorId: 'fornecedorId',
     licitacaoItemId: 'licitacaoItemId',
-    licitacaoLoteId: 'licitacaoLoteId'
+    licitacaoLoteId: 'licitacaoLoteId',
+    valor: 'valor',
+    situacao: 'situacao',
+    fornecedorId: 'fornecedorId',
+    criadaEm: 'criadaEm'
   };
 
   export type LicitacaoPropostaScalarFieldEnum = (typeof LicitacaoPropostaScalarFieldEnum)[keyof typeof LicitacaoPropostaScalarFieldEnum]
@@ -68687,11 +68677,9 @@ export namespace Prisma {
     usuarioId: 'usuarioId',
     processoId: 'processoId',
     participanteId: 'participanteId',
-    itemId: 'itemId',
-    loteId: 'loteId',
-    fornecedorId: 'fornecedorId',
     licitacaoItemId: 'licitacaoItemId',
-    licitacaoLoteId: 'licitacaoLoteId'
+    licitacaoLoteId: 'licitacaoLoteId',
+    fornecedorId: 'fornecedorId'
   };
 
   export type LicitacaoPropostaOrderByRelevanceFieldEnum = (typeof LicitacaoPropostaOrderByRelevanceFieldEnum)[keyof typeof LicitacaoPropostaOrderByRelevanceFieldEnum]
@@ -69088,6 +69076,13 @@ export namespace Prisma {
    * Reference to a field of type 'LicitacaoFaseTipo'
    */
   export type EnumLicitacaoFaseTipoFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LicitacaoFaseTipo'>
+    
+
+
+  /**
+   * Reference to a field of type 'SituacaoProposta'
+   */
+  export type EnumSituacaoPropostaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SituacaoProposta'>
     
 
 
@@ -72729,14 +72724,12 @@ export namespace Prisma {
     usuarioId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     processoId?: StringFilter<"LicitacaoProposta"> | string
     participanteId?: StringFilter<"LicitacaoProposta"> | string
-    itemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
-    loteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
-    valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFilter<"LicitacaoProposta"> | boolean
-    criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
-    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     licitacaoItemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     licitacaoLoteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFilter<"LicitacaoProposta"> | $Enums.SituacaoProposta
+    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
     processo?: XOR<LicitacaoProcessoScalarRelationFilter, LicitacaoProcessoWhereInput>
     participante?: XOR<LicitacaoParticipanteScalarRelationFilter, LicitacaoParticipanteWhereInput>
@@ -72751,14 +72744,12 @@ export namespace Prisma {
     usuarioId?: SortOrderInput | SortOrder
     processoId?: SortOrder
     participanteId?: SortOrder
-    itemId?: SortOrderInput | SortOrder
-    loteId?: SortOrderInput | SortOrder
-    valor?: SortOrder
-    vencedora?: SortOrder
-    criadaEm?: SortOrder
-    fornecedorId?: SortOrderInput | SortOrder
     licitacaoItemId?: SortOrderInput | SortOrder
     licitacaoLoteId?: SortOrderInput | SortOrder
+    valor?: SortOrder
+    situacao?: SortOrder
+    fornecedorId?: SortOrderInput | SortOrder
+    criadaEm?: SortOrder
     usuario?: UsuarioOrderByWithRelationInput
     processo?: LicitacaoProcessoOrderByWithRelationInput
     participante?: LicitacaoParticipanteOrderByWithRelationInput
@@ -72770,6 +72761,8 @@ export namespace Prisma {
 
   export type LicitacaoPropostaWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    processoId_participanteId_licitacaoItemId?: LicitacaoPropostaProcessoIdParticipanteIdLicitacaoItemIdCompoundUniqueInput
+    processoId_participanteId_licitacaoLoteId?: LicitacaoPropostaProcessoIdParticipanteIdLicitacaoLoteIdCompoundUniqueInput
     AND?: LicitacaoPropostaWhereInput | LicitacaoPropostaWhereInput[]
     OR?: LicitacaoPropostaWhereInput[]
     NOT?: LicitacaoPropostaWhereInput | LicitacaoPropostaWhereInput[]
@@ -72777,21 +72770,19 @@ export namespace Prisma {
     usuarioId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     processoId?: StringFilter<"LicitacaoProposta"> | string
     participanteId?: StringFilter<"LicitacaoProposta"> | string
-    itemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
-    loteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
-    valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFilter<"LicitacaoProposta"> | boolean
-    criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
-    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     licitacaoItemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     licitacaoLoteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFilter<"LicitacaoProposta"> | $Enums.SituacaoProposta
+    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
     usuario?: XOR<UsuarioNullableScalarRelationFilter, UsuarioWhereInput> | null
     processo?: XOR<LicitacaoProcessoScalarRelationFilter, LicitacaoProcessoWhereInput>
     participante?: XOR<LicitacaoParticipanteScalarRelationFilter, LicitacaoParticipanteWhereInput>
     item?: XOR<LicitacaoItemNullableScalarRelationFilter, LicitacaoItemWhereInput> | null
     lote?: XOR<LicitacaoLoteNullableScalarRelationFilter, LicitacaoLoteWhereInput> | null
     fornecedor?: XOR<FornecedorNullableScalarRelationFilter, FornecedorWhereInput> | null
-  }, "id">
+  }, "id" | "processoId_participanteId_licitacaoItemId" | "processoId_participanteId_licitacaoLoteId">
 
   export type LicitacaoPropostaOrderByWithAggregationInput = {
     id?: SortOrder
@@ -72799,14 +72790,12 @@ export namespace Prisma {
     usuarioId?: SortOrderInput | SortOrder
     processoId?: SortOrder
     participanteId?: SortOrder
-    itemId?: SortOrderInput | SortOrder
-    loteId?: SortOrderInput | SortOrder
-    valor?: SortOrder
-    vencedora?: SortOrder
-    criadaEm?: SortOrder
-    fornecedorId?: SortOrderInput | SortOrder
     licitacaoItemId?: SortOrderInput | SortOrder
     licitacaoLoteId?: SortOrderInput | SortOrder
+    valor?: SortOrder
+    situacao?: SortOrder
+    fornecedorId?: SortOrderInput | SortOrder
+    criadaEm?: SortOrder
     _count?: LicitacaoPropostaCountOrderByAggregateInput
     _avg?: LicitacaoPropostaAvgOrderByAggregateInput
     _max?: LicitacaoPropostaMaxOrderByAggregateInput
@@ -72823,14 +72812,12 @@ export namespace Prisma {
     usuarioId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
     processoId?: StringWithAggregatesFilter<"LicitacaoProposta"> | string
     participanteId?: StringWithAggregatesFilter<"LicitacaoProposta"> | string
-    itemId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
-    loteId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
-    valor?: DecimalWithAggregatesFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolWithAggregatesFilter<"LicitacaoProposta"> | boolean
-    criadaEm?: DateTimeWithAggregatesFilter<"LicitacaoProposta"> | Date | string
-    fornecedorId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
     licitacaoItemId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
     licitacaoLoteId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
+    valor?: DecimalWithAggregatesFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaWithAggregatesFilter<"LicitacaoProposta"> | $Enums.SituacaoProposta
+    fornecedorId?: StringNullableWithAggregatesFilter<"LicitacaoProposta"> | string | null
+    criadaEm?: DateTimeWithAggregatesFilter<"LicitacaoProposta"> | Date | string
   }
 
   export type LicitacaoDocumentoWhereInput = {
@@ -78136,10 +78123,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
     processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
@@ -78155,23 +78140,19 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
     processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
@@ -78187,14 +78168,12 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaCreateManyInput = {
@@ -78203,23 +78182,19 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -78229,14 +78204,12 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoDocumentoCreateInput = {
@@ -83029,6 +83002,13 @@ export namespace Prisma {
     criadoEm?: SortOrder
   }
 
+  export type EnumSituacaoPropostaFilter<$PrismaModel = never> = {
+    equals?: $Enums.SituacaoProposta | EnumSituacaoPropostaFieldRefInput<$PrismaModel>
+    in?: $Enums.SituacaoProposta[]
+    notIn?: $Enums.SituacaoProposta[]
+    not?: NestedEnumSituacaoPropostaFilter<$PrismaModel> | $Enums.SituacaoProposta
+  }
+
   export type LicitacaoParticipanteScalarRelationFilter = {
     is?: LicitacaoParticipanteWhereInput
     isNot?: LicitacaoParticipanteWhereInput
@@ -83050,20 +83030,30 @@ export namespace Prisma {
     search: string
   }
 
+  export type LicitacaoPropostaProcessoIdParticipanteIdLicitacaoItemIdCompoundUniqueInput = {
+    processoId: string
+    participanteId: string
+    licitacaoItemId: string
+  }
+
+  export type LicitacaoPropostaProcessoIdParticipanteIdLicitacaoLoteIdCompoundUniqueInput = {
+    processoId: string
+    participanteId: string
+    licitacaoLoteId: string
+  }
+
   export type LicitacaoPropostaCountOrderByAggregateInput = {
     id?: SortOrder
     clienteId?: SortOrder
     usuarioId?: SortOrder
     processoId?: SortOrder
     participanteId?: SortOrder
-    itemId?: SortOrder
-    loteId?: SortOrder
-    valor?: SortOrder
-    vencedora?: SortOrder
-    criadaEm?: SortOrder
-    fornecedorId?: SortOrder
     licitacaoItemId?: SortOrder
     licitacaoLoteId?: SortOrder
+    valor?: SortOrder
+    situacao?: SortOrder
+    fornecedorId?: SortOrder
+    criadaEm?: SortOrder
   }
 
   export type LicitacaoPropostaAvgOrderByAggregateInput = {
@@ -83076,14 +83066,12 @@ export namespace Prisma {
     usuarioId?: SortOrder
     processoId?: SortOrder
     participanteId?: SortOrder
-    itemId?: SortOrder
-    loteId?: SortOrder
-    valor?: SortOrder
-    vencedora?: SortOrder
-    criadaEm?: SortOrder
-    fornecedorId?: SortOrder
     licitacaoItemId?: SortOrder
     licitacaoLoteId?: SortOrder
+    valor?: SortOrder
+    situacao?: SortOrder
+    fornecedorId?: SortOrder
+    criadaEm?: SortOrder
   }
 
   export type LicitacaoPropostaMinOrderByAggregateInput = {
@@ -83092,18 +83080,26 @@ export namespace Prisma {
     usuarioId?: SortOrder
     processoId?: SortOrder
     participanteId?: SortOrder
-    itemId?: SortOrder
-    loteId?: SortOrder
-    valor?: SortOrder
-    vencedora?: SortOrder
-    criadaEm?: SortOrder
-    fornecedorId?: SortOrder
     licitacaoItemId?: SortOrder
     licitacaoLoteId?: SortOrder
+    valor?: SortOrder
+    situacao?: SortOrder
+    fornecedorId?: SortOrder
+    criadaEm?: SortOrder
   }
 
   export type LicitacaoPropostaSumOrderByAggregateInput = {
     valor?: SortOrder
+  }
+
+  export type EnumSituacaoPropostaWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SituacaoProposta | EnumSituacaoPropostaFieldRefInput<$PrismaModel>
+    in?: $Enums.SituacaoProposta[]
+    notIn?: $Enums.SituacaoProposta[]
+    not?: NestedEnumSituacaoPropostaWithAggregatesFilter<$PrismaModel> | $Enums.SituacaoProposta
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSituacaoPropostaFilter<$PrismaModel>
+    _max?: NestedEnumSituacaoPropostaFilter<$PrismaModel>
   }
 
   export type EnumPNCPDocumentoTipoFilter<$PrismaModel = never> = {
@@ -88707,6 +88703,10 @@ export namespace Prisma {
     connect?: FornecedorWhereUniqueInput
   }
 
+  export type EnumSituacaoPropostaFieldUpdateOperationsInput = {
+    set?: $Enums.SituacaoProposta
+  }
+
   export type UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput = {
     create?: XOR<UsuarioCreateWithoutLicitacaoPropostasInput, UsuarioUncheckedCreateWithoutLicitacaoPropostasInput>
     connectOrCreate?: UsuarioCreateOrConnectWithoutLicitacaoPropostasInput
@@ -90545,6 +90545,23 @@ export namespace Prisma {
     _max?: NestedEnumLicitacaoFaseTipoFilter<$PrismaModel>
   }
 
+  export type NestedEnumSituacaoPropostaFilter<$PrismaModel = never> = {
+    equals?: $Enums.SituacaoProposta | EnumSituacaoPropostaFieldRefInput<$PrismaModel>
+    in?: $Enums.SituacaoProposta[]
+    notIn?: $Enums.SituacaoProposta[]
+    not?: NestedEnumSituacaoPropostaFilter<$PrismaModel> | $Enums.SituacaoProposta
+  }
+
+  export type NestedEnumSituacaoPropostaWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SituacaoProposta | EnumSituacaoPropostaFieldRefInput<$PrismaModel>
+    in?: $Enums.SituacaoProposta[]
+    notIn?: $Enums.SituacaoProposta[]
+    not?: NestedEnumSituacaoPropostaWithAggregatesFilter<$PrismaModel> | $Enums.SituacaoProposta
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSituacaoPropostaFilter<$PrismaModel>
+    _max?: NestedEnumSituacaoPropostaFilter<$PrismaModel>
+  }
+
   export type NestedEnumPNCPDocumentoTipoFilter<$PrismaModel = never> = {
     equals?: $Enums.PNCPDocumentoTipo | EnumPNCPDocumentoTipoFieldRefInput<$PrismaModel>
     in?: $Enums.PNCPDocumentoTipo[]
@@ -91749,10 +91766,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateWithoutUsuarioInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
@@ -91766,14 +91781,12 @@ export namespace Prisma {
     clienteId: string
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutUsuarioInput = {
@@ -92746,14 +92759,12 @@ export namespace Prisma {
     usuarioId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     processoId?: StringFilter<"LicitacaoProposta"> | string
     participanteId?: StringFilter<"LicitacaoProposta"> | string
-    itemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
-    loteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
-    valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFilter<"LicitacaoProposta"> | boolean
-    criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
-    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     licitacaoItemId?: StringNullableFilter<"LicitacaoProposta"> | string | null
     licitacaoLoteId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    valor?: DecimalFilter<"LicitacaoProposta"> | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFilter<"LicitacaoProposta"> | $Enums.SituacaoProposta
+    fornecedorId?: StringNullableFilter<"LicitacaoProposta"> | string | null
+    criadaEm?: DateTimeFilter<"LicitacaoProposta"> | Date | string
   }
 
   export type LicitacaoDocumentoUpsertWithWhereUniqueWithoutUsuarioInput = {
@@ -94844,10 +94855,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateWithoutFornecedorInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
     processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
@@ -94862,13 +94871,11 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutFornecedorInput = {
@@ -101015,10 +101022,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateWithoutProcessoInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
     participante: LicitacaoParticipanteCreateNestedOneWithoutPropostasInput
@@ -101032,14 +101037,12 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutProcessoInput = {
@@ -101849,10 +101852,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateWithoutLoteInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
     processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
@@ -101867,13 +101868,11 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutLoteInput = {
@@ -102278,10 +102277,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateWithoutItemInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
     processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
@@ -102296,13 +102293,11 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutItemInput = {
@@ -102751,10 +102746,8 @@ export namespace Prisma {
   export type LicitacaoPropostaCreateWithoutParticipanteInput = {
     id?: string
     clienteId: string
-    itemId?: string | null
-    loteId?: string | null
     valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
+    situacao?: $Enums.SituacaoProposta
     criadaEm?: Date | string
     usuario?: UsuarioCreateNestedOneWithoutLicitacaoPropostasInput
     processo: LicitacaoProcessoCreateNestedOneWithoutLicitacaoPropostasInput
@@ -102768,14 +102761,12 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     processoId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaCreateOrConnectWithoutParticipanteInput = {
@@ -108766,14 +108757,12 @@ export namespace Prisma {
     clienteId: string
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoDocumentoCreateManyUsuarioInput = {
@@ -109885,10 +109874,8 @@ export namespace Prisma {
   export type LicitacaoPropostaUpdateWithoutUsuarioInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
@@ -109902,14 +109889,12 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutUsuarioInput = {
@@ -109917,14 +109902,12 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoDocumentoUpdateWithoutUsuarioInput = {
@@ -111197,13 +111180,11 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    criadaEm?: Date | string
   }
 
   export type ContratoPNCPCreateManyFornecedorInput = {
@@ -111229,10 +111210,8 @@ export namespace Prisma {
   export type LicitacaoPropostaUpdateWithoutFornecedorInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
     processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
@@ -111247,13 +111226,11 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutFornecedorInput = {
@@ -111262,13 +111239,11 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ContratoPNCPUpdateWithoutFornecedorInput = {
@@ -112484,14 +112459,12 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoFaseUpdateWithoutProcessoInput = {
@@ -112799,10 +112772,8 @@ export namespace Prisma {
   export type LicitacaoPropostaUpdateWithoutProcessoInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
     participante?: LicitacaoParticipanteUpdateOneRequiredWithoutPropostasNestedInput
@@ -112816,14 +112787,12 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutProcessoInput = {
@@ -112831,14 +112800,12 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoItemCreateManyLoteInput = {
@@ -112861,13 +112828,11 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoItemUpdateWithoutLoteInput = {
@@ -112919,10 +112884,8 @@ export namespace Prisma {
   export type LicitacaoPropostaUpdateWithoutLoteInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
     processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
@@ -112937,13 +112900,11 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutLoteInput = {
@@ -112952,13 +112913,11 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaCreateManyItemInput = {
@@ -112967,13 +112926,11 @@ export namespace Prisma {
     usuarioId?: string | null
     processoId: string
     participanteId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoAtaItemCreateManyItemInput = {
@@ -112987,10 +112944,8 @@ export namespace Prisma {
   export type LicitacaoPropostaUpdateWithoutItemInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
     processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
@@ -113005,13 +112960,11 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutItemInput = {
@@ -113020,13 +112973,11 @@ export namespace Prisma {
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
     participanteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoAtaItemUpdateWithoutItemInput = {
@@ -113058,23 +113009,19 @@ export namespace Prisma {
     clienteId: string
     usuarioId?: string | null
     processoId: string
-    itemId?: string | null
-    loteId?: string | null
-    valor: Decimal | DecimalJsLike | number | string
-    vencedora?: boolean
-    criadaEm?: Date | string
-    fornecedorId?: string | null
     licitacaoItemId?: string | null
     licitacaoLoteId?: string | null
+    valor: Decimal | DecimalJsLike | number | string
+    situacao?: $Enums.SituacaoProposta
+    fornecedorId?: string | null
+    criadaEm?: Date | string
   }
 
   export type LicitacaoPropostaUpdateWithoutParticipanteInput = {
     id?: StringFieldUpdateOperationsInput | string
     clienteId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
     valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
     criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
     usuario?: UsuarioUpdateOneWithoutLicitacaoPropostasNestedInput
     processo?: LicitacaoProcessoUpdateOneRequiredWithoutLicitacaoPropostasNestedInput
@@ -113088,14 +113035,12 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoPropostaUncheckedUpdateManyWithoutParticipanteInput = {
@@ -113103,14 +113048,12 @@ export namespace Prisma {
     clienteId?: StringFieldUpdateOperationsInput | string
     usuarioId?: NullableStringFieldUpdateOperationsInput | string | null
     processoId?: StringFieldUpdateOperationsInput | string
-    itemId?: NullableStringFieldUpdateOperationsInput | string | null
-    loteId?: NullableStringFieldUpdateOperationsInput | string | null
-    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    vencedora?: BoolFieldUpdateOperationsInput | boolean
-    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
-    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoItemId?: NullableStringFieldUpdateOperationsInput | string | null
     licitacaoLoteId?: NullableStringFieldUpdateOperationsInput | string | null
+    valor?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    situacao?: EnumSituacaoPropostaFieldUpdateOperationsInput | $Enums.SituacaoProposta
+    fornecedorId?: NullableStringFieldUpdateOperationsInput | string | null
+    criadaEm?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LicitacaoAtaItemCreateManyAtaInput = {

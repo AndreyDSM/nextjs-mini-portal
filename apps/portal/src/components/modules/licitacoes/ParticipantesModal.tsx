@@ -9,6 +9,7 @@ import {
   listParticipantesAdmin,
   createParticipanteAdmin,
   habilitarParticipanteAdmin,
+  inabilitarParticipanteAdmin,
 } from "@/src/services/licitacoesAdmin";
 
 export function ParticipantesModal({
@@ -21,6 +22,11 @@ export function ParticipantesModal({
   const { showToast } = useToast();
   const [participantes, setParticipantes] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [inabilitando, setInabilitando] = useState<any | null>(null);
+  const [motivo, setMotivo] = useState("");
+
+
+
 
   const [form, setForm] = useState({
     razaoSocial: "",
@@ -36,6 +42,30 @@ export function ParticipantesModal({
 
   /** 🔥 Máscara telefone */
   const telefoneMask = "(00) 00000-0000";
+
+  async function confirmarInabilitacao() {
+    if (!inabilitando) return;
+
+    if (!motivo.trim()) {
+      showToast("Informe o motivo da inabilitação", "error");
+      return;
+    }
+
+    const res = await inabilitarParticipanteAdmin(
+      inabilitando.id,
+      motivo
+    );
+
+    if (res.sucesso) {
+      showToast("Participante inabilitado", "success");
+      setInabilitando(null);
+      setMotivo("");
+      carregar();
+    } else {
+      showToast(res.erro, "error");
+    }
+  }
+
 
   async function carregar() {
     const res = await listParticipantesAdmin(processo.id);
@@ -56,9 +86,9 @@ export function ParticipantesModal({
 
     const res = await createParticipanteAdmin(processo.id, {
       razaoSocial: form.razaoSocial,
-      documento: form.documento.replace(/\D/g, ""), 
+      documento: form.documento.replace(/\D/g, ""),
       email: form.email || null,
-      telefone: form.telefone.replace(/\D/g, "") || null, 
+      telefone: form.telefone.replace(/\D/g, "") || null,
     });
 
     setLoading(false);
@@ -76,6 +106,7 @@ export function ParticipantesModal({
       showToast(res.erro, "error");
     }
   }
+
 
   async function habilitar(p: any, value: boolean) {
     const res = await habilitarParticipanteAdmin(
@@ -166,8 +197,8 @@ export function ParticipantesModal({
                 {p.habilitado === null
                   ? "Não avaliado"
                   : p.habilitado
-                  ? "Habilitado"
-                  : "Inabilitado"}
+                    ? "Habilitado"
+                    : "Inabilitado"}
               </td>
               <td className="flex gap-2">
                 <Button
@@ -178,16 +209,58 @@ export function ParticipantesModal({
                 </Button>
                 <Button
                   className="btn-danger"
-                  onClick={() => habilitar(p, false)}
+                  onClick={() => setInabilitando(p)}
                   disabled={p.habilitado === false}
                 >
                   Inabilitar
                 </Button>
+
+
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+
+
+
+      {inabilitando && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md">
+            <h3 className="text-lg font-semibold mb-3">
+              Inabilitar participante
+            </h3>
+
+            <p className="text-sm text-gray-600 mb-3">
+              Informe o motivo da inabilitação de
+              <b> {inabilitando.razaoSocial}</b>
+            </p>
+
+            <Input
+              label="Motivo"
+              value={motivo}
+              onChange={(e) => setMotivo(e.target.value)}
+            />
+
+            <div className="flex justify-end gap-2 mt-4">
+              <Button
+                className="btn-secondary"
+                onClick={() => {
+                  setInabilitando(null);
+                  setMotivo("");
+                }}
+              >
+                Cancelar
+              </Button>
+
+              <Button className="btn-danger" onClick={confirmarInabilitacao}>
+                Confirmar inabilitação
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
 
       <div className="mt-6 flex justify-end">
         <Button className="btn-secondary" onClick={onClose}>

@@ -264,7 +264,7 @@ model Fornecedor {
   pessoaId String
   pessoa   Pessoa @relation(fields: [pessoaId], references: [id])
 
-  propostas LicitacaoProposta[]
+  propostas LicitacaoProposta[] @relation("FornecedorPropostas")
   contratos ContratoPNCP[]
 
   ativo      Boolean   @default(true)
@@ -1140,37 +1140,50 @@ model LicitacaoParticipante {
   @@map("licitacao_participante")
 }
 
+enum SituacaoProposta {
+  PENDENTE
+  CLASSIFICADA
+  DESCLASSIFICADA
+  VENCEDORA
+}
+
+
 model LicitacaoProposta {
   id        String @id @default(uuid())
   clienteId String
 
   usuarioId String?
-  usuario   Usuario? @relation("UsuarioLicitacaoProposta", fields: [usuarioId], references: [id])
+  usuario   Usuario? @relation("UsuarioLicitacaoProposta",fields: [usuarioId],references: [id])
 
   processoId String
-  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+  processo   LicitacaoProcesso @relation(fields: [processoId],references: [id])
 
   participanteId String
-  participante   LicitacaoParticipante @relation(fields: [participanteId], references: [id])
+  participante   LicitacaoParticipante @relation(fields: [participanteId],references: [id])
 
-  itemId String?
-  item   LicitacaoItem? @relation(fields: [licitacaoItemId], references: [id])
-
-  loteId String?
-  lote   LicitacaoLote? @relation(fields: [licitacaoLoteId], references: [id])
-
-  valor     Decimal @db.Decimal(15, 2)
-  vencedora Boolean @default(false)
-
-  criadaEm        DateTime    @default(now())
-  fornecedor      Fornecedor? @relation(fields: [fornecedorId], references: [id])
-  fornecedorId    String?
   licitacaoItemId String?
+  item            LicitacaoItem? @relation(fields: [licitacaoItemId],references: [id])
+
   licitacaoLoteId String?
+  lote            LicitacaoLote? @relation(fields: [licitacaoLoteId],references: [id])
+
+  valor Decimal @db.Decimal(15, 2)
+
+  situacao SituacaoProposta @default(PENDENTE)
+
+  fornecedorId String?
+  fornecedor   Fornecedor? @relation("FornecedorPropostas",fields: [fornecedorId],references: [id])
+
+  criadaEm DateTime @default(now())
 
   @@index([processoId])
+  @@unique([processoId, participanteId, licitacaoItemId])
+  @@unique([processoId, participanteId, licitacaoLoteId])
+
   @@map("licitacao_proposta")
 }
+
+
 
 model LicitacaoDocumento {
   id        String @id @default(uuid())

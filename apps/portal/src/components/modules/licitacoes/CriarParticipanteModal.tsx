@@ -19,13 +19,14 @@ export function CriarParticipanteModal({
   const { showToast } = useToast();
   const [form, setForm] = useState({
     razaoSocial: "",
-    cnpj: "",
-    representante: "",
+    documento: "",
     email: "",
+    telefone: "",
   });
 
+
   async function salvar() {
-    if (!form.razaoSocial || !form.cnpj || !form.representante) {
+    if (!form.razaoSocial) {
       showToast("Preencha os campos obrigatórios", "error");
       return;
     }
@@ -56,18 +57,10 @@ export function CriarParticipanteModal({
         />
 
         <Input
-          label="CNPJ"
-          value={form.cnpj}
+          label="CPF / CNPJ"
+          value={form.documento}
           onChange={(e) =>
-            setForm({ ...form, cnpj: e.target.value })
-          }
-        />
-
-        <Input
-          label="Representante"
-          value={form.representante}
-          onChange={(e) =>
-            setForm({ ...form, representante: e.target.value })
+            setForm({ ...form, documento: e.target.value })
           }
         />
 
@@ -78,6 +71,15 @@ export function CriarParticipanteModal({
             setForm({ ...form, email: e.target.value })
           }
         />
+
+        <Input
+          label="Telefone"
+          value={form.telefone}
+          onChange={(e) =>
+            setForm({ ...form, telefone: e.target.value })
+          }
+        />
+
       </div>
 
       <div className="mt-6 flex justify-end gap-2">

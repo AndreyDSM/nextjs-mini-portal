@@ -329,12 +329,198 @@ export async function habilitarParticipanteAdmin(
   habilitado: boolean
 ) {
   const res = await apiFetch(
-    `/api/licitacoes/admin/processos/${processoId}/participantes/${participanteId}/habilitacao`,
+    `/api/licitacoes/admin/participantes/${participanteId}/habilitar`,
     {
       method: "PATCH",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ habilitado }),
+    }
+  );
+  return res.json();
+}
+
+export async function inabilitarParticipanteAdmin(
+  id: string,
+  motivo: string
+) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/participantes/${id}/inabilitar`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ motivo }),
+      credentials: "include",
+    }
+  );
+  return res.json();
+}
+
+
+
+//Propostas
+// LISTAR
+export async function listPropostasAdmin(params: {
+  processoId: string;
+  page?: number;
+  limit?: number;
+}) {
+  const query = new URLSearchParams();
+
+  query.append("processoId", params.processoId);
+
+  if (params.page) query.append("page", String(params.page));
+  if (params.limit) query.append("limit", String(params.limit));
+
+  const res = await apiFetch(
+    `/api/licitacoes/admin/propostas?${query.toString()}`,
+    { credentials: "include" }
+  );
+
+  return res.json();
+}
+
+// CRIAR (ITEM OU LOTE)
+export type CreatePropostaPayload =
+  | {
+      participanteId: string;
+      itemId: string;
+      valor: number;
+    }
+  | {
+      participanteId: string;
+      loteId: string;
+      valor: number;
+    };
+
+export async function createPropostaAdmin(
+  processoId: string,
+  data: CreatePropostaPayload
+) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/propostas`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        processoId,
+        ...data,
+      }),
+    }
+  );
+
+  return res.json();
+}
+
+
+// 🏆 PROPOSTA VENCEDORA
+export async function marcarPropostaVencedoraAdmin(
+  propostaId: string
+) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/propostas/${propostaId}/vencedora`,
+    {
+      method: "PATCH",
+      credentials: "include",
+    }
+  );
+
+  return res.json();
+}
+
+
+
+// LISTAR CONTRATOS DO PROCESSO
+export async function listContratosAdmin(processoId: string) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/contratos?processoId=${processoId}`,
+    { credentials: "include" }
+  );
+  return res.json();
+}
+
+// DETALHAR CONTRATO
+export async function getContratoAdmin(id: string) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/contratos/${id}`,
+    { credentials: "include" }
+  );
+  return res.json();
+}
+
+// CRIAR CONTRATO
+export async function createContratoAdmin(data: {
+  processoId: string;
+  fornecedorId?: string;
+  fornecedorNome: string;
+  fornecedorDocumento: string;
+  numeroContrato: string;
+  valor: number;
+  dataAssinatura: string;
+  inicioVigencia: string;
+  fimVigencia?: string;
+}) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/contratos`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }
+  );
+  return res.json();
+}
+
+// INATIVAR CONTRATO
+export async function inativarContratoAdmin(id: string) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/contratos/${id}/status`,
+    {
+      method: "PATCH",
+      credentials: "include",
+    }
+  );
+  return res.json();
+}
+
+
+export async function getPropostaVencedoraAdmin(processoId: string) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/propostas/vencedora?processoId=${processoId}`,
+    { credentials: "include" }
+  );
+
+  return res.json();
+}
+
+
+// 🔹 LISTAR ADITIVOS
+export async function listAditivosContratoAdmin(contratoId: string) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/contratos/${contratoId}/aditivos`,
+    { credentials: "include" }
+  );
+  return res.json();
+}
+
+// 🔹 CRIAR ADITIVO
+export async function createAditivoContratoAdmin(
+  contratoId: string,
+  data: {
+    tipo: string;
+    valorAjuste?: number;
+    novaDataFim?: string;
+  }
+) {
+  const res = await apiFetch(
+    `/api/licitacoes/admin/contratos/${contratoId}/aditivos`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
     }
   );
   return res.json();

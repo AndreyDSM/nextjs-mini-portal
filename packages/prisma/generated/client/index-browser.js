@@ -644,14 +644,12 @@ exports.Prisma.LicitacaoPropostaScalarFieldEnum = {
   usuarioId: 'usuarioId',
   processoId: 'processoId',
   participanteId: 'participanteId',
-  itemId: 'itemId',
-  loteId: 'loteId',
-  valor: 'valor',
-  vencedora: 'vencedora',
-  criadaEm: 'criadaEm',
-  fornecedorId: 'fornecedorId',
   licitacaoItemId: 'licitacaoItemId',
-  licitacaoLoteId: 'licitacaoLoteId'
+  licitacaoLoteId: 'licitacaoLoteId',
+  valor: 'valor',
+  situacao: 'situacao',
+  fornecedorId: 'fornecedorId',
+  criadaEm: 'criadaEm'
 };
 
 exports.Prisma.LicitacaoDocumentoScalarFieldEnum = {
@@ -1252,11 +1250,9 @@ exports.Prisma.LicitacaoPropostaOrderByRelevanceFieldEnum = {
   usuarioId: 'usuarioId',
   processoId: 'processoId',
   participanteId: 'participanteId',
-  itemId: 'itemId',
-  loteId: 'loteId',
-  fornecedorId: 'fornecedorId',
   licitacaoItemId: 'licitacaoItemId',
-  licitacaoLoteId: 'licitacaoLoteId'
+  licitacaoLoteId: 'licitacaoLoteId',
+  fornecedorId: 'fornecedorId'
 };
 
 exports.Prisma.LicitacaoDocumentoOrderByRelevanceFieldEnum = {
@@ -1548,6 +1544,13 @@ exports.LicitacaoFaseTipo = exports.$Enums.LicitacaoFaseTipo = {
   HABILITACAO: 'HABILITACAO',
   JULGAMENTO: 'JULGAMENTO',
   HOMOLOGACAO: 'HOMOLOGACAO'
+};
+
+exports.SituacaoProposta = exports.$Enums.SituacaoProposta = {
+  PENDENTE: 'PENDENTE',
+  CLASSIFICADA: 'CLASSIFICADA',
+  DESCLASSIFICADA: 'DESCLASSIFICADA',
+  VENCEDORA: 'VENCEDORA'
 };
 
 exports.PNCPDocumentoTipo = exports.$Enums.PNCPDocumentoTipo = {

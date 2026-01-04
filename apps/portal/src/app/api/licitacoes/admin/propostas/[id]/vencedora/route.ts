@@ -20,9 +20,10 @@ export async function PATCH(
       );
     }
 
+    // 1️⃣ Buscar proposta
     const proposta = await prisma.licitacaoProposta.findFirst({
       where: {
-        id: id,
+        id,
         clienteId,
       },
     });
@@ -34,30 +35,49 @@ export async function PATCH(
       );
     }
 
-    await prisma.licitacaoProposta.updateMany({
-      where: {
-        processoId: proposta.processoId,
-        itemId: proposta.itemId ?? undefined,
-        loteId: proposta.loteId ?? undefined,
-      },
-      data: {
-        vencedora: false,
-      },
+    const { processoId, licitacaoItemId, licitacaoLoteId } = proposta;
+
+    if (!licitacaoItemId && !licitacaoLoteId) {
+      return NextResponse.json(
+        {
+          sucesso: false,
+          erro: "Proposta não possui item ou lote associado.",
+        },
+        { status: 400 }
+      );
+    }
+
+    await prisma.$transaction(async (tx) => {
+      await tx.licitacaoProposta.updateMany({
+        where: {
+          processoId,
+          id: { not: id },
+          ...(licitacaoItemId
+            ? { licitacaoItemId }
+            : { licitacaoLoteId }),
+        },
+        data: {
+          situacao: "DESCLASSIFICADA",
+        },
+      });
+
+      await tx.licitacaoProposta.update({
+        where: { id },
+        data: {
+          situacao: "VENCEDORA",
+        },
+      });
     });
 
-    const vencedora = await prisma.licitacaoProposta.update({
-      where: { id: id },
-      data: { vencedora: true },
-    });
+    return NextResponse.json({ sucesso: true });
+  } catch (err) {
+    console.error("Erro ao definir proposta vencedora:", err);
 
-    return NextResponse.json({
-      sucesso: true,
-      data: vencedora,
-    });
-  } catch (err: any) {
-    console.error(err);
     return NextResponse.json(
-      { sucesso: false, erro: "Erro ao definir proposta vencedora." },
+      {
+        sucesso: false,
+        erro: "Erro interno ao definir proposta vencedora.",
+      },
       { status: 500 }
     );
   }

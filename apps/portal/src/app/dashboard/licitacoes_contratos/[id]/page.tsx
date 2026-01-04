@@ -14,7 +14,7 @@ import {
   ItensModal,
   DocumentosModal,
   PublicarProcessoModal,
-} from "../modals";
+} from "../../../../components/modules/licitacoes";
 
 import {
   FiLayers,
@@ -22,8 +22,11 @@ import {
   FiList,
   FiFileText,
   FiUpload,
+  FiDollarSign,
 } from "react-icons/fi";
-import { ParticipantesModal } from "../modals/ParticipantesModal";
+import { ParticipantesModal } from "../../../../components/modules/licitacoes/ParticipantesModal";
+import { PropostasModal } from "../../../../components/modules/licitacoes/PropostasModal";
+import { ContratosModal } from "@/src/components/modules/licitacoes/ContratosModal";
 
 export default function LicitacaoDetalhesPage() {
   const { id } = useParams<{ id: string }>();
@@ -31,7 +34,7 @@ export default function LicitacaoDetalhesPage() {
 
   const [processo, setProcesso] = useState<any>(null);
   const [modal, setModal] = useState<
-    null | "fases" | "lotes" | "itens" | "docs" | "publicar" | "participantes"
+    null | "fases" | "lotes" | "itens" | "docs" | "publicar" | "participantes" | "propostas" | "contratos"
   >(null);
 
   async function carregar() {
@@ -69,11 +72,10 @@ export default function LicitacaoDetalhesPage() {
         </p>
 
         <span
-          className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-            processo.status === "RASCUNHO"
-              ? "bg-yellow-100 text-yellow-800"
-              : "bg-green-100 text-green-800"
-          }`}
+          className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${processo.status === "RASCUNHO"
+            ? "bg-yellow-100 text-yellow-800"
+            : "bg-green-100 text-green-800"
+            }`}
         >
           {processo.status}
         </span>
@@ -102,7 +104,15 @@ export default function LicitacaoDetalhesPage() {
             👥 Participantes
           </Button>
 
-          
+          <Button onClick={() => setModal("propostas")}>
+            <FiDollarSign /> Propostas
+          </Button>
+
+          <Button onClick={() => setModal("contratos")}>
+            📄 Contratos
+          </Button>
+
+
         </div>
 
         {processo.status === "RASCUNHO" && (
@@ -195,14 +205,33 @@ export default function LicitacaoDetalhesPage() {
         </Modal>
       )}
 
-        {modal === "participantes" && (
-          <Modal open onClose={() => setModal(null)}>
-            <ParticipantesModal
-              processo={processo}
-              onClose={() => setModal(null)}
-            />
-          </Modal>
-        )}
+      {modal === "participantes" && (
+        <Modal open onClose={() => setModal(null)}>
+          <ParticipantesModal
+            processo={processo}
+            onClose={() => setModal(null)}
+          />
+        </Modal>
+      )}
+
+
+      {modal === "propostas" && (
+        <Modal open onClose={() => setModal(null)}>
+          <PropostasModal
+            processo={processo}
+            onClose={() => setModal(null)}
+          />
+        </Modal>
+      )}
+
+      {modal === "contratos" && (
+        <Modal open onClose={() => setModal(null)}>
+          <ContratosModal
+            processo={processo}
+            onClose={() => setModal(null)}
+          />
+        </Modal>
+      )}
 
 
       {modal === "publicar" && (
@@ -213,6 +242,8 @@ export default function LicitacaoDetalhesPage() {
             onSuccess={carregar}
           />
         </Modal>
+
+
       )}
     </div>
   );

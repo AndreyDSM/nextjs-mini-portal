@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { requireTenantAdmin } from "@/src/core/auth/permissions";
 
+/**
+ * ==========================
+ * POST – CRIAR PROPOSTA
+ * ==========================
+ */
 export async function POST(req: NextRequest) {
   try {
     const tenant = await requireTenantAdmin(req);
@@ -18,6 +23,9 @@ export async function POST(req: NextRequest) {
       valor,
     } = body;
 
+    // ------------------------
+    // Validações básicas
+    // ------------------------
     if (!processoId || !participanteId || !valor) {
       return NextResponse.json(
         { sucesso: false, erro: "Campos obrigatórios não informados." },
@@ -25,13 +33,20 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!itemId && !loteId) {
+    // Deve informar SOMENTE item OU lote
+    if ((!itemId && !loteId) || (itemId && loteId)) {
       return NextResponse.json(
-        { sucesso: false, erro: "Informe itemId ou loteId." },
+        {
+          sucesso: false,
+          erro: "Informe apenas itemId OU loteId.",
+        },
         { status: 400 }
       );
     }
 
+    // ------------------------
+    // Valida participante
+    // ------------------------
     const participante = await prisma.licitacaoParticipante.findFirst({
       where: {
         id: participanteId,
@@ -50,22 +65,82 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const proposta = await prisma.licitacaoProposta.create({
-      data: {
-        clienteId,
-        usuarioId,
-        participanteId,
-        processoId,
-        itemId: itemId ?? null,
-        loteId: loteId ?? null,
-        valor,
+    // ------------------------
+    // Criação (banco garante unicidade)
+    // ------------------------
+    try {
+      const proposta = await prisma.licitacaoProposta.create({
+        data: {
+          clienteId,
+          usuarioId,
+          participanteId,
+          processoId,
+          licitacaoItemId: itemId ?? null,
+          licitacaoLoteId: loteId ?? null,
+          valor,
+        },
+      });
+
+      return NextResponse.json(
+        { sucesso: true, data: proposta },
+        { status: 201 }
+      );
+    } catch (err: any) {
+      // Violação de UNIQUE (item OU lote)
+      if (err.code === "P2002") {
+        return NextResponse.json(
+          {
+            sucesso: false,
+            erro: "Este participante já enviou proposta para este item/lote.",
+          },
+          { status: 400 }
+        );
+      }
+
+      throw err;
+    }
+  } catch (err: any) {
+    return NextResponse.json(
+      { sucesso: false, erro: err.message },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * ==========================
+ * GET – LISTAR PROPOSTAS
+ * ==========================
+ */
+export async function GET(req: NextRequest) {
+  try {
+    const tenant = await requireTenantAdmin(req);
+    if (tenant instanceof NextResponse) return tenant;
+
+    const { searchParams } = new URL(req.url);
+    const processoId = searchParams.get("processoId");
+
+    if (!processoId) {
+      return NextResponse.json(
+        { sucesso: false, erro: "processoId é obrigatório." },
+        { status: 400 }
+      );
+    }
+
+    const propostas = await prisma.licitacaoProposta.findMany({
+      where: { processoId },
+      include: {
+        participante: true,
+        item: true,
+        lote: true,
       },
+      orderBy: { valor: "asc" },
     });
 
-    return NextResponse.json(
-      { sucesso: true, data: proposta },
-      { status: 201 }
-    );
+    return NextResponse.json({
+      sucesso: true,
+      data: propostas, // sempre array
+    });
   } catch (err: any) {
     return NextResponse.json(
       { sucesso: false, erro: err.message },
