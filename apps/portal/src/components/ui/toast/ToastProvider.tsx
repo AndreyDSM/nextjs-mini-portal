@@ -1,5 +1,5 @@
 "use client";
-import "./toast.css";
+import "@/components/ui/Toast/toast.css";
 
 import { createContext, useState, ReactNode } from "react";
 
