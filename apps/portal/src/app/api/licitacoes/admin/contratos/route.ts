@@ -1,7 +1,7 @@
 // src/app/api/admin/contratos/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireTenantAdmin } from "@/src/core/auth/permissions";
+import { requireTenantAdmin } from "@/core/auth/permissions";
 
 export async function POST(req: NextRequest) {
   try {

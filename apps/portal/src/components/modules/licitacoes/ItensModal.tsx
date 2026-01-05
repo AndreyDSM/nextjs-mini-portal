@@ -1,20 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Input } from "@/src/components/ui/Input/input";
-import { Modal } from "@/src/components/ui/Modal";
-import { CurrencyInput } from "@/src/components/ui/Input/CurrencyInput";
-import { Select } from "@/src/components/ui/Input/select";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { useToast } from "@/components/ui/Toast";
+import { Button } from "@/components/ui/Button/Button";
+import { Input } from "@/components/ui/Input/input";
+import { Modal } from "@/components/ui/Modal";
+import { CurrencyInput } from "@/components/ui/Input/CurrencyInput";
+import { Select } from "@/components/ui/Input/select";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 
 import {
   listItensAdmin,
   createItemAdmin,
   deleteItemAdmin,
-} from "@/src/services/licitacoesAdmin";
+} from "@/services/licitacoesAdmin";
 
 import { ExcluirItemModal } from "./ExcluirItemModal";
 

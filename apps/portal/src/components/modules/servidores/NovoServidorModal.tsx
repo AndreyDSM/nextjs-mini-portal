@@ -1,9 +1,9 @@
 "use client";
 
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Input } from "@/src/components/ui/Input/input";
-import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { useToast } from "@/src/components/ui/Toast";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Input } from "@/components/ui/Input/input";
+import { LoadingButton } from "@/components/ui/Button/LoadingButton";
+import { useToast } from "@/components/ui/Toast";
 import { useState } from "react";
 
 interface ServidorFormState {

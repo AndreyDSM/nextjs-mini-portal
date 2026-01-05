@@ -2,11 +2,11 @@
 
 import "./style.css";
 import { useEffect, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast";
-import { GestorFormModal } from "@/src/components/modules/organizacional/GestorFormModal";
-import type { GestorFormState } from "@/src/types/organizacional";
-import { Table, type TableColumn } from "@/src/components/ui/Table/Table";
-import { Button } from "@/src/components/ui/Button/Button";
+import { useToast } from "@/components/ui/Toast";
+import { GestorFormModal } from "@/components/modules/organizacional/GestorFormModal";
+import type { GestorFormState } from "@/types/organizacional";
+import { Table, type TableColumn } from "@/components/ui/Table/Table";
+import { Button } from "@/components/ui/Button/Button";
 
 import {
   listOrgaosAdmin,
@@ -20,18 +20,18 @@ import {
   vincularGestorOrgaoAdmin,
   listGestoresPorOrgaoAdmin,
   desvincularGestorOrgaoAdmin,
-} from "@/src/services/organizacional";
+} from "@/services/organizacional";
 
 import type {
   OrgaoForm,
   OrgaoDTO,
   GestorForm,
-} from "@/src/types/organizacional";
+} from "@/types/organizacional";
 
-import { OrgaoModal } from "@/src/components/modules/organizacional/OrgaoModal";
-import { DeleteConfirmModal } from "@/src/components/modules/organizacional/DeleteConfirmModal";
-import { GestoresOrgaoModal } from "@/src/components/modules/organizacional/GestoresOrgaoModal";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
+import { OrgaoModal } from "@/components/modules/organizacional/OrgaoModal";
+import { DeleteConfirmModal } from "@/components/modules/organizacional/DeleteConfirmModal";
+import { GestoresOrgaoModal } from "@/components/modules/organizacional/GestoresOrgaoModal";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
 
 function mapOrgaoToForm(orgao: OrgaoDTO): OrgaoForm {
   const enderecos =

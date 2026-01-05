@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { useToast } from "@/src/components/ui/Toast";
-import { Select } from "@/src/components/ui/Input/select";
-import type { GestorForm } from "@/src/types/organizacional";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { useToast } from "@/components/ui/Toast";
+import { Select } from "@/components/ui/Input/select";
+import type { GestorForm } from "@/types/organizacional";
 
 
 interface GestoresOrgaoModalProps {

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@/src/core/utils/utils";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { cn } from "@/core/utils/utils";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 interface CurrencyInputProps {
   label?: string;

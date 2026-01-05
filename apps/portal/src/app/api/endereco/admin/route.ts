@@ -2,8 +2,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@brportais/prisma";
-import { requireTenantAdmin } from "@/src/core/auth/permissions";
-import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
+import { requireTenantAdmin } from "@/core/auth/permissions";
+import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
 
 const schema = z.object({
   logradouro: z.string().min(3, "Logradouro obrigatório"),

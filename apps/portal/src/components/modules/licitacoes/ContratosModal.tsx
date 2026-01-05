@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Modal } from "@/src/components/ui/Modal";
-import { useToast } from "@/src/components/ui/Toast";
+import { Button } from "@/components/ui/Button/Button";
+import { Modal } from "@/components/ui/Modal";
+import { useToast } from "@/components/ui/Toast";
 
 import {
   getPropostaVencedoraAdmin,
   listContratosAdmin,
-} from "@/src/services/licitacoesAdmin";
+} from "@/services/licitacoesAdmin";
 
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 import { CriarContratoModal } from "./CriarContratoModal";
 import { ContratoDetalhesModal } from "./ContratoDetalhesModal";

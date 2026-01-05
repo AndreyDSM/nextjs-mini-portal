@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
-import { getPublicContrato } from "@/src/services/contratosPublic";
+import { formatCurrencyBR } from "@/core/utils/utils";
+import { getPublicContrato } from "@/services/contratosPublic";
 
 export default function ContratoPublicPage() {
   const { id } = useParams<{ id: string }>();

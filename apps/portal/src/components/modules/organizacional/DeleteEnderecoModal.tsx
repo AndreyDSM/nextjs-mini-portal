@@ -2,7 +2,7 @@
 "use client";
 
 import { FC } from "react";
-import { Modal } from "@/src/components/ui/Modal/Modal";
+import { Modal } from "@/components/ui/Modal/Modal";
 
 interface DeleteEnderecoModalProps {
   open: boolean;

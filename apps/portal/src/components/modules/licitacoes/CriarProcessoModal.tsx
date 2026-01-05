@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createProcessoAdmin } from "@/src/services/licitacoesAdmin";
-import { listOrgaosAdmin } from "@/src/services/organizacional";
-import { useToast } from "@/src/components/ui/Toast";
-import { Input } from "@/src/components/ui/Input/input";
-import { CurrencyInput } from "@/src/components/ui/Input/CurrencyInput";
+import { createProcessoAdmin } from "@/services/licitacoesAdmin";
+import { listOrgaosAdmin } from "@/services/organizacional";
+import { useToast } from "@/components/ui/Toast";
+import { Input } from "@/components/ui/Input/input";
+import { CurrencyInput } from "@/components/ui/Input/CurrencyInput";
 
 type Orgao = {
   id: string;

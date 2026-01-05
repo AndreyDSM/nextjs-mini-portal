@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { criarPedidoPublic } from "@/src/services/esicPublic";
-import { Input } from "@/src/components/ui/Input/input";
+import { criarPedidoPublic } from "@/services/esicPublic";
+import { Input } from "@/components/ui/Input/input";
 import Link from "next/link";
-import "@/src/styles/public-esic.css";
-import { Textarea } from "@/src/components/ui/Textarea";
-import { useToast } from "@/src/components/ui/Toast";
+import "@/styles/public-esic.css";
+import { Textarea } from "@/components/ui/Textarea";
+import { useToast } from "@/components/ui/Toast";
 
 
 export default function NovaSolicitacaoPage() {

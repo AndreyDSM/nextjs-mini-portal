@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import "@/src/styles/public-ouvidoria.css";
+import "@/styles/public-ouvidoria.css";
 
 export default function OuvidoriaPublicPage() {
   // FORM DE ENVIO

@@ -2,25 +2,25 @@
 
 import "./style.css";
 import { SetStateAction, useEffect, useState } from "react";
-import { Modal } from "@/src/components/ui/Modal";
+import { Modal } from "@/components/ui/Modal";
 
 import {
   listEsicAdmin, encerrarEsicPedido
-} from "@/src/services/esic";
+} from "@/services/esic";
 
 
-import PedidoModalResponder from "@/src/components/modules/esic/PedidoModalResponder";
-import PedidoModalProrrogar from "@/src/components/modules/esic/PedidoModalProrrogar";
-import PedidoModalNegar from "@/src/components/modules/esic/PedidoModalNegar";
-import PedidoModalEncerrar from "@/src/components/modules/esic/PedidoModalEncerrar";
-import PedidoModalDetalhe from "@/src/components/modules/esic/PedidoModalDetalhe";
-import ConfirmEncerrarModal from "@/src/components/modules/esic/ConfirmEncerrarModal";
-import PedidoModalHistorico from "@/src/components/modules/esic/PedidoModalHistorico";
-import ActionsMenu from "@/src/components/ui/Menu/ActionsMenu";
+import PedidoModalResponder from "@/components/modules/esic/PedidoModalResponder";
+import PedidoModalProrrogar from "@/components/modules/esic/PedidoModalProrrogar";
+import PedidoModalNegar from "@/components/modules/esic/PedidoModalNegar";
+import PedidoModalEncerrar from "@/components/modules/esic/PedidoModalEncerrar";
+import PedidoModalDetalhe from "@/components/modules/esic/PedidoModalDetalhe";
+import ConfirmEncerrarModal from "@/components/modules/esic/ConfirmEncerrarModal";
+import PedidoModalHistorico from "@/components/modules/esic/PedidoModalHistorico";
+import ActionsMenu from "@/components/ui/Menu/ActionsMenu";
 
-import type { EsicPedido } from "@/src/types/esic";
-import { Input } from "@/src/components/ui/Input/input";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
+import type { EsicPedido } from "@/types/esic";
+import { Input } from "@/components/ui/Input/input";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
 
 export default function EsicAdminPage() {
   const [pedidos, setPedidos] = useState<EsicPedido[]>([]);

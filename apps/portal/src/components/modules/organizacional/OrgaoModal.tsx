@@ -3,13 +3,13 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import type { OrganizacionalTipo } from "@brportais/prisma";
 
-import type { OrgaoForm } from "@/src/types/organizacional";
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Input } from "@/src/components/ui/Input/input";
-import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { useToast } from "@/src/components/ui/Toast";
-import { buscaCep } from "@/src/services/cep";
-import { Select } from "@/src/components/ui/Input/select";
+import type { OrgaoForm } from "@/types/organizacional";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Input } from "@/components/ui/Input/input";
+import { LoadingButton } from "@/components/ui/Button/LoadingButton";
+import { useToast } from "@/components/ui/Toast";
+import { buscaCep } from "@/services/cep";
+import { Select } from "@/components/ui/Input/select";
 
 interface OrgaoModalProps {
   open: boolean;

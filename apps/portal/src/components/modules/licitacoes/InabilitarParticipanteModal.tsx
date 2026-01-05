@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Modal } from "@/src/components/ui/Modal";
-import { Button } from "@/src/components/ui/Button/Button";
-import { useToast } from "@/src/components/ui/Toast";
-import { inabilitarParticipanteAdmin } from "@/src/services/licitacoesAdmin";
+import { Modal } from "@/components/ui/Modal";
+import { Button } from "@/components/ui/Button/Button";
+import { useToast } from "@/components/ui/Toast";
+import { inabilitarParticipanteAdmin } from "@/services/licitacoesAdmin";
 
 export function InabilitarParticipanteModal({
   participante,

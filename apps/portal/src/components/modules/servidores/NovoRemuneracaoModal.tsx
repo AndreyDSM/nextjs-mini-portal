@@ -1,15 +1,15 @@
 "use client";
 
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Input } from "@/src/components/ui/Input/input";
-import { Button } from "@/src/components/ui/Button/Button";
-import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { useToast } from "@/src/components/ui/Toast";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Input } from "@/components/ui/Input/input";
+import { Button } from "@/components/ui/Button/Button";
+import { LoadingButton } from "@/components/ui/Button/LoadingButton";
+import { useToast } from "@/components/ui/Toast";
 import { useState } from "react";
-import { criarRemuneracaoAdmin } from "@/src/services/servidoresRemuneracao";
+import { criarRemuneracaoAdmin } from "@/services/servidoresRemuneracao";
 import { CurrencyInput } from "../../ui/Input/CurrencyInput";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
-import { listVinculosServidorAdmin } from "@/src/services/servidoresRemuneracao";
+import { formatCurrencyBR } from "@/core/utils/utils";
+import { listVinculosServidorAdmin } from "@/services/servidoresRemuneracao";
 import { useEffect } from "react";
 import { Select } from "../../ui/Input/select";
 

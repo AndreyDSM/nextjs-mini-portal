@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Button } from "@/src/components/ui/Button/Button";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Button } from "@/components/ui/Button/Button";
 import {
   listVinculosServidorAdmin,
   encerrarVinculoAdmin,
-} from "@/src/services/servidoresRemuneracao";
-import { useToast } from "@/src/components/ui/Toast";
+} from "@/services/servidoresRemuneracao";
+import { useToast } from "@/components/ui/Toast";
 import NovoVinculoForm from "./NovoVinculoForm";
-import type { VinculoDTO } from "@/src/types/servidoresRemuneracao";
+import type { VinculoDTO } from "@/types/servidoresRemuneracao";
 
-import { Table, type TableColumn } from "@/src/components/ui/Table";
-import ConfirmDialog from "@/src/components/ui/Modal/ConfirmDialog";
+import { Table, type TableColumn } from "@/components/ui/Table";
+import ConfirmDialog from "@/components/ui/Modal/ConfirmDialog";
 
 interface Props {
   open: boolean;

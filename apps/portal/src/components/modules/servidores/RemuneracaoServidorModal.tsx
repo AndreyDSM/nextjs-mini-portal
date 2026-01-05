@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
-import { listarRemuneracoesAdmin } from "@/src/services/servidoresRemuneracao";
-import type { RemuneracaoDTO } from "@/src/types/servidoresRemuneracao";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Button } from "@/components/ui/Button/Button";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
+import { listarRemuneracoesAdmin } from "@/services/servidoresRemuneracao";
+import type { RemuneracaoDTO } from "@/types/servidoresRemuneracao";
 import NovaRemuneracaoModal from "./NovoRemuneracaoModal";
 import ImportarRemuneracoesModal from "./ImportarRemuneracoesModal";
 import ImportarRemuneracoesCsvModal from "./ImportarRemuneracoesCsvModal";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 interface Props {
   open: boolean;

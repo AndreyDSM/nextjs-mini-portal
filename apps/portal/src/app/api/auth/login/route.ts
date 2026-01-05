@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { loginService } from "@/src/core/auth/login";
+import { loginService } from "@/core/auth/login";
 
 export async function POST(req: Request) {
   const { email, senha } = await req.json();

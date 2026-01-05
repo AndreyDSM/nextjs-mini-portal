@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
+import { requireAdmin } from "@/core/auth/permissions";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 
 export async function GET(
   req: NextRequest,

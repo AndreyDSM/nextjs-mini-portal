@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 
 function montarArvore(orgaos: any[], paiId: string | null): any[] {
   return orgaos

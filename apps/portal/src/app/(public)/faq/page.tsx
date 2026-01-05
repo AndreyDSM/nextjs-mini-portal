@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { listFaqPublic } from "@/src/services/faq";
+import { listFaqPublic } from "@/services/faq";
 import type { Faq } from "@brportais/prisma";
 
 export default function FaqPublicPage() {

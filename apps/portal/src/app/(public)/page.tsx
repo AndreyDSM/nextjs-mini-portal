@@ -1,6 +1,6 @@
 "use client";
 
-import { useTenant } from "@/src/hooks/useTenant";
+import { useTenant } from "@/hooks/useTenant";
 
 export default function PublicHome() {
   const { tenant: cliente, loading } = useTenant();

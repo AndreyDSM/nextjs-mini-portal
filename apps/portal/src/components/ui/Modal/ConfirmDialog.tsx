@@ -1,7 +1,7 @@
 "use client";
 
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Button } from "@/src/components/ui/Button/Button";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Button } from "@/components/ui/Button/Button";
 
 interface ConfirmDialogProps {
   open: boolean;

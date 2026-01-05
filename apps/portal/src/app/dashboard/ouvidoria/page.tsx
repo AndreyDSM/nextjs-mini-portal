@@ -2,11 +2,11 @@
 
 import "./style.css";
 import { useEffect, useState } from "react";
-import { Modal } from "@/src/components/ui/Modal";
+import { Modal } from "@/components/ui/Modal";
 import { ManifestacaoRespostaModal } from "./modals/ResponderModal";
 import { ProrrogarPrazoModal } from "./modals/ProrrogarModal";
 import { VerRespostasModal } from "./modals/VerRespostasModal";
-import { useToast } from "@/src/components/ui/Toast";
+import { useToast } from "@/components/ui/Toast";
 
 import type { Manifestacao } from "./types";
 

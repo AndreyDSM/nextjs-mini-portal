@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Modal } from "@/src/components/ui/Modal";
-import { Input } from "@/src/components/ui/Input/input";
-import { Button } from "@/src/components/ui/Button/Button";
-import { useToast } from "@/src/components/ui/Toast";
-import { createParticipanteAdmin } from "@/src/services/licitacoesAdmin";
+import { Modal } from "@/components/ui/Modal";
+import { Input } from "@/components/ui/Input/input";
+import { Button } from "@/components/ui/Button/Button";
+import { useToast } from "@/components/ui/Toast";
+import { createParticipanteAdmin } from "@/services/licitacoesAdmin";
 
 export function CriarParticipanteModal({
   processoId,

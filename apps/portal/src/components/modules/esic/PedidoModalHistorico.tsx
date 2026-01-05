@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getEsicHistorico } from "@/src/services/esic";
-import "@/src/styles/esic-chat.css"; 
+import { getEsicHistorico } from "@/services/esic";
+import "@/styles/esic-chat.css"; 
 
 interface Props {
   pedidoId: string;

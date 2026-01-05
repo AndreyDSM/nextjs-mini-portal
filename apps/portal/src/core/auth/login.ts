@@ -1,6 +1,6 @@
 import prisma from "@brportais/prisma";
 import bcrypt from "bcryptjs";
-import { gerarToken } from "@/src/core/lib/jwt";
+import { gerarToken } from "@/core/lib/jwt";
 
 /**
  * LOGIN SERVICE

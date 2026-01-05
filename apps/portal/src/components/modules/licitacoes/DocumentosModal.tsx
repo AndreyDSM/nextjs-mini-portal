@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Input } from "@/src/components/ui/Input/input";
-import { Modal } from "@/src/components/ui/Modal";
+import { useToast } from "@/components/ui/Toast";
+import { Button } from "@/components/ui/Button/Button";
+import { Input } from "@/components/ui/Input/input";
+import { Modal } from "@/components/ui/Modal";
 
 import {
   listDocumentosAdmin,
   createDocumentoAdmin,
   deleteDocumentoAdmin,
-} from "@/src/services/licitacoesAdmin";
+} from "@/services/licitacoesAdmin";
 
 import { ExcluirDocumentoModal } from "./ExcluirDocumentoModal";
-import { Select } from "@/src/components/ui/Input/select";
+import { Select } from "@/components/ui/Input/select";
 
 const TIPOS_DOCUMENTO = [
   { value: "EDITAL", label: "Edital" },

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { findTenantByDomain } from "@/src/core/tenants/findTenantByDomain";
+import { findTenantByDomain } from "@/core/tenants/findTenantByDomain";
 
 export async function GET(req: NextRequest) {
   const host =

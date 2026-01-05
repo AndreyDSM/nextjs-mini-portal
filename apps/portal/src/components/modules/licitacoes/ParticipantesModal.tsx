@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Input } from "@/src/components/ui/Input/input";
-import { useToast } from "@/src/components/ui/Toast";
+import { Button } from "@/components/ui/Button/Button";
+import { Input } from "@/components/ui/Input/input";
+import { useToast } from "@/components/ui/Toast";
 
 import {
   listParticipantesAdmin,
   createParticipanteAdmin,
   habilitarParticipanteAdmin,
   inabilitarParticipanteAdmin,
-} from "@/src/services/licitacoesAdmin";
+} from "@/services/licitacoesAdmin";
 
 export function ParticipantesModal({
   processo,

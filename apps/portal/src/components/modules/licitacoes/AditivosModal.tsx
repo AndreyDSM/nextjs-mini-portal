@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { listAditivosContratoAdmin } from "@/src/services/licitacoesAdmin";
+import { Button } from "@/components/ui/Button/Button";
+import { listAditivosContratoAdmin } from "@/services/licitacoesAdmin";
 import { CriarAditivoModal } from "./CriarAditivoModal";
-import { Modal } from "@/src/components/ui/Modal";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { Modal } from "@/components/ui/Modal";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 export function AditivosModal({
   contrato,

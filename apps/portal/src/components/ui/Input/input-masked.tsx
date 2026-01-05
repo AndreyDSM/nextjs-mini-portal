@@ -1,7 +1,7 @@
 "use client";
 
 import { IMaskInput } from "react-imask";
-import { cn } from "@/src/core/utils/utils";
+import { cn } from "@/core/utils/utils";
 import React from "react";
 
 interface MaskedInputProps {

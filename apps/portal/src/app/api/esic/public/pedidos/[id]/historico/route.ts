@@ -1,7 +1,7 @@
 // /api/esic/public/pedidos/[id]/historico
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 
 export async function GET(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {

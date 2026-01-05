@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Select } from "@/src/components/ui/Input/select";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
-import { useToast } from "@/src/components/ui/Toast";
+import { Button } from "@/components/ui/Button/Button";
+import { Select } from "@/components/ui/Input/select";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
+import { useToast } from "@/components/ui/Toast";
 import {
   listPropostasAdmin,
   createPropostaAdmin,
@@ -12,9 +12,9 @@ import {
   listParticipantesAdmin,
   listItensAdmin,
   listLotesAdmin,
-} from "@/src/services/licitacoesAdmin";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
-import { CurrencyInput } from "@/src/components/ui/Input/CurrencyInput";
+} from "@/services/licitacoesAdmin";
+import { formatCurrencyBR } from "@/core/utils/utils";
+import { CurrencyInput } from "@/components/ui/Input/CurrencyInput";
 
 type TipoReferencia = "ITEM" | "LOTE";
 

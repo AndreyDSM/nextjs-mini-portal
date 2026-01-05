@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { getPublicOrgaosComGestores } from "@/src/services/OrganizacionalPublic";
-import { Input } from "@/src/components/ui/Input/input";
-import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
-import { Select } from "@/src/components/ui/Input/select";
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Card } from "@/src/components/ui/Card/Card";
-import { GestorModal } from "@/src/components/modules/organizacional/GestorModal";
+import { Button } from "@/components/ui/Button/Button";
+import { getPublicOrgaosComGestores } from "@/services/OrganizacionalPublic";
+import { Input } from "@/components/ui/Input/input";
+import { LoadingButton } from "@/components/ui/Button/LoadingButton";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
+import { Select } from "@/components/ui/Input/select";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Card } from "@/components/ui/Card/Card";
+import { GestorModal } from "@/components/modules/organizacional/GestorModal";
 
 type GestorPublic = {
   nome: string;

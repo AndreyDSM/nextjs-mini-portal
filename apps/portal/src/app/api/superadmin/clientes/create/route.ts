@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
-import { requireSuperAdmin } from "@/src/core/auth/permissions";
+import { requireSuperAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
-import { isValidCNPJ } from "@/src/core/utils/documentos";
+import { isValidCNPJ } from "@/core/utils/documentos";
 
 const schema = z.object({
   nome: z.string().min(2),

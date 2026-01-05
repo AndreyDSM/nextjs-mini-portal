@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Table } from "@/src/components/ui/Table/Table";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
-import { getPublicRemuneracoes } from "@/src/services/servidoresRemuneracaoPublic";
-import { Input } from "@/src/components/ui/Input/input";
+import { Button } from "@/components/ui/Button/Button";
+import { Table } from "@/components/ui/Table/Table";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
+import { formatCurrencyBR } from "@/core/utils/utils";
+import { getPublicRemuneracoes } from "@/services/servidoresRemuneracaoPublic";
+import { Input } from "@/components/ui/Input/input";
 
 
 export default function RemuneracoesPublicPage() {

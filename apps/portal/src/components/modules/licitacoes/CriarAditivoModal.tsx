@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { createAditivoContratoAdmin } from "@/src/services/licitacoesAdmin";
-import { useToast } from "@/src/components/ui/Toast";
-import { CurrencyInput } from "@/src/components/ui/Input/CurrencyInput";
-import { Input } from "@/src/components/ui/Input/input";
+import { Button } from "@/components/ui/Button/Button";
+import { createAditivoContratoAdmin } from "@/services/licitacoesAdmin";
+import { useToast } from "@/components/ui/Toast";
+import { CurrencyInput } from "@/components/ui/Input/CurrencyInput";
+import { Input } from "@/components/ui/Input/input";
 
 export function CriarAditivoModal({
   contrato,
