@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/src/components/ui/Button/Button";
 import { Modal } from "@/src/components/ui/Modal";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 
 import {
   getPropostaVencedoraAdmin,

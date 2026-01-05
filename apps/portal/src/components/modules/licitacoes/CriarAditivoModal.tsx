@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/src/components/ui/Button/Button";
 import { createAditivoContratoAdmin } from "@/src/services/licitacoesAdmin";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 import { CurrencyInput } from "@/src/components/ui/Input/CurrencyInput";
 import { Input } from "@/src/components/ui/Input/input";
 

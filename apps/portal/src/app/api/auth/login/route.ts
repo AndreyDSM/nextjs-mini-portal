@@ -12,15 +12,23 @@ export async function POST(req: Request) {
     return NextResponse.json(result, { status: 401 });
   }
 
-  const res = NextResponse.json(result);
-
   if (!result.token) {
-    return NextResponse.json({ erro: "Token não gerado." }, { status: 500 });
+    return NextResponse.json(
+      { sucesso: false, erro: "Token não gerado." },
+      { status: 500 }
+    );
   }
+
+  const res = NextResponse.json({
+    sucesso: true,
+    usuario: result.usuario,
+  });
 
   res.cookies.set("auth.token", result.token, {
     httpOnly: true,
     path: "/",
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
   });
 
   return res;

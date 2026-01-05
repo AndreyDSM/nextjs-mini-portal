@@ -5,8 +5,8 @@ import { criarPedidoPublic } from "@/src/services/esicPublic";
 import { Input } from "@/src/components/ui/Input/input";
 import Link from "next/link";
 import "./public-esic.css";
-import { Textarea } from "@/src/components/ui/Textarea/textarea";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { Textarea } from "@/src/components/ui/Textarea";
+import { useToast } from "@/src/components/ui/Toast";
 
 
 export default function NovaSolicitacaoPage() {

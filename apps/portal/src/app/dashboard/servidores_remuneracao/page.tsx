@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 import { Pagination } from "@/src/components/ui/Pagination/Pagination";
 import { Button } from "@/src/components/ui/Button/Button";
 import { Table, type TableColumn } from "@/src/components/ui/Table";

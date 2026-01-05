@@ -7,7 +7,7 @@ import type { OrgaoForm } from "@/src/types/organizacional";
 import { Modal } from "@/src/components/ui/Modal/Modal";
 import { Input } from "@/src/components/ui/Input/input";
 import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 import { buscaCep } from "@/src/services/cep";
 import { Select } from "@/src/components/ui/Input/select";
 

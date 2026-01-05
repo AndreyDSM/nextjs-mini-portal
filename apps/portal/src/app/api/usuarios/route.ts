@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { requireAdmin, requireSuperAdmin } from "@/src/core/auth/permissions";
 import { safeUser } from "@/src/core/usuarios/safeUser";
 import { usuarioCreateSchema } from "@/src/core/usuarios/usuarioSchema";
+import z from "zod";
 
 export async function GET() {
   const user = await requireAdmin();
@@ -28,8 +29,26 @@ export async function POST(req: NextRequest) {
   const user = await requireAdmin();
   if (user instanceof NextResponse) return user;
 
-  const data = usuarioCreateSchema.parse(await req.json());
-  const cpfClean = data.cpf.replace(/[^\d]/g, "");
+  let data: z.infer<typeof usuarioCreateSchema>;
+
+  try {
+    data = usuarioCreateSchema.parse(await req.json());
+  } catch (err) {
+    if (err instanceof z.ZodError) {
+      return NextResponse.json(
+        {
+          sucesso: false,
+          erros: err.issues.map((issue) => ({
+            campo: issue.path.join("."),
+            mensagem: issue.message,
+          })),
+        },
+        { status: 400 }
+      );
+    }
+
+    throw err;
+  }
 
   const isSuperAdmin = user.perfil === "SUPERADMIN";
 
@@ -56,7 +75,7 @@ export async function POST(req: NextRequest) {
       data: {
         nome: data.nome,
         email: data.email,
-        cpf: cpfClean,
+        cpf: data.cpf, 
         telefone: data.telefone ?? null,
         senhaHash,
         perfil: data.perfil,
