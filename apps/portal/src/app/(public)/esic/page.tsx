@@ -4,7 +4,7 @@ import { useState } from "react";
 import { criarPedidoPublic } from "@/src/services/esicPublic";
 import { Input } from "@/src/components/ui/Input/input";
 import Link from "next/link";
-import "./public-esic.css";
+import "@/src/styles/public-esic.css";
 import { Textarea } from "@/src/components/ui/Textarea";
 import { useToast } from "@/src/components/ui/Toast";
 
