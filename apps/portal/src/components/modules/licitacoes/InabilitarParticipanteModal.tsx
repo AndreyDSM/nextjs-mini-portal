@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button/Button";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import { inabilitarParticipanteAdmin } from "@/services/licitacoesAdmin";
 
 export function InabilitarParticipanteModal({

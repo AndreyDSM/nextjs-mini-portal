@@ -3,7 +3,7 @@
 import { Modal } from "@/components/ui/Modal/Modal";
 import { Input } from "@/components/ui/Input/input";
 import { FileInput } from "@/components/ui/Input/FileInput";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import type { GestorFormState } from "@/types/organizacional";
 import { LoadingButton } from "../../ui/Button/LoadingButton";
 import { useEffect, useState } from "react";

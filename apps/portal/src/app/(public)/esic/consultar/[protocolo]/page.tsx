@@ -10,7 +10,7 @@ import {
 
 import "@/styles/public-esic.css";
 import { Textarea } from "@/components/ui/Textarea";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 
 import EsicNotFound from "@/components/modules/esic/EsicNotFound";
 

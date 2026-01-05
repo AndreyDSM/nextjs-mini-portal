@@ -4,7 +4,7 @@ import { Modal } from "@/components/ui/Modal/Modal";
 import { Input } from "@/components/ui/Input/input";
 import { LoadingButton } from "@/components/ui/Button/LoadingButton";
 import { criarVinculoAdmin } from "@/services/servidoresRemuneracao";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import { useEffect, useState } from "react";
 import { TIPOS_VINCULO } from "./tiposVinculo";
 import { listOrgaosAdmin } from "@/services/organizacional";

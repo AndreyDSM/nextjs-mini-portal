@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { Select } from "@/components/ui/Input/select";
 import { Pagination } from "@/components/ui/Pagination/Pagination";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import {
   listPropostasAdmin,
   createPropostaAdmin,

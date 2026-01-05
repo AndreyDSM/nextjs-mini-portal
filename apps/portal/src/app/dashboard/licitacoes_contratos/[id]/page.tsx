@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui//Button/Button";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import { getProcessoAdmin } from "@/services/licitacoesAdmin";
 import { formatCurrencyBR } from "@/core/utils/utils";
 

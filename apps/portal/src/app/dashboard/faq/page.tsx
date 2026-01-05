@@ -13,7 +13,7 @@ import {
 import { Modal } from "@/components/ui/Modal";
 import { FaqModal } from "./modals/FaqModal";
 import { DeleteConfirmModal } from "./modals/DeleteConfirmModal";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import type { Faq } from "@brportais/prisma";
 
 export default function FaqAdminPage() {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { Input } from "@/components/ui/Input/input";
 import { Button } from "@/components/ui/Button/Button";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import { createParticipanteAdmin } from "@/services/licitacoesAdmin";
 
 export function CriarParticipanteModal({

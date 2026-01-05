@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/Input/input";
 import Link from "next/link";
 import "@/styles/public-esic.css";
 import { Textarea } from "@/components/ui/Textarea";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 
 
 export default function NovaSolicitacaoPage() {

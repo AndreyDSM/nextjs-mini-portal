@@ -8,7 +8,7 @@ import {
   getEndereco,
 } from "@/services/configs";
 import { buscaCep } from "@/services/cep";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import { Input } from "@/components/ui/Input/input";
 
 export default function DadosInstitucionaisTab() {

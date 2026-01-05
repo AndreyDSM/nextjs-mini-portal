@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { Input } from "@/components/ui/Input/input";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 
 import {
   listParticipantesAdmin,

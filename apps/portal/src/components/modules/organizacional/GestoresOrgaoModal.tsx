@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal/Modal";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 import { Select } from "@/components/ui/Input/select";
 import type { GestorForm } from "@/types/organizacional";
 

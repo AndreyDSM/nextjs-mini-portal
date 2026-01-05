@@ -6,7 +6,7 @@ import { Modal } from "@/components/ui/Modal";
 import { ManifestacaoRespostaModal } from "./modals/ResponderModal";
 import { ProrrogarPrazoModal } from "./modals/ProrrogarModal";
 import { VerRespostasModal } from "./modals/VerRespostasModal";
-import { useToast } from "@/components/ui/Toast";
+import { useToast } from "@ui/toast";
 
 import type { Manifestacao } from "./types";
 
