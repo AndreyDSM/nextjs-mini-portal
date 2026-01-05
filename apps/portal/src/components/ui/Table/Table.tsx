@@ -5,7 +5,7 @@ import "./Table.css";
 
 export type TableColumn<T> = {
   header: string;
-  className?: string; // ex: "br-text-right"
+  className?: string;
   render: (row: T) => React.ReactNode;
 };
 
@@ -14,7 +14,6 @@ type TableProps<T> = {
   data: T[];
   loading?: boolean;
   emptyMessage?: string;
-  /** Opcional: se quiser passar key custom (senão usa index) */
   rowKey?: (row: T, index: number) => string;
 };
 
