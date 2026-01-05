@@ -8,9 +8,9 @@ import {
   historicoPedidoPublic,
 } from "@/src/services/esicPublic";
 
-import "../../public-esic.css";
-import { Textarea } from "@/src/components/ui/Textarea/textarea";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import "@/src/styles/public-esic.css";
+import { Textarea } from "@/src/components/ui/Textarea";
+import { useToast } from "@/src/components/ui/Toast";
 
 import EsicNotFound from "@/src/components/modules/esic/EsicNotFound";
 

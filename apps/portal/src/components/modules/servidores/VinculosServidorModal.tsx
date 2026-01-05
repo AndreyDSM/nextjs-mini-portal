@@ -7,7 +7,7 @@ import {
   listVinculosServidorAdmin,
   encerrarVinculoAdmin,
 } from "@/src/services/servidoresRemuneracao";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 import NovoVinculoForm from "./NovoVinculoForm";
 import type { VinculoDTO } from "@/src/types/servidoresRemuneracao";
 

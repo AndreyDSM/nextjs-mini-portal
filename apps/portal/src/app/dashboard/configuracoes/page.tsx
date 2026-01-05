@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/src/components/ui/Tabs/tabs";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/src/components/ui/Tabs";
 import IdentidadeVisualTab from "./tabs/IdentidadeVisualTab";
 import DadosInstitucionaisTab from "./tabs/DadosInstitucionaisTab";
 import FaleConoscoTab from "./tabs/FaleConoscoTab";

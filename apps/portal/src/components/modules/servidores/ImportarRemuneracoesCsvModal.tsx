@@ -5,7 +5,7 @@ import { Modal } from "@/src/components/ui/Modal/Modal";
 import { Input } from "@/src/components/ui/Input/input";
 import { Button } from "@/src/components/ui/Button/Button";
 import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 import { importarRemuneracoesCsvAdmin } from "@/src/services/servidoresRemuneracao";
 import { FileInput } from "@/src/components/ui/Input/FileInput";
 

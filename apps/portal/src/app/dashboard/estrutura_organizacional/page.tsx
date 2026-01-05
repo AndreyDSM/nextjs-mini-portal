@@ -2,7 +2,7 @@
 
 import "./style.css";
 import { useEffect, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast/ToastProvider";
+import { useToast } from "@/src/components/ui/Toast";
 import { GestorFormModal } from "@/src/components/modules/organizacional/GestorFormModal";
 import type { GestorFormState } from "@/src/types/organizacional";
 import { Table, type TableColumn } from "@/src/components/ui/Table/Table";
