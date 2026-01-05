@@ -121,6 +121,21 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.PessoaScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  tipo: 'tipo',
+  nome: 'nome',
+  nomeFantasia: 'nomeFantasia',
+  documento: 'documento',
+  email: 'email',
+  telefone: 'telefone',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
 exports.Prisma.UsuarioScalarFieldEnum = {
   id: 'id',
   nome: 'nome',
@@ -192,11 +207,19 @@ exports.Prisma.UnidadeOrcamentariaScalarFieldEnum = {
 
 exports.Prisma.CredorScalarFieldEnum = {
   id: 'id',
-  nome: 'nome',
-  cpfCnpj: 'cpfCnpj',
-  tipoPessoa: 'tipoPessoa',
   clienteId: 'clienteId',
   usuarioId: 'usuarioId',
+  pessoaId: 'pessoaId',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
+exports.Prisma.FornecedorScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  pessoaId: 'pessoaId',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 };
@@ -531,6 +554,171 @@ exports.Prisma.PagamentoScalarFieldEnum = {
   atualizadoEm: 'atualizadoEm'
 };
 
+exports.Prisma.LicitacaoProcessoScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  pncpId: 'pncpId',
+  sequencialPNCP: 'sequencialPNCP',
+  publicadoPNCP: 'publicadoPNCP',
+  tentativasPNCP: 'tentativasPNCP',
+  ultimaTentativaPNCP: 'ultimaTentativaPNCP',
+  orgaoId: 'orgaoId',
+  orgaoCnpj: 'orgaoCnpj',
+  orgaoNome: 'orgaoNome',
+  numeroProcesso: 'numeroProcesso',
+  ano: 'ano',
+  objeto: 'objeto',
+  modalidade: 'modalidade',
+  criterioJulgamento: 'criterioJulgamento',
+  valorEstimado: 'valorEstimado',
+  dataAbertura: 'dataAbertura',
+  dataPublicacaoLocal: 'dataPublicacaoLocal',
+  dataPublicacaoPNCP: 'dataPublicacaoPNCP',
+  status: 'status',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
+exports.Prisma.LicitacaoFaseScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  tipo: 'tipo',
+  abertaEm: 'abertaEm',
+  encerradaEm: 'encerradaEm',
+  ativa: 'ativa',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LicitacaoLoteScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  numero: 'numero',
+  descricao: 'descricao',
+  valorEstimado: 'valorEstimado',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LicitacaoItemScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  loteId: 'loteId',
+  descricao: 'descricao',
+  quantidade: 'quantidade',
+  unidade: 'unidade',
+  valorEstimado: 'valorEstimado',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LicitacaoParticipanteScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  razaoSocial: 'razaoSocial',
+  documento: 'documento',
+  email: 'email',
+  telefone: 'telefone',
+  habilitado: 'habilitado',
+  motivoInabilitacao: 'motivoInabilitacao',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LicitacaoPropostaScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  participanteId: 'participanteId',
+  licitacaoItemId: 'licitacaoItemId',
+  licitacaoLoteId: 'licitacaoLoteId',
+  valor: 'valor',
+  situacao: 'situacao',
+  fornecedorId: 'fornecedorId',
+  criadaEm: 'criadaEm'
+};
+
+exports.Prisma.LicitacaoDocumentoScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  tipo: 'tipo',
+  descricao: 'descricao',
+  urlPublica: 'urlPublica',
+  publicadoPNCP: 'publicadoPNCP',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LicitacaoAtaSRPScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  numeroAta: 'numeroAta',
+  dataAssinatura: 'dataAssinatura',
+  validadeAte: 'validadeAte',
+  publicadoPNCP: 'publicadoPNCP',
+  criadoEm: 'criadoEm'
+};
+
+exports.Prisma.LicitacaoAtaItemScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  ataId: 'ataId',
+  itemId: 'itemId',
+  fornecedor: 'fornecedor',
+  valor: 'valor'
+};
+
+exports.Prisma.ContratoPNCPScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  pncpId: 'pncpId',
+  publicadoPNCP: 'publicadoPNCP',
+  processoId: 'processoId',
+  fornecedorId: 'fornecedorId',
+  numeroContrato: 'numeroContrato',
+  fornecedorNome: 'fornecedorNome',
+  fornecedorDocumento: 'fornecedorDocumento',
+  valor: 'valor',
+  dataAssinatura: 'dataAssinatura',
+  inicioVigencia: 'inicioVigencia',
+  fimVigencia: 'fimVigencia',
+  ativo: 'ativo',
+  excluidoEm: 'excluidoEm',
+  criadoEm: 'criadoEm',
+  atualizadoEm: 'atualizadoEm'
+};
+
+exports.Prisma.ContratoAditivoPNCPScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  contratoId: 'contratoId',
+  tipo: 'tipo',
+  valorAjuste: 'valorAjuste',
+  novaDataFim: 'novaDataFim',
+  publicadoPNCP: 'publicadoPNCP',
+  criadoEm: 'criadoEm'
+};
+
 exports.Prisma.ServidorScalarFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
@@ -690,6 +878,16 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
+exports.Prisma.PessoaOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  nome: 'nome',
+  nomeFantasia: 'nomeFantasia',
+  documento: 'documento',
+  email: 'email',
+  telefone: 'telefone'
+};
+
 exports.Prisma.UsuarioOrderByRelevanceFieldEnum = {
   id: 'id',
   nome: 'nome',
@@ -748,11 +946,15 @@ exports.Prisma.UnidadeOrcamentariaOrderByRelevanceFieldEnum = {
 
 exports.Prisma.CredorOrderByRelevanceFieldEnum = {
   id: 'id',
-  nome: 'nome',
-  cpfCnpj: 'cpfCnpj',
-  tipoPessoa: 'tipoPessoa',
   clienteId: 'clienteId',
-  usuarioId: 'usuarioId'
+  usuarioId: 'usuarioId',
+  pessoaId: 'pessoaId'
+};
+
+exports.Prisma.FornecedorOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  pessoaId: 'pessoaId'
 };
 
 exports.Prisma.DespesaOrderByRelevanceFieldEnum = {
@@ -993,6 +1195,110 @@ exports.Prisma.PagamentoOrderByRelevanceFieldEnum = {
   fonteRecurso: 'fonteRecurso'
 };
 
+exports.Prisma.LicitacaoProcessoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  pncpId: 'pncpId',
+  orgaoId: 'orgaoId',
+  orgaoCnpj: 'orgaoCnpj',
+  orgaoNome: 'orgaoNome',
+  numeroProcesso: 'numeroProcesso',
+  objeto: 'objeto'
+};
+
+exports.Prisma.LicitacaoFaseOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId'
+};
+
+exports.Prisma.LicitacaoLoteOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  descricao: 'descricao'
+};
+
+exports.Prisma.LicitacaoItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  loteId: 'loteId',
+  descricao: 'descricao',
+  unidade: 'unidade'
+};
+
+exports.Prisma.LicitacaoParticipanteOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  razaoSocial: 'razaoSocial',
+  documento: 'documento',
+  email: 'email',
+  telefone: 'telefone',
+  motivoInabilitacao: 'motivoInabilitacao'
+};
+
+exports.Prisma.LicitacaoPropostaOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  participanteId: 'participanteId',
+  licitacaoItemId: 'licitacaoItemId',
+  licitacaoLoteId: 'licitacaoLoteId',
+  fornecedorId: 'fornecedorId'
+};
+
+exports.Prisma.LicitacaoDocumentoOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  descricao: 'descricao',
+  urlPublica: 'urlPublica'
+};
+
+exports.Prisma.LicitacaoAtaSRPOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  processoId: 'processoId',
+  numeroAta: 'numeroAta'
+};
+
+exports.Prisma.LicitacaoAtaItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  ataId: 'ataId',
+  itemId: 'itemId',
+  fornecedor: 'fornecedor'
+};
+
+exports.Prisma.ContratoPNCPOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  usuarioId: 'usuarioId',
+  pncpId: 'pncpId',
+  processoId: 'processoId',
+  fornecedorId: 'fornecedorId',
+  numeroContrato: 'numeroContrato',
+  fornecedorNome: 'fornecedorNome',
+  fornecedorDocumento: 'fornecedorDocumento'
+};
+
+exports.Prisma.ContratoAditivoPNCPOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  contratoId: 'contratoId',
+  tipo: 'tipo'
+};
+
 exports.Prisma.ServidorOrderByRelevanceFieldEnum = {
   id: 'id',
   clienteId: 'clienteId',
@@ -1089,6 +1395,11 @@ exports.Prisma.OrganizacionalTelefoneOrderByRelevanceFieldEnum = {
   telefone: 'telefone',
   tipo: 'tipo'
 };
+exports.TipoPessoa = exports.$Enums.TipoPessoa = {
+  FISICA: 'FISICA',
+  JURIDICA: 'JURIDICA'
+};
+
 exports.PerfilUsuario = exports.$Enums.PerfilUsuario = {
   SUPERADMIN: 'SUPERADMIN',
   ADMIN: 'ADMIN',
@@ -1201,6 +1512,56 @@ exports.TipoTelefone = exports.$Enums.TipoTelefone = {
   FIXO: 'FIXO'
 };
 
+exports.PNCPModalidade = exports.$Enums.PNCPModalidade = {
+  PREGAO: 'PREGAO',
+  CONCORRENCIA: 'CONCORRENCIA',
+  CONCURSO: 'CONCURSO',
+  LEILAO: 'LEILAO',
+  DIALOGO_COMPETITIVO: 'DIALOGO_COMPETITIVO',
+  DISPENSA: 'DISPENSA',
+  INEXIGIBILIDADE: 'INEXIGIBILIDADE'
+};
+
+exports.PNCPCriterioJulgamento = exports.$Enums.PNCPCriterioJulgamento = {
+  MENOR_PRECO: 'MENOR_PRECO',
+  MAIOR_DESCONTO: 'MAIOR_DESCONTO',
+  MELHOR_TECNICA: 'MELHOR_TECNICA',
+  TECNICA_E_PRECO: 'TECNICA_E_PRECO',
+  MAIOR_LANCE: 'MAIOR_LANCE'
+};
+
+exports.PNCPStatusProcesso = exports.$Enums.PNCPStatusProcesso = {
+  RASCUNHO: 'RASCUNHO',
+  PUBLICADO: 'PUBLICADO',
+  EM_ANDAMENTO: 'EM_ANDAMENTO',
+  HOMOLOGADO: 'HOMOLOGADO',
+  REVOGADO: 'REVOGADO',
+  ANULADO: 'ANULADO'
+};
+
+exports.LicitacaoFaseTipo = exports.$Enums.LicitacaoFaseTipo = {
+  EDITAL: 'EDITAL',
+  HABILITACAO: 'HABILITACAO',
+  JULGAMENTO: 'JULGAMENTO',
+  HOMOLOGACAO: 'HOMOLOGACAO'
+};
+
+exports.SituacaoProposta = exports.$Enums.SituacaoProposta = {
+  PENDENTE: 'PENDENTE',
+  CLASSIFICADA: 'CLASSIFICADA',
+  DESCLASSIFICADA: 'DESCLASSIFICADA',
+  VENCEDORA: 'VENCEDORA'
+};
+
+exports.PNCPDocumentoTipo = exports.$Enums.PNCPDocumentoTipo = {
+  EDITAL: 'EDITAL',
+  AVISO: 'AVISO',
+  RESULTADO: 'RESULTADO',
+  ATA: 'ATA',
+  CONTRATO: 'CONTRATO',
+  ADITIVO: 'ADITIVO'
+};
+
 exports.TipoVinculo = exports.$Enums.TipoVinculo = {
   EFETIVO: 'EFETIVO',
   COMISSIONADO: 'COMISSIONADO',
@@ -1234,6 +1595,7 @@ exports.OrganizacionalTipo = exports.$Enums.OrganizacionalTipo = {
 };
 
 exports.Prisma.ModelName = {
+  Pessoa: 'Pessoa',
   Usuario: 'Usuario',
   Cliente: 'Cliente',
   EnderecoOrgao: 'EnderecoOrgao',
@@ -1242,6 +1604,7 @@ exports.Prisma.ModelName = {
   Orgao: 'Orgao',
   UnidadeOrcamentaria: 'UnidadeOrcamentaria',
   Credor: 'Credor',
+  Fornecedor: 'Fornecedor',
   Despesa: 'Despesa',
   AtualizacaoDespesas: 'AtualizacaoDespesas',
   EsicPedido: 'EsicPedido',
@@ -1267,6 +1630,17 @@ exports.Prisma.ModelName = {
   Empenho: 'Empenho',
   Liquidacao: 'Liquidacao',
   Pagamento: 'Pagamento',
+  LicitacaoProcesso: 'LicitacaoProcesso',
+  LicitacaoFase: 'LicitacaoFase',
+  LicitacaoLote: 'LicitacaoLote',
+  LicitacaoItem: 'LicitacaoItem',
+  LicitacaoParticipante: 'LicitacaoParticipante',
+  LicitacaoProposta: 'LicitacaoProposta',
+  LicitacaoDocumento: 'LicitacaoDocumento',
+  LicitacaoAtaSRP: 'LicitacaoAtaSRP',
+  LicitacaoAtaItem: 'LicitacaoAtaItem',
+  ContratoPNCP: 'ContratoPNCP',
+  ContratoAditivoPNCP: 'ContratoAditivoPNCP',
   Servidor: 'Servidor',
   ServidorVinculo: 'ServidorVinculo',
   ServidorRemuneracao: 'ServidorRemuneracao',

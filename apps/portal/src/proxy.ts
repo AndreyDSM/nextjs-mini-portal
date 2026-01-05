@@ -91,10 +91,10 @@ export default async function middleware(req: NextRequest) {
     const portalPublico = [
       "/despesas",
       "/esic",
-      "/licitacoes",
       "/ouvidoria",
       "/portal",
       "/estrutura_organizacional",
+      "/licitacoes_contratos",
       "/servidores_remuneracao"
     ];
 

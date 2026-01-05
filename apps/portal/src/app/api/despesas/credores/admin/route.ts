@@ -8,52 +8,78 @@ import { requireTenantAdmin } from "@/src/core/auth/permissions";
 z.config(pt());
 
 export const schema = z.object({
-  nome: z.string("Digite um nome válido."),
-  cpfCnpj: z.string().refine((v) => !v || v.length >= 11, "CPF/CNPJ inválido."),
-  tipoPessoa: z.string().min(1, "Tipo de pessoa é obrigató"),
+  nome: z.string().min(1, "Digite um nome válido."),
+  cpfCnpj: z.string().min(11, "CPF/CNPJ inválido."),
+  tipoPessoa: z.enum(["FISICA", "JURIDICA"]),
 });
+
 
 export async function POST(req: NextRequest) {
   try {
-
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
+
     const { clienteId } = tenant;
 
     const body = await req.json();
-    const dataParsed = await schema.safeParseAsync(body);
+    const parsed = schema.safeParse(body);
 
-    if (!dataParsed.success) {
-      const msgError = body.error.issues[0].message;
+    if (!parsed.success) {
       return NextResponse.json(
-        { sucesso: false, erro: msgError },
+        { sucesso: false, erro: parsed.error.issues[0].message },
         { status: 400 }
       );
     }
+
+    const { nome, cpfCnpj, tipoPessoa } = parsed.data;
 
     const user = await getUserFromRequest();
     const usuarioId = user?.usuarioId;
 
     if (!usuarioId) {
       return NextResponse.json(
-        { sucesso: false, erro: "Não foi possível localizar o id do usuário." },
-        { status: 500 }
+        { sucesso: false, erro: "Usuário não identificado." },
+        { status: 401 }
       );
     }
 
-    const despesa = await prisma.credor.create({
-      data: {
-        ...dataParsed.data,
-        usuarioId: usuarioId,
-        clienteId: clienteId,
-        criadoEm: new Date(),
+    // 🔎 1. Verifica se a pessoa já existe
+    let pessoa = await prisma.pessoa.findFirst({
+      where: {
+        clienteId,
+        documento: cpfCnpj,
+        excluidoEm: null,
       },
     });
 
-    return NextResponse.json({ sucesso: true, despesa }, { status: 201 });
+    // 🆕 2. Se não existir, cria
+    if (!pessoa) {
+      pessoa = await prisma.pessoa.create({
+        data: {
+          clienteId,
+          tipo: tipoPessoa,
+          nome,
+          documento: cpfCnpj,
+        },
+      });
+    }
+
+    // 🔗 3. Cria o credor apontando para pessoaId
+    const credor = await prisma.credor.create({
+      data: {
+        clienteId,
+        usuarioId,
+        pessoaId: pessoa.id,
+      },
+    });
+
+    return NextResponse.json(
+      { sucesso: true, data: credor },
+      { status: 201 }
+    );
   } catch (err: any) {
     return NextResponse.json(
-      { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
+      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
       { status: 500 }
     );
   }

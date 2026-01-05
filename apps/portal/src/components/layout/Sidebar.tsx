@@ -24,12 +24,12 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
 
   const todosMenus = [
     { nome: "DESPESAS", icon: <FiFileText />, label: "Despesas", link: "/dashboard/despesas" },
-    { nome: "LICITACOES", icon: <FiList />, label: "Licitações", link: "/dashboard/licitacoes" },
     { nome: "ESIC", icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
     { nome: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
     { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
     { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" },
     { nome: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" },
+    { nome: "LICITACOES_CONTRATOS", icon: <FiList />, label: "Licitações e Contratos", link: "/dashboard/licitacoes_contratos" },
     { nome: "SERVIDORES_REMUNERACAO", icon: <FiUsers />, label: "Servidores & Remuneração", link: "/dashboard/servidores_remuneracao" }
 
 

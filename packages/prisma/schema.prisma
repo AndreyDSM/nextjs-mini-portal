@@ -37,6 +37,37 @@ enum TipoTelefone {
 // ===========================================================
 //
 
+enum TipoPessoa {
+  FISICA
+  JURIDICA
+}
+
+model Pessoa {
+  id        String @id @default(uuid())
+  clienteId String
+
+  tipo TipoPessoa
+
+  nome         String
+  nomeFantasia String?
+  documento    String
+
+  email    String?
+  telefone String?
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  credores     Credor[]
+  fornecedores Fornecedor[]
+
+  @@unique([clienteId, documento])
+  @@index([documento])
+  @@map("pessoas")
+}
+
 model Usuario {
   id           String        @id @default(uuid())
   nome         String?
@@ -71,6 +102,17 @@ model Usuario {
 
   enderecoOrgaos EnderecoOrgao[]
   orgaosGestores OrganizacionalOrgaoGestor[]
+
+  // ===== LICITAÇÕES =====
+  licitacaoProcessos     LicitacaoProcesso[]     @relation("UsuarioLicitacaoProcesso")
+  licitacaoFases         LicitacaoFase[]         @relation("UsuarioLicitacaoFase")
+  licitacaoLotes         LicitacaoLote[]         @relation("UsuarioLicitacaoLote")
+  licitacaoItens         LicitacaoItem[]         @relation("UsuarioLicitacaoItem")
+  licitacaoParticipantes LicitacaoParticipante[] @relation("UsuarioLicitacaoParticipante")
+  licitacaoPropostas     LicitacaoProposta[]     @relation("UsuarioLicitacaoProposta")
+  licitacaoDocumentos    LicitacaoDocumento[]    @relation("UsuarioLicitacaoDocumento")
+  licitacaoAtas          LicitacaoAtaSRP[]       @relation("UsuarioLicitacaoAtaSRP")
+  contratosPNCP          ContratoPNCP[]          @relation("UsuarioContratoPNCP")
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -196,24 +238,44 @@ model UnidadeOrcamentaria {
 }
 
 model Credor {
-  id         String  @id @default(uuid())
-  nome       String
-  cpfCnpj    String  @unique @map("cpf_cnpj")
-  tipoPessoa String  @map("tipo_pessoa")
-  Cliente    Cliente @relation(fields: [clienteId], references: [id])
-  clienteId  String
-  Usuario    Usuario @relation(fields: [usuarioId], references: [id])
-  usuarioId  String
+  id        String @id @default(uuid())
+  clienteId String
+  usuarioId String
+
+  pessoaId String
+  pessoa   Pessoa @relation(fields: [pessoaId], references: [id])
 
   despesas Despesa[]
-  Empenhos Empenho[]
+  empenhos Empenho[]
 
-  criadoEm     DateTime @default(now()) @map("criado_em")
-  atualizadoEm DateTime @updatedAt @map("atualizado_em")
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+  usuario      Usuario  @relation(fields: [usuarioId], references: [id])
+  cliente      Cliente  @relation(fields: [clienteId], references: [id])
 
-  @@index([clienteId])
-  @@index([usuarioId])
+  @@unique([clienteId, pessoaId])
   @@map("credor")
+}
+
+model Fornecedor {
+  id        String @id @default(uuid())
+  clienteId String
+
+  pessoaId String
+  pessoa   Pessoa @relation(fields: [pessoaId], references: [id])
+
+  propostas LicitacaoProposta[] @relation("FornecedorPropostas")
+  contratos ContratoPNCP[]
+
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@unique([clienteId, pessoaId])
+  @@index([clienteId])
+  @@map("fornecedor")
 }
 
 model Despesa {
@@ -864,6 +926,380 @@ model Pagamento {
 
 //
 // ===========================================================
+// LICITAÇOES E CONTRATOS
+// ===========================================================
+//
+
+enum PNCPModalidade {
+  PREGAO
+  CONCORRENCIA
+  CONCURSO
+  LEILAO
+  DIALOGO_COMPETITIVO
+  DISPENSA
+  INEXIGIBILIDADE
+}
+
+enum PNCPCriterioJulgamento {
+  MENOR_PRECO
+  MAIOR_DESCONTO
+  MELHOR_TECNICA
+  TECNICA_E_PRECO
+  MAIOR_LANCE
+}
+
+enum PNCPStatusProcesso {
+  RASCUNHO
+  PUBLICADO
+  EM_ANDAMENTO
+  HOMOLOGADO
+  REVOGADO
+  ANULADO
+}
+
+enum LicitacaoFaseTipo {
+  EDITAL
+  HABILITACAO
+  JULGAMENTO
+  HOMOLOGACAO
+}
+
+enum PNCPDocumentoTipo {
+  EDITAL
+  AVISO
+  RESULTADO
+  ATA
+  CONTRATO
+  ADITIVO
+}
+
+model LicitacaoProcesso {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoProcesso", fields: [usuarioId], references: [id])
+
+  // --------------------
+  // PNCP
+  // --------------------
+  pncpId              String?
+  sequencialPNCP      Int?
+  publicadoPNCP       Boolean   @default(false)
+  tentativasPNCP      Int       @default(0)
+  ultimaTentativaPNCP DateTime?
+
+  // --------------------
+  // Órgão (PNCP exige CNPJ e nome)
+  // --------------------
+  orgaoId   String
+  orgao     OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+  orgaoCnpj String
+  orgaoNome String
+
+  // --------------------
+  // Identificação
+  // --------------------
+  numeroProcesso     String
+  ano                Int
+  objeto             String
+  modalidade         PNCPModalidade
+  criterioJulgamento PNCPCriterioJulgamento
+  valorEstimado      Decimal                @db.Decimal(15, 2)
+
+  dataAbertura        DateTime
+  dataPublicacaoLocal DateTime?
+  dataPublicacaoPNCP  DateTime?
+
+  status PNCPStatusProcesso @default(RASCUNHO)
+
+  // --------------------
+  // Relacionamentos
+  // --------------------
+  fases         LicitacaoFase[]
+  itens         LicitacaoItem[]
+  lotes         LicitacaoLote[]
+  participantes LicitacaoParticipante[]
+  documentos    LicitacaoDocumento[]
+  atas          LicitacaoAtaSRP[]
+  contratos     ContratoPNCP[]
+
+  // --------------------
+  // Soft delete / auditoria
+  // --------------------
+  ativo              Boolean             @default(true)
+  excluidoEm         DateTime?
+  criadoEm           DateTime            @default(now())
+  atualizadoEm       DateTime            @updatedAt
+  licitacaoPropostas LicitacaoProposta[]
+
+  @@unique([clienteId, numeroProcesso, ano])
+  @@index([pncpId])
+  @@index([clienteId])
+  @@map("licitacao_processo")
+}
+
+model LicitacaoFase {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoFase", fields: [usuarioId], references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  tipo        LicitacaoFaseTipo
+  abertaEm    DateTime?
+  encerradaEm DateTime?
+  ativa       Boolean           @default(false)
+
+  criadoEm DateTime @default(now())
+
+  @@unique([processoId, tipo])
+  @@map("licitacao_fase")
+}
+
+model LicitacaoLote {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoLote", fields: [usuarioId], references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  numero        Int
+  descricao     String
+  valorEstimado Decimal? @db.Decimal(15, 2)
+
+  itens     LicitacaoItem[]
+  propostas LicitacaoProposta[]
+
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+  criadoEm   DateTime  @default(now())
+
+  @@unique([processoId, numero])
+  @@map("licitacao_lote")
+}
+
+model LicitacaoItem {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoItem", fields: [usuarioId], references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  loteId String?
+  lote   LicitacaoLote? @relation(fields: [loteId], references: [id])
+
+  descricao     String
+  quantidade    Decimal @db.Decimal(10, 2)
+  unidade       String
+  valorEstimado Decimal @db.Decimal(15, 2)
+
+  propostas LicitacaoProposta[]
+  ataItens  LicitacaoAtaItem[]
+
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+  criadoEm   DateTime  @default(now())
+
+  @@map("licitacao_item")
+}
+
+model LicitacaoParticipante {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoParticipante", fields: [usuarioId], references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  razaoSocial        String
+  documento          String // CPF ou CNPJ
+  email              String?
+  telefone           String?
+  habilitado         Boolean?
+  motivoInabilitacao String?
+
+  propostas LicitacaoProposta[]
+
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+  criadoEm   DateTime  @default(now())
+
+  @@unique([processoId, documento])
+  @@map("licitacao_participante")
+}
+
+enum SituacaoProposta {
+  PENDENTE
+  CLASSIFICADA
+  DESCLASSIFICADA
+  VENCEDORA
+}
+
+
+model LicitacaoProposta {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoProposta",fields: [usuarioId],references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId],references: [id])
+
+  participanteId String
+  participante   LicitacaoParticipante @relation(fields: [participanteId],references: [id])
+
+  licitacaoItemId String?
+  item            LicitacaoItem? @relation(fields: [licitacaoItemId],references: [id])
+
+  licitacaoLoteId String?
+  lote            LicitacaoLote? @relation(fields: [licitacaoLoteId],references: [id])
+
+  valor Decimal @db.Decimal(15, 2)
+
+  situacao SituacaoProposta @default(PENDENTE)
+
+  fornecedorId String?
+  fornecedor   Fornecedor? @relation("FornecedorPropostas",fields: [fornecedorId],references: [id])
+
+  criadaEm DateTime @default(now())
+
+  @@index([processoId])
+  @@unique([processoId, participanteId, licitacaoItemId])
+  @@unique([processoId, participanteId, licitacaoLoteId])
+
+  @@map("licitacao_proposta")
+}
+
+
+
+model LicitacaoDocumento {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoDocumento", fields: [usuarioId], references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  tipo          PNCPDocumentoTipo
+  descricao     String
+  urlPublica    String
+  publicadoPNCP Boolean           @default(false)
+
+  ativo      Boolean   @default(true)
+  excluidoEm DateTime?
+  criadoEm   DateTime  @default(now())
+
+  @@map("licitacao_documento")
+}
+
+model LicitacaoAtaSRP {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioLicitacaoAtaSRP", fields: [usuarioId], references: [id])
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  numeroAta      String
+  dataAssinatura DateTime
+  validadeAte    DateTime
+
+  itens         LicitacaoAtaItem[]
+  publicadoPNCP Boolean            @default(false)
+
+  criadoEm DateTime @default(now())
+
+  @@map("licitacao_ata_srp")
+}
+
+model LicitacaoAtaItem {
+  id        String @id @default(uuid())
+  clienteId String
+
+  ataId String
+  ata   LicitacaoAtaSRP @relation(fields: [ataId], references: [id])
+
+  itemId String
+  item   LicitacaoItem @relation(fields: [itemId], references: [id])
+
+  fornecedor String
+  valor      Decimal @db.Decimal(15, 2)
+
+  @@map("licitacao_ata_item")
+}
+
+model ContratoPNCP {
+  id        String @id @default(uuid())
+  clienteId String
+
+  usuarioId String?
+  usuario   Usuario? @relation("UsuarioContratoPNCP", fields: [usuarioId], references: [id])
+
+  pncpId        String?
+  publicadoPNCP Boolean @default(false)
+
+  processoId String
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
+
+  fornecedorId String?
+  fornecedor   Fornecedor? @relation(fields: [fornecedorId], references: [id])
+
+  numeroContrato      String
+  fornecedorNome      String
+  fornecedorDocumento String
+
+  valor          Decimal   @db.Decimal(15, 2)
+  dataAssinatura DateTime
+  inicioVigencia DateTime
+  fimVigencia    DateTime?
+
+  aditivos ContratoAditivoPNCP[]
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@index([fornecedorId])
+  @@map("contrato_pncp")
+}
+
+model ContratoAditivoPNCP {
+  id        String @id @default(uuid())
+  clienteId String
+
+  contratoId String
+  contrato   ContratoPNCP @relation(fields: [contratoId], references: [id])
+
+  tipo          String
+  valorAjuste   Decimal?  @db.Decimal(15, 2)
+  novaDataFim   DateTime?
+  publicadoPNCP Boolean   @default(false)
+
+  criadoEm DateTime @default(now())
+
+  @@map("contrato_aditivo_pncp")
+}
+
+//
+// ===========================================================
 // SERVIDOR E REMUNERAÇÃO
 // ===========================================================
 //
@@ -951,9 +1387,9 @@ model ServidorRemuneracao {
   descontos          Decimal
   remuneracaoLiquida Decimal
 
-  publicado Boolean @default(true)
-  excluidoEm          DateTime?
-  itens ServidorRemuneracaoItem[]
+  publicado  Boolean                   @default(true)
+  excluidoEm DateTime?
+  itens      ServidorRemuneracaoItem[]
 
   criadoEm DateTime @default(now())
 
@@ -1058,6 +1494,7 @@ model OrganizacionalOrgao {
   orgaoPai   OrganizacionalOrgao?  @relation("OrgaoHierarquia", fields: [orgaoPaiId], references: [id])
   subOrgaos  OrganizacionalOrgao[] @relation("OrgaoHierarquia")
 
+  // ✅ gestor atual (1 órgão → 1 gestor)
   gestorAtualId String?               @unique
   gestorAtual   OrganizacionalGestor? @relation("GestorAtualOrgao", fields: [gestorAtualId], references: [id])
 
@@ -1071,6 +1508,8 @@ model OrganizacionalOrgao {
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
+
+  licitacoes LicitacaoProcesso[]
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -1121,8 +1560,11 @@ model OrganizacionalGestor {
   inicioGestao DateTime?
   fimGestao    DateTime?
 
-  orgaos     OrganizacionalOrgaoGestor[]
-  orgaoAtual OrganizacionalOrgao?        @relation("GestorAtualOrgao")
+  // 🔹 histórico de vínculos
+  orgaos OrganizacionalOrgaoGestor[]
+
+  // 🔹 órgão atual (lado inverso)
+  orgaoAtual OrganizacionalOrgao[] @relation("GestorAtualOrgao")
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?

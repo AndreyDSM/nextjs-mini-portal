@@ -23,7 +23,7 @@ async function main() {
   // =====================================================
   // 2) Criar SUPERADMIN vinculado ao cliente root
   // =====================================================
-  const senhaHash = await bcrypt.hash("admin123", 10);
+  const senhaHash = await bcrypt.hash(" ", 10);
 
   const superadmin = await prisma.usuario.upsert({
     where: {

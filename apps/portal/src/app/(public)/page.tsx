@@ -8,12 +8,12 @@ export default function PublicHome() {
   const todosModulos = [
     { nome: "DESPESAS", label: "Despesas", cor: "#FECACA", icone: "/icons/despesas.svg", link: "/despesas" },
     { nome: "ESIC", label: "e-SIC", cor: "#FEF9C3", icone: "/icons/esic.svg", link: "/esic" },
-    { nome: "LICITACOES", label: "Licitações", cor: "#DBEAFE", icone: "/icons/licitacoes.svg", link: "/licitacoes" },
     { nome: "OUVIDORIA", label: "Ouvidoria", cor: "#FCE7F3", icone: "/icons/ouvidoria.svg", link: "/ouvidoria" },
     { nome: "PORTAL", label: "Portal Institucional", cor: "#E0E7FF", icone: "/icons/portal.svg", link: "/portal" },
     { nome: "TRANSPARENCIA", label: "Transparência", cor: "#D1FAE5", icone: "/icons/transparencia.svg", link: "/transparencia" },
     { nome: "FAQ", label: "FAQ", cor: "#D1FAE5", icone: "/icons/faq.svg", link: "/faq" },
     { nome: "ESTRUTURA_ORGANIZACIONAL", label: "Estrutura Organizacional", cor: "#D1FAE5", icone: "/icons/estrutura.svg", link: "/estrutura_organizacional" },
+    { nome: "LICITACOES_CONTRATOS", label: "Licitações e Contratos", cor: "#D1FAE5", icone: "/icons/licitacoes.svg", link: "/licitacoes_contratos" },
     { nome: "SERVIDORES_REMUNERACAO", label: "Servidores & Remuneração", cor: "#D1FAE5", icone: "/icons/servidores.svg", link: "/servidores_remuneracao" },
 
   ];
