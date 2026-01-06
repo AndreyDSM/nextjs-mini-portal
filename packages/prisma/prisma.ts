@@ -7,7 +7,9 @@ import {
   StatusManifestacao,
   TipoManifestacao,
   TipoCargo,
-  Faq
+  Faq,
+  Cargo,
+  Orgao
 } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
@@ -35,5 +37,7 @@ export {
   StatusManifestacao,
   TipoManifestacao,
   TipoCargo,
-  Faq
+  Faq,
+  Cargo,
+  Orgao
 };
