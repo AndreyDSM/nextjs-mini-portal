@@ -14,7 +14,7 @@ import { Modal } from "@/components/ui/Modal";
 import { FaqModal } from "./modals/FaqModal";
 import { DeleteConfirmModal } from "./modals/DeleteConfirmModal";
 import { useToast } from "@ui/toast";
-import type { Faq } from "@brportais/prisma";
+import type { Faq } from "@prisma/client";
 
 export default function FaqAdminPage() {
   const { showToast } = useToast();
