@@ -3,6 +3,10 @@ import {
   PerfilUsuario,
   OrganizacionalTipo,
   TipoVinculo,
+  FaseDespesa,
+  StatusManifestacao,
+  TipoManifestacao,
+  TipoCargo
 } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
@@ -26,4 +30,8 @@ export {
   PerfilUsuario,
   OrganizacionalTipo,
   TipoVinculo,
+  FaseDespesa,
+  StatusManifestacao,
+  TipoManifestacao,
+  TipoCargo
 };

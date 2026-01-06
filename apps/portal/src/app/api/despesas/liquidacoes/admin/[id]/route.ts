@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma, { FaseDespesa } from "@brportais/prisma";
+import {prisma,  FaseDespesa } from "@brportais/prisma";
 import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import z from "zod";

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma, { StatusManifestacao } from "@brportais/prisma";
+import {prisma, StatusManifestacao } from "@brportais/prisma";
 import { requireAdmin } from "@/core/auth/permissions";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 import { z } from "zod";
