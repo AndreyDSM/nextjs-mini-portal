@@ -1,8 +1,8 @@
 export const runtime = "nodejs";
 
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { Parser } from "json2csv";
-import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {

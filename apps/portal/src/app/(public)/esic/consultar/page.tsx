@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Input } from "@/src/components/ui/Input/input";
+import { Input } from "@/components/ui/Input/input";
 import { useRouter } from "next/navigation";
 
 export default function ConsultarEsicPage() {

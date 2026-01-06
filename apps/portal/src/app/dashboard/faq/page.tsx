@@ -8,13 +8,13 @@ import {
   createFaq,
   updateFaq,
   deleteFaq,
-} from "@/src/services/faq";
+} from "@/services/faq";
 
-import { Modal } from "@/src/components/ui/Modal";
+import { Modal } from "@/components/ui/Modal";
 import { FaqModal } from "./modals/FaqModal";
 import { DeleteConfirmModal } from "./modals/DeleteConfirmModal";
-import { useToast } from "@/src/components/ui/Toast";
-import type { Faq } from "@brportais/prisma";
+import { useToast } from "@ui/toast";
+import type { Faq } from "@prisma/client";
 
 export default function FaqAdminPage() {
   const { showToast } = useToast();

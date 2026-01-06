@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm --filter @brportais/prisma run generate && next build",
     "start": "next start",
     "lint": "eslint ."
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.948.0",
     "@brportais/prisma": "workspace:*",
+    "@prisma/client": "6.19.0",
     "@radix-ui/react-tabs": "^1.1.13",
     "@types/json2csv": "^5.0.7",
     "bcryptjs": "^3.0.3",
@@ -18,7 +19,7 @@
     "csv-parse": "^6.1.0",
     "imask": "^7.6.1",
     "json2csv": "6.0.0-alpha.2",
-    "next": "16.0.5",
+    "next": "^16.1.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-icons": "^5.5.0",

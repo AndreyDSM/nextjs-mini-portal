@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useToast } from "@/src/components/ui/Toast";
+import { useToast } from "@ui/toast";
 
 interface Props {
   id: string;

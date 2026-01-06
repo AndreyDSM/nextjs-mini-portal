@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUserFromRequest } from "./getUserFromRequest";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
+import { resolveTenant } from "@/core/tenants/resolveTenant";
 
 /**
  * -----------------------------

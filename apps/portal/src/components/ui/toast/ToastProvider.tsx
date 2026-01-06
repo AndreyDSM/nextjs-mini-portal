@@ -1,7 +1,7 @@
 "use client";
 import "./toast.css";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useState, ReactNode } from "react";
 
 type ToastType = "success" | "error" | "warning" | "info";
 
@@ -15,7 +15,8 @@ interface ToastContextType {
   showToast: (message: string, type?: ToastType) => void;
 }
 
-const ToastContext = createContext<ToastContextType | undefined>(undefined);
+export const ToastContext =
+  createContext<ToastContextType | undefined>(undefined);
 
 export function ToastProvider({ children }: { children?: ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -33,7 +34,6 @@ export function ToastProvider({ children }: { children?: ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-
       <div className="toast-container">
         {toasts.map((toast) => (
           <div key={toast.id} className={`toast toast-${toast.type}`}>
@@ -43,12 +43,4 @@ export function ToastProvider({ children }: { children?: ReactNode }) {
       </div>
     </ToastContext.Provider>
   );
-}
-
-export function useToast() {
-  const context = useContext(ToastContext);
-  if (!context) {
-    throw new Error("useToast deve ser usado dentro de <ToastProvider>");
-  }
-  return context;
 }

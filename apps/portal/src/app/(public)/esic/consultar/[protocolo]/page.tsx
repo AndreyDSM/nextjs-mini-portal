@@ -6,13 +6,13 @@ import {
   consultarPedidoPublic,
   enviarMensagemPublic,
   historicoPedidoPublic,
-} from "@/src/services/esicPublic";
+} from "@/services/esicPublic";
 
-import "@/src/styles/public-esic.css";
-import { Textarea } from "@/src/components/ui/Textarea";
-import { useToast } from "@/src/components/ui/Toast";
+import "@/styles/public-esic.css";
+import { Textarea } from "@/components/ui/Textarea";
+import { useToast } from "@ui/toast";
 
-import EsicNotFound from "@/src/components/modules/esic/EsicNotFound";
+import EsicNotFound from "@/components/modules/esic/EsicNotFound";
 
 export default function ConsultarPedidoPage() {
   const { showToast } = useToast();

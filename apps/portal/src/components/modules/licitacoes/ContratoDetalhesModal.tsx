@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/src/components/ui/Button/Button";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { Button } from "@/components/ui/Button/Button";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 function money(value: unknown): string {
   const n = Number(value ?? 0);

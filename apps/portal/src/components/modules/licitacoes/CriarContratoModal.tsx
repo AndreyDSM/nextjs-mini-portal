@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/src/components/ui/Button/Button";
-import { useToast } from "@/src/components/ui/Toast";
-import { createContratoAdmin } from "@/src/services/licitacoesAdmin";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { Button } from "@/components/ui/Button/Button";
+import { useToast } from "@ui/toast";
+import { createContratoAdmin } from "@/services/licitacoesAdmin";
+import { formatCurrencyBR } from "@/core/utils/utils";
 import { Input } from "../../ui/Input/input";
 
 function money(value: unknown): string {

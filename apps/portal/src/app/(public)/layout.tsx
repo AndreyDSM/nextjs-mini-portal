@@ -1,11 +1,11 @@
-import "./../../styles/public-home.css";
+import "@/styles/public-home.css";
 
 import { cookies } from "next/headers";
-import Topbar from "@/src/components/layout/Topbar";
-import Header from "@/src/components/layout/Header";
-import Breadcrumbs from "@/src/components/layout/Breadcrumbs";
+import Topbar from "@/components/layout/Topbar";
+import Header from "@/components/layout/Header";
+import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import { prisma } from "@brportais/prisma";
-import Footer from "@/src/components/layout/Footer";
+import Footer from "@/components/layout/Footer";
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = cookies();

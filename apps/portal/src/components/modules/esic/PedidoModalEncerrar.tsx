@@ -1,7 +1,7 @@
 "use client";
 
-import { EsicPedido } from "@/src/types/esic";
-import { encerrarEsicPedido } from "@/src/services/esic";
+import { EsicPedido } from "@/types/esic";
+import { encerrarEsicPedido } from "@/services/esic";
 
 interface Props {
   pedido: EsicPedido;

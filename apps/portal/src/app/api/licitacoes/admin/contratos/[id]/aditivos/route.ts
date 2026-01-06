@@ -1,7 +1,7 @@
 // src/app/api/licitacoes/admin/contratos/[id]/aditivos/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
-import { requireTenantAdmin } from "@/src/core/auth/permissions";
+import {prisma} from "@brportais/prisma";
+import { requireTenantAdmin } from "@/core/auth/permissions";
 
 export async function GET(
   req: NextRequest,

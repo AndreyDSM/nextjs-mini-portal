@@ -12,7 +12,7 @@ import {
   FiUsers,
   FiLayers
 } from "react-icons/fi";
-import { useTenant } from "@/src/hooks/useTenant";
+import { useTenant } from "@/hooks/useTenant";
 
 type SidebarProps = {
   collapsed: boolean;

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { meService } from "@/src/core/auth/me";
+import { meService } from "@/core/auth/me";
 
 export async function GET(req: Request) {
   const token = req.headers.get("authorization")?.replace("Bearer ", "");

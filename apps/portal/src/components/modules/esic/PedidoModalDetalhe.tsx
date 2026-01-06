@@ -1,4 +1,4 @@
-import { EsicPedido } from "@/src/types/esic";
+import { EsicPedido } from "@/types/esic";
 
 interface Props {
   pedido: EsicPedido;

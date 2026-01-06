@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { LicitacoesTab } from "@/src/components/modules/licitacoes/LicitacoesTab";
-import { ContratosTab } from "@/src/components/modules/contratos/ContratosTab";
+import { LicitacoesTab } from "@/components/modules/licitacoes/LicitacoesTab";
+import { ContratosTab } from "@/components/modules/contratos/ContratosTab";
 
 export default function LicitacoesContratosPublicPage() {
   const [aba, setAba] = useState<"licitacoes" | "contratos">("licitacoes");

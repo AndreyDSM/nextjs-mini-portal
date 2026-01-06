@@ -1,8 +1,12 @@
 {
   "compilerOptions": {
-    
+    "baseUrl": ".",
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,22 +23,37 @@
         "name": "next"
       }
     ],
-    "types": ["node", "next"],
+    "types": [
+      "node",
+      "next"
+    ],
     "paths": {
-      "@prisma/*": ["../../packages/prisma/*"],
-      "@services/*": ["../../packages/services/*"],
-      "@utils/*": ["../../packages/utils/*"],
-      "@ui/*": ["../../packages/ui/*"],
-      "@/*": ["./*"]
+      "@prisma/*": [
+        "../../packages/prisma/*"
+      ],
+      "@services/*": [
+        "src/services/*"
+      ],
+      "@utils/*": [
+        "src/utils/*"
+      ],
+      "@ui/*": [
+        "src/components/ui/*"
+      ],
+      "@/*": [
+        "src/*"
+      ]
     }
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

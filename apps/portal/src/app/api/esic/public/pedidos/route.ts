@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
-import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
+import {prisma} from "@brportais/prisma";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 import { z } from "zod";
 
 const schema = z.object({

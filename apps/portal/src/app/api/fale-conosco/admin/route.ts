@@ -1,9 +1,9 @@
 // src/app/api/fale-conosco/admin/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { z } from "zod";
-import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { requireTenantAdmin } from "@/src/core/auth/permissions";
+import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
+import { requireTenantAdmin } from "@/core/auth/permissions";
 
 const schema = z.object({
   email: z.string().email().trim(),

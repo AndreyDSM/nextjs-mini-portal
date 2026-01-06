@@ -1,4 +1,4 @@
-import { useToast } from "@/src/components/ui/Toast";
+import { useToast } from "@ui/toast";
 
 export function PublicarProcessoModal({ processo, onClose, onSuccess }: any) {
   const { showToast } = useToast();

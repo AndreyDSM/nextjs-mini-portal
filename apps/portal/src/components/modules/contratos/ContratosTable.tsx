@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Table, TableColumn } from "@/src/components/ui/Table/Table";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { Table, TableColumn } from "@/components/ui/Table/Table";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 type Contrato = {
   id: string;

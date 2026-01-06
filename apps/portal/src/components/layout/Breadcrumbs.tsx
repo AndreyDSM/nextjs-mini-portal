@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import "@/src/components/breadcrumbs.css";
+import "@/components/breadcrumbs.css";
 
 const labelMap: Record<string, string> = {
   despesas: "Despesas",

@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast";
-import { Modal } from "@/src/components/ui/Modal";
+import { useToast } from "@ui/toast";
+import { Modal } from "@/components/ui/Modal";
 import {
   listProcessosAdmin,
   publicarProcessoAdmin,
   deleteProcessoAdmin,
-} from "@/src/services/licitacoesAdmin";
+} from "@/services/licitacoesAdmin";
 import { CriarProcessoModal } from "../../../components/modules/licitacoes/CriarProcessoModal";
 import Link from "next/link";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
+import { Button } from "@/components/ui/Button/Button";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
 
 
 export default function LicitacoesAdminPage() {

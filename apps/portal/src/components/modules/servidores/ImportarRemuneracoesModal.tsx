@@ -1,12 +1,12 @@
 "use client";
 
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Input } from "@/src/components/ui/Input/input";
-import { Button } from "@/src/components/ui/Button/Button";
-import { LoadingButton } from "@/src/components/ui/Button/LoadingButton";
-import { useToast } from "@/src/components/ui/Toast";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Input } from "@/components/ui/Input/input";
+import { Button } from "@/components/ui/Button/Button";
+import { LoadingButton } from "@/components/ui/Button/LoadingButton";
+import { useToast } from "@ui/toast";
 import { useState } from "react";
-import { importarRemuneracoesAdmin } from "@/src/services/servidoresRemuneracao";
+import { importarRemuneracoesAdmin } from "@/services/servidoresRemuneracao";
 
 interface Props {
   open: boolean;

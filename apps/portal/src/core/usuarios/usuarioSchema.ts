@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PerfilUsuario } from "@brportais/prisma";
-import { isValidCPF } from "@/src/core/utils/documentos";
+import { isValidCPF } from "@/core/utils/documentos";
 
 export const usuarioCreateSchema = z.object({
   nome: z.string().min(2, "Nome deve ter ao menos 2 caracteres"),

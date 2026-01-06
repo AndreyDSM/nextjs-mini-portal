@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Input } from "@/src/components/ui/Input/input";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
+import { Input } from "@/components/ui/Input/input";
+import { Button } from "@/components/ui/Button/Button";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
 import { LicitacoesTable } from "./LicitacoesTable";
-import { listPublicLicitacoes } from "@/src/services/licitacoesPublic";
-import { LicitacaoPublic } from "@/src/types/licitacao";
-import { Select } from "@/src/components/ui/Input/select";
+import { listPublicLicitacoes } from "@/services/licitacoesPublic";
+import { LicitacaoPublic } from "@/types/licitacao";
+import { Select } from "@/components/ui/Input/select";
 
 export function LicitacoesTab() {
   const [data, setData] = useState<LicitacaoPublic[]>([]);

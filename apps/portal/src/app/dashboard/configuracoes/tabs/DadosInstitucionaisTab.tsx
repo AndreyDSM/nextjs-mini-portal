@@ -6,10 +6,10 @@ import {
   getFaleConosco,
   saveEndereco,
   getEndereco,
-} from "@/src/services/configs";
-import { buscaCep } from "@/src/services/cep";
-import { useToast } from "@/src/components/ui/Toast";
-import { Input } from "@/src/components/ui/Input/input";
+} from "@/services/configs";
+import { buscaCep } from "@/services/cep";
+import { useToast } from "@ui/toast";
+import { Input } from "@/components/ui/Input/input";
 
 export default function DadosInstitucionaisTab() {
   const { showToast } = useToast();

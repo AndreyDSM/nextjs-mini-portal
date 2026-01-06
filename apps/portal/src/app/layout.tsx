@@ -4,7 +4,7 @@ import "../styles/theme.css";
 import "../styles/dashboard.css";
 
 import { Providers } from "./Providers";
-import VLibras from "@/src/components/layout/VLibras";
+import VLibras from "@/components/layout/VLibras";
 
 export const metadata = {
   title: "Portal Transparência",

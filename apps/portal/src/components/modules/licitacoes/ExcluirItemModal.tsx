@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/src/components/ui/Button/Button";
+import { Button } from "@/components/ui/Button/Button";
 
 export function ExcluirItemModal({
   item,

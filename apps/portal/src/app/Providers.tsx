@@ -1,6 +1,6 @@
 "use client";
 
-import { ToastProvider } from "@/src/components/ui/Toast";
+import { ToastProvider } from "@ui/toast";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (

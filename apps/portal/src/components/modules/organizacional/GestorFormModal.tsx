@@ -1,14 +1,14 @@
 "use client";
 
-import { Modal } from "@/src/components/ui/Modal/Modal";
-import { Input } from "@/src/components/ui/Input/input";
-import { FileInput } from "@/src/components/ui/Input/FileInput";
-import { useToast } from "@/src/components/ui/Toast";
-import type { GestorFormState } from "@/src/types/organizacional";
+import { Modal } from "@/components/ui/Modal/Modal";
+import { Input } from "@/components/ui/Input/input";
+import { FileInput } from "@/components/ui/Input/FileInput";
+import { useToast } from "@ui/toast";
+import type { GestorFormState } from "@/types/organizacional";
 import { LoadingButton } from "../../ui/Button/LoadingButton";
 import { useEffect, useState } from "react";
-import { listCargosAdmin } from "@/src/services/cargo";
-import { Select } from "@/src/components/ui/Input/select";
+import { listCargosAdmin } from "@/services/cargo";
+import { Select } from "@/components/ui/Input/select";
 
 
 interface GestorFormModalProps {

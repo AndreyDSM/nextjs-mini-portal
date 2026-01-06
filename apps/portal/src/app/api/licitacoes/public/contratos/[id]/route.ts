@@ -1,7 +1,7 @@
 // src/app/api/public/contratos/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
-import { resolvePublicTenant } from "@/src/core/tenants/resolvePublicTenant";
+import {prisma} from "@brportais/prisma";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 
 export async function GET(
   req: NextRequest,

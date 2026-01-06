@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Modal } from "@/src/components/ui/Modal";
-import { Button } from "@/src/components/ui//Button/Button";
-import { useToast } from "@/src/components/ui/Toast";
-import { getProcessoAdmin } from "@/src/services/licitacoesAdmin";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
+import { Modal } from "@/components/ui/Modal";
+import { Button } from "@/components/ui//Button/Button";
+import { useToast } from "@ui/toast";
+import { getProcessoAdmin } from "@/services/licitacoesAdmin";
+import { formatCurrencyBR } from "@/core/utils/utils";
 
 import {
   GerenciarFasesModal,
@@ -26,7 +26,7 @@ import {
 } from "react-icons/fi";
 import { ParticipantesModal } from "../../../../components/modules/licitacoes/ParticipantesModal";
 import { PropostasModal } from "../../../../components/modules/licitacoes/PropostasModal";
-import { ContratosModal } from "@/src/components/modules/licitacoes/ContratosModal";
+import { ContratosModal } from "@/components/modules/licitacoes/ContratosModal";
 
 export default function LicitacaoDetalhesPage() {
   const { id } = useParams<{ id: string }>();

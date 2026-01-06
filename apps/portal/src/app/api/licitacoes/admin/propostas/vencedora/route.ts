@@ -1,6 +1,6 @@
-import { requireTenantAdmin } from "@/src/core/auth/permissions";
+import { requireTenantAdmin } from "@/core/auth/permissions";
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 
 export async function GET(req: NextRequest) {
     const tenant = await requireTenantAdmin(req);

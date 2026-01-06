@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
 import { ContratosTable } from "./ContratosTable";
-import { listPublicContratos } from "@/src/services/contratosPublic";
+import { listPublicContratos } from "@/services/contratosPublic";
 
 export function ContratosTab() {
   const [data, setData] = useState<any[]>([]);

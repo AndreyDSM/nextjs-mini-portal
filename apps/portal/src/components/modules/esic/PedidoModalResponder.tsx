@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { responderEsicPedido } from "@/src/services/esic";
-import { EsicPedido } from "@/src/types/esic";
+import { responderEsicPedido } from "@/services/esic";
+import { EsicPedido } from "@/types/esic";
 
 interface PedidoModalResponderProps {
   pedido: EsicPedido;

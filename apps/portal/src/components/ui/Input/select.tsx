@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/src/core/utils/utils";
+import { cn } from "@/core/utils/utils";
 
 interface SelectOption {
   value: string;

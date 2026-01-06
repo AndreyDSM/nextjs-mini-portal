@@ -1,6 +1,6 @@
 "use client";
 
-import { Modal } from "@/src/components/ui/Modal/Modal";
+import { Modal } from "@/components/ui/Modal/Modal";
 
 type GestorPublic = {
   nome: string;

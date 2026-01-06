@@ -1,7 +1,7 @@
 "use client";
 
 import { InputMasked } from "./input-masked";
-import { cn } from "@/src/core/utils/utils";
+import { cn } from "@/core/utils/utils";
 import type { FactoryArg } from "imask";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {

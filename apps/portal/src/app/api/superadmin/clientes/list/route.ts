@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
-import { requireSuperAdmin } from "@/src/core/auth/permissions";
+import {prisma} from "@brportais/prisma";
+import { requireSuperAdmin } from "@/core/auth/permissions";
 
 export async function GET() {
   const user = await requireSuperAdmin();

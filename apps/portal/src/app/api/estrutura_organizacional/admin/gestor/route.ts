@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
-import { requireTenantAdmin } from "@/src/core/auth/permissions";
-import { uploadFile } from "@/src/core/storage/uploadFile";
-import { validateFile, allowedImageTypes } from "@/src/core/storage/fileValidation";
+import {prisma} from "@brportais/prisma";
+import { requireTenantAdmin } from "@/core/auth/permissions";
+import { uploadFile } from "@/core/storage/uploadFile";
+import { validateFile, allowedImageTypes } from "@/core/storage/fileValidation";
 
 
 export async function GET(req: NextRequest) {

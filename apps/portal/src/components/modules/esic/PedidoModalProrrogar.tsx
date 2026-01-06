@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { EsicPedido } from "@/src/types/esic";
-import { prorrogarEsicPedido } from "@/src/services/esic";
+import { EsicPedido } from "@/types/esic";
+import { prorrogarEsicPedido } from "@/services/esic";
 
 interface Props {
   pedido: EsicPedido;

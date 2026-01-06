@@ -1,4 +1,13 @@
-import { PrismaClient } from "./generated/client";
+import {
+  PrismaClient,
+  PerfilUsuario,
+  OrganizacionalTipo,
+  TipoVinculo,
+  FaseDespesa,
+  StatusManifestacao,
+  TipoManifestacao,
+  TipoCargo
+} from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
@@ -14,5 +23,17 @@ if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }
 
-export * from "./generated/client";
+/**
+ * Reexporta APENAS ENUMS (runtime-safe)
+ */
+export {
+  PerfilUsuario,
+  OrganizacionalTipo,
+  TipoVinculo,
+  FaseDespesa,
+  StatusManifestacao,
+  TipoManifestacao,
+  TipoCargo
+};
+
 export default prisma;

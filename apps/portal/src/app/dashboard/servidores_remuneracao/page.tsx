@@ -1,21 +1,21 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useToast } from "@/src/components/ui/Toast";
-import { Pagination } from "@/src/components/ui/Pagination/Pagination";
-import { Button } from "@/src/components/ui/Button/Button";
-import { Table, type TableColumn } from "@/src/components/ui/Table";
+import { useToast } from "@ui/toast";
+import { Pagination } from "@/components/ui/Pagination/Pagination";
+import { Button } from "@/components/ui/Button/Button";
+import { Table, type TableColumn } from "@/components/ui/Table";
 
 import {
   listServidoresAdmin,
   createServidorAdmin,
-} from "@/src/services/servidoresRemuneracao";
+} from "@/services/servidoresRemuneracao";
 
-import type { ServidorDTO } from "@/src/types/servidoresRemuneracao";
+import type { ServidorDTO } from "@/types/servidoresRemuneracao";
 
-import NovoServidorModal from "@/src/components/modules/servidores/NovoServidorModal";
-import VinculosServidorModal from "@/src/components/modules/servidores/VinculosServidorModal";
-import RemuneracaoServidorModal from "@/src/components/modules/servidores/RemuneracaoServidorModal";
+import NovoServidorModal from "@/components/modules/servidores/NovoServidorModal";
+import VinculosServidorModal from "@/components/modules/servidores/VinculosServidorModal";
+import RemuneracaoServidorModal from "@/components/modules/servidores/RemuneracaoServidorModal";
 
 type ServidorForm = {
   nome: string;

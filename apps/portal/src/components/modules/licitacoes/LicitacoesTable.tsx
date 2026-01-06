@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Table, TableColumn } from "@/src/components/ui/Table/Table";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
-import { LicitacaoPublic } from "@/src/types/licitacao";
+import { Table, TableColumn } from "@/components/ui/Table/Table";
+import { formatCurrencyBR } from "@/core/utils/utils";
+import { LicitacaoPublic } from "@/types/licitacao";
 
 function money(value: unknown): string {
   const n = Number(value ?? 0);

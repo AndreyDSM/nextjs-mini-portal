@@ -1,7 +1,7 @@
 import {
   getPublicEndereco,
   getPublicFaleConosco,
-} from "@/src/services/publicConfigs";
+} from "@/services/publicConfigs";
 
 export default async function Footer({ tenant }: { tenant: any }) {
   const clienteId = tenant?.id ?? null;

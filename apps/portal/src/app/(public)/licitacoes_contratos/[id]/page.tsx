@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { formatCurrencyBR } from "@/src/core/utils/utils";
-import { getPublicLicitacao, getPublicLicitacaoDocumentos } from "@/src/services/licitacoesPublic";
-import { Table, TableColumn } from "@/src/components/ui/Table/Table";
+import { formatCurrencyBR } from "@/core/utils/utils";
+import { getPublicLicitacao, getPublicLicitacaoDocumentos } from "@/services/licitacoesPublic";
+import { Table, TableColumn } from "@/components/ui/Table/Table";
 
 export default function LicitacaoPublicDetalhePage() {
   const { id } = useParams<{ id: string }>();
