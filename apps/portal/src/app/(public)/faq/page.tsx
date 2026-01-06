@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { listFaqPublic } from "@/services/faq";
-import { Faq } from "@brportais/prisma";
+import type { Faq } from "@prisma/client";
 
 export default function FaqPublicPage() {
   const [faqs, setFaqs] = useState<Faq[]>([]);

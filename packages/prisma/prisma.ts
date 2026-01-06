@@ -6,10 +6,7 @@ import {
   FaseDespesa,
   StatusManifestacao,
   TipoManifestacao,
-  TipoCargo,
-  Faq,
-  Cargo,
-  Orgao
+  TipoCargo
 } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
@@ -27,7 +24,7 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 /**
- * Reexporta enums do Prisma
+ * Reexporta APENAS ENUMS (runtime-safe)
  */
 export {
   PerfilUsuario,
@@ -36,8 +33,7 @@ export {
   FaseDespesa,
   StatusManifestacao,
   TipoManifestacao,
-  TipoCargo,
-  Faq,
-  Cargo,
-  Orgao
+  TipoCargo
 };
+
+export default prisma;
