@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { requireSuperAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
 import { isValidCNPJ } from "@/core/utils/documentos";

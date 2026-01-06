@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { z } from "zod";
 import { normalizeTelefone } from "@/core/utils/utils";
 import { requireTenantAdmin } from "@/core/auth/permissions";

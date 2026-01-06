@@ -1,6 +1,6 @@
 // src/app/api/fale-conosco/admin/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { z } from "zod";
 import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
 import { requireTenantAdmin } from "@/core/auth/permissions";

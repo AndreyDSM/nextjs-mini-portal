@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { uploadFile } from "@/core/storage/uploadFile";
 import { validateFile, allowedImageTypes } from "@/core/storage/fileValidation";

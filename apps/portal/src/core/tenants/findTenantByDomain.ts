@@ -1,4 +1,4 @@
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 
 export async function findTenantByDomain(host: string) {
   if (!host) return null;

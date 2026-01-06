@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getClienteByRequest } from "./getClienteByRequest";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { z } from "zod";
 
 const uuidSchema = z.string().uuid();

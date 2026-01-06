@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import bcrypt from "bcryptjs";
 import { requireAdmin, requireSuperAdmin } from "@/core/auth/permissions";
 import { safeUser } from "@/core/usuarios/safeUser";

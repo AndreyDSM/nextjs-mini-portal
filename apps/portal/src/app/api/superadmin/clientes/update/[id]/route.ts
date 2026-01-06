@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { requireSuperAdmin } from "@/core/auth/permissions";
 
 const schema = z.object({

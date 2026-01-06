@@ -1,6 +1,6 @@
 // src/app/api/licitacoes/admin/processos/[id]/atas/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 
 export async function POST(

@@ -1,6 +1,6 @@
 // src/app/api/public/licitacoes/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 
 export async function GET(

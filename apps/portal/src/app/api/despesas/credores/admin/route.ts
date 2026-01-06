@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 import { z } from "zod";
 import { pt } from "zod/locales";
 import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
