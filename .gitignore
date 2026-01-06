@@ -15,14 +15,14 @@ node_modules
 # ===========================
 # Prisma
 # ===========================
-**/node_modules/@prisma/client/
-**/.prisma/
+**/.prisma
+**/generated/client
+packages/prisma/generated
 
 !packages/prisma/schema.prisma
 !packages/prisma/migrations/
 
 packages/prisma/generated/
-packages/prisma/build/
 
 
 # Testing
