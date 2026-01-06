@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { validarToken, Claims } from "@/core/lib/token";
-import prisma from "@brportais/prisma";
+import {prisma} from "@brportais/prisma";
 
 /**
  * Obtém o usuário autenticado A PARTIR DO COOKIE auth.token
