@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { TIPOS_VINCULO } from "./tiposVinculo";
 import { listOrgaosAdmin } from "@/services/organizacional";
 import { listCargosAdmin } from "@/services/cargo";
-import type { Cargo, Orgao } from "@brportais/prisma";
+import type { Cargo, Orgao } from "@prisma/client";
 import { Select } from "@/components/ui/Input/select";
 
 
