@@ -1,66 +1,69 @@
 import { NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import { requireSuperAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
 import { isValidCNPJ } from "@/core/utils/documentos";
+import { uploadFile } from "@/core/storage/uploadFile";
+import { validateLogo } from "@/core/storage/logoValidation";
 
 const schema = z.object({
   nome: z.string().min(2),
-  cnpj: z.string().refine(isValidCNPJ, {
-    message: "CNPJ inválido",
-  }),
+  cnpj: z.string(),
   dominio: z.string().min(5),
   dominioDev: z.string().optional(),
-  logoUrl: z.string().optional(),
 });
 
 export async function POST(req: Request) {
   const user = await requireSuperAdmin();
   if (user instanceof NextResponse) return user;
 
-  let body: z.infer<typeof schema>;
+  const formData = await req.formData();
 
-  try {
-    body = schema.parse(await req.json());
-  } catch (err) {
-    if (err instanceof z.ZodError) {
-      return NextResponse.json(
-        {
-          sucesso: false,
-          erros: err.issues.map((e: { message: any; }) => e.message),
-        },
-        { status: 400 }
-      );
-    }
-
-    throw err;
-  }
-
-  const dominioExiste = await prisma.cliente.findFirst({
-    where: { dominio: body.dominio },
+  const parsed = schema.safeParse({
+    nome: formData.get("nome"),
+    cnpj: formData.get("cnpj"),
+    dominio: formData.get("dominio"),
+    dominioDev: formData.get("dominioDev"),
   });
 
-  if (dominioExiste) {
+  if (!parsed.success) {
     return NextResponse.json(
-      { sucesso: false, mensagem: "Domínio já cadastrado." },
+      { sucesso: false, erros: parsed.error.issues.map(e => e.message) },
       { status: 400 }
     );
   }
 
+  const { nome, cnpj, dominio, dominioDev } = parsed.data;
+
+  if (!isValidCNPJ(cnpj)) {
+    return NextResponse.json(
+      { sucesso: false, mensagem: "CNPJ inválido" },
+      { status: 400 }
+    );
+  }
+
+  const logo = formData.get("logo") as File | null;
+  let logoUrl: string | null = null;
+
+  if (logo && logo.size > 0) {
+    validateLogo(logo);
+
+    const upload = await uploadFile({
+      file: logo,
+      bucket: process.env.MAGALU_PUBLIC_BUCKET!,
+      folder: "logos/clientes",
+    });
+
+    logoUrl = upload.url;
+  }
+
   const cliente = await prisma.cliente.create({
     data: {
-      nome: body.nome,
-      cnpj: body.cnpj.replace(/\D/g, ""),
-      dominio: body.dominio,
-      dominioDev: body.dominioDev || null,
-      logoUrl: body.logoUrl || null,
-      ativo: true,
-    },
-    select: {
-      id: true,
-      nome: true,
-      dominio: true,
-      dominioDev: true,
+      nome,
+      cnpj: cnpj.replace(/\D/g, ""),
+      dominio,
+      dominioDev: dominioDev || null,
+      logoUrl,
       ativo: true,
     },
   });

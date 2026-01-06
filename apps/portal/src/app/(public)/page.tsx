@@ -36,7 +36,7 @@ export default function PublicHome() {
             <div className="icon-wrapper" style={{ backgroundColor: mod.cor }}>
               <img src={mod.icone} alt={mod.label} width={42} height={42} />
             </div>
-            <span>{mod.label}</span>
+            <span className="modulo-label">{mod.label}</span>
           </a>
         ))}
       </div>

@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import { PrismaClient } from "./generated/client/index.js";
+import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
@@ -23,19 +23,19 @@ async function main() {
   // =====================================================
   // 2) Criar SUPERADMIN vinculado ao cliente root
   // =====================================================
-  const senhaHash = await bcrypt.hash(" ", 10);
+  const senhaHash = await bcrypt.hash("admin123", 10);
 
   const superadmin = await prisma.usuario.upsert({
     where: {
       clienteId_email: {
         clienteId: clienteRoot.id,
-        email: "superadmin@brportais.com",
+        email: "teste@brportais.com",
       },
     },
     update: {},
     create: {
       nome: "Super Admin",
-      email: "superadmin@brportais.com",
+      email: "teste@brportais.com",
       senhaHash,
       perfil: "SUPERADMIN",
       clienteId: clienteRoot.id,
