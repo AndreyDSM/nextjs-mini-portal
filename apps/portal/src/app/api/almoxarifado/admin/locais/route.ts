@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { Prisma } from "@prisma/client";
 
 /**
  * ================================
@@ -86,9 +87,19 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ sucesso: true, local });
   } catch (err: any) {
+    // 🔴 Nome duplicado
+    if (err instanceof Prisma.PrismaClientKnownRequestError) {
+      if (err.code === "P2002") {
+        return NextResponse.json(
+          { sucesso: false, erro: "LOCAL_JA_EXISTENTE" },
+          { status: 400 }
+        );
+      }
+    }
+
     return NextResponse.json(
-      { sucesso: false, erro: err.message },
-      { status: 400 }
+      { sucesso: false, erro: "ERRO_AO_CRIAR_LOCAL" },
+      { status: 500 }
     );
   }
 }

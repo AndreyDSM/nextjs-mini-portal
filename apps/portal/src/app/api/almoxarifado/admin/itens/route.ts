@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { Prisma } from "@prisma/client";
 
 /**
  * =================================
@@ -89,6 +90,25 @@ export async function POST(req: NextRequest) {
     const { clienteId } = tenant;
     const body = createSchema.parse(await req.json());
 
+    /**
+     * 🔎 Valida se a categoria existe e pertence ao cliente
+     */
+    const categoria = await prisma.almoxarifadoCategoria.findFirst({
+      where: {
+        id: body.categoriaId,
+        clienteId,
+        ativo: true,
+        excluidoEm: null,
+      },
+    });
+
+    if (!categoria) {
+      return NextResponse.json(
+        { sucesso: false, erro: "CATEGORIA_INVALIDA" },
+        { status: 400 }
+      );
+    }
+
     const item = await prisma.almoxarifadoItem.create({
       data: {
         clienteId,
@@ -103,9 +123,21 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ sucesso: true, item });
   } catch (err: any) {
+    /**
+     * 🔴 Código duplicado por cliente
+     */
+    if (err instanceof Prisma.PrismaClientKnownRequestError) {
+      if (err.code === "P2002") {
+        return NextResponse.json(
+          { sucesso: false, erro: "CODIGO_DE_ITEM_JA_EXISTENTE" },
+          { status: 400 }
+        );
+      }
+    }
+
     return NextResponse.json(
-      { sucesso: false, erro: err.message },
-      { status: 400 }
+      { sucesso: false, erro: "ERRO_AO_CRIAR_ITEM" },
+      { status: 500 }
     );
   }
 }
