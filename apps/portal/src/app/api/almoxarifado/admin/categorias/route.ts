@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
       ativo: true,
       excluidoEm: null,
       ...(search && {
-        nome: { contains: search, mode: "insensitive" },
+        nome: { contains: search },
       }),
     };
 

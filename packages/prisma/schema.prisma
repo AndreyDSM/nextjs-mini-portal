@@ -1698,10 +1698,11 @@ model AlmoxarifadoLocal {
   estoques   AlmoxarifadoEstoque[]
   movimentos AlmoxarifadoMovimento[]
 
-  ativo        Boolean   @default(true)
-  excluidoEm   DateTime?
-  criadoEm     DateTime  @default(now())
-  atualizadoEm DateTime  @updatedAt
+  ativo                       Boolean                      @default(true)
+  excluidoEm                  DateTime?
+  criadoEm                    DateTime                     @default(now())
+  atualizadoEm                DateTime                     @updatedAt
+  almoxarifadoRequisicaoItems AlmoxarifadoRequisicaoItem[]
 
   @@unique([clienteId, nome])
   @@index([clienteId])
@@ -1791,9 +1792,10 @@ model AlmoxarifadoRequisicao {
   orgaoId String
   orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
 
-  solicitanteNome String?
-  status          AlmoxarifadoStatusRequisicao @default(PENDENTE)
-  observacao      String?
+  solicitanteNome    String?
+  status             AlmoxarifadoStatusRequisicao @default(PENDENTE)
+  observacao         String?
+  motivoCancelamento String?
 
   usuarioId String?
   usuario   Usuario? @relation(fields: [usuarioId], references: [id])
@@ -1808,13 +1810,21 @@ model AlmoxarifadoRequisicao {
 }
 
 model AlmoxarifadoRequisicaoItem {
-  id           String @id @default(uuid())
+  id        String @id @default(uuid())
+  clienteId String
+
   requisicaoId String
   itemId       String
-  quantidade   Int
+  localId      String
+
+  quantidade Int
 
   requisicao AlmoxarifadoRequisicao @relation(fields: [requisicaoId], references: [id])
   item       AlmoxarifadoItem       @relation(fields: [itemId], references: [id])
+  local      AlmoxarifadoLocal      @relation(fields: [localId], references: [id])
 
+  @@index([requisicaoId])
+  @@index([itemId])
+  @@index([localId])
   @@map("almoxarifado_requisicao_item")
 }

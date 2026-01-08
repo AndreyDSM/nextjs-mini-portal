@@ -6,7 +6,10 @@ import {
   FaseDespesa,
   StatusManifestacao,
   TipoManifestacao,
-  TipoCargo
+  TipoCargo,
+  AlmoxarifadoStatusRequisicao,
+  AlmoxarifadoTipoMovimento
+  
 } from "@prisma/client";
 
 const globalForPrisma = globalThis as unknown as {
@@ -33,7 +36,9 @@ export {
   FaseDespesa,
   StatusManifestacao,
   TipoManifestacao,
-  TipoCargo
+  TipoCargo,
+  AlmoxarifadoStatusRequisicao,
+  AlmoxarifadoTipoMovimento
 };
 
 export default prisma;
