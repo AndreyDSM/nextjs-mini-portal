@@ -12,11 +12,24 @@ export default async function PublicLayout({ children }: { children: React.React
   const clienteId = (await cookieStore).get("clienteId")?.value ?? null;
 
   let tenant = null;
+
   if (clienteId) {
     tenant = await prisma.cliente.findUnique({
       where: { id: clienteId },
-      include: {
-        modulos: { include: { modulo: true } },
+      select: {
+        id: true,
+        nome: true,
+        logoUrl: true,
+        dominio: true,
+        modulos: {
+          select: {
+            modulo: {
+              select: {
+                nome: true,
+              },
+            },
+          },
+        },
       },
     });
   }
@@ -24,7 +37,9 @@ export default async function PublicLayout({ children }: { children: React.React
   return (
     <>
       <Topbar clienteId={clienteId} />
-      <Header clienteId={clienteId} />
+
+      {/* 👇 agora o Header recebe o tenant */}
+      <Header tenant={tenant} />
 
       <div className="portal-breadcrumb-wrapper">
         <div className="portal-container">
@@ -34,7 +49,6 @@ export default async function PublicLayout({ children }: { children: React.React
 
       <main className="portal-container">{children}</main>
 
-      {/* Rodapé apenas no layout público */}
       <Footer tenant={tenant} />
     </>
   );

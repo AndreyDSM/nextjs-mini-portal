@@ -3,12 +3,19 @@ import {
   getPublicFaleConosco,
 } from "@/services/publicConfigs";
 
-export default async function Footer({ tenant }: { tenant: any }) {
+type TenantFooter = {
+  id: string;
+  nome: string;
+  logoUrl?: string | null;
+  modulos?: { modulo: { nome: string } }[];
+};
+
+
+export default async function Footer({ tenant }: { tenant: TenantFooter | null }) {
   const clienteId = tenant?.id ?? null;
 
-  const modulos = tenant?.modulos?.map((m: any) => m.modulo.nome) ?? [];
+  const modulos = tenant?.modulos?.map((m) => m.modulo.nome) ?? [];
   const possuiESIC = modulos.includes("ESIC");
-
 
   const endereco = clienteId
     ? (await getPublicEndereco(clienteId))?.endereco ?? null
@@ -26,8 +33,8 @@ export default async function Footer({ tenant }: { tenant: any }) {
         <div className="footer-col footer-logo-col">
           <a href="/">
             <img
-              src="/prefeitura_imperatriz_branco.png"
-              alt="Prefeitura Municipal"
+              src={tenant?.logoUrl || "/logo-default-branco.png"}
+              alt={tenant?.nome || "Portal da Transparência"}
               className="footer-logo"
             />
           </a>

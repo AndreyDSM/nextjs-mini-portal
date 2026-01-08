@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
@@ -113,6 +113,10 @@ model Usuario {
   licitacaoDocumentos    LicitacaoDocumento[]    @relation("UsuarioLicitacaoDocumento")
   licitacaoAtas          LicitacaoAtaSRP[]       @relation("UsuarioLicitacaoAtaSRP")
   contratosPNCP          ContratoPNCP[]          @relation("UsuarioContratoPNCP")
+
+  // ===== ALMOXARIFADO (NOVO) =====
+  almoxarifadoMovimentos  AlmoxarifadoMovimento[]
+  almoxarifadoRequisicoes AlmoxarifadoRequisicao[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -264,8 +268,9 @@ model Fornecedor {
   pessoaId String
   pessoa   Pessoa @relation(fields: [pessoaId], references: [id])
 
-  propostas LicitacaoProposta[] @relation("FornecedorPropostas")
-  contratos ContratoPNCP[]
+  propostas              LicitacaoProposta[]     @relation("FornecedorPropostas")
+  contratos              ContratoPNCP[]
+  almoxarifadoMovimentos AlmoxarifadoMovimento[]
 
   ativo      Boolean   @default(true)
   excluidoEm DateTime?
@@ -322,7 +327,8 @@ model Despesa {
   credorId String? @map("credor_id")
   credor   Credor? @relation(fields: [credorId], references: [id])
 
-  empenhos Empenho[]
+  empenhos               Empenho[]
+  almoxarifadoMovimentos AlmoxarifadoMovimento[]
 
   cpfCnpjFavorecido String? @map("cpf_cnpj_favorecido")
   nomeFavorecido    String? @map("nome_favorecido")
@@ -863,8 +869,9 @@ model Empenho {
   despesaId      String
   Despesa        Despesa  @relation(fields: [despesaId], references: [id])
 
-  Liquidacoes Liquidacao[]
-  Pagamentos  Pagamento[]
+  Liquidacoes            Liquidacao[]
+  Pagamentos             Pagamento[]
+  almoxarifadoMovimentos AlmoxarifadoMovimento[]
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -1103,8 +1110,9 @@ model LicitacaoItem {
   unidade       String
   valorEstimado Decimal @db.Decimal(15, 2)
 
-  propostas LicitacaoProposta[]
-  ataItens  LicitacaoAtaItem[]
+  propostas              LicitacaoProposta[]
+  ataItens               LicitacaoAtaItem[]
+  almoxarifadoMovimentos AlmoxarifadoMovimento[]
 
   ativo      Boolean   @default(true)
   excluidoEm DateTime?
@@ -1147,43 +1155,39 @@ enum SituacaoProposta {
   VENCEDORA
 }
 
-
 model LicitacaoProposta {
   id        String @id @default(uuid())
   clienteId String
 
   usuarioId String?
-  usuario   Usuario? @relation("UsuarioLicitacaoProposta",fields: [usuarioId],references: [id])
+  usuario   Usuario? @relation("UsuarioLicitacaoProposta", fields: [usuarioId], references: [id])
 
   processoId String
-  processo   LicitacaoProcesso @relation(fields: [processoId],references: [id])
+  processo   LicitacaoProcesso @relation(fields: [processoId], references: [id])
 
   participanteId String
-  participante   LicitacaoParticipante @relation(fields: [participanteId],references: [id])
+  participante   LicitacaoParticipante @relation(fields: [participanteId], references: [id])
 
   licitacaoItemId String?
-  item            LicitacaoItem? @relation(fields: [licitacaoItemId],references: [id])
+  item            LicitacaoItem? @relation(fields: [licitacaoItemId], references: [id])
 
   licitacaoLoteId String?
-  lote            LicitacaoLote? @relation(fields: [licitacaoLoteId],references: [id])
+  lote            LicitacaoLote? @relation(fields: [licitacaoLoteId], references: [id])
 
   valor Decimal @db.Decimal(15, 2)
 
   situacao SituacaoProposta @default(PENDENTE)
 
   fornecedorId String?
-  fornecedor   Fornecedor? @relation("FornecedorPropostas",fields: [fornecedorId],references: [id])
+  fornecedor   Fornecedor? @relation("FornecedorPropostas", fields: [fornecedorId], references: [id])
 
   criadaEm DateTime @default(now())
 
-  @@index([processoId])
   @@unique([processoId, participanteId, licitacaoItemId])
   @@unique([processoId, participanteId, licitacaoLoteId])
-
+  @@index([processoId])
   @@map("licitacao_proposta")
 }
-
-
 
 model LicitacaoDocumento {
   id        String @id @default(uuid())
@@ -1270,7 +1274,8 @@ model ContratoPNCP {
   inicioVigencia DateTime
   fimVigencia    DateTime?
 
-  aditivos ContratoAditivoPNCP[]
+  aditivos               ContratoAditivoPNCP[]
+  almoxarifadoMovimentos AlmoxarifadoMovimento[]
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?
@@ -1494,12 +1499,12 @@ model OrganizacionalOrgao {
   orgaoPai   OrganizacionalOrgao?  @relation("OrgaoHierarquia", fields: [orgaoPaiId], references: [id])
   subOrgaos  OrganizacionalOrgao[] @relation("OrgaoHierarquia")
 
-  // ✅ gestor atual (1 órgão → 1 gestor)
   gestorAtualId String?               @unique
   gestorAtual   OrganizacionalGestor? @relation("GestorAtualOrgao", fields: [gestorAtualId], references: [id])
 
-  gestores         OrganizacionalOrgaoGestor[]
-  servidorVinculos ServidorVinculo[]
+  gestores                OrganizacionalOrgaoGestor[]
+  servidorVinculos        ServidorVinculo[]
+  almoxarifadoRequisicoes AlmoxarifadoRequisicao[]
 
   enderecos OrganizacionalEndereco[]
   telefones OrganizacionalTelefone[]
@@ -1629,4 +1634,197 @@ model OrganizacionalTelefone {
   @@index([clienteId])
   @@index([usuarioId])
   @@map("organizacional_telefone")
+}
+
+//
+// ===========================================================
+// ALMOXARIFADO
+// ===========================================================
+//
+
+model AlmoxarifadoCategoria {
+  id        String @id @default(uuid())
+  clienteId String
+
+  nome      String
+  descricao String?
+
+  itens AlmoxarifadoItem[]
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  @@unique([clienteId, nome])
+  @@index([clienteId])
+  @@map("almoxarifado_categoria")
+}
+
+model AlmoxarifadoItem {
+  id        String @id @default(uuid())
+  clienteId String
+
+  categoriaId String
+  categoria   AlmoxarifadoCategoria @relation(fields: [categoriaId], references: [id])
+
+  codigo        String
+  nome          String
+  descricao     String?
+  unidadeMedida String
+  estoqueMinimo Int?
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+
+  estoques        AlmoxarifadoEstoque[]
+  movimentos      AlmoxarifadoMovimento[]
+  requisicaoItens AlmoxarifadoRequisicaoItem[]
+
+  @@unique([clienteId, codigo])
+  @@index([clienteId])
+  @@map("almoxarifado_item")
+}
+
+model AlmoxarifadoLocal {
+  id        String @id @default(uuid())
+  clienteId String
+
+  nome      String
+  descricao String?
+
+  estoques   AlmoxarifadoEstoque[]
+  movimentos AlmoxarifadoMovimento[]
+
+  ativo                       Boolean                      @default(true)
+  excluidoEm                  DateTime?
+  criadoEm                    DateTime                     @default(now())
+  atualizadoEm                DateTime                     @updatedAt
+  almoxarifadoRequisicaoItems AlmoxarifadoRequisicaoItem[]
+
+  @@unique([clienteId, nome])
+  @@index([clienteId])
+  @@map("almoxarifado_local")
+}
+
+model AlmoxarifadoEstoque {
+  id        String @id @default(uuid())
+  clienteId String
+
+  itemId  String
+  localId String
+
+  quantidade Int
+
+  item  AlmoxarifadoItem  @relation(fields: [itemId], references: [id])
+  local AlmoxarifadoLocal @relation(fields: [localId], references: [id])
+
+  @@unique([itemId, localId])
+  @@index([clienteId])
+  @@map("almoxarifado_estoque")
+}
+
+enum AlmoxarifadoTipoMovimento {
+  ENTRADA
+  SAIDA
+  AJUSTE
+  DEVOLUCAO
+}
+
+model AlmoxarifadoMovimento {
+  id        String @id @default(uuid())
+  clienteId String
+
+  itemId  String
+  localId String
+
+  tipo       AlmoxarifadoTipoMovimento
+  quantidade Int
+  saldoApos  Int
+
+  // 🔗 Integrações financeiras (todas opcionais)
+  despesaId String?
+  despesa   Despesa? @relation(fields: [despesaId], references: [id])
+
+  empenhoId String?
+  empenho   Empenho? @relation(fields: [empenhoId], references: [id])
+
+  contratoId String?
+  contrato   ContratoPNCP? @relation(fields: [contratoId], references: [id])
+
+  licitacaoItemId String?
+  licitacaoItem   LicitacaoItem? @relation(fields: [licitacaoItemId], references: [id])
+
+  fornecedorId String?
+  fornecedor   Fornecedor? @relation(fields: [fornecedorId], references: [id])
+
+  observacao String?
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  dataMovimento DateTime @default(now())
+
+  item  AlmoxarifadoItem  @relation(fields: [itemId], references: [id])
+  local AlmoxarifadoLocal @relation(fields: [localId], references: [id])
+
+  @@index([clienteId])
+  @@index([itemId])
+  @@index([tipo])
+  @@index([despesaId])
+  @@index([empenhoId])
+  @@map("almoxarifado_movimento")
+}
+
+enum AlmoxarifadoStatusRequisicao {
+  PENDENTE
+  APROVADA
+  ATENDIDA
+  CANCELADA
+}
+
+model AlmoxarifadoRequisicao {
+  id        String @id @default(uuid())
+  clienteId String
+
+  orgaoId String
+  orgao   OrganizacionalOrgao @relation(fields: [orgaoId], references: [id])
+
+  solicitanteNome    String?
+  status             AlmoxarifadoStatusRequisicao @default(PENDENTE)
+  observacao         String?
+  motivoCancelamento String?
+
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+
+  itens AlmoxarifadoRequisicaoItem[]
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([clienteId])
+  @@map("almoxarifado_requisicao")
+}
+
+model AlmoxarifadoRequisicaoItem {
+  id        String @id @default(uuid())
+  clienteId String
+
+  requisicaoId String
+  itemId       String
+  localId      String
+
+  quantidade Int
+
+  requisicao AlmoxarifadoRequisicao @relation(fields: [requisicaoId], references: [id])
+  item       AlmoxarifadoItem       @relation(fields: [itemId], references: [id])
+  local      AlmoxarifadoLocal      @relation(fields: [localId], references: [id])
+
+  @@index([requisicaoId])
+  @@index([itemId])
+  @@index([localId])
+  @@map("almoxarifado_requisicao_item")
 }
