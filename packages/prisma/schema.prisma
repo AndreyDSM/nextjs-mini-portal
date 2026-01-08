@@ -254,8 +254,8 @@ model Despesa {
   subelemento         String?
   fonteRecurso        String? @map("fonte_recurso")
 
-  credorId String? @map("credor_id")
-  credor   Credor? @relation(fields: [credorId], references: [id])
+  credorId String @map("credor_id")
+  credor   Credor @relation(fields: [credorId], references: [id])
 
   modalidadeLicitacao String? @map("modalidade_licitacao")
   numeroLicitacao     String? @map("numero_licitacao")
@@ -731,6 +731,10 @@ model Empenho {
   Credor         Credor   @relation(fields: [credorId], references: [id])
   dataEmpenho    DateTime
   credorId       String
+  tipoEmpenho    String
+  saldoEmpenho   Decimal
+  fonteRecurso   String?
+  unidadeGestora String?
 
   Liquidacoes     Liquidacao[]
   Pagamentos      Pagamento[]
