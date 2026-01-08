@@ -31,6 +31,15 @@ enum TipoTelefone {
   FIXO
 }
 
+enum TipoEndereco {
+  PRINCIPAL
+  COBRANCA
+  CORRESPONDENCIA
+  COMERCIAL
+  RESIDENCIAL
+  OUTRO
+}
+
 //
 // ===========================================================
 // AUTH
@@ -117,6 +126,8 @@ model Usuario {
   // ===== ALMOXARIFADO (NOVO) =====
   almoxarifadoMovimentos  AlmoxarifadoMovimento[]
   almoxarifadoRequisicoes AlmoxarifadoRequisicao[]
+  dadosBancarios DadosBancarios[]
+  enderecos      Endereco[]
 
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
@@ -143,11 +154,14 @@ model Cliente {
 
   enderecoOrgao EnderecoOrgao?
 
-  faqs         Faq[]
-  credores     Credor[]
-  empenhos     Empenho[]
-  pagamentos   Pagamento[]
-  liquidacores Liquidacao[]
+  faqs           Faq[]
+  credores       Credor[]
+  empenhos       Empenho[]
+  pagamentos     Pagamento[]
+  liquidacores   Liquidacao[]
+  despesas       Despesa[]
+  dadosBancarios DadosBancarios[]
+  enderecos      Endereco[]
 
   despesas Despesa[] @relation("ClienteDespesas")
 
@@ -205,12 +219,6 @@ model ClienteModulo {
 // ===========================================================
 //
 
-enum FaseDespesa {
-  EMPENHO
-  LIQUIDACAO
-  PAGAMENTO
-}
-
 model Orgao {
   id     String @id @default(uuid())
   codigo String @unique
@@ -251,13 +259,24 @@ model Credor {
 
   despesas Despesa[]
   empenhos Empenho[]
+  liquidacoes Liquidacao[]
+  pagamentos Pagamento[]
 
-  criadoEm     DateTime @default(now())
+  dadosBancarios DadosBancarios[]
+  enderecos      Endereco[]
+  documentosFiscais DocumentoFiscal[]
+
+  ativo        Boolean   @default(true)
+  excluidoEm   DateTime?
+  criadoEm     DateTime  @default(now())
   atualizadoEm DateTime @updatedAt
-  usuario      Usuario  @relation(fields: [usuarioId], references: [id])
-  cliente      Cliente  @relation(fields: [clienteId], references: [id])
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+  cliente Cliente @relation(fields: [clienteId], references: [id])
 
   @@unique([clienteId, pessoaId])
+  @@index([clienteId])
+  @@index([usuarioId])
   @@map("credor")
 }
 
@@ -284,24 +303,16 @@ model Fornecedor {
 }
 
 model Despesa {
-  id             String    @id @default(uuid())
-  exercicio      Int
-  dataRegistro   DateTime  @map("data_registro")
-  dataEmpenho    DateTime? @map("data_empenho")
-  dataLiquidacao DateTime? @map("data_liquidacao")
-  dataPagamento  DateTime? @map("data_pagamento")
-
-  numeroEmpenho    String? @map("numero_empenho")
-  numeroLiquidacao String? @map("numero_liquidacao")
-  numeroPagamento  String? @map("numero_pagamento")
-
-  fase FaseDespesa
-
-  valorEmpenhado Decimal @default(0) @map("valor_empenhado")
-  valorLiquidado Decimal @default(0) @map("valor_liquidado")
-  valorPago      Decimal @default(0) @map("valor_pago")
-
-  descricao String
+  id           String    @id @default(uuid())
+  exercicio    Int
+  dataRegistro DateTime  @map("data_registro")
+  descricao    String
+  contratoId   String?
+  Contrato     Contrato? @relation(fields: [contratoId], references: [id])
+  processoId   String?
+  Processo     Processo? @relation(fields: [processoId], references: [id])
+  tipoDespesa  String?
+  observacoes  String?
 
   Cliente   Cliente  @relation("ClienteDespesas", fields: [clienteId], references: [id])
   clienteId String
@@ -324,14 +335,8 @@ model Despesa {
   subelemento         String?
   fonteRecurso        String? @map("fonte_recurso")
 
-  credorId String? @map("credor_id")
-  credor   Credor? @relation(fields: [credorId], references: [id])
-
-  empenhos               Empenho[]
-  almoxarifadoMovimentos AlmoxarifadoMovimento[]
-
-  cpfCnpjFavorecido String? @map("cpf_cnpj_favorecido")
-  nomeFavorecido    String? @map("nome_favorecido")
+  credorId String @map("credor_id")
+  credor   Credor @relation(fields: [credorId], references: [id])
 
   modalidadeLicitacao String? @map("modalidade_licitacao")
   numeroLicitacao     String? @map("numero_licitacao")
@@ -340,10 +345,8 @@ model Despesa {
   criadoEm     DateTime @default(now()) @map("criado_em")
   atualizadoEm DateTime @updatedAt @map("atualizado_em")
 
-  @@index([exercicio, fase, dataRegistro])
-  @@index([cpfCnpjFavorecido])
   @@index([orgaoSuperiorId])
-  @@map("despesa")
+  @@map("despesas_despesas")
 }
 
 model AtualizacaoDespesas {
@@ -627,6 +630,7 @@ model Processo {
   documentos       Documento[]
   ataRegistroPreco AtaRegistroPreco?
   contratos        Contrato[]
+  despesas         Despesa[]
 
   @@unique([clienteId, numeroProcesso])
   @@index([clienteId, situacao])
@@ -780,6 +784,7 @@ model Contrato {
   processo   Processo?   @relation(fields: [processoId], references: [id])
   aditivos   Aditivo[]
   documentos Documento[]
+  despesas   Despesa[]
 
   @@unique([clienteId, numero])
   @@index([clienteId, status])
@@ -861,17 +866,19 @@ model Empenho {
   numero         String
   ano            Int
   descricao      String
-  valorEmpenhado Float
+  valorEmpenhado Decimal
   Credor         Credor   @relation(fields: [credorId], references: [id])
   dataEmpenho    DateTime
   numeroEmpenho  String   @map("numero_empenho")
   credorId       String
-  despesaId      String
-  Despesa        Despesa  @relation(fields: [despesaId], references: [id])
+  tipoEmpenho    String
+  saldoEmpenho   Decimal
+  fonteRecurso   String?
+  unidadeGestora String?
 
-  Liquidacoes            Liquidacao[]
-  Pagamentos             Pagamento[]
-  almoxarifadoMovimentos AlmoxarifadoMovimento[]
+  Liquidacoes     Liquidacao[]
+  Pagamentos      Pagamento[]
+  documentoFiscal DocumentoFiscal[]
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -879,48 +886,52 @@ model Empenho {
 
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("empenhos")
+  @@map("despesas_empenho")
 }
 
 model Liquidacao {
-  id               String   @id @default(uuid())
-  Empenho          Empenho  @relation(fields: [empenhoId], references: [id])
-  empenhoId        String
-  Cliente          Cliente  @relation(fields: [clienteId], references: [id])
-  clienteId        String
-  Usuario          Usuario  @relation(fields: [usuarioId], references: [id])
-  usuarioId        String
-  numeroLiquidacao String   @map("numero_liquidacao")
-  dataLiquidacao   DateTime
-  valorLiquidado   Float
-  descricao        String?
-
-  pagamentos Pagamento[]
+  id             String   @id @default(uuid())
+  Empenho        Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId      String
+  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId      String
+  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId      String
+  dataLiquidacao DateTime
+  valorLiquidado Decimal
+  descricao      String?
+  Credor         Credor   @relation(fields: [credorId], references: [id])
+  credorId       String
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
 
+  documentoFiscal DocumentoFiscal[]
+  pagamentos      Pagamento[]
+
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("liquidacoes")
+  @@map("despesas_liquidacao")
 }
 
 model Pagamento {
-  id              String      @id @default(uuid())
-  Liquidacao      Liquidacao? @relation(fields: [liquidacaoId], references: [id])
-  liquidacaoId    String?
-  Empenho         Empenho     @relation(fields: [empenhoId], references: [id])
-  empenhoId       String
-  Cliente         Cliente     @relation(fields: [clienteId], references: [id])
-  clienteId       String
-  Usuario         Usuario     @relation(fields: [usuarioId], references: [id])
-  usuarioId       String
-  dataPagamento   DateTime
-  numeroPagamento String      @map("numero_pagamento")
-  valorPago       Float
-  tipoPagamento   String      @map("tipo_pagamento")
-  fonteRecurso    String?     @map("fonte_recurso")
+  id             String   @id @default(uuid())
+  Empenho        Empenho  @relation(fields: [empenhoId], references: [id])
+  empenhoId      String
+  Cliente        Cliente  @relation(fields: [clienteId], references: [id])
+  clienteId      String
+  Usuario        Usuario  @relation(fields: [usuarioId], references: [id])
+  usuarioId      String
+  dataPagamento  DateTime
+  valorPago      Decimal
+  tipoPagamento  String
+  fonteRecurso   String?
+  Credor         Credor   @relation(fields: [credorId], references: [id])
+  credorId       String
+  ordemBancaria  String?
+  contaPagamento String?
+  comprovanteUrl String?
 
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
@@ -928,7 +939,89 @@ model Pagamento {
 
   @@index([clienteId])
   @@index([usuarioId])
-  @@map("pagamentos")
+  @@map("despesas_pagamento")
+}
+
+model DadosBancarios {
+  id               String  @id @default(uuid())
+  bancoNome        String
+  bancoCodigo      String
+  agencia          String
+  conta            String
+  tipoConta        String
+  titularNome      String
+  chavePix         String?
+  titularDocumento String?
+  finalidade       String?
+  observacao       String?
+  ativo            Boolean @default(true)
+  Cliente          Cliente @relation(fields: [clienteId], references: [id])
+  clienteId        String
+  Usuario          Usuario @relation(fields: [usuarioId], references: [id])
+  usuarioId        String
+
+  criadoEm     DateTime  @default(now())
+  AtualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
+  credor       Credor?   @relation(fields: [credorId], references: [id])
+  credorId     String?
+
+  @@map("dados_bancarios")
+}
+
+model Endereco {
+  id           String       @id @default(uuid())
+  logradouro   String
+  numero       String?
+  complemento  String?
+  bairro       String
+  cidade       String
+  estado       String
+  cep          String?
+  pais         String       @default("Brasil")
+  tipo         TipoEndereco @default(PRINCIPAL)
+  entidadeTipo String       @map("entidade_tipo")
+  entidadeId   String       @map("entidade_id")
+  ativo        Boolean      @default(true)
+  Cliente      Cliente?     @relation(fields: [clienteId], references: [id])
+  clienteId    String
+  Usuario      Usuario      @relation(fields: [usuarioId], references: [id])
+  usuarioId    String
+  Credor       Credor?      @relation(fields: [credorId], references: [id])
+  credorId     String
+
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
+
+  @@index([entidadeTipo, entidadeId])
+  @@map("enderecos")
+}
+
+model DocumentoFiscal {
+  id          String   @id @default(uuid())
+  tipo        String
+  numero      String
+  serie       String?
+  chaveAcesso String?
+  dataEmissao DateTime
+  valor       Decimal
+  urlArquivo  String
+  observacoes String?
+  ativo       Boolean  @default(true)
+
+  credorId     String
+  Credor       Credor      @relation(fields: [credorId], references: [id])
+  empenhoId    String?
+  Empenho      Empenho?    @relation(fields: [empenhoId], references: [id])
+  liquidacaoId String?
+  Liquidacao   Liquidacao? @relation(fields: [liquidacaoId], references: [id])
+
+  pagamentos Pagamento[]
+
+  criadoEm     DateTime  @default(now())
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
 }
 
 //

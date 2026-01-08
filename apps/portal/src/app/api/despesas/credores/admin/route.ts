@@ -52,34 +52,12 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    // 🆕 2. Se não existir, cria
-    if (!pessoa) {
-      pessoa = await prisma.pessoa.create({
-        data: {
-          clienteId,
-          tipo: tipoPessoa,
-          nome,
-          documento: cpfCnpj,
-        },
-      });
-    }
-
-    // 🔗 3. Cria o credor apontando para pessoaId
-    const credor = await prisma.credor.create({
-      data: {
-        clienteId,
-        usuarioId,
-        pessoaId: pessoa.id,
-      },
-    });
+    return NextResponse.json({ sucesso: true, despesa }, { status: 201 });
+  } catch (err: unknown) {
+    const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
 
     return NextResponse.json(
-      { sucesso: true, data: credor },
-      { status: 201 }
-    );
-  } catch (err: any) {
-    return NextResponse.json(
-      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
+      { sucesso: false, erro: msgError },
       { status: 500 }
     );
   }
