@@ -764,6 +764,7 @@ model Liquidacao {
   atualizadoEm DateTime  @updatedAt
 
   documentoFiscal DocumentoFiscal[]
+  pagamentos      Pagamento[]
 
   @@index([clienteId])
   @@index([usuarioId])
@@ -871,6 +872,8 @@ model DocumentoFiscal {
   Empenho      Empenho?    @relation(fields: [empenhoId], references: [id])
   liquidacaoId String?
   Liquidacao   Liquidacao? @relation(fields: [liquidacaoId], references: [id])
+
+  pagamentos Pagamento[]
 
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
