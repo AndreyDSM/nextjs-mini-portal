@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
+import prisma from "@brportais/prisma";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
+import { EntidadeEndereco } from "@prisma/client";
 
 export async function GET(
   req: NextRequest,
@@ -13,13 +14,17 @@ export async function GET(
     const { clienteId } = tenant;
     const { id } = await context.params;
 
-    const orgao = await prisma.organizacionalOrgao.findFirst({
-      where: { id, clienteId },
+    const orgao = await prisma.orgao.findFirst({
+      where: {
+        id,
+        clienteId,
+        ativo: true,
+        excluidoEm: null,
+      },
       include: {
         gestorAtual: true,
         gestores: true,
         subOrgaos: true,
-        enderecos: true,
         telefones: true,
       },
     });
@@ -31,8 +36,24 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({ sucesso: true, orgao });
-  } catch (err: any) {
+    const enderecos = await prisma.endereco.findMany({
+      where: {
+        entidadeTipo: EntidadeEndereco.ORGAO,
+        entidadeId: orgao.id,
+        ativo: true,
+        excluidoEm: null,
+      },
+      orderBy: { criadoEm: "desc" },
+    });
+
+    return NextResponse.json({
+      sucesso: true,
+      orgao: {
+        ...orgao,
+        enderecos,
+      },
+    });
+  } catch (err) {
     console.error("ERRO PUBLIC ORGAO DETALHE:", err);
     return NextResponse.json(
       { sucesso: false, erro: "ERRO_DETALHAR_ORGAO" },

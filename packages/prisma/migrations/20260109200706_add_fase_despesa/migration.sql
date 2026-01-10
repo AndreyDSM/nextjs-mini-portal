@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `despesas_despesas` ADD COLUMN `fase` ENUM('EMPENHO', 'LIQUIDACAO', 'PAGAMENTO') NOT NULL DEFAULT 'EMPENHO';

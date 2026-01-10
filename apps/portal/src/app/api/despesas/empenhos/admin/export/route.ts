@@ -1,92 +1,80 @@
-import { getUserFromRequest } from "@/src/core/auth/getUserFromRequest";
-import { requireAdmin } from "@/src/core/auth/permissions";
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-import prisma from "@brportais/prisma";
-import { format } from "fast-csv";
 import { NextRequest, NextResponse } from "next/server";
-import { WriteStream } from "node:fs";
+import prisma from "@brportais/prisma";
+import { requireTenantAdmin } from "@/core/auth/permissions";
+import { format } from "fast-csv";
+import { PassThrough } from "stream";
 
+/**
+ * ============================
+ * GET — EXPORTAR EMPENHOS (CSV)
+ * ============================
+ */
 export async function GET(req: NextRequest) {
   try {
-    const adminUser = await requireAdmin();
-
-    if (adminUser instanceof NextResponse) {
-      return adminUser;
-    }
-
-    const tenant = await resolveTenant(req);
+    const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
+
     const { clienteId } = tenant;
 
-    const user = await getUserFromRequest();
-    const usuarioId = user?.usuarioId;
-
-    if (!usuarioId) {
-      return NextResponse.json(
-        { sucesso: false, erro: "Id do usuário não encontrado" },
-        { status: 404 }
-      );
-    }
-
     const csvStream = format({ headers: true });
+    const stream = new PassThrough();
 
-    const readable = new WriteStream({
-      write() {},
-    });
-
-    csvStream.pipe(readable);
+    csvStream.pipe(stream);
 
     (async () => {
       try {
-        const batchSize = 100;
+        const batchSize = 200;
+        let skip = 0;
 
-        for (let skip = 0; ; skip += batchSize) {
+        while (true) {
           const empenhos = await prisma.empenho.findMany({
             take: batchSize,
             skip,
+            where: {
+              clienteId,
+              excluidoEm: null,
+            },
+            orderBy: {
+              criadoEm: "asc",
+            },
             select: {
-              numero: true,
-              valorEmpenhado: true,
-              dataEmpenho: true,
+              numeroEmpenho: true,
               ano: true,
               descricao: true,
-            },
-            where: {
-              excluidoEm: null,
-              clienteId: clienteId,
+              valorEmpenhado: true,
+              dataEmpenho: true,
             },
           });
 
           if (empenhos.length === 0) break;
 
-          for (const empenho of empenhos) {
+          for (const e of empenhos) {
             csvStream.write({
-              numero: empenho.numero,
-              valor_empenhado: empenho.valorEmpenhado,
-              data_empenho: empenho.dataEmpenho,
-              ano: empenho.ano,
-              descricao: empenho.descricao,
+              numero: e.numeroEmpenho,
+              ano: e.ano,
+              descricao: e.descricao,
+              valor_empenhado: e.valorEmpenhado,
+              data_empenho: e.dataEmpenho,
             });
           }
+
+          skip += batchSize;
         }
 
         csvStream.end();
-      } catch (error) {
-        csvStream.destroy(error as Error);
+      } catch (err) {
+        csvStream.destroy(err as Error);
       }
     })();
 
-    const filename = "empenhos_csv";
-
-    return new Response(readable as never, {
+    return new Response(stream as never, {
       headers: {
-        "Content-Type": "text/csv",
-        "Content-Disposition": `attachment; filename="${filename}.csv"`,
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": `attachment; filename="empenhos.csv"`,
       },
     });
   } catch (err: unknown) {
-    const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
-
-    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
+    const msg = err instanceof Error ? err.message : "ERRO_INESPERADO";
+    return NextResponse.json({ sucesso: false, erro: msg }, { status: 500 });
   }
 }

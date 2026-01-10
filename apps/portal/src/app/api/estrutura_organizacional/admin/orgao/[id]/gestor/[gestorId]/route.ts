@@ -30,7 +30,7 @@ export async function DELETE(
       },
     });
 
-    await prisma.organizacionalOrgao.updateMany({
+    await prisma.orgao.updateMany({
       where: {
         id: orgaoId,
         gestorAtualId: gestorId,

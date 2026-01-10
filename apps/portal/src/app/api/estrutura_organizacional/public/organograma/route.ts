@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
     if (nome) where.nome = { contains: nome, };
     if (orgaoPaiId) where.orgaoPaiId = orgaoPaiId;
 
-    const orgaos = await prisma.organizacionalOrgao.findMany({
+    const orgaos = await prisma.orgao.findMany({
       where,
       include: { gestorAtual: true },
       orderBy: { nome: "asc" },
