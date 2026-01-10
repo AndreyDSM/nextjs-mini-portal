@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
+import { EntidadeEndereco } from "@prisma/client";
 
 export async function GET(req: NextRequest) {
   try {
@@ -18,42 +19,58 @@ export async function GET(req: NextRequest) {
       clienteId,
       ativo: true,
       excluidoEm: null,
+      ...(search && {
+        OR: [
+          { nome: { contains: search, mode: "insensitive" } },
+          { sigla: { contains: search, mode: "insensitive" } },
+        ],
+      }),
     };
-
-    if (search) {
-      where.OR = [
-        { nome: { contains: search,  } },
-        { sigla: { contains: search,  } },
-      ];
-    }
 
     const total = await prisma.orgao.count({ where });
 
     const orgaos = await prisma.orgao.findMany({
       where,
       include: {
-        gestorAtual: true, 
-        enderecos: {
-          take: 1,
-         
-        },
-        telefones: {
-        },
+        gestorAtual: true,
+        telefones: true,
       },
       orderBy: { nome: "asc" },
       skip: (page - 1) * limit,
       take: limit,
     });
 
-    const totalPages = Math.ceil(total / limit);
+    // 🔹 BUSCA ENDEREÇOS POLIMÓRFICOS
+    const orgaosComEndereco = await Promise.all(
+      orgaos.map(async (orgao) => {
+        const endereco = await prisma.endereco.findFirst({
+          where: {
+            entidadeTipo: EntidadeEndereco.ORGAO,
+            entidadeId: orgao.id,
+            ativo: true,
+            excluidoEm: null,
+          },
+          orderBy: { criadoEm: "desc" },
+        });
+
+        return {
+          ...orgao,
+          endereco,
+        };
+      })
+    );
 
     return NextResponse.json({
       sucesso: true,
-      orgaos,
-      pagination: { page, totalPages, total },
+      orgaos: orgaosComEndereco,
+      pagination: {
+        page,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
     });
-  } catch (err: any) {
-    console.error("ERRO PUBLIC ORGAOS COM GESTORES:", err);
+  } catch (err) {
+    console.error("ERRO PUBLIC ORGAOS:", err);
     return NextResponse.json(
       { sucesso: false, erro: "ERRO_LISTAR_ORGAOS" },
       { status: 500 }

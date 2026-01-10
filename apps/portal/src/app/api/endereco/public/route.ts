@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
+
 export async function GET(req: NextRequest) {
   try {
     const tenant = await resolvePublicTenant(req);
     if (tenant instanceof NextResponse) return tenant;
 
-    const { clienteId } = tenant;
-
-    const endereco = await prisma.enderecoOrgao.findUnique({
-      where: { clienteId },
+    const endereco = await prisma.endereco.findFirst({
+      where: {
+        entidadeTipo: "CLIENTE",
+        entidadeId: tenant.clienteId,
+        excluidoEm: null,
+        ativo: true,
+      },
       select: {
         logradouro: true,
         numero: true,
@@ -18,8 +22,8 @@ export async function GET(req: NextRequest) {
         cidade: true,
         estado: true,
         cep: true,
-        atualizadoEm: true
-      }
+        atualizadoEm: true,
+      },
     });
 
     return NextResponse.json(
@@ -27,7 +31,7 @@ export async function GET(req: NextRequest) {
       { status: 200 }
     );
   } catch (err: any) {
-    console.log("ERRO PUBLIC ENDERECO:", err);
+    console.error("ERRO PUBLIC ENDERECO:", err);
     return NextResponse.json(
       { sucesso: false, erro: err?.message ?? "ERRO_INESPERADO" },
       { status: 500 }

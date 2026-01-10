@@ -10,11 +10,18 @@ const schema = z.object({
   fonteRecurso: z.string().nullable().optional(),
 });
 
+/**
+ * ============================
+ * PUT — ATUALIZAR PAGAMENTO
+ * ============================
+ */
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await context.params;
+
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
@@ -22,7 +29,7 @@ export async function PUT(
 
     const result = await prisma.pagamento.updateMany({
       where: {
-        id: params.id,
+        id,
         clienteId: tenant.clienteId,
         excluidoEm: null,
       },
@@ -44,16 +51,25 @@ export async function PUT(
     );
   }
 }
+
+/**
+ * ============================
+ * DELETE — SOFT DELETE
+ * ============================
+ */
 export async function DELETE(
-    req: NextRequest,
-    { params }: { params: { id: string } }
-  ) {
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await context.params;
+
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
-  
+
     const result = await prisma.pagamento.updateMany({
       where: {
-        id: params.id,
+        id,
         clienteId: tenant.clienteId,
         excluidoEm: null,
       },
@@ -61,14 +77,19 @@ export async function DELETE(
         excluidoEm: new Date(),
       },
     });
-  
+
     if (result.count === 0) {
       return NextResponse.json(
         { sucesso: false, erro: "PAGAMENTO_NAO_ENCONTRADO" },
         { status: 404 }
       );
     }
-  
+
     return NextResponse.json({ sucesso: true });
+  } catch (err: any) {
+    return NextResponse.json(
+      { sucesso: false, erro: err.message },
+      { status: 500 }
+    );
   }
-  
+}
