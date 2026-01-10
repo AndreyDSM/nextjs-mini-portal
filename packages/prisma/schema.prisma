@@ -8,6 +8,27 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum ChamadoStatus {
+  ABERTO
+  EM_ATENDIMENTO
+  AGUARDANDO_CLIENTE
+  RESOLVIDO
+  FECHADO
+  CANCELADO
+}
+
+enum ChamadoPrioridade {
+  BAIXA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+enum ChamadoMensagemTipo {
+  PUBLICA
+  INTERNA
+}
+
 //
 // ===========================================================
 // ENUMS COMPARTILHADOS
@@ -1876,4 +1897,92 @@ model AlmoxarifadoRequisicaoItem {
   @@index([itemId])
   @@index([localId])
   @@map("almoxarifado_requisicao_item")
+}
+
+model Chamado {
+  id          String  @id @default(uuid())
+  clienteId   String
+  usuarioId   String
+  categoriaId String?
+
+  titulo    String
+  descricao String
+
+  status     ChamadoStatus     @default(ABERTO)
+  prioridade ChamadoPrioridade @default(MEDIA)
+
+  abertoEm     DateTime  @default(now())
+  fechadoEm    DateTime?
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
+
+  cliente   Cliente           @relation(fields: [clienteId], references: [id])
+  usuario   Usuario           @relation(fields: [usuarioId], references: [id])
+  categoria ChamadoCategoria? @relation(fields: [categoriaId], references: [id])
+
+  mensagens ChamadoMensagem[]
+  anexos    ChamadoAnexo[]
+
+  @@index([clienteId])
+  @@index([status])
+  @@index([prioridade])
+  @@map("chamados")
+}
+
+model ChamadoMensagem {
+  id        String  @id @default(uuid())
+  chamadoId String
+  usuarioId String?
+
+  tipo     ChamadoMensagemTipo
+  mensagem String
+
+  criadoEm DateTime @default(now())
+
+  chamado Chamado  @relation(fields: [chamadoId], references: [id])
+  usuario Usuario? @relation(fields: [usuarioId], references: [id])
+
+  anexos ChamadoAnexo[]
+
+  @@index([chamadoId])
+  @@index([tipo])
+  @@map("chamado_mensagens")
+}
+
+model ChamadoCategoria {
+  id        String @id @default(uuid())
+  clienteId String
+
+  nome      String
+  descricao String?
+  ativo     Boolean @default(true)
+
+  chamados Chamado[]
+
+  criadoEm DateTime @default(now())
+
+  @@unique([clienteId, nome])
+  @@index([clienteId])
+  @@map("chamado_categorias")
+}
+
+model ChamadoAnexo {
+  id         String  @id @default(uuid())
+  chamadoId  String
+  mensagemId String?
+
+  nomeArquivo String
+  url         String
+  tipoMime    String
+  tamanho     Int?
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  chamado  Chamado          @relation(fields: [chamadoId], references: [id])
+  mensagem ChamadoMensagem? @relation(fields: [mensagemId], references: [id])
+
+  @@index([chamadoId])
+  @@index([mensagemId])
+  @@map("chamado_anexos")
 }
