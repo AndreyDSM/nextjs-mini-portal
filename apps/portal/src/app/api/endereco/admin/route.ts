@@ -1,121 +1,118 @@
-// src/app/api/endereco/admin/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
 
+/**
+ * ============================
+ * SCHEMA
+ * ============================
+ */
 const schema = z.object({
-  logradouro: z.string().min(3, "Logradouro obrigatório"),
-  numero: z.string().min(1, "Número obrigatório"),
+  logradouro: z.string().min(3),
+  numero: z.string().optional(),
   complemento: z.string().optional(),
-  bairro: z.string().min(2, "Bairro obrigatório"),
-  cidade: z.string().min(2, "Cidade obrigatória"),
-  estado: z.string().min(2).max(2, "UF obrigatória"),
-  cep: z.string().min(8, "CEP obrigatório")
+  bairro: z.string().min(2),
+  cidade: z.string().min(2),
+  estado: z.string().length(2),
+  cep: z.string().min(8),
 });
 
-
-/* 📌 GET – retorna endereço existente */
+/**
+ * ============================
+ * GET — ENDEREÇO DO CLIENTE
+ * ============================
+ */
 export async function GET(req: NextRequest) {
-
-
   const tenant = await requireTenantAdmin(req);
   if (tenant instanceof NextResponse) return tenant;
 
-  const existente = await prisma.enderecoOrgao.findUnique({
-    where: { clienteId: tenant.clienteId },
+  const endereco = await prisma.endereco.findFirst({
+    where: {
+      entidadeTipo: "CLIENTE",
+      entidadeId: tenant.clienteId,
+      excluidoEm: null,
+    },
   });
 
-  return NextResponse.json({ sucesso: true, endereco: existente }, { status: 200 });
+  return NextResponse.json({ sucesso: true, endereco });
 }
 
-/* 📌 POST – cria novo endereço */
+/**
+ * ============================
+ * POST — CRIAR ENDEREÇO
+ * ============================
+ */
 export async function POST(req: NextRequest) {
-  try {
-   
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+  const tenant = await requireTenantAdmin(req);
+  if (tenant instanceof NextResponse) return tenant;
 
-    const body = await req.json();
-    const parsed = schema.safeParse(body);
+  const body = schema.parse(await req.json());
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { sucesso: false, erro: parsed.error.issues[0].message },
-        { status: 400 }
-      );
-    }
+  const existente = await prisma.endereco.findFirst({
+    where: {
+      entidadeTipo: "CLIENTE",
+      entidadeId: tenant.clienteId,
+      excluidoEm: null,
+    },
+  });
 
-    const existente = await prisma.enderecoOrgao.findUnique({
-      where: { clienteId },
-    });
-
-    if (existente) {
-      return NextResponse.json(
-        { sucesso: false, erro: "Endereço já existe. Use PUT para editar." },
-        { status: 400 }
-      );
-    }
-
-    const user = await getUserFromRequest();
-
-    const novo = await prisma.enderecoOrgao.create({
-      data: {
-        ...parsed.data,
-        clienteId,
-        usuarioId: user!.usuarioId,
-      },
-    });
-
-    return NextResponse.json({ sucesso: true, endereco: novo }, { status: 201 });
-  } catch (err: any) {
+  if (existente) {
     return NextResponse.json(
-      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
-      { status: 500 }
+      { sucesso: false, erro: "ENDERECO_JA_EXISTE" },
+      { status: 409 }
     );
   }
+
+  const user = await getUserFromRequest();
+  if (!user?.usuarioId) {
+    return NextResponse.json(
+      { sucesso: false, erro: "USUARIO_NAO_IDENTIFICADO" },
+      { status: 401 }
+    );
+  }
+
+  const endereco = await prisma.endereco.create({
+    data: {
+      ...body,
+      entidadeTipo: "CLIENTE",
+      entidadeId: tenant.clienteId,
+    },
+  });
+
+  return NextResponse.json(
+    { sucesso: true, endereco },
+    { status: 201 }
+  );
 }
 
-/* 📌 PUT – atualiza endereço */
+/**
+ * ============================
+ * PUT — ATUALIZAR ENDEREÇO
+ * ============================
+ */
 export async function PUT(req: NextRequest) {
-  try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+  const tenant = await requireTenantAdmin(req);
+  if (tenant instanceof NextResponse) return tenant;
 
-    const body = await req.json();
-    const parsed = schema.safeParse(body);
+  const body = schema.parse(await req.json());
 
-    if (!parsed.success) {
-      return NextResponse.json(
-        { sucesso: false, erro: parsed.error.issues[0].message },
-        { status: 400 }
-      );
-    }
+  const result = await prisma.endereco.updateMany({
+    where: {
+      entidadeTipo: "CLIENTE",
+      entidadeId: tenant.clienteId,
+      excluidoEm: null,
+    },
+    data: body,
+  });
 
-    const existente = await prisma.enderecoOrgao.findUnique({
-      where: { clienteId },
-    });
-
-    if (!existente) {
-      return NextResponse.json(
-        { sucesso: false, erro: "Nenhum endereço encontrado para editar." },
-        { status: 404 }
-      );
-    }
-
-    const atualizado = await prisma.enderecoOrgao.update({
-      where: { clienteId },
-      data: parsed.data,
-    });
-
-    return NextResponse.json({ sucesso: true, endereco: atualizado });
-  } catch (err: any) {
+  if (result.count === 0) {
     return NextResponse.json(
-      { sucesso: false, erro: err.message ?? "ERRO_INESPERADO" },
-      { status: 500 }
+      { sucesso: false, erro: "ENDERECO_NAO_ENCONTRADO" },
+      { status: 404 }
     );
   }
+
+  return NextResponse.json({ sucesso: true });
 }
