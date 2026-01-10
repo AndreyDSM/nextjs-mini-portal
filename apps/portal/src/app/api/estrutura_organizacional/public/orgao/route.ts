@@ -27,8 +27,8 @@ export async function GET(req: NextRequest) {
     if (tipo) where.tipo = tipo;
 
     const [total, orgaos] = await Promise.all([
-      prisma.organizacionalOrgao.count({ where }),
-      prisma.organizacionalOrgao.findMany({
+      prisma.orgao.count({ where }),
+      prisma.orgao.findMany({
         where,
         include: {
           gestorAtual: true,

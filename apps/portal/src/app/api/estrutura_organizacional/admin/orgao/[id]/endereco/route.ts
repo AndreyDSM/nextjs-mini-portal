@@ -22,7 +22,7 @@ export async function GET(req: NextRequest, context: { params: Promise<{ id: str
 
     const { id } = await context.params;
 
-    const enderecos = await prisma.organizacionalEndereco.findMany({
+    const enderecos = await prisma.endereco.findMany({
       where: {
         orgaoId: id,
         ativo: true,
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ id: st
 
     const data = schema.parse(await req.json());
 
-    const endereco = await prisma.organizacionalEndereco.create({
+    const endereco = await prisma.endereco.create({
       data: {
         orgaoId: id,
         clienteId,

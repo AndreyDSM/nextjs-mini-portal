@@ -27,9 +27,9 @@ export async function GET(req: NextRequest) {
       ];
     }
 
-    const total = await prisma.organizacionalOrgao.count({ where });
+    const total = await prisma.orgao.count({ where });
 
-    const orgaos = await prisma.organizacionalOrgao.findMany({
+    const orgaos = await prisma.orgao.findMany({
       where,
       include: {
         gestorAtual: true, 

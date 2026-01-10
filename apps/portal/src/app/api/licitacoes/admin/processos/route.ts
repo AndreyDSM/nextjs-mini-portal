@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const orgao = await prisma.organizacionalOrgao.findFirst({
+    const orgao = await prisma.orgao.findFirst({
       where: {
         id: orgaoId,
         clienteId,

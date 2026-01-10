@@ -38,7 +38,7 @@ export async function PATCH(
     }
 
     // ⚠️ Verifica se o gestor já é gestor atual de outro órgão
-    const orgaoAtual = await prisma.organizacionalOrgao.findFirst({
+    const orgaoAtual = await prisma.orgao.findFirst({
       where: {
         gestorAtualId: gestorId,
         ativo: true,
@@ -55,7 +55,7 @@ export async function PATCH(
     }
 
     // 🔁 Atualiza gestor atual do órgão
-    await prisma.organizacionalOrgao.update({
+    await prisma.orgao.update({
       where: { id: orgaoId },
       data: {
         gestorAtualId: gestorId,

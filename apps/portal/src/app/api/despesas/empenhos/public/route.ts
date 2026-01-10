@@ -1,66 +1,101 @@
-import { resolveTenant } from "@/src/core/tenants/resolveTenant";
-import prisma from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
+import prisma from "@brportais/prisma";
+import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
 
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await resolveTenant(req);
+    const tenant = await resolvePublicTenant(req);
     if (tenant instanceof NextResponse) return tenant;
+
     const { clienteId } = tenant;
+    const url = new URL(req.url);
 
-    const { searchParams } = req.nextUrl;
-    const pagina = Number(searchParams.get("pagina")) || 1;
-    const limite = Number(searchParams.get("limite")) || 25;
-    const ano = Number(searchParams.get("ano"));
-    const credorId = searchParams.get("credorId");
-    const dataInicial = searchParams.get("dataInicial");
-    const dataFinal = searchParams.get("dataFinal");
-    const valorMax = Number(searchParams.get("valorMax"));
-    const valorMin = Number(searchParams.get("valorMin"));
-    const texto = searchParams.get("texto") || "";
-    const skip = (pagina - 1) * limite;
+    const page = parseInt(url.searchParams.get("page") || "1");
+    const limit = parseInt(url.searchParams.get("limit") || "20");
+    const skip = (page - 1) * limit;
 
-    const [despesas, total] = await prisma.$transaction([
+    const ano = url.searchParams.get("ano");
+    const credorId = url.searchParams.get("credorId");
+    const texto = url.searchParams.get("texto");
+    const dataInicial = url.searchParams.get("dataInicial");
+    const dataFinal = url.searchParams.get("dataFinal");
+    const valorMin = url.searchParams.get("valorMin");
+    const valorMax = url.searchParams.get("valorMax");
+
+    const where: any = {
+      clienteId,
+      excluidoEm: null,
+    };
+
+    if (ano) where.ano = Number(ano);
+    if (credorId) where.credorId = credorId;
+
+    if (texto) {
+      where.OR = [
+        { numeroEmpenho: { contains: texto } },
+        { descricao: { contains: texto } },
+      ];
+    }
+
+    if (dataInicial && dataFinal) {
+      where.dataEmpenho = {
+        gte: new Date(dataInicial),
+        lte: new Date(dataFinal),
+      };
+    }
+
+    if (valorMin && valorMax) {
+      where.valorEmpenhado = {
+        gte: Number(valorMin),
+        lte: Number(valorMax),
+      };
+    }
+
+    const [empenhos, total] = await prisma.$transaction([
       prisma.empenho.findMany({
+        where,
+        orderBy: { dataEmpenho: "desc" },
         skip,
-        take: limite,
-        where: {
-          OR: [{ numero: { contains: texto } }, { descricao: { contains: texto } }],
-          ...(ano && { ano }),
-          ...(credorId && { credorId }),
-          ...(dataInicial &&
-            dataFinal && {
-              criadoEm: {
-                gte: new Date(dataInicial),
-                lte: new Date(dataFinal),
+        take: limit,
+        select: {
+          id: true,
+          ano: true,
+          numeroEmpenho: true,
+          descricao: true,
+          valorEmpenhado: true,
+          saldoEmpenho: true,
+          dataEmpenho: true,
+          Credor: {
+            select: {
+              pessoa: {
+                select: {
+                  nome: true,
+                  nomeFantasia: true,
+                  documento: true,
+                },
               },
-            }),
-          ...(valorMin &&
-            valorMax && {
-              valorEmpenhado: {
-                gte: valorMin,
-                lte: valorMax,
-              },
-            }),
-          clienteId: clienteId,
+            },
+          },
         },
       }),
-      prisma.empenho.count({
-        where: { clienteId },
-      }),
+      prisma.empenho.count({ where }),
     ]);
 
     return NextResponse.json({
       sucesso: true,
-      despesas,
-      pagina,
-      limite,
-      total,
-      totalPages: Math.ceil(total / limite),
+      data: empenhos,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit),
+      },
     });
-  } catch (err: unknown) {
-    const msgError = err instanceof Error ? err.message : "ERRO_INESPERADO";
-
-    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
+  } catch (err) {
+    console.error("ERRO PUBLIC EMPENHOS:", err);
+    return NextResponse.json(
+      { sucesso: false, erro: "ERRO_LISTAR_EMPENHOS" },
+      { status: 500 }
+    );
   }
 }

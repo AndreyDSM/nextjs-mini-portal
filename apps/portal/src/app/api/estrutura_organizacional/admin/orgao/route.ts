@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import { z } from "zod";
-import { normalizeTelefone } from "@/core/utils/utils";
 import { requireTenantAdmin } from "@/core/auth/permissions";
+import { normalizeTelefone } from "@/core/utils/utils";
 
-
+/**
+ * =====================================================
+ * SCHEMA
+ * =====================================================
+ */
 const schemaCriarOrgao = z.object({
   nome: z.string().min(3),
   sigla: z.string().optional().or(z.literal("")),
@@ -32,7 +36,6 @@ const schemaCriarOrgao = z.object({
         cidade: z.string().min(2),
         estado: z.string().min(2),
         cep: z.string().optional(),
-        referencia: z.string().optional(),
       })
     )
     .optional(),
@@ -47,15 +50,17 @@ const schemaCriarOrgao = z.object({
     .optional(),
 });
 
-
+/**
+ * =====================================================
+ * GET — LISTAR ÓRGÃOS
+ * =====================================================
+ */
 export async function GET(req: NextRequest) {
   try {
- 
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId } = tenant;
-
     const { searchParams } = new URL(req.url);
 
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
@@ -69,9 +74,9 @@ export async function GET(req: NextRequest) {
     };
 
     const [total, orgaos] = await Promise.all([
-      prisma.organizacionalOrgao.count({ where }),
+      prisma.orgao.count({ where }),
 
-      prisma.organizacionalOrgao.findMany({
+      prisma.orgao.findMany({
         where,
         include: {
           gestorAtual: true,
@@ -81,20 +86,43 @@ export async function GET(req: NextRequest) {
               excluidoEm: null,
             },
           },
-          enderecos: true,
-          telefones: true, 
+          telefones: {
+            where: {
+              ativo: true,
+              excluidoEm: null,
+            },
+          },
         },
-        orderBy: {
-          nome: "asc",
-        },
+        orderBy: { nome: "asc" },
         skip,
         take: limit,
       }),
     ]);
 
+    /**
+     * 🔹 Carrega endereços (modelo polimórfico)
+     */
+    const orgaosComEnderecos = await Promise.all(
+      orgaos.map(async (orgao) => {
+        const enderecos = await prisma.endereco.findMany({
+          where: {
+            entidadeTipo: "ORGAO",
+            entidadeId: orgao.id,
+            ativo: true,
+            excluidoEm: null,
+          },
+        });
+
+        return {
+          ...orgao,
+          enderecos,
+        };
+      })
+    );
+
     return NextResponse.json({
       sucesso: true,
-      data: orgaos,
+      data: orgaosComEnderecos,
       pagination: {
         page,
         limit,
@@ -102,78 +130,88 @@ export async function GET(req: NextRequest) {
         totalPages: Math.ceil(total / limit),
       },
     });
-  } catch (err: any) {
+  } catch (err) {
+    console.error(err);
     return NextResponse.json(
-      {
-        sucesso: false,
-        erro: "Erro ao listar órgãos",
-      },
+      { sucesso: false, erro: "Erro ao listar órgãos" },
       { status: 500 }
     );
   }
 }
 
-
+/**
+ * =====================================================
+ * POST — CRIAR ÓRGÃO
+ * =====================================================
+ */
 export async function POST(req: NextRequest) {
   try {
-
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
     const { clienteId, usuarioId } = tenant;
-    const body = await req.json();
-    const data = schemaCriarOrgao.parse(body);
+    const body = schemaCriarOrgao.parse(await req.json());
 
-    const result = await prisma.$transaction(async (tx) => {
-      const orgao = await tx.organizacionalOrgao.create({
+    const orgao = await prisma.$transaction(async (tx) => {
+      /**
+       * 🔹 Cria órgão
+       */
+      const novoOrgao = await tx.orgao.create({
         data: {
           clienteId,
           usuarioId,
-          nome: data.nome.trim(),
-          sigla: data.sigla?.trim() || null,
-          descricao: data.descricao,
-          competencias: data.competencias,
-          baseLegal: data.baseLegal,
-          tipo: data.tipo,
-          orgaoPaiId: data.orgaoPaiId ?? null,
+          nome: body.nome.trim(),
+          sigla: body.sigla?.trim() || null,
+          descricao: body.descricao,
+          competencias: body.competencias,
+          baseLegal: body.baseLegal,
+          tipo: body.tipo,
+          orgaoPaiId: body.orgaoPaiId ?? null,
         },
       });
 
-      if (data.enderecos?.length) {
-        await tx.organizacionalEndereco.createMany({
-          data: data.enderecos.map((end) => ({
-            clienteId,
-            usuarioId,
-            orgaoId: orgao.id,
+      /**
+       * 🔹 Endereços (polimórfico)
+       */
+      if (body.enderecos?.length) {
+        await tx.endereco.createMany({
+          data: body.enderecos.map((end) => ({
+            entidadeTipo: "ORGAO",
+            entidadeId: novoOrgao.id,
+
             logradouro: end.logradouro,
-            numero: end.numero,
-            complemento: end.complemento,
+            numero: end.numero ?? null,
+            complemento: end.complemento ?? null,
             bairro: end.bairro,
             cidade: end.cidade,
             estado: end.estado,
-            cep: end.cep,
-            referencia: end.referencia,
+            cep: end.cep ?? null,
           })),
         });
       }
 
-      if (data.telefones?.length) {
+      /**
+       * 🔹 Telefones
+       */
+      if (body.telefones?.length) {
         await tx.organizacionalTelefone.createMany({
-          data: data.telefones.map((tel) => ({
+          data: body.telefones.map((tel) => ({
             clienteId,
             usuarioId,
-            orgaoId: orgao.id,
+            orgaoId: novoOrgao.id,
             telefone: normalizeTelefone(tel.telefone),
             tipo: tel.tipo,
           })),
         });
       }
 
-      return orgao;
+      return novoOrgao;
     });
 
-    return NextResponse.json({ sucesso: true, data: result });
+    return NextResponse.json({ sucesso: true, data: orgao });
   } catch (err: any) {
+    console.error(err);
+
     if (err.name === "ZodError") {
       return NextResponse.json(
         { sucesso: false, erro: err.errors[0].message },

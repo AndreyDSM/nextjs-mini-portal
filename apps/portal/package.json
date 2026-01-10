@@ -17,6 +17,7 @@
     "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
     "csv-parse": "^6.1.0",
+    "fast-csv": "^5.0.5",
     "imask": "^7.6.1",
     "json2csv": "6.0.0-alpha.2",
     "next": "^16.1.1",
