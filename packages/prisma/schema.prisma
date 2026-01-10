@@ -8,7 +8,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ChamadoStatus {
+enum TicketStatus {
   ABERTO
   EM_ATENDIMENTO
   AGUARDANDO_CLIENTE
@@ -17,16 +17,19 @@ enum ChamadoStatus {
   CANCELADO
 }
 
-enum ChamadoPrioridade {
+enum TicketPrioridade {
   BAIXA
   MEDIA
   ALTA
   CRITICA
 }
 
-enum ChamadoMensagemTipo {
-  PUBLICA
-  INTERNA
+enum TicketTipo {
+  SUPORTE
+  BUG
+  MELHORIA
+  FINANCEIRO
+  OUTRO
 }
 
 //
@@ -147,6 +150,9 @@ model Usuario {
   almoxarifadoRequisicoes AlmoxarifadoRequisicao[]
   dadosBancarios          DadosBancarios[]
 
+  chamadoMensagem TicketMensagem[]
+  chamados        Ticket[]
+
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
   @@index([clienteId])
@@ -178,6 +184,7 @@ model Cliente {
   despesas Despesa[] @relation("ClienteDespesas")
 
   dadosBancarios DadosBancarios[]
+  chamados       Ticket[]
 
   @@map("clientes")
 }
@@ -874,7 +881,7 @@ model Empenho {
 }
 
 model Liquidacao {
-  id String @id @default(uuid())
+  id               String  @id @default(uuid())
   numeroLiquidacao String?
 
   empenhoId String
@@ -1899,29 +1906,32 @@ model AlmoxarifadoRequisicaoItem {
   @@map("almoxarifado_requisicao_item")
 }
 
-model Chamado {
-  id          String  @id @default(uuid())
-  clienteId   String
-  usuarioId   String
-  categoriaId String?
+model Ticket {
+  id            String  @id @default(uuid())
+  clienteId     String
+  usuarioId     String
+  responsavelId String?
+  categoriaId   String?
 
   titulo    String
   descricao String
 
-  status     ChamadoStatus     @default(ABERTO)
-  prioridade ChamadoPrioridade @default(MEDIA)
+  status     TicketStatus     @default(ABERTO)
+  prioridade TicketPrioridade @default(MEDIA)
+  tipo       TicketTipo
 
-  abertoEm     DateTime  @default(now())
+  criadoEm     DateTime  @default(now())
   fechadoEm    DateTime?
+  resolvidoEm  DateTime?
   atualizadoEm DateTime  @updatedAt
   excluidoEm   DateTime?
 
-  cliente   Cliente           @relation(fields: [clienteId], references: [id])
-  usuario   Usuario           @relation(fields: [usuarioId], references: [id])
-  categoria ChamadoCategoria? @relation(fields: [categoriaId], references: [id])
+  cliente Cliente @relation(fields: [clienteId], references: [id])
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
 
-  mensagens ChamadoMensagem[]
-  anexos    ChamadoAnexo[]
+  mensagens  TicketMensagem[]
+  anexos     TicketAnexo[]
+  ticketSLAs TicketSLA[]
 
   @@index([clienteId])
   @@index([status])
@@ -1929,46 +1939,27 @@ model Chamado {
   @@map("chamados")
 }
 
-model ChamadoMensagem {
+model TicketMensagem {
   id        String  @id @default(uuid())
-  chamadoId String
+  ticketId  String
   usuarioId String?
-
-  tipo     ChamadoMensagemTipo
-  mensagem String
+  mensagem  String
+  interno   Boolean @default(false)
 
   criadoEm DateTime @default(now())
 
-  chamado Chamado  @relation(fields: [chamadoId], references: [id])
+  ticket  Ticket   @relation(fields: [ticketId], references: [id])
   usuario Usuario? @relation(fields: [usuarioId], references: [id])
 
-  anexos ChamadoAnexo[]
+  anexos TicketAnexo[]
 
-  @@index([chamadoId])
-  @@index([tipo])
+  @@index([ticketId])
   @@map("chamado_mensagens")
 }
 
-model ChamadoCategoria {
-  id        String @id @default(uuid())
-  clienteId String
-
-  nome      String
-  descricao String?
-  ativo     Boolean @default(true)
-
-  chamados Chamado[]
-
-  criadoEm DateTime @default(now())
-
-  @@unique([clienteId, nome])
-  @@index([clienteId])
-  @@map("chamado_categorias")
-}
-
-model ChamadoAnexo {
+model TicketAnexo {
   id         String  @id @default(uuid())
-  chamadoId  String
+  ticketId   String
   mensagemId String?
 
   nomeArquivo String
@@ -1979,10 +1970,22 @@ model ChamadoAnexo {
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
-  chamado  Chamado          @relation(fields: [chamadoId], references: [id])
-  mensagem ChamadoMensagem? @relation(fields: [mensagemId], references: [id])
+  ticket   Ticket          @relation(fields: [ticketId], references: [id])
+  mensagem TicketMensagem? @relation(fields: [mensagemId], references: [id])
 
-  @@index([chamadoId])
+  @@index([ticketId])
   @@index([mensagemId])
   @@map("chamado_anexos")
+}
+
+model TicketSLA {
+  id           String           @id @default(uuid())
+  ticketId     String
+  prioridade   TicketPrioridade
+  prazoHoras   Int
+  iniciadoEm   DateTime
+  vencimentoEm DateTime
+  cumprido     Boolean          @default(false)
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
 }
