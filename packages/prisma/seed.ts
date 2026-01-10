@@ -45,7 +45,7 @@ async function main() {
   console.log("✔ SUPERADMIN criado:", superadmin.email);
   console.log("🎉 Seed finalizado com sucesso!");
 
-  const modulos = ["DESPESAS", "LICITACOES", "ESIC", "OUVIDORIA", "PORTAL", "FAQ"];
+  const modulos = ["DESPESAS", "LICITACOES", "ESIC", "OUVIDORIA", "PORTAL", "FAQ", "ALMOXARIFADO", "LICITACOES_CONTRATOS", "SERVIDORES_REMUNERACAO"];
 
   for (const modulo of modulos) {
     await prisma.modulo.upsert({

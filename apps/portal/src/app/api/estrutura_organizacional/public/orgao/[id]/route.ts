@@ -13,7 +13,7 @@ export async function GET(
     const { clienteId } = tenant;
     const { id } = await context.params;
 
-    const orgao = await prisma.organizacionalOrgao.findFirst({
+    const orgao = await prisma.orgao.findFirst({
       where: { id, clienteId },
       include: {
         gestorAtual: true,

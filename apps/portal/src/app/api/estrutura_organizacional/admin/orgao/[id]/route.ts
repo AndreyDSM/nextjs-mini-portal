@@ -46,7 +46,7 @@ export async function GET(
 
     const { id } = await context.params;
 
-    const orgao = await prisma.organizacionalOrgao.findFirst({
+    const orgao = await prisma.orgao.findFirst({
       where: {
         clienteId,
         ativo: true,
@@ -91,7 +91,7 @@ export async function PUT(
     // Inicia a transação para garantir atomicidade
     const result = await prisma.$transaction(async (tx) => {
       // 1. Atualizar o órgão
-      const orgao = await tx.organizacionalOrgao.update({
+      const orgao = await tx.orgao.update({
         where: { id },
         data: {
           usuarioId,
@@ -107,11 +107,11 @@ export async function PUT(
 
       const enderecosAtuais = data.enderecos ?? [];
       if (enderecosAtuais.length > 0) {
-        await tx.organizacionalEndereco.deleteMany({
+        await tx.endereco.deleteMany({
           where: { orgaoId: id },
         });
 
-        await tx.organizacionalEndereco.createMany({
+        await tx.endereco.createMany({
           data: enderecosAtuais.map((end) => ({
             clienteId,
             usuarioId,
@@ -168,7 +168,7 @@ export async function DELETE(
     const { clienteId } = tenant;
     const { id: orgaoId } = await context.params;
 
-    const orgao = await prisma.organizacionalOrgao.findFirst({
+    const orgao = await prisma.orgao.findFirst({
       where: {
         id: orgaoId,
         clienteId,
@@ -203,7 +203,7 @@ export async function DELETE(
           },
         });
 
-        await tx.organizacionalOrgao.update({
+        await tx.orgao.update({
           where: { id: orgaoId },
           data: {
             gestorAtualId: null,
@@ -212,7 +212,7 @@ export async function DELETE(
       }
 
       // 2️⃣ EXCLUIR ENDEREÇOS
-      await tx.organizacionalEndereco.deleteMany({
+      await tx.endereco.deleteMany({
         where: { orgaoId },
       });
 
@@ -222,7 +222,7 @@ export async function DELETE(
       });
 
       // 4️⃣ SOFT DELETE DO ÓRGÃO
-      await tx.organizacionalOrgao.update({
+      await tx.orgao.update({
         where: { id: orgaoId },
         data: {
           ativo: false,
