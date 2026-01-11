@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 export async function GET(req: NextRequest) {
 
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const { searchParams } = new URL(req.url);
   const tipo = searchParams.get("tipo") || undefined;
@@ -16,7 +22,7 @@ export async function GET(req: NextRequest) {
   const skip = (pagina - 1) * limite;
 
   const where = {
-    clienteId: tenant.clienteId,
+    clienteId: clienteId,
     tipo: tipo as any,
     status: status as any,
   };

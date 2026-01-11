@@ -4,6 +4,8 @@ import { requireTenantAdmin } from "@/core/auth/permissions";
 import { TipoVinculo } from "@brportais/prisma";
 
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const updateSchema = z.object({
     cargoId: z.string().uuid(),
@@ -17,11 +19,14 @@ export async function GET(
   context: { params: Promise<{ servidorId: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { servidorId } = await context.params;
-    const { clienteId } = tenant;
 
     const servidor = await prisma.servidor.findFirst({
       where: {
@@ -72,11 +77,14 @@ export async function PUT(
   context: { params: Promise<{ servidorId: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId, usuarioId } = auth; 
 
     const { servidorId } = await context.params;
-    const { clienteId, usuarioId } = tenant;
 
     const body = updateSchema.parse(await req.json());
 

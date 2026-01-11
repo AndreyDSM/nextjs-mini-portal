@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schema = z.object({
   tipo: z.string().optional(),
@@ -15,15 +17,19 @@ const schema = z.object({
 
 export async function POST(req: NextRequest) {
 
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const data = schema.parse(await req.json());
 
   const skip = (data.pagina - 1) * data.limite;
 
   const where = {
-    clienteId: tenant.clienteId,
+    clienteId: clienteId,
     tipo: data.tipo ? (data.tipo as any) : undefined,
     status: data.status ? (data.status as any) : undefined,
     protocolo: data.protocolo || undefined,

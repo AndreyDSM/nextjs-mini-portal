@@ -1,3 +1,5 @@
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import {prisma} from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
@@ -12,11 +14,14 @@ export async function PATCH(
   context: { params: Promise<{ servidorId: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { servidorId } = await context.params;
-    const { clienteId } = tenant;
 
     const body = statusSchema.parse(await req.json());
 

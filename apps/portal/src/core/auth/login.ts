@@ -1,12 +1,12 @@
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import bcrypt from "bcryptjs";
 import { gerarToken } from "@/core/lib/jwt";
 
 /**
  * LOGIN SERVICE
- * - Seguro
  * - Multi-tenant
- * - LGPD compliant
+ * - RBAC por módulo
+ * - SUPERADMIN fora do tenant
  */
 export async function loginService(
   email: string,
@@ -15,10 +15,10 @@ export async function loginService(
 ) {
   /**
    * =====================================================
-   * 1) LOGIN SUPERADMIN (fora do tenant)
+   * 1️⃣ LOGIN SUPERADMIN (fora do tenant)
    * =====================================================
    */
-  const usuarioSuper = await prisma.usuario.findFirst({
+  const superadmin = await prisma.usuario.findFirst({
     where: {
       email,
       perfil: "SUPERADMIN",
@@ -26,15 +26,15 @@ export async function loginService(
     select: {
       id: true,
       nome: true,
-      perfil: true,
       senhaHash: true,
+      perfil: true,
     },
   });
 
-  if (usuarioSuper) {
+  if (superadmin) {
     const senhaOk = await bcrypt.compare(
       senha,
-      usuarioSuper.senhaHash ?? ""
+      superadmin.senhaHash ?? ""
     );
 
     if (!senhaOk) {
@@ -42,20 +42,20 @@ export async function loginService(
     }
 
     const token = gerarToken({
-      sub: usuarioSuper.id,
+      sub: superadmin.id,
       perfil: "SUPERADMIN",
       clienteId: null,
-      modulos: ["ADMIN"],
+      modulos: [],
     });
 
     return {
       sucesso: true,
       usuario: {
-        id: usuarioSuper.id,
-        nome: usuarioSuper.nome,
+        id: superadmin.id,
+        nome: superadmin.nome,
         perfil: "SUPERADMIN",
         clienteId: null,
-        modulos: ["ADMIN"],
+        modulos: [],
       },
       token,
     };
@@ -63,13 +63,13 @@ export async function loginService(
 
   /**
    * =====================================================
-   * 2) LOGIN NORMAL (multi-tenant obrigatório)
+   * 2️⃣ LOGIN NORMAL (tenant obrigatório)
    * =====================================================
    */
   if (!clienteId) {
     return {
       sucesso: false,
-      mensagem: "Cliente não identificado (multi-tenant).",
+      mensagem: "Cliente não identificado (multi-tenant obrigatório).",
     };
   }
 
@@ -84,17 +84,6 @@ export async function loginService(
       perfil: true,
       clienteId: true,
       senhaHash: true,
-      cliente: {
-        select: {
-          modulos: {
-            select: {
-              modulo: {
-                select: { nome: true },
-              },
-            },
-          },
-        },
-      },
     },
   });
 
@@ -102,18 +91,59 @@ export async function loginService(
     return { sucesso: false, mensagem: "Credenciais inválidas." };
   }
 
-  const senhaValida = await bcrypt.compare(senha, usuario.senhaHash);
+  const senhaValida = await bcrypt.compare(
+    senha,
+    usuario.senhaHash
+  );
 
   if (!senhaValida) {
     return { sucesso: false, mensagem: "Credenciais inválidas." };
   }
 
-  const modulos =
-    usuario.cliente?.modulos.map((m) => m.modulo.nome) ?? [];
+  /**
+   * =====================================================
+   * 3️⃣ Buscar permissões reais do usuário (RBAC)
+   * =====================================================
+   */
+  const permissoes = await prisma.usuarioModuloPerfil.findMany({
+    where: {
+      usuarioId: usuario.id,
+    },
+    select: {
+      modulo: {
+        select: {
+          codigo: true,
+          nome: true,
+        },
+      },
+      perfil: {
+        select: {
+          codigo: true,
+          nome: true,
+        },
+      },
+    },
+  });
 
+  /**
+   * Exemplo de saída:
+   * [
+   *   { modulo: { codigo: "ALMOXARIFADO" }, perfil: { codigo: "ALMOXARIFE" } }
+   * ]
+   */
+  const modulos = permissoes.map((p) => ({
+    modulo: p.modulo.codigo,
+    perfil: p.perfil.codigo,
+  }));
+
+  /**
+   * =====================================================
+   * 4️⃣ Gerar token JWT
+   * =====================================================
+   */
   const token = gerarToken({
     sub: usuario.id,
-    perfil: usuario.perfil,
+    perfil: usuario.perfil, // ADMIN | USUARIO
     clienteId: usuario.clienteId,
     modulos,
   });

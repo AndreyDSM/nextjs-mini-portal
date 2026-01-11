@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma, OrganizacionalTipo } from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schemaUpdate = z.object({
   nome: z.string().optional(),
@@ -38,15 +40,19 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { id } = await context.params;
 
     const orgao = await prisma.orgao.findFirst({
       where: {
         id,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
         ativo: true,
         excluidoEm: null,
       },
@@ -94,11 +100,12 @@ export async function PUT(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
-
-  // ✅ DECLARAÇÃO CORRETA
-  const { clienteId, usuarioId } = tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId, usuarioId } = auth; 
 
   const { id } = await context.params;
   const body = schemaUpdate.parse(await req.json());
@@ -114,8 +121,8 @@ export async function PUT(
 
       await tx.organizacionalTelefone.createMany({
         data: body.telefones.map((t) => ({
-          clienteId,                 // ✅ agora existe
-          usuarioId: usuarioId ?? null, // ✅ agora existe
+          clienteId,
+          usuarioId: usuarioId ?? null,
           orgaoId: id,
           telefone: t.telefone,
           tipo: t.tipo ?? null,

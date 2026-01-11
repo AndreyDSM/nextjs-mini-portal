@@ -1,13 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
+import { guard } from "@/core/auth/guards";
+import {
+  GLOBAL_ROLES,
+  MODULE_PERMISSIONS,
+} from "@/core/auth/perfisAcesso";
 
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
 
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
+    });
+
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
     const { searchParams } = new URL(req.url);
 
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
@@ -25,14 +35,18 @@ export async function GET(req: NextRequest) {
       ...(itemId && { itemId }),
       ...(localId && { localId }),
       ...(tipo && { tipo }),
-      ...(dataInicio && dataFim && {
-        dataMovimento: {
-          gte: new Date(dataInicio),
-          lte: new Date(dataFim),
-        },
-      }),
+      ...(dataInicio &&
+        dataFim && {
+          dataMovimento: {
+            gte: new Date(dataInicio),
+            lte: new Date(dataFim),
+          },
+        }),
     };
 
+    /**
+     * 📊 Consulta
+     */
     const [total, movimentos] = await Promise.all([
       prisma.almoxarifadoMovimento.count({ where }),
       prisma.almoxarifadoMovimento.findMany({
@@ -40,7 +54,9 @@ export async function GET(req: NextRequest) {
         include: {
           item: true,
           local: true,
-          usuario: { select: { id: true, nome: true } },
+          usuario: {
+            select: { id: true, nome: true },
+          },
         },
         orderBy: { dataMovimento: "desc" },
         skip,

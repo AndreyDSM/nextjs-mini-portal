@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
+import { prisma } from "@brportais/prisma";
 import { requireSuperAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
 
 const schema = z.object({
+  codigo: z
+    .string()
+    .min(2)
+    .regex(/^[A-Z0-9_]+$/, "Código deve ser MAIÚSCULO e sem espaços"),
   nome: z.string().min(2),
+  descricao: z.string().optional(),
 });
 
 export async function POST(req: Request) {
@@ -12,18 +17,26 @@ export async function POST(req: Request) {
   if (user instanceof NextResponse) return user;
 
   const body = await req.json();
-  const { nome } = schema.parse(body);
+  const { codigo, nome, descricao } = schema.parse(body);
 
-  const exists = await prisma.modulo.findFirst({ where: { nome } });
+  // 🔎 Verifica se já existe módulo com mesmo código
+  const exists = await prisma.modulo.findUnique({
+    where: { codigo },
+  });
+
   if (exists) {
     return NextResponse.json(
-      { sucesso: false, mensagem: "Módulo já existe." },
+      { sucesso: false, erro: "MÓDULO_JÁ_EXISTE" },
       { status: 400 }
     );
   }
 
   const modulo = await prisma.modulo.create({
-    data: { nome },
+    data: {
+      codigo,
+      nome,
+      descricao,
+    },
   });
 
   return NextResponse.json({ sucesso: true, modulo });

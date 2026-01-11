@@ -4,6 +4,8 @@ import {prisma} from "@brportais/prisma";
 import { z } from "zod";
 import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
 import { requireTenantAdmin } from "@/core/auth/permissions";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schema = z.object({
   email: z.string().email().trim(),
@@ -22,11 +24,15 @@ const schema = z.object({
    📌 GET – retorna dados existentes
 ========================= */
 export async function GET(req: NextRequest) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const existente = await prisma.faleConoscoConfig.findUnique({
-    where: { clienteId: tenant.clienteId },
+    where: { clienteId: clienteId },
     include: { telefones: true },
   });
 
@@ -38,10 +44,12 @@ export async function GET(req: NextRequest) {
 ========================= */
 export async function POST(req: NextRequest) {
   try {
-
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const body = await req.json();
     const parsed = schema.safeParse(body);
@@ -97,10 +105,12 @@ export async function POST(req: NextRequest) {
 ========================= */
 export async function PUT(req: NextRequest) {
   try {
-
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const body = await req.json();
     const parsed = schema.safeParse(body);

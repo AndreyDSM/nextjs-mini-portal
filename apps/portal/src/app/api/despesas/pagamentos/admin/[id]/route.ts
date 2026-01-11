@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schema = z.object({
   dataPagamento: z.coerce.date().optional(),
@@ -22,15 +24,19 @@ export async function PUT(
   try {
     const { id } = await context.params;
 
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const body = schema.parse(await req.json());
 
     const result = await prisma.pagamento.updateMany({
       where: {
         id,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
         excluidoEm: null,
       },
       data: body,
@@ -64,13 +70,17 @@ export async function DELETE(
   try {
     const { id } = await context.params;
 
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const result = await prisma.pagamento.updateMany({
       where: {
         id,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
         excluidoEm: null,
       },
       data: {

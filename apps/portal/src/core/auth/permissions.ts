@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getUserFromRequest } from "./getUserFromRequest";
 import { resolveTenant } from "@/core/tenants/resolveTenant";
+import { PerfilUsuario } from "@prisma/client";
 
 /**
  * -----------------------------
@@ -87,3 +88,46 @@ export async function requireTenantAdmin(req: NextRequest) {
     tenantClienteId: tenant.clienteId,
   };
 }
+
+export async function requireTenantRole(
+  req: NextRequest,
+  roles: PerfilUsuario[]
+) {
+  const user = await requireAuth();
+  if (user instanceof NextResponse) return user;
+
+  const tenant = await resolveTenant(req);
+  if (tenant instanceof NextResponse) return tenant;
+
+  // SUPERADMIN sempre passa
+  if (user.perfil === "SUPERADMIN") {
+    return {
+      usuarioId: user.usuarioId,
+      clienteId: tenant.clienteId,
+      perfil: user.perfil,
+    };
+  }
+
+  // Valida tenant
+  if (user.clienteId !== tenant.clienteId) {
+    return NextResponse.json(
+      { erro: "Acesso não autorizado para este cliente." },
+      { status: 403 }
+    );
+  }
+
+  // Valida perfil
+  if (!roles.includes(user.perfil)) {
+    return NextResponse.json(
+      { erro: "Perfil sem permissão para esta ação." },
+      { status: 403 }
+    );
+  }
+
+  return {
+    usuarioId: user.usuarioId,
+    clienteId: tenant.clienteId,
+    perfil: user.perfil,
+  };
+}
+

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {prisma,  StatusManifestacao } from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schema = z.object({
   texto: z.string().min(3),
@@ -13,16 +15,14 @@ export async function POST(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const ctx = await requireTenantAdmin(req);
-    if (ctx instanceof NextResponse) return ctx;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId, usuarioId, perfil} = auth;     
 
-    const {
-      usuarioId,
-      perfil,
-      clienteId,
-    } = ctx;
 
-    // 🔹 ID da manifestação
     const { id } = await context.params;
 
     // 🔹 GARANTE QUE A MANIFESTAÇÃO É DO TENANT

@@ -42,10 +42,17 @@ export async function GET(req: NextRequest) {
             orgao: { select: { nome: true } },
             itens: {
               select: {
-                quantidade: true,
-                item: { select: { nome: true, unidadeMedida: true } },
+                quantidadeSolicitada: true,
+                quantidadeAtendida: true,
+                item: {
+                  select: {
+                    nome: true,
+                    unidadeMedida: true,
+                  },
+                },
               },
             },
+            
           },
         }),
       ]);

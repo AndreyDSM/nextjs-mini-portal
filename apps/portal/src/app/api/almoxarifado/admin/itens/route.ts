@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
-import { Prisma } from "@prisma/client";
+import { Prisma, UnidadeMedida} from "@prisma/client";
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
 
 /**
  * =================================
@@ -11,10 +12,15 @@ import { Prisma } from "@prisma/client";
  */
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
+    });
 
-    const { clienteId } = tenant;
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
     const { searchParams } = new URL(req.url);
 
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
@@ -77,22 +83,23 @@ const createSchema = z.object({
   categoriaId: z.string().uuid(),
   codigo: z.string().min(1),
   nome: z.string().min(1),
-  unidadeMedida: z.string().min(1),
+  unidadeMedida: z.nativeEnum(UnidadeMedida),
   estoqueMinimo: z.number().int().optional(),
   descricao: z.string().optional(),
 });
 
+
 export async function POST(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
     const body = createSchema.parse(await req.json());
 
-    /**
-     * 🔎 Valida se a categoria existe e pertence ao cliente
-     */
+
     const categoria = await prisma.almoxarifadoCategoria.findFirst({
       where: {
         id: body.categoriaId,

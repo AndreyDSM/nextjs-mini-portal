@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 /**
  * ============================
@@ -11,10 +12,13 @@ import { Prisma } from "@prisma/client";
  */
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
+    
     const { searchParams } = new URL(req.url);
 
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
@@ -71,10 +75,13 @@ const createSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth;
+    
     const body = createSchema.parse(await req.json());
 
     const categoria = await prisma.almoxarifadoCategoria.create({
@@ -87,7 +94,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ sucesso: true, categoria });
   } catch (err: any) {
-    // 🔴 Violação de constraint UNIQUE
     if (err instanceof Prisma.PrismaClientKnownRequestError) {
       if (err.code === "P2002") {
         return NextResponse.json(

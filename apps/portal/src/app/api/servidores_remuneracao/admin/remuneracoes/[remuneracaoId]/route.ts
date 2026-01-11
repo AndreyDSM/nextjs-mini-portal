@@ -1,3 +1,5 @@
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import {prisma} from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
@@ -12,10 +14,12 @@ export async function GET(
   }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     // ⚠️ obrigatório await
     const { remuneracaoId } = await context.params;
@@ -77,15 +81,19 @@ export async function DELETE(
   }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { remuneracaoId } = await context.params;
 
     await prisma.servidorRemuneracao.update({
       where: {
         id: remuneracaoId,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
       },
       data: {
         excluidoEm: new Date(),
