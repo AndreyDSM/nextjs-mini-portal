@@ -8,6 +8,30 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum TicketStatus {
+  ABERTO
+  EM_ATENDIMENTO
+  AGUARDANDO_CLIENTE
+  RESOLVIDO
+  FECHADO
+  CANCELADO
+}
+
+enum TicketPrioridade {
+  BAIXA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+enum TicketTipo {
+  SUPORTE
+  BUG
+  MELHORIA
+  FINANCEIRO
+  OUTRO
+}
+
 //
 // ===========================================================
 // ENUMS COMPARTILHADOS
@@ -133,6 +157,9 @@ model Usuario {
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
+  chamadoMensagem TicketMensagem[]
+  chamados        Ticket[]
+
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
   @@index([clienteId])
@@ -164,6 +191,7 @@ model Cliente {
   despesas Despesa[] @relation("ClienteDespesas")
 
   dadosBancarios DadosBancarios[]
+  chamados       Ticket[]
 
   @@map("clientes")
 }
@@ -1967,4 +1995,88 @@ model AlmoxarifadoRequisicaoItem {
   @@index([itemId])
   @@index([localId])
   @@map("almoxarifado_requisicao_item")
+}
+
+model Ticket {
+  id            String  @id @default(uuid())
+  clienteId     String
+  usuarioId     String
+  responsavelId String?
+  categoriaId   String?
+
+  titulo    String
+  descricao String
+
+  status     TicketStatus     @default(ABERTO)
+  prioridade TicketPrioridade @default(MEDIA)
+  tipo       TicketTipo
+
+  criadoEm     DateTime  @default(now())
+  fechadoEm    DateTime?
+  resolvidoEm  DateTime?
+  atualizadoEm DateTime  @updatedAt
+  excluidoEm   DateTime?
+
+  cliente Cliente @relation(fields: [clienteId], references: [id])
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  mensagens  TicketMensagem[]
+  anexos     TicketAnexo[]
+  ticketSLAs TicketSLA[]
+
+  @@index([clienteId])
+  @@index([status])
+  @@index([prioridade])
+  @@map("chamados")
+}
+
+model TicketMensagem {
+  id        String  @id @default(uuid())
+  ticketId  String
+  usuarioId String?
+  mensagem  String
+  interno   Boolean @default(false)
+
+  criadoEm DateTime @default(now())
+
+  ticket  Ticket   @relation(fields: [ticketId], references: [id])
+  usuario Usuario? @relation(fields: [usuarioId], references: [id])
+
+  anexos TicketAnexo[]
+
+  @@index([ticketId])
+  @@map("chamado_mensagens")
+}
+
+model TicketAnexo {
+  id         String  @id @default(uuid())
+  ticketId   String
+  mensagemId String?
+
+  nomeArquivo String
+  url         String
+  tipoMime    String
+  tamanho     Int?
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  ticket   Ticket          @relation(fields: [ticketId], references: [id])
+  mensagem TicketMensagem? @relation(fields: [mensagemId], references: [id])
+
+  @@index([ticketId])
+  @@index([mensagemId])
+  @@map("chamado_anexos")
+}
+
+model TicketSLA {
+  id           String           @id @default(uuid())
+  ticketId     String
+  prioridade   TicketPrioridade
+  prazoHoras   Int
+  iniciadoEm   DateTime
+  vencimentoEm DateTime
+  cumprido     Boolean          @default(false)
+
+  ticket Ticket @relation(fields: [ticketId], references: [id])
 }

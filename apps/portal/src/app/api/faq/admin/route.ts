@@ -1,6 +1,6 @@
-import { NextResponse, NextRequest } from "next/server";
-import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
+import { prisma } from "@brportais/prisma";
+import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import { guard } from "@/core/auth/guards";
