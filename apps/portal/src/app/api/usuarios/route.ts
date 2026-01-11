@@ -124,6 +124,18 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  const clienteExiste = await prisma.cliente.findUnique({
+    where: { id: tenantClienteId },
+  });
+  
+  if (!clienteExiste) {
+    return NextResponse.json(
+      { sucesso: false, erro: "CLIENTE_NAO_ENCONTRADO" },
+      { status: 400 }
+    );
+  }
+  
+
   /**
    * 💾 CRIAR USUÁRIO
    */
