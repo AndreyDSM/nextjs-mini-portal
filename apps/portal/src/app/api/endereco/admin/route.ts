@@ -3,6 +3,8 @@ import { z } from "zod";
 import { prisma } from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { getUserFromRequest } from "@/core/auth/getUserFromRequest";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 /**
  * ============================
@@ -25,13 +27,17 @@ const schema = z.object({
  * ============================
  */
 export async function GET(req: NextRequest) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const endereco = await prisma.endereco.findFirst({
     where: {
       entidadeTipo: "CLIENTE",
-      entidadeId: tenant.clienteId,
+      entidadeId: clienteId,
       excluidoEm: null,
     },
   });
@@ -45,15 +51,19 @@ export async function GET(req: NextRequest) {
  * ============================
  */
 export async function POST(req: NextRequest) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const body = schema.parse(await req.json());
 
   const existente = await prisma.endereco.findFirst({
     where: {
       entidadeTipo: "CLIENTE",
-      entidadeId: tenant.clienteId,
+      entidadeId: clienteId,
       excluidoEm: null,
     },
   });
@@ -77,7 +87,7 @@ export async function POST(req: NextRequest) {
     data: {
       ...body,
       entidadeTipo: "CLIENTE",
-      entidadeId: tenant.clienteId,
+      entidadeId: clienteId,
     },
   });
 
@@ -93,15 +103,19 @@ export async function POST(req: NextRequest) {
  * ============================
  */
 export async function PUT(req: NextRequest) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const body = schema.parse(await req.json());
 
   const result = await prisma.endereco.updateMany({
     where: {
       entidadeTipo: "CLIENTE",
-      entidadeId: tenant.clienteId,
+      entidadeId: clienteId,
       excluidoEm: null,
     },
     data: body,

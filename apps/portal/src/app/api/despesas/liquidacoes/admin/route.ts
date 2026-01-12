@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const createSchema = z.object({
   empenhoId: z.string().uuid(),
@@ -17,10 +19,12 @@ const createSchema = z.object({
  * ============================
  */
 export async function GET(req: NextRequest) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
-
-  const { clienteId } = tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId } = auth; 
 
   const liquidacoes = await prisma.liquidacao.findMany({
     where: {
@@ -39,10 +43,12 @@ export async function GET(req: NextRequest) {
  * ============================
  */
 export async function POST(req: NextRequest) {
-  const tenant = await requireTenantAdmin(req);
-  if (tenant instanceof NextResponse) return tenant;
-
-  const { clienteId, usuarioId } = tenant;
+  const auth = await guard(req, {
+    globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+  });
+  if (auth instanceof NextResponse) return auth;
+  
+  const { clienteId, usuarioId } = auth; 
 
   const body = createSchema.parse(await req.json());
 

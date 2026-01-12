@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const ORDEM_FASES = ["EDITAL", "HABILITACAO", "JULGAMENTO", "HOMOLOGACAO"];
 
@@ -9,10 +11,12 @@ export async function POST(
   context: { params: Promise<{ id: string; fase: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId, usuarioId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId, usuarioId } = auth; 
     const { id: processoId, fase } = await context.params;
 
     if (!ORDEM_FASES.includes(fase)) {

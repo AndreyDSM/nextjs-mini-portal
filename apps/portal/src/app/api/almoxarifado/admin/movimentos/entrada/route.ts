@@ -1,25 +1,27 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schema = z.object({
   itemId: z.string().uuid(),
   localId: z.string().uuid(),
   quantidade: z.number().int().positive(),
-  contratoId: z.string().uuid().optional(),
-  empenhoId: z.string().uuid().optional(),
-  despesaId: z.string().uuid().optional(),
-  fornecedorId: z.string().uuid().optional(),
   observacao: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
+    });
 
-    const { clienteId, usuarioId } = tenant;
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
     const body = schema.parse(await req.json());
 
     await prisma.$transaction(async (tx) => {
@@ -49,12 +51,7 @@ export async function POST(req: NextRequest) {
           tipo: "ENTRADA",
           quantidade: body.quantidade,
           saldoApos: estoque.quantidade,
-          contratoId: body.contratoId,
-          empenhoId: body.empenhoId,
-          despesaId: body.despesaId,
-          fornecedorId: body.fornecedorId,
           observacao: body.observacao,
-          usuarioId,
         },
       });
     });

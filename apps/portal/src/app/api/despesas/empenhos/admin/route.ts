@@ -1,3 +1,5 @@
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import prisma from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
@@ -20,10 +22,12 @@ export const CreateEmpenhoSchema = z.object({
 
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { searchParams } = req.nextUrl;
     const pagina = Number(searchParams.get("pagina")) || 1;
@@ -63,10 +67,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId, usuarioId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId, usuarioId } = auth; 
 
     const body = await req.json();
     const parsed = CreateEmpenhoSchema.safeParse(body);

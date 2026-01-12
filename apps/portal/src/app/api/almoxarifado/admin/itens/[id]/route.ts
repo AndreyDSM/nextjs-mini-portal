@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
+import { requireTenantRole } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 /**
  * ============================
@@ -13,10 +15,15 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
+    });
 
-    const { clienteId } = tenant;
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
     const { id } = await context.params;
 
     const item = await prisma.almoxarifadoItem.findFirst({
@@ -56,7 +63,7 @@ const updateSchema = z.object({
   categoriaId: z.string().uuid().optional(),
   codigo: z.string().optional(),
   nome: z.string().optional(),
-  unidadeMedida: z.string().optional(),
+  unidadeMedida: z.enum(["UN", "KG", "L", "CX", "PCT", "M"]).optional(),
   estoqueMinimo: z.number().int().optional(),
   descricao: z.string().optional(),
 });
@@ -66,34 +73,33 @@ export async function PUT(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
     const { id } = await context.params;
-
     const body = updateSchema.parse(await req.json());
 
-    const result = await prisma.almoxarifadoItem.updateMany({
+    const item = await prisma.almoxarifadoItem.update({
       where: {
         id,
         clienteId,
-        ativo: true,
-        excluidoEm: null,
       },
       data: {
-        ...body,
+        ...(body.categoriaId && { categoriaId: body.categoriaId }),
+        ...(body.codigo && { codigo: body.codigo }),
+        ...(body.nome && { nome: body.nome }),
+        ...(body.unidadeMedida && { unidadeMedida: body.unidadeMedida }),
+        ...(body.estoqueMinimo !== undefined && {
+          estoqueMinimo: body.estoqueMinimo,
+        }),
+        ...(body.descricao && { descricao: body.descricao }),
       },
     });
 
-    if (result.count === 0) {
-      return NextResponse.json(
-        { sucesso: false, erro: "ITEM_NAO_ENCONTRADO" },
-        { status: 404 }
-      );
-    }
-
-    return NextResponse.json({ sucesso: true });
+    return NextResponse.json({ sucesso: true, item });
   } catch (err: any) {
     return NextResponse.json(
       { sucesso: false, erro: err.message },
@@ -101,6 +107,7 @@ export async function PUT(
     );
   }
 }
+
 
 /**
  * ============================
@@ -112,10 +119,12 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
     const { id } = await context.params;
 
     const result = await prisma.almoxarifadoItem.updateMany({

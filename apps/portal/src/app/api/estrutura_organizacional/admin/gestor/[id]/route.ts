@@ -4,6 +4,8 @@ import { requireTenantAdmin } from "@/core/auth/permissions";
 import { uploadFile } from "@/core/storage/uploadFile";
 import { validateFile, allowedImageTypes } from "@/core/storage/fileValidation";
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schemaUpdate = z.object({
   nome: z.string().optional(),
@@ -20,9 +22,12 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { id } = await context.params;
 

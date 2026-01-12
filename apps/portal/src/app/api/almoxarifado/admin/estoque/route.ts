@@ -1,67 +1,43 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
 
-/**
- * ==========================================
- * GET - ESTOQUE CONSOLIDADO (GERAL)
- * ==========================================
- */
 export async function GET(req: NextRequest) {
   try {
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+ 
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.CONSULTAR,
+    });
 
-    const { clienteId } = tenant;
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
+
+
     const { searchParams } = new URL(req.url);
-
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
     const limit = Math.min(Number(searchParams.get("limit")) || 10, 50);
     const skip = (page - 1) * limit;
 
-    const search = searchParams.get("search");
-    const categoriaId = searchParams.get("categoriaId");
-    const localId = searchParams.get("localId");
-
-    const where: any = {
-      clienteId,
-      ...(localId && { localId }),
-      item: {
-        ativo: true,
-        excluidoEm: null,
-        ...(categoriaId && { categoriaId }),
-        ...(search && {
-          OR: [
-            { nome: { contains: search, mode: "insensitive" } },
-            { codigo: { contains: search, mode: "insensitive" } },
-          ],
-        }),
-      },
-    };
-
-    const [total, estoque] = await Promise.all([
-      prisma.almoxarifadoEstoque.count({ where }),
+    const [total, data] = await Promise.all([
+      prisma.almoxarifadoEstoque.count({ where: { clienteId } }),
       prisma.almoxarifadoEstoque.findMany({
-        where,
-        include: {
-          item: {
-            include: {
-              categoria: true,
-            },
-          },
-          local: true,
-        },
-        orderBy: {
-          item: { nome: "asc" },
-        },
+        where: { clienteId },
         skip,
         take: limit,
+        include: {
+          item: true,
+          local: true,
+        },
       }),
     ]);
 
     return NextResponse.json({
       sucesso: true,
-      data: estoque,
+      data,
       pagination: {
         page,
         limit,

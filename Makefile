@@ -86,7 +86,7 @@ prisma-format:
 .PHONY: seed
 seed:
 	@echo "🌱 Executando seed inicial (SUPERADMIN)..."
-	cd $(PRISMA_DIR) && pnpm ts-node --esm seed.ts
+	cd $(PRISMA_DIR) && pnpm prisma db seed
 	@echo "✅ Seed executado com sucesso."
 
 # --------------------------------------------------

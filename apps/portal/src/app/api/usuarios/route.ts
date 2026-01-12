@@ -26,88 +26,144 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const user = await requireAdmin();
-  if (user instanceof NextResponse) return user;
+  const auth = await requireAdmin();
+  if (auth instanceof NextResponse) return auth;
 
-  let data: z.infer<typeof usuarioCreateSchema>;
+  const body = await req.json();
+  const parsed = usuarioCreateSchema.safeParse(body);
 
-  try {
-    data = usuarioCreateSchema.parse(await req.json());
-  } catch (err) {
-    if (err instanceof z.ZodError) {
-      return NextResponse.json(
-        {
-          sucesso: false,
-          erros: err.issues.map((issue) => ({
-            campo: issue.path.join("."),
-            mensagem: issue.message,
-          })),
-        },
-        { status: 400 }
-      );
-    }
-
-    throw err;
-  }
-
-  const isSuperAdmin = user.perfil === "SUPERADMIN";
-
-  if (data.perfil === "SUPERADMIN" && !isSuperAdmin) {
+  if (!parsed.success) {
     return NextResponse.json(
-      { sucesso: false, mensagem: "Apenas SUPERADMIN pode criar SUPERADMIN." },
-      { status: 403 }
-    );
-  }
-
-  const clienteIdFinal = isSuperAdmin ? data.clienteId : user.clienteId;
-
-  if (!clienteIdFinal) {
-    return NextResponse.json(
-      { sucesso: false, mensagem: "clienteId é obrigatório." },
+      {
+        sucesso: false,
+        erros: parsed.error.issues.map((i) => ({
+          campo: i.path.join("."),
+          mensagem: i.message,
+        })),
+      },
       { status: 400 }
     );
   }
 
-  const senhaHash = await bcrypt.hash(data.senha, 10);
+  const data = parsed.data;
 
-  try {
-    const usuario = await prisma.usuario.create({
-      data: {
-        nome: data.nome,
-        email: data.email,
-        cpf: data.cpf, 
-        telefone: data.telefone ?? null,
-        senhaHash,
-        perfil: data.perfil,
-        clienteId: clienteIdFinal,
-      },
-    });
-
+  /**
+   * 🚫 SUPERADMIN nunca é criado via API
+   */
+  if (data.perfil === "SUPERADMIN") {
     return NextResponse.json(
-      { sucesso: true, usuario: safeUser(usuario) },
-      { status: 201 }
-    );
-  } catch (e: any) {
-    if (e?.code === "P2002") {
-      const target = String(e.meta?.target ?? "");
-      if (target.includes("clienteId_email")) {
-        return NextResponse.json(
-          { sucesso: false, mensagem: "E-mail já cadastrado para este cliente." },
-          { status: 409 }
-        );
-      }
-      if (target.includes("clienteId_cpf")) {
-        return NextResponse.json(
-          { sucesso: false, mensagem: "CPF já cadastrado para este cliente." },
-          { status: 409 }
-        );
-      }
-    }
-
-    console.error("Erro ao criar usuário:", e);
-    return NextResponse.json(
-      { sucesso: false, mensagem: "Erro inesperado ao criar usuário." },
-      { status: 500 }
+      { sucesso: false, erro: "SUPERADMIN é criado apenas via seed." },
+      { status: 403 }
     );
   }
+
+  /**
+   * 🔐 RESOLUÇÃO DO TENANT
+   * - SUPERADMIN → header x-cliente-id
+   * - ADMIN → auth.clienteId
+   */
+  const tenantClienteId =
+    auth.perfil === "SUPERADMIN"
+      ? req.headers.get("x-cliente-id")
+      : auth.clienteId;
+
+  if (!tenantClienteId) {
+    return NextResponse.json(
+      { sucesso: false, erro: "Contexto de cliente inválido." },
+      { status: 400 }
+    );
+  }
+
+  /**
+   * 🔐 HASH DA SENHA
+   */
+  const senhaHash = await bcrypt.hash(data.senha, 10);
+
+  /**
+   * 📦 RESOLVER MÓDULOS E PERFIS
+   */
+  const modulosRelacionados: {
+    moduloId: string;
+    perfilId: string;
+  }[] = [];
+
+  if (data.modulos?.length) {
+    for (const m of data.modulos) {
+      const modulo = await prisma.modulo.findUnique({
+        where: { codigo: m.moduloCodigo },
+      });
+
+      if (!modulo) {
+        return NextResponse.json(
+          { sucesso: false, erro: `MODULO_INVALIDO_${m.moduloCodigo}` },
+          { status: 400 }
+        );
+      }
+
+      const perfilModulo = await prisma.moduloPerfil.findFirst({
+        where: {
+          moduloId: modulo.id,
+          codigo: m.perfilCodigo,
+        },
+      });
+
+      if (!perfilModulo) {
+        return NextResponse.json(
+          {
+            sucesso: false,
+            erro: `PERFIL_INVALIDO_${m.perfilCodigo}_MODULO_${m.moduloCodigo}`,
+          },
+          { status: 400 }
+        );
+      }
+
+      modulosRelacionados.push({
+        moduloId: modulo.id,
+        perfilId: perfilModulo.id,
+      });
+    }
+  }
+
+  const clienteExiste = await prisma.cliente.findUnique({
+    where: { id: tenantClienteId },
+  });
+  
+  if (!clienteExiste) {
+    return NextResponse.json(
+      { sucesso: false, erro: "CLIENTE_NAO_ENCONTRADO" },
+      { status: 400 }
+    );
+  }
+  
+
+  /**
+   * 💾 CRIAR USUÁRIO
+   */
+  const usuario = await prisma.usuario.create({
+    data: {
+      nome: data.nome,
+      email: data.email,
+      cpf: data.cpf,
+      telefone: data.telefone,
+      senhaHash,
+      perfil: data.perfil,
+      clienteId: tenantClienteId,
+      modulos: {
+        create: modulosRelacionados,
+      },
+    },
+    include: {
+      modulos: {
+        include: {
+          modulo: true,
+          perfil: true,
+        },
+      },
+    },
+  });
+
+  return NextResponse.json(
+    { sucesso: true, usuario: safeUser(usuario) },
+    { status: 201 }
+  );
 }

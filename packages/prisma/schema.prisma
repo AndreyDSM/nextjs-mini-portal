@@ -102,20 +102,19 @@ model Pessoa {
 }
 
 model Usuario {
-  id           String        @id @default(uuid())
-  nome         String?
-  email        String?
-  cpf          String?
-  telefone     String?
-  senhaHash    String
-  perfil       PerfilUsuario @default(USUARIO)
-  criadoEm     DateTime      @default(now())
-  atualizadoEm DateTime      @updatedAt
+  id        String        @id @default(uuid())
+  nome      String?
+  email     String?       @unique
+  cpf       String?
+  telefone  String?
+  senhaHash String
+  perfil    PerfilUsuario @default(USUARIO)
 
-  clienteId String
-  cliente   Cliente @relation(fields: [clienteId], references: [id])
+  clienteId String?
+  cliente   Cliente? @relation(fields: [clienteId], references: [id])
 
-  cargos Cargo[]
+  modulos UsuarioModuloPerfil[]
+  cargos  Cargo[]
 
   fale_conosco_config     FaleConoscoConfig[]
   faq                     Faq[]
@@ -145,10 +144,18 @@ model Usuario {
   licitacaoAtas          LicitacaoAtaSRP[]       @relation("UsuarioLicitacaoAtaSRP")
   contratosPNCP          ContratoPNCP[]          @relation("UsuarioContratoPNCP")
 
-  // ===== ALMOXARIFADO (NOVO) =====
+  // ===== ALMOXARIFADO =====
+  requisicoesAprovadas  AlmoxarifadoRequisicao[] @relation("RequisicaoAprovador")
+  requisicoesAtendidas  AlmoxarifadoRequisicao[] @relation("RequisicaoAtendente")
+  requisicoesCanceladas AlmoxarifadoRequisicao[] @relation("RequisicaoCancelador")
+
   almoxarifadoMovimentos  AlmoxarifadoMovimento[]
   almoxarifadoRequisicoes AlmoxarifadoRequisicao[]
-  dadosBancarios          DadosBancarios[]
+
+  dadosBancarios DadosBancarios[]
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
 
   chamadoMensagem TicketMensagem[]
   chamados        Ticket[]
@@ -190,11 +197,55 @@ model Cliente {
 }
 
 model Modulo {
-  id       String          @id @default(uuid())
-  nome     String          @unique
+  id        String  @id @default(uuid())
+  codigo    String  @unique
+  nome      String
+  descricao String?
+
+  perfis   ModuloPerfil[]
   clientes ClienteModulo[]
+  usuarios UsuarioModuloPerfil[]
 
   @@map("modulos")
+}
+
+enum CodigoPerfilModulo {
+  ADMIN
+  OPERADOR
+  LEITOR
+}
+
+model ModuloPerfil {
+  id       String @id @default(uuid())
+  moduloId String
+
+  codigo    String
+  nome      String
+  descricao String?
+
+  modulo   Modulo                @relation(fields: [moduloId], references: [id])
+  usuarios UsuarioModuloPerfil[]
+
+  @@unique([moduloId, codigo])
+  @@map("modulo_perfil")
+}
+
+model UsuarioModuloPerfil {
+  id String @id @default(uuid())
+
+  usuarioId String
+  moduloId  String
+  perfilId  String
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  modulo Modulo       @relation(fields: [moduloId], references: [id])
+  perfil ModuloPerfil @relation(fields: [perfilId], references: [id])
+
+  @@unique([usuarioId, moduloId, perfilId])
+  @@index([usuarioId])
+  @@index([moduloId])
+  @@map("usuario_modulo_perfil")
 }
 
 model ClienteModulo {
@@ -1719,6 +1770,20 @@ model OrganizacionalTelefone {
 // ===========================================================
 //
 
+enum UnidadeMedida {
+  UN
+  KG
+  L
+  CX
+  PCT
+  M
+}
+
+enum TipoMaterial {
+  CONSUMO
+  PERMANENTE
+}
+
 model AlmoxarifadoCategoria {
   id        String @id @default(uuid())
   clienteId String
@@ -1748,13 +1813,15 @@ model AlmoxarifadoItem {
   codigo        String
   nome          String
   descricao     String?
-  unidadeMedida String
+  unidadeMedida UnidadeMedida
   estoqueMinimo Int?
 
   ativo        Boolean   @default(true)
   excluidoEm   DateTime?
   criadoEm     DateTime  @default(now())
   atualizadoEm DateTime  @updatedAt
+
+  tipoMaterial TipoMaterial @default(CONSUMO)
 
   estoques        AlmoxarifadoEstoque[]
   movimentos      AlmoxarifadoMovimento[]
@@ -1810,6 +1877,15 @@ enum AlmoxarifadoTipoMovimento {
   DEVOLUCAO
 }
 
+enum AlmoxarifadoMotivoMovimento {
+  REQUISICAO
+  AJUSTE
+  DEVOLUCAO
+  INVENTARIO
+  TRANSFERENCIA
+  OUTRO
+}
+
 model AlmoxarifadoMovimento {
   id        String @id @default(uuid())
   clienteId String
@@ -1821,7 +1897,6 @@ model AlmoxarifadoMovimento {
   quantidade Int
   saldoApos  Int
 
-  // 🔗 Integrações financeiras (todas opcionais)
   despesaId String?
   despesa   Despesa? @relation(fields: [despesaId], references: [id])
 
@@ -1836,6 +1911,8 @@ model AlmoxarifadoMovimento {
 
   fornecedorId String?
   fornecedor   Fornecedor? @relation(fields: [fornecedorId], references: [id])
+
+  motivo AlmoxarifadoMotivoMovimento?
 
   observacao String?
 
@@ -1874,6 +1951,19 @@ model AlmoxarifadoRequisicao {
   observacao         String?
   motivoCancelamento String?
 
+  // 🔹 Auditoria de fluxo
+  aprovadoPorId String?
+  aprovadoPor   Usuario?  @relation("RequisicaoAprovador", fields: [aprovadoPorId], references: [id])
+  aprovadoEm    DateTime?
+
+  atendidoPorId String?
+  atendidoPor   Usuario?  @relation("RequisicaoAtendente", fields: [atendidoPorId], references: [id])
+  atendidoEm    DateTime?
+
+  canceladoPorId String?
+  canceladoPor   Usuario?  @relation("RequisicaoCancelador", fields: [canceladoPorId], references: [id])
+  canceladoEm    DateTime?
+
   usuarioId String?
   usuario   Usuario? @relation(fields: [usuarioId], references: [id])
 
@@ -1894,7 +1984,8 @@ model AlmoxarifadoRequisicaoItem {
   itemId       String
   localId      String
 
-  quantidade Int
+  quantidadeSolicitada Int
+  quantidadeAtendida   Int @default(0)
 
   requisicao AlmoxarifadoRequisicao @relation(fields: [requisicaoId], references: [id])
   item       AlmoxarifadoItem       @relation(fields: [itemId], references: [id])

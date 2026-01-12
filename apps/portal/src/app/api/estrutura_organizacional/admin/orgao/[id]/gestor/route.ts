@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import {prisma} from "@brportais/prisma";
 import { requireTenantAdmin } from "@/core/auth/permissions";
 import { z } from "zod";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { guard } from "@/core/auth/guards";
 
 const schema = z.object({
   gestorId: z.string().uuid(),
@@ -12,9 +14,12 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId, usuarioId } = auth; 
 
     const { id: orgaoId } = await context.params;
     const { gestorId } = schema.parse(await req.json());
@@ -24,7 +29,7 @@ export async function PATCH(
       where: {
         orgaoId,
         gestorId,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
       },
     });
 
@@ -59,7 +64,7 @@ export async function PATCH(
       where: { id: orgaoId },
       data: {
         gestorAtualId: gestorId,
-        usuarioId: tenant.usuarioId,
+        usuarioId: usuarioId,
       },
     });
 
@@ -69,7 +74,7 @@ export async function PATCH(
         where: { id: vinculo.id },
         data: {
           ativo: true,
-          usuarioId: tenant.usuarioId,
+          usuarioId: usuarioId,
         },
       });
 
@@ -84,8 +89,8 @@ export async function PATCH(
       data: {
         orgaoId,
         gestorId,
-        clienteId: tenant.clienteId,
-        usuarioId: tenant.usuarioId,
+        clienteId: clienteId,
+        usuarioId: usuarioId,
         ativo: true,
       },
     });
@@ -110,8 +115,12 @@ export async function GET(
 ) {
   try {
  
-    const tenant = await requireTenantAdmin(req);
-    if (tenant instanceof NextResponse) return tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+    
+    const { clienteId } = auth; 
 
     const { id: orgaoId } = await context.params;
 
@@ -126,7 +135,7 @@ export async function GET(
     const total = await prisma.organizacionalOrgaoGestor.count({
       where: {
         orgaoId,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
         ativo: true,
       },
     });
@@ -135,7 +144,7 @@ export async function GET(
     const gestores = await prisma.organizacionalOrgaoGestor.findMany({
       where: {
         orgaoId,
-        clienteId: tenant.clienteId,
+        clienteId: clienteId,
         ativo: true,
       },
       include: {
