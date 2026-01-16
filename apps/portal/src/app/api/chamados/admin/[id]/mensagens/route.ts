@@ -1,0 +1,49 @@
+import { requireAdmin } from "@/core/auth/permissions";
+import { prisma } from "@brportais/prisma";
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { pt } from "zod/locales";
+
+z.config(pt());
+
+const TicketAddMessageSchema = z.object({
+  ticketId: z.uuidv4("Id do chamado inválido."),
+  mensagem: z
+    .string("A mensagem deve ser um texto válido")
+    .min(5, "A mensagem deve conter 5 caracteres ou mais."),
+});
+
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const tenant = await requireAdmin();
+    if (tenant instanceof NextResponse) return tenant;
+    const { usuarioId } = tenant;
+
+    const ticketId = (await params).id;
+
+    const body = await req.json();
+    const inputs = TicketAddMessageSchema.safeParse({ ...body, ticketId });
+
+    if (inputs.error) {
+      return NextResponse.json(
+        { sucesso: false, mensagem: inputs.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+
+    const ticketMessage = await prisma.ticketMensagem.create({
+      data: {
+        ticketId: inputs.data.ticketId,
+        usuarioId: usuarioId,
+        mensagem: inputs.data.mensagem,
+        ...(body.interno && { interno: body.interno }),
+      },
+    });
+
+    return NextResponse.json({ data: ticketMessage, sucesso: true }, { status: 201 });
+  } catch (error) {
+    const msgError = error instanceof Error ? error.message : "ERRO_INESPERADO";
+
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
+  }
+}
