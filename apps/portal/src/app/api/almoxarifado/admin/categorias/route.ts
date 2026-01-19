@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
 import { z } from "zod";
 import { Prisma } from "@prisma/client";
-import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
 import { guard } from "@/core/auth/guards";
 
 /**
@@ -13,7 +13,9 @@ import { guard } from "@/core/auth/guards";
 export async function GET(req: NextRequest) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     
@@ -76,7 +78,9 @@ const createSchema = z.object({
 export async function POST(req: NextRequest) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     

@@ -10,33 +10,34 @@ import {
   FiHelpCircle,
   FiSettings,
   FiUsers,
-  FiLayers
+  FiLayers,
+  FiBox,
 } from "react-icons/fi";
+
 import { useTenant } from "@/hooks/useTenant";
+import { useAuth } from "@/hooks/useAuth";
 
 type SidebarProps = {
   collapsed: boolean;
   setCollapsed: (v: boolean) => void;
 };
 
+const MENU_CONFIG = [
+  { codigo: "DESPESAS", icon: <FiFileText />, label: "Despesas", link: "/dashboard/despesas" },
+  { codigo: "ESIC", icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
+  { codigo: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
+  { codigo: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
+  { codigo: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" },
+  { codigo: "LICITACOES_CONTRATOS", icon: <FiList />, label: "Licitações e Contratos", link: "/dashboard/licitacoes_contratos" },
+  { codigo: "SERVIDORES_REMUNERACAO", icon: <FiUsers />, label: "Servidores & Remuneração", link: "/dashboard/servidores_remuneracao" },
+  { codigo: "ALMOXARIFADO", icon: <FiBox />, label: "Almoxarifado", link: "/dashboard/almoxarifado" },
+];
+
 export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
-  const { tenant, loading } = useTenant();
+  const { tenant, loading: tenantLoading } = useTenant();
+  const { usuario, loading: authLoading } = useAuth();
 
-  const todosMenus = [
-    { nome: "DESPESAS", icon: <FiFileText />, label: "Despesas", link: "/dashboard/despesas" },
-    { nome: "ESIC", icon: <FiBook />, label: "e-SIC", link: "/dashboard/esic" },
-    { nome: "OUVIDORIA", icon: <FiMic />, label: "Ouvidoria", link: "/dashboard/ouvidoria" },
-    { nome: "PORTAL", icon: <FiHome />, label: "Portal", link: "/dashboard/portal" },
-    { nome: "FAQ", icon: <FiHelpCircle />, label: "Faq", link: "/dashboard/faq" },
-    { nome: "ESTRUTURA_ORGANIZACIONAL", icon: <FiLayers />, label: "Estrutura Organizacional", link: "/dashboard/estrutura_organizacional" },
-    { nome: "LICITACOES_CONTRATOS", icon: <FiList />, label: "Licitações e Contratos", link: "/dashboard/licitacoes_contratos" },
-    { nome: "SERVIDORES_REMUNERACAO", icon: <FiUsers />, label: "Servidores & Remuneração", link: "/dashboard/servidores_remuneracao" }
-
-
-
-  ];
-
-  if (loading) {
+  if (tenantLoading || authLoading) {
     return (
       <aside className="sidebar">
         <div className="sidebar-header">Carregando menu...</div>
@@ -44,8 +45,12 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     );
   }
 
-  const modulosAtivos = todosMenus.filter(item =>
-    tenant?.modulos?.includes(item.nome)
+  const modulosPermitidos = usuario?.modulos?.map(
+    (m: { modulo: string }) => m.modulo
+  );
+
+  const menusVisiveis = MENU_CONFIG.filter(menu =>
+    modulosPermitidos?.includes(menu.codigo)
   );
 
   return (
@@ -63,15 +68,15 @@ export default function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
           {!collapsed && <span>Painel</span>}
         </a>
 
-        {modulosAtivos.map((item, i) => (
-          <a key={i} href={item.link} className="sidebar-item">
+        {menusVisiveis.map((item) => (
+          <a key={item.codigo} href={item.link} className="sidebar-item">
             {item.icon}
             {!collapsed && <span>{item.label}</span>}
           </a>
         ))}
       </nav>
 
-      <div className="sidebar-separator"></div>
+      <div className="sidebar-separator" />
 
       <nav className="sidebar-nav">
         <a href="/dashboard/configuracoes" className="sidebar-item">

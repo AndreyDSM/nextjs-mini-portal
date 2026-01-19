@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const auth = await guard(req, {
       globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
       modulo: "ALMOXARIFADO",
-      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.CONSULTAR,
     });
 
     if (auth instanceof NextResponse) return auth;

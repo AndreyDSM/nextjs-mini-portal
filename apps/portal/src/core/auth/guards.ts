@@ -13,13 +13,34 @@ export async function guard(
   req: NextRequest,
   config: GuardConfig
 ) {
+  /**
+   * 1️⃣ Validação de perfil global (tenant)
+   */
   const auth = await requireTenantRole(req, config.globalRoles);
   if (auth instanceof NextResponse) return auth;
 
+  /**
+   * 2️⃣ SUPERADMIN
+   * - Fora do tenant
+   * - Acesso total
+   */
   if (auth.perfil === "SUPERADMIN") {
     return auth;
   }
 
+  /**
+   * 3️⃣ ADMIN
+   * - Dentro do tenant
+   * - Acesso total a TODOS os módulos
+   */
+  if (auth.perfil === "ADMIN") {
+    return auth;
+  }
+
+  /**
+   * 4️⃣ USUARIO
+   * - Precisa ter permissão explícita no módulo
+   */
   if (config.modulo && config.moduloPerfis) {
     const perm = await requireModuloPermission(
       auth.usuarioId,

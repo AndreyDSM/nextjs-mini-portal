@@ -7,6 +7,20 @@ import {
 import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
 import { guard } from "@/core/auth/guards";
 
+import { z } from "zod";
+
+const atenderSchema = z.object({
+  observacao: z.string().optional(),
+  itens: z.array(
+    z.object({
+      itemId: z.string().uuid(),
+      localId: z.string().uuid(),
+      quantidade: z.number().int().positive(),
+    })
+  ).min(1),
+});
+
+
 export async function PUT(
   req: NextRequest,
   context: { params: Promise<{ id: string }> }
@@ -19,6 +33,8 @@ export async function PUT(
     });
 
     if (auth instanceof NextResponse) return auth;
+
+    const body = atenderSchema.parse(await req.json());
 
     const { clienteId, usuarioId } = auth;
     const { id } = await context.params;
@@ -40,13 +56,24 @@ export async function PUT(
         throw new Error("REQUISICAO_NAO_APROVADA");
       }
 
-      // 2️⃣ Processar itens
-      for (const item of requisicao.itens) {
-        const quantidadeRestante =
-          item.quantidadeSolicitada - item.quantidadeAtendida;
+      // 2️⃣ Processar itens DO PAYLOAD
+      for (const item of body.itens) {
+        const reqItem = requisicao.itens.find(
+          (i) => i.itemId === item.itemId
+        );
 
-        if (quantidadeRestante <= 0) continue;
+        if (!reqItem) {
+          throw new Error("ITEM_NAO_PERTENCE_REQUISICAO");
+        }
 
+        const restante =
+          reqItem.quantidadeSolicitada - reqItem.quantidadeAtendida;
+
+        if (item.quantidade > restante) {
+          throw new Error("QUANTIDADE_EXCEDE_SOLICITADA");
+        }
+
+        // 🔎 Buscar estoque CORRETAMENTE
         const estoque = await tx.almoxarifadoEstoque.findUnique({
           where: {
             itemId_localId: {
@@ -56,13 +83,11 @@ export async function PUT(
           },
         });
 
-        if (!estoque || estoque.quantidade < quantidadeRestante) {
-          throw new Error(
-            `ESTOQUE_INSUFICIENTE_ITEM_${item.itemId}`
-          );
+        if (!estoque || estoque.quantidade < item.quantidade) {
+          throw new Error("ESTOQUE_INSUFICIENTE");
         }
 
-        const novoSaldo = estoque.quantidade - quantidadeRestante;
+        const novoSaldo = estoque.quantidade - item.quantidade;
 
         // 🔻 Atualiza estoque
         await tx.almoxarifadoEstoque.update({
@@ -70,26 +95,27 @@ export async function PUT(
           data: { quantidade: novoSaldo },
         });
 
-        // 🧾 Registra movimento
+        // 🧾 Movimento
         await tx.almoxarifadoMovimento.create({
           data: {
             clienteId,
             itemId: item.itemId,
             localId: item.localId,
             tipo: AlmoxarifadoTipoMovimento.SAIDA,
-            quantidade: quantidadeRestante,
+            quantidade: item.quantidade,
             saldoApos: novoSaldo,
             motivo: "REQUISICAO",
-            observacao: "Atendimento de requisição",
+            observacao: body.observacao,
+            usuarioId,
           },
         });
 
-        // 🧮 Atualiza item atendido
+        // 🧮 Atualiza item da requisição
         await tx.almoxarifadoRequisicaoItem.update({
-          where: { id: item.id },
+          where: { id: reqItem.id },
           data: {
             quantidadeAtendida: {
-              increment: quantidadeRestante,
+              increment: item.quantidade,
             },
           },
         });

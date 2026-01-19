@@ -3,7 +3,7 @@ import { prisma } from "@brportais/prisma";
 import { requireTenantAdmin, requireTenantRole } from "@/core/auth/permissions";
 import { z } from "zod";
 import { guard } from "@/core/auth/guards";
-import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
 
 /**
  * ============================
@@ -16,7 +16,9 @@ export async function GET(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     
@@ -64,7 +66,9 @@ export async function PUT(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     
@@ -112,7 +116,9 @@ export async function DELETE(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     

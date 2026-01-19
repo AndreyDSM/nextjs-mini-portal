@@ -1,18 +1,18 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { meService } from "@/core/auth/me";
 
-export async function GET(req: Request) {
-  const token = req.headers.get("authorization")?.replace("Bearer ", "");
+export async function GET(req: NextRequest) {
+  const token = req.cookies.get("auth.token")?.value;
 
   if (!token) {
-    return NextResponse.json({ erro: "Token ausente" }, { status: 401 });
+    return NextResponse.json({ usuario: null }, { status: 401 });
   }
 
   const user = await meService(token);
 
   if (!user) {
-    return NextResponse.json({ erro: "Token inválido" }, { status: 401 });
+    return NextResponse.json({ usuario: null }, { status: 401 });
   }
 
-  return NextResponse.json(user);
+  return NextResponse.json({ usuario: user });
 }
