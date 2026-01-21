@@ -11,7 +11,7 @@ export type TableColumn<T> = {
 
 type TableProps<T> = {
   columns: TableColumn<T>[];
-  data: T[];
+  data?: T[];
   loading?: boolean;
   emptyMessage?: string;
   rowKey?: (row: T, index: number) => string;
@@ -19,11 +19,13 @@ type TableProps<T> = {
 
 export function Table<T>({
   columns,
-  data,
+  data = [], 
   loading = false,
   emptyMessage = "Nenhum registro encontrado",
   rowKey,
 }: TableProps<T>) {
+  const hasData = Array.isArray(data) && data.length > 0;
+
   return (
     <div className="br-table-card">
       <table className="br-table">
@@ -44,7 +46,7 @@ export function Table<T>({
                 Carregando...
               </td>
             </tr>
-          ) : data.length === 0 ? (
+          ) : !hasData ? (
             <tr>
               <td className="br-empty" colSpan={columns.length}>
                 {emptyMessage}

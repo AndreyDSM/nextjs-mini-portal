@@ -58,9 +58,24 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ sucesso: true });
   } catch (err: any) {
+    if (err instanceof z.ZodError) {
+      return NextResponse.json(
+        { sucesso: false, erro: "DADOS_INVALIDOS" },
+        { status: 400 }
+      );
+    }
+  
+    if (err.message === "SALDO_NEGATIVO_INVALIDO") {
+      return NextResponse.json(
+        { sucesso: false, erro: "SALDO_NEGATIVO_INVALIDO" },
+        { status: 400 }
+      );
+    }
+  
     return NextResponse.json(
-      { sucesso: false, erro: err.message },
-      { status: 400 }
+      { sucesso: false, erro: "ERRO_AO_REGISTRAR_MOVIMENTO" },
+      { status: 500 }
     );
   }
+  
 }

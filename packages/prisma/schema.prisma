@@ -160,11 +160,30 @@ model Usuario {
   chamadoMensagem TicketMensagem[]
   chamados        Ticket[]
 
+  orgaos UsuarioOrgao[]
+
   @@unique([clienteId, email])
   @@unique([clienteId, cpf])
   @@index([clienteId])
   @@map("usuarios")
 }
+
+model UsuarioOrgao {
+  id        String @id @default(uuid())
+  usuarioId String
+  orgaoId   String
+  clienteId String
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  orgao   Orgao   @relation(fields: [orgaoId], references: [id])
+
+  ativo Boolean @default(true)
+
+  @@unique([usuarioId, orgaoId])
+  @@index([clienteId])
+  @@map("usuario_orgao")
+}
+
 
 model Cliente {
   id           String   @id @default(uuid())
@@ -1652,6 +1671,8 @@ model Orgao {
 
   despesasSuperiores Despesa[] @relation("DespesaOrgaoSuperior")
 
+  orgaos UsuarioOrgao[]
+
   orgaoPaiId String?
   orgaoPai   Orgao?  @relation("OrgaoHierarquia", fields: [orgaoPaiId], references: [id])
   subOrgaos  Orgao[] @relation("OrgaoHierarquia")
@@ -1982,14 +2003,14 @@ model AlmoxarifadoRequisicaoItem {
 
   requisicaoId String
   itemId       String
-  localId      String
+  localId      String?
 
   quantidadeSolicitada Int
   quantidadeAtendida   Int @default(0)
 
   requisicao AlmoxarifadoRequisicao @relation(fields: [requisicaoId], references: [id])
   item       AlmoxarifadoItem       @relation(fields: [itemId], references: [id])
-  local      AlmoxarifadoLocal      @relation(fields: [localId], references: [id])
+  local      AlmoxarifadoLocal?      @relation(fields: [localId], references: [id])
 
   @@index([requisicaoId])
   @@index([itemId])

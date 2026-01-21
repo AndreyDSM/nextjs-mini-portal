@@ -47,15 +47,6 @@ export async function POST(req: NextRequest) {
 
   const data = parsed.data;
 
-  /**
-   * 🚫 SUPERADMIN nunca é criado via API
-   */
-  if (data.perfil === "SUPERADMIN") {
-    return NextResponse.json(
-      { sucesso: false, erro: "SUPERADMIN é criado apenas via seed." },
-      { status: 403 }
-    );
-  }
 
   /**
    * 🔐 RESOLUÇÃO DO TENANT
@@ -139,31 +130,79 @@ export async function POST(req: NextRequest) {
   /**
    * 💾 CRIAR USUÁRIO
    */
-  const usuario = await prisma.usuario.create({
-    data: {
-      nome: data.nome,
-      email: data.email,
-      cpf: data.cpf,
-      telefone: data.telefone,
-      senhaHash,
-      perfil: data.perfil,
-      clienteId: tenantClienteId,
-      modulos: {
-        create: modulosRelacionados,
+  try{
+    const usuario = await prisma.usuario.create({
+      data: {
+        nome: data.nome,
+        email: data.email,
+        cpf: data.cpf,
+        telefone: data.telefone,
+        senhaHash,
+        perfil: data.perfil,
+        clienteId: tenantClienteId,
+    
+        modulos: {
+          create: modulosRelacionados,
+        },
+    
+        orgaos: data.orgaos?.length
+          ? {
+              create: data.orgaos.map((orgaoId) => ({
+                clienteId: tenantClienteId,
+                orgaoId,
+              })),
+            }
+          : undefined,
       },
-    },
-    include: {
-      modulos: {
-        include: {
-          modulo: true,
-          perfil: true,
+      include: {
+        modulos: {
+          include: {
+            modulo: true,
+            perfil: true,
+          },
+        },
+        orgaos: {
+          include: {
+            orgao: true,
+          },
         },
       },
-    },
-  });
+    });
+    
 
   return NextResponse.json(
     { sucesso: true, usuario: safeUser(usuario) },
     { status: 201 }
   );
+} catch (err: any) {
+  if (err.code === "P2002") {
+    const fields = err.meta?.target ?? [];
+
+    if (fields.includes("email")) {
+      return NextResponse.json(
+        { sucesso: false, erro: "E-mail já cadastrado" },
+        { status: 400 }
+      );
+    }
+
+    if (fields.includes("cpf")) {
+      return NextResponse.json(
+        { sucesso: false, erro: "CPF já cadastrado" },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json(
+      { sucesso: false, erro: "Dados duplicados" },
+      { status: 400 }
+    );
+  }
+
+  console.error(err);
+
+  return NextResponse.json(
+    { sucesso: false, erro: "Erro ao criar usuário" },
+    { status: 500 }
+  );
+  }
 }

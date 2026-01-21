@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 
     if (auth instanceof NextResponse) return auth;
 
-    const { clienteId } = auth;
+    const { clienteId, usuarioId, perfil } = auth;
     const { searchParams } = new URL(req.url);
 
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
@@ -29,11 +29,42 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get("status");
     const orgaoId = searchParams.get("orgaoId");
 
+    /**
+     * 📌 WHERE base
+     */
     const where: any = {
       clienteId,
       ...(status && { status }),
       ...(orgaoId && { orgaoId }),
     };
+
+    /**
+     * 🔐 Se for USUARIO, verificar perfil no módulo
+     */
+    if (perfil === "USUARIO") {
+      const moduloPerfil = await prisma.usuarioModuloPerfil.findFirst({
+        where: {
+          usuarioId,
+          modulo: {
+            codigo: "ALMOXARIFADO",
+          },
+        },
+        select: {
+          perfil: {
+            select: {
+              codigo: true,
+            },
+          },
+        },
+      });
+
+      /**
+       * 🔒 SOLICITANTE só vê as próprias requisições
+       */
+      if (moduloPerfil?.perfil.codigo === "SOLICITANTE") {
+        where.usuarioId = usuarioId;
+      }
+    }
 
     const [total, data] = await Promise.all([
       prisma.almoxarifadoRequisicao.count({ where }),
@@ -71,48 +102,61 @@ export async function GET(req: NextRequest) {
   }
 }
 
+
 /**
  * ============================
  * POST - CRIAR REQUISIÇÃO
  * ============================
  */
 const createSchema = z.object({
-  orgaoId: z.string().uuid(),
   observacao: z.string().optional(),
   itens: z.array(
     z.object({
       itemId: z.string().uuid(),
-      localId: z.string().uuid(),
       quantidade: z.number().int().positive(),
     })
   ).min(1),
 });
+
 
 export async function POST(req: NextRequest) {
   try {
     const auth = await guard(req, {
       globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
       modulo: "ALMOXARIFADO",
-      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.CONSULTAR,
+      moduloPerfis: ["SOLICITANTE"],
     });
 
     if (auth instanceof NextResponse) return auth;
 
-    const { clienteId } = auth;
     const body = createSchema.parse(await req.json());
+
+    // 🔐 buscar órgão vinculado ao usuário
+    const usuarioOrgao = await prisma.usuarioOrgao.findFirst({
+      where: {
+        usuarioId: auth.usuarioId,
+        clienteId: auth.clienteId,
+      },
+    });
+
+    if (!usuarioOrgao) {
+      return NextResponse.json(
+        { sucesso: false, erro: "USUARIO_SEM_ORGAO_VINCULADO" },
+        { status: 400 }
+      );
+    }
 
     const requisicao = await prisma.almoxarifadoRequisicao.create({
       data: {
-        clienteId,
-        orgaoId: body.orgaoId,
-        observacao: body.observacao,
+        clienteId: auth.clienteId,
+        orgaoId: usuarioOrgao.orgaoId,
+        usuarioId: auth.usuarioId,
         status: AlmoxarifadoStatusRequisicao.PENDENTE,
+        observacao: body.observacao,
         itens: {
           create: body.itens.map((i) => ({
-            clienteId,
+            clienteId: auth.clienteId,
             itemId: i.itemId,
-            localId: i.localId,
-
             quantidadeSolicitada: i.quantidade,
             quantidadeAtendida: 0,
           })),

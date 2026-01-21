@@ -15,6 +15,8 @@ export default function PublicHome() {
     { nome: "ESTRUTURA_ORGANIZACIONAL", label: "Estrutura Organizacional", cor: "#D1FAE5", icone: "/icons/estrutura.svg", link: "/estrutura_organizacional" },
     { nome: "LICITACOES_CONTRATOS", label: "Licitações e Contratos", cor: "#D1FAE5", icone: "/icons/licitacoes.svg", link: "/licitacoes_contratos" },
     { nome: "SERVIDORES_REMUNERACAO", label: "Servidores & Remuneração", cor: "#D1FAE5", icone: "/icons/servidores.svg", link: "/servidores_remuneracao" },
+    { nome: "ALMOXARIFADO", label: "Almoxarifado", cor: "#D1FAE5", icone: "/icons/almoxarifado.svg", link: "/almoxarifado" },
+
 
   ];
 
@@ -22,8 +24,9 @@ export default function PublicHome() {
   if (!cliente) return <p>Erro ao carregar informações.</p>;
 
   const modulosAtivos = todosModulos.filter((m) =>
-    cliente.modulos.includes(m.nome)
-  );
+  cliente.modulos.some((cm: { codigo: string; }) => cm.codigo === m.nome)
+);
+
 
   return (
     <section className="public-container">

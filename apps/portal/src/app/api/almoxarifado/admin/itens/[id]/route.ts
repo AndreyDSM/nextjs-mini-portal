@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
-import { requireTenantRole } from "@/core/auth/permissions";
 import { z } from "zod";
 import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
+import { Prisma, UnidadeMedida, TipoMaterial} from "@prisma/client";
 import { guard } from "@/core/auth/guards";
 
 /**
@@ -64,6 +64,7 @@ const updateSchema = z.object({
   codigo: z.string().optional(),
   nome: z.string().optional(),
   unidadeMedida: z.enum(["UN", "KG", "L", "CX", "PCT", "M"]).optional(),
+  tipoMaterial: z.nativeEnum(TipoMaterial),
   estoqueMinimo: z.number().int().optional(),
   descricao: z.string().optional(),
 });
@@ -74,7 +75,9 @@ export async function PUT(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     
@@ -91,6 +94,7 @@ export async function PUT(
         ...(body.categoriaId && { categoriaId: body.categoriaId }),
         ...(body.codigo && { codigo: body.codigo }),
         ...(body.nome && { nome: body.nome }),
+        ...(body.tipoMaterial && { tipoMaterial: body.tipoMaterial }), 
         ...(body.unidadeMedida && { unidadeMedida: body.unidadeMedida }),
         ...(body.estoqueMinimo !== undefined && {
           estoqueMinimo: body.estoqueMinimo,
@@ -120,7 +124,9 @@ export async function DELETE(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
     

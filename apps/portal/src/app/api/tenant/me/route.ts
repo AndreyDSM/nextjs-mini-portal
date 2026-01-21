@@ -33,7 +33,12 @@ export async function GET(req: NextRequest) {
       dominio: cliente.dominio,
       dominioDev: cliente.dominioDev,
       logoUrl: cliente.logoUrl,
-      modulos: cliente.modulos?.map((m: any) => m.modulo.nome) ?? [],
+      modulos: cliente.modulos?.map((m: any) => ({
+        codigo: m.modulo.codigo, 
+        nome: m.modulo.nome,
+      })) ?? [],
     },
   });
+  
+  
 }

@@ -15,43 +15,51 @@ export default function LoginPage() {
     e.preventDefault();
     setErro("");
     setLoading(true);
-  
+
     try {
-      // pegando o clienteId do cookie
-      const clienteId = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("clienteId="))
-        ?.split("=")[1];
-  
+      // ✅ 1️⃣ BUSCAR TENANT PELO DOMÍNIO
+      const tenantRes = await fetch("/api/tenant/me", {
+        credentials: "include",
+      });
+
+      const tenantData = await tenantRes.json();
+
+      if (!tenantData?.sucesso) {
+        setErro("Não foi possível identificar o órgão.");
+        setLoading(false);
+        return;
+      }
+
+      const clienteId = tenantData.cliente.id;
+
+      // ✅ 2️⃣ LOGIN COM CLIENTE CORRETO
       const resp = await fetch("/api/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-cliente-id": clienteId ?? "",   // 🔥 ESSENCIAL
+          "x-cliente-id": clienteId,
         },
         body: JSON.stringify({ email, senha }),
+        credentials: "include",
       });
-  
+
       const data = await resp.json();
-  
+
       if (!data.sucesso) {
         setErro(data.mensagem || "Credenciais inválidas.");
         setLoading(false);
         return;
       }
-  
-      if (data.usuario.perfil === "ADMIN") {
-        router.push("/dashboard");
-      } else {
-        router.push("/");
-      }
+
+      router.push("/dashboard");
+      
     } catch (err) {
+      console.error(err);
       setErro("Erro ao conectar ao servidor.");
     } finally {
       setLoading(false);
     }
   }
-  
 
   return (
     <div className="login-card">

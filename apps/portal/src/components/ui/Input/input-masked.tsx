@@ -7,7 +7,7 @@ import React from "react";
 interface MaskedInputProps {
   label?: string;
   error?: string;
-  mask: any; // ✅ AQUI está a correção real
+  mask: any;
   value?: string;
   className?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
