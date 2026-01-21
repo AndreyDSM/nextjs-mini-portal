@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@brportais/prisma";
-import { z } from "zod";
-import { Prisma, UnidadeMedida} from "@prisma/client";
 import { guard } from "@/core/auth/guards";
 import { GLOBAL_ROLES, MODULE_PERMISSIONS } from "@/core/auth/perfisAcesso";
+import { prisma } from "@brportais/prisma";
+import { Prisma, TipoMaterial, UnidadeMedida } from "@prisma/client";
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 
 /**
  * =================================
@@ -67,10 +67,7 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err: any) {
-    return NextResponse.json(
-      { sucesso: false, erro: err.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ sucesso: false, erro: err.message }, { status: 500 });
   }
 }
 
@@ -84,21 +81,22 @@ const createSchema = z.object({
   codigo: z.string().min(1),
   nome: z.string().min(1),
   unidadeMedida: z.nativeEnum(UnidadeMedida),
+  tipoMaterial: z.nativeEnum(TipoMaterial),
   estoqueMinimo: z.number().int().optional(),
   descricao: z.string().optional(),
 });
 
-
 export async function POST(req: NextRequest) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.APROVAR,
     });
     if (auth instanceof NextResponse) return auth;
-    
-    const { clienteId } = auth; 
-    const body = createSchema.parse(await req.json());
 
+    const { clienteId } = auth;
+    const body = createSchema.parse(await req.json());
 
     const categoria = await prisma.almoxarifadoCategoria.findFirst({
       where: {
@@ -110,8 +108,22 @@ export async function POST(req: NextRequest) {
     });
 
     if (!categoria) {
+      return NextResponse.json({ sucesso: false, erro: "CATEGORIA_INVALIDA" }, { status: 400 });
+    }
+
+    const itemNomeExistente = await prisma.almoxarifadoItem.findFirst({
+      where: {
+        clienteId,
+        nome: {
+          equals: body.nome,
+        },
+        excluidoEm: null,
+      },
+    });
+
+    if (itemNomeExistente) {
       return NextResponse.json(
-        { sucesso: false, erro: "CATEGORIA_INVALIDA" },
+        { sucesso: false, erro: "NOME_DE_ITEM_JA_EXISTENTE" },
         { status: 400 }
       );
     }
@@ -123,6 +135,7 @@ export async function POST(req: NextRequest) {
         codigo: body.codigo,
         nome: body.nome,
         unidadeMedida: body.unidadeMedida,
+        tipoMaterial: body.tipoMaterial,
         estoqueMinimo: body.estoqueMinimo,
         descricao: body.descricao,
       },
@@ -130,9 +143,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ sucesso: true, item });
   } catch (err: any) {
-    /**
-     * 🔴 Código duplicado por cliente
-     */
     if (err instanceof Prisma.PrismaClientKnownRequestError) {
       if (err.code === "P2002") {
         return NextResponse.json(
@@ -142,9 +152,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    return NextResponse.json(
-      { sucesso: false, erro: "ERRO_AO_CRIAR_ITEM" },
-      { status: 500 }
-    );
+    return NextResponse.json({ sucesso: false, erro: "ERRO_AO_CRIAR_ITEM" }, { status: 500 });
   }
 }

@@ -67,7 +67,9 @@ export async function PUT(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
     });
     if (auth instanceof NextResponse) return auth;
     
@@ -115,7 +117,9 @@ export async function DELETE(
 ) {
   try {
     const auth = await guard(req, {
-      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+      globalRoles: GLOBAL_ROLES.ADMIN_E_USUARIO,
+      modulo: "ALMOXARIFADO",
+      moduloPerfis: MODULE_PERMISSIONS.ALMOXARIFADO.OPERAR,
     });
     if (auth instanceof NextResponse) return auth;
     

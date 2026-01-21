@@ -98,7 +98,10 @@ export async function listItensAdmin(params?: {
 export async function createItemAdmin(data: {
   nome: string;
   codigo: string;
+  descricao?: string;
   unidadeMedida: string;
+  estoqueMinimo: number;
+  tipoMaterial: string;
   categoriaId: string;
 }) {
   const res = await apiFetch(`/api/almoxarifado/admin/itens`, {
@@ -108,8 +111,15 @@ export async function createItemAdmin(data: {
     body: JSON.stringify(data),
   });
 
-  return res.json();
+  const json = await res.json();
+
+  if (!res.ok || json?.sucesso === false) {
+    throw new Error(json?.erro || "ERRO_DESCONHECIDO");
+  }
+
+  return json;
 }
+
 
 export async function updateItemAdmin(
   id: string,
@@ -117,6 +127,7 @@ export async function updateItemAdmin(
     nome: string;
     codigo: string;
     unidadeMedida: string;
+    tipoMaterial: string;
     categoriaId: string;
   }
 ) {
@@ -384,6 +395,7 @@ export async function getLocalAdmin(id: string) {
   return res.json();
 }
 
+
 export async function createLocalAdmin(data: {
   nome: string;
   descricao?: string;
@@ -395,8 +407,15 @@ export async function createLocalAdmin(data: {
     body: JSON.stringify(data),
   });
 
-  return res.json();
+  const json = await res.json();
+
+  if (!json.sucesso) {
+    throw new Error(json.erro || "ERRO_AO_CRIAR_LOCAL");
+  }
+
+  return json;
 }
+
 
 export async function updateLocalAdmin(
   id: string,
@@ -415,8 +434,15 @@ export async function updateLocalAdmin(
     }
   );
 
-  return res.json();
+  const json = await res.json();
+
+  if (!json.sucesso) {
+    throw new Error(json.erro || "ERRO_AO_ATUALIZAR_LOCAL");
+  }
+
+  return json;
 }
+
 
 export async function deleteLocalAdmin(id: string) {
   const res = await apiFetch(

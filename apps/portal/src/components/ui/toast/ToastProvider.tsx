@@ -6,7 +6,7 @@ import { createContext, useState, ReactNode } from "react";
 type ToastType = "success" | "error" | "warning" | "info";
 
 interface ToastMessage {
-  id: number;
+  id: string;
   message: string;
   type: ToastType;
 }
@@ -22,7 +22,7 @@ export function ToastProvider({ children }: { children?: ReactNode }) {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   function showToast(message: string, type: ToastType = "info") {
-    const id = Date.now();
+    const id = crypto.randomUUID();
 
     setToasts((prev) => [...prev, { id, message, type }]);
 
@@ -34,6 +34,7 @@ export function ToastProvider({ children }: { children?: ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
+
       <div className="toast-container">
         {toasts.map((toast) => (
           <div key={toast.id} className={`toast toast-${toast.type}`}>

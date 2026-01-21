@@ -170,10 +170,8 @@ export default function ItensPage() {
         onSubmit={async (data) => {
           if (itemEdit) {
             await updateItemAdmin(itemEdit.id, data);
-            showToast("Item atualizado com sucesso", "success");
           } else {
             await createItemAdmin(data);
-            showToast("Item criado com sucesso", "success");
           }
 
           setOpenModal(false);

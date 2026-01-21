@@ -37,6 +37,44 @@ export default function EstoquePage() {
     }
   }
 
+  function ErroAjuste(erro?: string) {
+    if (!erro) {
+      showToast("Erro inesperado ao ajustar estoque", "error");
+      return;
+    }
+  
+    if (erro.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(erro);
+  
+        const msg =
+          parsed?.[0]?.message ||
+          "Dados inválidos para ajuste de estoque";
+  
+        showToast(msg, "warning");
+        return;
+      } catch {
+        showToast("Erro de validação", "warning");
+        return;
+      }
+    }
+  
+    // 🔹 Erros de negócio
+    switch (erro) {
+      case "ESTOQUE_INSUFICIENTE":
+        showToast("Quantidade insuficiente em estoque", "warning");
+        break;
+  
+      case "ITEM_NAO_ENCONTRADO":
+        showToast("Item não encontrado", "error");
+        break;
+  
+      default:
+        showToast("Erro ao ajustar estoque", "error");
+    }
+  }
+  
+
   useEffect(() => {
     load();
   }, [page, limit]);
@@ -110,10 +148,18 @@ export default function EstoquePage() {
           estoque={estoqueSelecionado}
           onClose={() => setEstoqueSelecionado(null)}
           onSubmit={async (payload) => {
-            await movimentoAjuste(payload);
+            const res = await movimentoAjuste(payload);
+          
+            if (!res?.sucesso) {
+              ErroAjuste(res?.erro);
+              return;
+            }
+          
+            showToast("Estoque ajustado com sucesso", "success");
             setEstoqueSelecionado(null);
             load();
           }}
+          
         />
       )}
     </div>

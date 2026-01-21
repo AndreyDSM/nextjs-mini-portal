@@ -5,6 +5,7 @@ import { Select } from "@/components/ui/Input/select";
 import { Input } from "@/components/ui/Input/input";
 import { Button } from "@/components/ui/Button/Button";
 import { useEffect, useState } from "react";
+import { useToast } from "@ui/toast";
 
 import {
   movimentoEntrada,
@@ -25,10 +26,12 @@ export default function MovimentoCreateModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
+  const { showToast } = useToast();
+
   const [tipo, setTipo] = useState<TipoMovimento>("ENTRADA");
   const [itemId, setItemId] = useState("");
   const [localId, setLocalId] = useState("");
-  const [quantidade, setQuantidade] = useState(0);
+  const [quantidade, setQuantidade] = useState("");
   const [observacao, setObservacao] = useState("");
 
   const [itens, setItens] = useState<any[]>([]);
@@ -43,13 +46,73 @@ export default function MovimentoCreateModal({
     );
   }, []);
 
+  function resetForm() {
+    setTipo("ENTRADA");
+    setItemId("");
+    setLocalId("");
+    setQuantidade("");
+    setObservacao("");
+  }
+  
+
+  useEffect(() => {
+    if (open) {
+      resetForm();
+    }
+  }, [open]);
+
   async function handleSubmit() {
-    const payload = { itemId, localId, quantidade, observacao };
+    // 🔒 Validações front
+    if (!itemId) {
+      showToast("Selecione um item", "warning");
+      return;
+    }
 
-    if (tipo === "ENTRADA") await movimentoEntrada(payload);
-    if (tipo === "SAIDA") await movimentoSaida(payload);
-    if (tipo === "AJUSTE") await movimentoAjuste(payload);
+    if (!localId) {
+      showToast("Selecione um local", "warning");
+      return;
+    }
 
+    const qtd = Number(quantidade);
+
+    if (!Number.isInteger(qtd) || qtd <= 0) {
+      showToast("Informe uma quantidade válida maior que zero", "warning");
+      return;
+    }
+
+    const payload = {
+      itemId,
+      localId,
+      quantidade: qtd,
+      observacao: observacao.trim() || undefined,
+    };
+
+    let res;
+
+    if (tipo === "ENTRADA") res = await movimentoEntrada(payload);
+    if (tipo === "SAIDA") res = await movimentoSaida(payload);
+    if (tipo === "AJUSTE") res = await movimentoAjuste(payload);
+
+    // 🔴 TRATAMENTO DE ERRO REAL
+    if (!res?.sucesso) {
+      switch (res?.erro) {
+        case "SALDO_NEGATIVO_INVALIDO":
+          showToast("Saldo não pode ficar negativo", "error");
+          break;
+
+        case "DADOS_INVALIDOS":
+          showToast("Dados inválidos. Verifique os campos", "error");
+          break;
+
+        default:
+          showToast("Erro ao registrar movimentação", "error");
+      }
+      return;
+    }
+
+    // ✅ Sucesso
+    showToast("Movimentação registrada com sucesso", "success");
+    resetForm();
     onClose();
     onSuccess();
   }
@@ -91,14 +154,21 @@ export default function MovimentoCreateModal({
         />
 
         <Input
-          type="number"
           label="Quantidade"
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]*"
           value={quantidade}
-          onChange={(e) => setQuantidade(Number(e.target.value))}
+          onChange={(e) => {
+            if (/^\d*$/.test(e.target.value)) {
+              setQuantidade(e.target.value);
+            }
+          }}
         />
 
         <Input
           label="Observação"
+          placeholder="Opcional"
           value={observacao}
           onChange={(e) => setObservacao(e.target.value)}
         />

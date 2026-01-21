@@ -76,7 +76,6 @@ export function ItensModal({
     });
 
     if (resp?.sucesso) {
-      showToast("Item criado com sucesso", "success");
       setForm({
         descricao: "",
         quantidade: "",
