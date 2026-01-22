@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Modal } from "@/components/ui/Modal/Modal";
 import { Input } from "@/components/ui/Input/input";
 import { Button } from "@/components/ui/Button/Button";
+import { LoadingButton } from "@ui/Button";
 
 type Props = {
   open: boolean;
@@ -43,9 +44,9 @@ export default function CancelarRequisicaoModal({
             Voltar
           </Button>
 
-          <Button variant="danger" onClick={handleConfirm}>
+          <LoadingButton  onClick={handleConfirm}>
             Confirmar cancelamento
-          </Button>
+          </LoadingButton>
         </div>
       </div>
     </Modal>

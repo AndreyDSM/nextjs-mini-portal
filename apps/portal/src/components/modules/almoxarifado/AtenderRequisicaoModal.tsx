@@ -5,6 +5,7 @@ import { Modal } from "@/components/ui/Modal/Modal";
 import { Select } from "@/components/ui/Input/select";
 import { Input } from "@/components/ui/Input/input";
 import { Button } from "@/components/ui/Button/Button";
+import { useToast } from "@ui/toast";
 import type { RequisicaoDTO } from "@/types/almoxarifado";
 
 /* ============================
@@ -45,6 +46,7 @@ export default function AtenderRequisicaoModal({
   onConfirm,
 }: Props) {
   const [observacao, setObservacao] = useState("");
+  const { showToast } = useToast();
 
   /**
    * Inicializa itens de atendimento com base na requisição
@@ -76,7 +78,7 @@ export default function AtenderRequisicaoModal({
     );
 
     if (invalido) {
-      alert("Informe local e quantidade válida para todos os itens.");
+      showToast("Informe local e quantidade válida para todos os itens.", "error");
       return;
     }
 

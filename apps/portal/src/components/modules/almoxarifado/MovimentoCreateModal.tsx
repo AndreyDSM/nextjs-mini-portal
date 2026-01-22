@@ -93,24 +93,32 @@ export default function MovimentoCreateModal({
     if (tipo === "SAIDA") res = await movimentoSaida(payload);
     if (tipo === "AJUSTE") res = await movimentoAjuste(payload);
 
-    // 🔴 TRATAMENTO DE ERRO REAL
     if (!res?.sucesso) {
       switch (res?.erro) {
-        case "SALDO_NEGATIVO_INVALIDO":
-          showToast("Saldo não pode ficar negativo", "error");
+        case "ESTOQUE_INSUFICIENTE":
+          showToast(
+            "Estoque insuficiente no local selecionado para essa saída",
+            "warning"
+          );
           break;
-
+    
+        case "SALDO_NEGATIVO_INVALIDO":
+          showToast("O saldo não pode ficar negativo", "error");
+          break;
+    
         case "DADOS_INVALIDOS":
           showToast("Dados inválidos. Verifique os campos", "error");
           break;
-
+    
         default:
-          showToast("Erro ao registrar movimentação", "error");
+          showToast(
+            res?.erro || "Erro ao registrar movimentação",
+            "error"
+          );
       }
       return;
     }
-
-    // ✅ Sucesso
+    
     showToast("Movimentação registrada com sucesso", "success");
     resetForm();
     onClose();

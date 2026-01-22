@@ -29,6 +29,17 @@ import type { RequisicaoDTO } from "@/types/almoxarifado";
 type Option = { id: string; nome: string };
 type PerfilAlmoxarifado = "SOLICITANTE" | "ALMOXARIFE" | "GESTOR" | "ADMIN";
 
+function erroAprovacao(codigo?: string) {
+  switch (codigo) {
+    case "REQUISICAO_NAO_PENDENTE_OU_INEXISTENTE":
+      return "A requisição não está mais pendente ou não existe.";
+
+    default:
+      return "Erro ao aprovar requisição.";
+  }
+}
+
+
 export default function RequisicoesPage() {
   const { showToast } = useToast();
 
@@ -185,10 +196,26 @@ export default function RequisicoesPage() {
    * ============================ */
   async function handleAprovar() {
     if (!requisicaoSelecionada) return;
-    await aprovarRequisicao(requisicaoSelecionada.id);
-    setRequisicaoSelecionada(null);
-    loadRequisicoes();
+  
+    try {
+      const res = await aprovarRequisicao(requisicaoSelecionada.id);
+  
+      if (!res?.sucesso) {
+        throw new Error(res?.erro);
+      }
+  
+      showToast("Requisição aprovada com sucesso", "success");
+  
+      setRequisicaoSelecionada(null);
+      loadRequisicoes();
+    } catch (err: any) {
+      showToast(
+        erroAprovacao(err?.message),
+        "error"
+      );
+    }
   }
+  
 
 
   async function handleCancelar(motivo: string) {
