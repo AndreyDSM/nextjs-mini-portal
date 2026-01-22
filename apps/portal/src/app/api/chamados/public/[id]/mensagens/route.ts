@@ -1,4 +1,6 @@
 import { requireAuth } from "@/core/auth/permissions";
+import { sendEmail } from "@/core/notification/email";
+import { emailBodies } from "@/core/notification/models-notifications";
 import { prisma } from "@brportais/prisma";
 import { NextResponse } from "next/server";
 import z from "zod";
@@ -37,12 +39,37 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         usuarioId: usuarioId,
         mensagem: inputs.data.mensagem,
       },
+      include: {
+        ticket: {
+          select: {
+            titulo: true,
+          },
+        },
+        usuario: {
+          select: {
+            email: true,
+          },
+        },
+      },
     });
 
     await prisma.ticket.update({
       where: { id: ticketId },
       data: { status: "EM_ATENDIMENTO" },
     });
+
+    const htmlBody = emailBodies.chamado.nova_mensagem({
+      titulo: mensagem.ticket.titulo,
+      mensagem: inputs.data.mensagem,
+    });
+
+    if (mensagem.usuario?.email) {
+      await sendEmail({
+        to: mensagem.usuario.email,
+        subject: "Chamado cadastrado",
+        html: htmlBody,
+      });
+    }
 
     return NextResponse.json({ data: mensagem, sucesso: true }, { status: 201 });
   } catch (error) {

@@ -184,7 +184,6 @@ model UsuarioOrgao {
   @@map("usuario_orgao")
 }
 
-
 model Cliente {
   id           String   @id @default(uuid())
   nome         String
@@ -2010,7 +2009,7 @@ model AlmoxarifadoRequisicaoItem {
 
   requisicao AlmoxarifadoRequisicao @relation(fields: [requisicaoId], references: [id])
   item       AlmoxarifadoItem       @relation(fields: [itemId], references: [id])
-  local      AlmoxarifadoLocal?      @relation(fields: [localId], references: [id])
+  local      AlmoxarifadoLocal?     @relation(fields: [localId], references: [id])
 
   @@index([requisicaoId])
   @@index([itemId])
@@ -2100,4 +2099,6 @@ model TicketSLA {
   cumprido     Boolean          @default(false)
 
   ticket Ticket @relation(fields: [ticketId], references: [id])
+
+  @@map("chamado_sla")
 }
