@@ -5,39 +5,61 @@ import { usePathname } from "next/navigation";
 import "@/components/breadcrumbs.css";
 
 const labelMap: Record<string, string> = {
+  // Público
+  transparencia: "Transparência",
   despesas: "Despesas",
   licitacoes: "Licitações",
-  transparencia: "Transparência",
+  contratos: "Contratos",
+  servidores: "Servidores & Remuneração",
   esic: "e-SIC",
   ouvidoria: "Ouvidoria",
-  servidores: "Servidores & Remuneração",
-  contratos: "Contratos",
+
+  // Almoxarifado
+  almoxarifado: "Almoxarifado",
+  itens: "Itens",
+  movimentacoes: "Movimentações",
+  requisicoes: "Requisições",
+
+  // Admin
+  admin: "Administração",
+  dashboard: "Dashboard",
+  usuarios: "Usuários",
+  modulos: "Módulos",
+  configuracoes: "Configurações",
+  categorias: "Categorias",
+  locais: "Locais",
+
   detalhes: "Detalhes",
 };
+
+const HIDDEN_SEGMENTS = ["admin"];
 
 export default function Breadcrumbs() {
   const pathname = usePathname();
 
-  if (pathname === "/") {
+  if (!pathname || pathname === "/") {
     return (
       <nav aria-label="breadcrumb" className="breadcrumb">
         <ol className="breadcrumb-list">
-          <li className="breadcrumb-item">
+          <li className="breadcrumb-item active">
             <span>Home</span>
-          </li>
-          <li className="breadcrumb-item active" aria-current="page">
-         
           </li>
         </ol>
       </nav>
     );
   }
 
-  const paths = pathname.split("/").filter(Boolean);
+  const paths = pathname
+    .split("/")
+    .filter(Boolean)
+    .filter((segment) => !HIDDEN_SEGMENTS.includes(segment));
 
   const breadcrumbs = paths.map((segment, index) => {
     const href = "/" + paths.slice(0, index + 1).join("/");
-    const label = labelMap[segment] || segment.replace("-", " ");
+    const label =
+      labelMap[segment] ||
+      segment.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+
     return { href, label };
   });
 
@@ -53,11 +75,15 @@ export default function Breadcrumbs() {
 
           return (
             <li
-              key={index}
+              key={item.href}
               className={`breadcrumb-item ${isLast ? "active" : ""}`}
               aria-current={isLast ? "page" : undefined}
             >
-              {isLast ? <span>{item.label}</span> : <Link href={item.href}>{item.label}</Link>}
+              {isLast ? (
+                <span>{item.label}</span>
+              ) : (
+                <Link href={item.href}>{item.label}</Link>
+              )}
             </li>
           );
         })}

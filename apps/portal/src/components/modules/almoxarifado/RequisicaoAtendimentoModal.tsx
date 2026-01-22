@@ -1,7 +1,7 @@
 "use client";
 
 import { Modal } from "@/components/ui/Modal/Modal";
-import { Button } from "@/components/ui/Button/Button";
+import { LoadingButton } from "@ui/Button";
 
 /* ============================
  * TIPOS
@@ -78,21 +78,21 @@ export default function RequisicaoAtendimentoModal({
 
         <div className="flex flex-col gap-2">
           {podeAprovar && (
-            <Button className="btn-primary" onClick={onAprovar}>
+            <LoadingButton className="btn-primary" onClick={onAprovar}>
               Aprovar
-            </Button>
+            </LoadingButton>
           )}
 
           {podeAtender && (
-            <Button onClick={onAtender}>
+            <LoadingButton onClick={onAtender}>
               Atender
-            </Button>
+            </LoadingButton>
           )}
 
           {podeCancelar && (
-            <Button variant="danger" onClick={onCancelar}>
+            <LoadingButton  onClick={onCancelar}>
               Cancelar
-            </Button>
+            </LoadingButton>
           )}
 
           {!podeAprovar && !podeAtender && !podeCancelar && (

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
+import { Prisma, AlmoxarifadoTipoMovimento } from "@prisma/client";
 
 export async function GET(req: NextRequest) {
   try {
@@ -10,20 +11,43 @@ export async function GET(req: NextRequest) {
     const { clienteId } = tenant;
     const url = new URL(req.url);
 
+    const pagina = Number(url.searchParams.get("pagina") || 1);
+    const limite = Number(url.searchParams.get("limite") || 20);
+    const skip = (pagina - 1) * limite;
+
     const itemId = url.searchParams.get("itemId") || undefined;
+    const itemNome = url.searchParams.get("itemNome") || undefined;
     const localId = url.searchParams.get("localId") || undefined;
-    const tipo = url.searchParams.get("tipo") || undefined;
+
+    const tipoParam = url.searchParams.get("tipo");
+
+    const tipoMovimento: AlmoxarifadoTipoMovimento | undefined =
+      tipoParam &&
+      Object.values(AlmoxarifadoTipoMovimento).includes(
+        tipoParam as AlmoxarifadoTipoMovimento
+      )
+        ? (tipoParam as AlmoxarifadoTipoMovimento)
+        : undefined;
+
     const dataInicio = url.searchParams.get("dataInicio");
     const dataFim = url.searchParams.get("dataFim");
 
-    const where: any = {
+    const where: Prisma.AlmoxarifadoMovimentoWhereInput = {
       clienteId,
+
       ...(itemId && { itemId }),
       ...(localId && { localId }),
-      ...(tipo && { tipo }),
+      ...(tipoMovimento && { tipo: tipoMovimento }),
+
+      ...(itemNome && {
+        item: {
+          nome: { contains: itemNome },
+        },
+      }),
+
       ...(dataInicio || dataFim
         ? {
-            criadoEm: {
+            dataMovimento: {
               ...(dataInicio && { gte: new Date(dataInicio) }),
               ...(dataFim && { lte: new Date(dataFim) }),
             },
@@ -31,57 +55,40 @@ export async function GET(req: NextRequest) {
         : {}),
     };
 
-    const movimentacoes = await prisma.almoxarifadoMovimento.findMany({
-      where,
-      orderBy: { dataMovimento: "desc" },
-      select: {
-        dataMovimento: true,
-        tipo: true,
-        quantidade: true,
-        saldoApos: true,
-        item: { select: { nome: true, unidadeMedida: true } },
-        local: { select: { nome: true } },
-      },
-    });
-
-    const csvHeader = [
-      "Data",
-      "Tipo",
-      "Item",
-      "Unidade",
-      "Quantidade",
-      "Saldo Após",
-      "Local",
-    ];
-
-    const csvRows = movimentacoes.map((m) => [
-      m.dataMovimento.toISOString().split("T")[0],
-      m.tipo,
-      m.item.nome,
-      m.item.unidadeMedida,
-      m.quantidade.toString(),
-      m.saldoApos.toString(),
-      m.local.nome,
+    const [total, movimentacoes] = await prisma.$transaction([
+      prisma.almoxarifadoMovimento.count({ where }),
+      prisma.almoxarifadoMovimento.findMany({
+        where,
+        skip,
+        take: limite,
+        orderBy: {
+          dataMovimento: Prisma.SortOrder.desc,
+        },
+        select: {
+          dataMovimento: true,
+          tipo: true,
+          quantidade: true,
+          saldoApos: true,
+          item: { select: { nome: true } },
+          local: { select: { nome: true } },
+        },
+      }),
     ]);
 
-    const csvContent =
-      [csvHeader, ...csvRows]
-        .map((row) =>
-          row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(",")
-        )
-        .join("\n");
-
-    return new NextResponse(csvContent, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": `attachment; filename="almoxarifado_movimentacoes.csv"`,
+    return NextResponse.json({
+      sucesso: true,
+      pagination: {
+        pagina,
+        limite,
+        total,
+        totalPaginas: Math.ceil(total / limite),
       },
+      movimentacoes,
     });
   } catch (err) {
-    console.error("ERRO CSV ALMOXARIFADO:", err);
+    console.error("ERRO PUBLIC MOVIMENTACOES:", err);
     return NextResponse.json(
-      { sucesso: false, erro: "ERRO_GERAR_CSV_ALMOXARIFADO" },
+      { sucesso: false, erro: "ERRO_LISTAR_MOVIMENTACOES" },
       { status: 500 }
     );
   }

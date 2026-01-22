@@ -30,7 +30,6 @@ export default function MovimentosPage() {
   const [totalPages, setTotalPages] = useState(1);
 
   const [filtros, setFiltros] = useState<any>({});
-  const [openFiltro, setOpenFiltro] = useState(false);
   const [openCreate, setOpenCreate] = useState(false);
 
   async function load() {
@@ -88,9 +87,6 @@ export default function MovimentosPage() {
         <h1 className="title">Movimentações</h1>
 
         <div className="flex gap-2">
-          <Button variant="secondary" onClick={() => setOpenFiltro(true)}>
-            Filtrar
-          </Button>
           <Button className="btn-primary" onClick={() => setOpenCreate(true)}>
             Nova movimentação
           </Button>

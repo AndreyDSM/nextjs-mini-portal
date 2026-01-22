@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@brportais/prisma";
 import { resolvePublicTenant } from "@/core/tenants/resolvePublicTenant";
+import { Prisma } from "@prisma/client";
 
 export async function GET(req: NextRequest) {
   try {
@@ -14,25 +15,53 @@ export async function GET(req: NextRequest) {
     const limite = Number(url.searchParams.get("limite") || 20);
     const search = url.searchParams.get("search") || undefined;
     const categoriaId = url.searchParams.get("categoriaId") || undefined;
+    const categoriaNome = url.searchParams.get("categoriaNome") || undefined;
     const localId = url.searchParams.get("localId") || undefined;
+    const comEstoque = url.searchParams.get("comEstoque");
+    const semEstoque = url.searchParams.get("semEstoque");
 
     const skip = (pagina - 1) * limite;
 
-    const where: any = {
+    const where: Prisma.AlmoxarifadoItemWhereInput = {
       clienteId,
       ativo: true,
+
       ...(search && {
         OR: [
           { nome: { contains: search } },
           { codigo: { contains: search } },
         ],
       }),
+
       ...(categoriaId && { categoriaId }),
+
+      ...(categoriaNome && {
+        categoria: {
+          nome: { contains: categoriaNome },
+        },
+      }),
+
       ...(localId && {
         estoques: {
           some: { localId },
         },
       }),
+
+      ...(comEstoque === "true" && {
+        estoques: {
+          some: { quantidade: { gt: 0 } },
+        },
+      }),
+
+      ...(semEstoque === "true" && {
+        estoques: {
+          none: {},
+        },
+      }),
+    };
+
+    const orderBy: Prisma.AlmoxarifadoItemOrderByWithRelationInput = {
+      nome: Prisma.SortOrder.asc,
     };
 
     const [total, itens] = await prisma.$transaction([
@@ -41,7 +70,7 @@ export async function GET(req: NextRequest) {
         where,
         skip,
         take: limite,
-        orderBy: { nome: "asc" },
+        orderBy,
         select: {
           id: true,
           nome: true,

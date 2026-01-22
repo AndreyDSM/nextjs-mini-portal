@@ -162,7 +162,6 @@ export default function LocaisPage() {
             showToast("Local atualizado com sucesso", "success");
           } else {
             await createLocalAdmin(data);
-            showToast("Local criado com sucesso", "success");
           }
 
           setOpenModal(false);

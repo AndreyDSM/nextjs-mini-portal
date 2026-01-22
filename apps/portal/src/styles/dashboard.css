@@ -7,8 +7,6 @@
     width: 100%;
     background: #f3f7fb;
   }
-
-
   
   /* ================================
      MAIN CONTENT
@@ -27,7 +25,15 @@
   }
   
   .dashboard-content {
-    padding: 1rem;
+    padding: 24px;
+  }
+
+ 
+
+  .dashboard-breadcrumbs {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 24px;
   }
   
   /* ================================
