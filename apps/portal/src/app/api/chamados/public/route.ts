@@ -1,4 +1,6 @@
 import { requireAuth } from "@/core/auth/permissions";
+import { sendEmail } from "@/core/notification/email";
+import { emailBodies } from "@/core/notification/models-notifications";
 import { prisma } from "@brportais/prisma";
 import { Prisma, TicketPrioridade, TicketStatus, TicketTipo } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
@@ -12,6 +14,7 @@ const TicketCreateSchema = z.object({
   descricao: z.string().min(15, "A descrição deve conter 3 caracteres ou mais."),
   prioridade: z.enum(Object.values(TicketPrioridade), "Opção inválida para o campo Propriedade."),
   tipo: z.enum(Object.values(TicketTipo), "Opção inválida para o campo Tipo."),
+  emailDestinatario: z.email("Digite um email válido."),
 });
 
 export async function POST(req: NextRequest) {
@@ -39,6 +42,19 @@ export async function POST(req: NextRequest) {
         tipo: inputs.data.tipo,
         prioridade: inputs.data.prioridade,
       },
+    });
+
+    const htmlBody = emailBodies.chamado.novo_chamado({
+      titulo: chamado.titulo,
+      descricao: chamado.descricao,
+      tipo: chamado.tipo,
+      prioridade: chamado.prioridade,
+    });
+
+    await sendEmail({
+      to: inputs.data.emailDestinatario,
+      subject: "Chamado cadastrado",
+      html: htmlBody,
     });
 
     return NextResponse.json({ data: chamado, sucesso: true }, { status: 201 });

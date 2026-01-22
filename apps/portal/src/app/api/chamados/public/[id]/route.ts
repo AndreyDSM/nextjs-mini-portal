@@ -1,4 +1,6 @@
 import { requireAuth } from "@/core/auth/permissions";
+import { sendEmail } from "@/core/notification/email";
+import { emailBodies } from "@/core/notification/models-notifications";
 import { prisma } from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -47,7 +49,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
     const ticketId = (await params).id;
 
-    const chamado = await prisma.ticket.updateMany({
+    const chamado = await prisma.ticket.update({
       where: {
         id: ticketId,
         clienteId: clienteId,
@@ -58,13 +60,26 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         status: "FECHADO",
         fechadoEm: new Date(),
       },
+      include: {
+        usuario: {
+          select: {
+            email: true,
+          },
+        },
+      },
     });
 
-    if (chamado.count === 0) {
-      return NextResponse.json(
-        { error: "O chamado só pode ser fechado quando o status for resolvido." },
-        { status: 400 }
-      );
+    const htmlBody = emailBodies.chamado.atualizacao_status({
+      titulo: chamado.titulo,
+      status: chamado.status,
+    });
+
+    if (chamado.usuario?.email) {
+      await sendEmail({
+        to: chamado.usuario.email,
+        subject: "Atualização de status de chamado",
+        html: htmlBody,
+      });
     }
 
     return NextResponse.json({ sucesso: true, messagem: "Chamado fechado" });
