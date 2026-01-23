@@ -1,16 +1,21 @@
-import { requireAdmin } from "@/core/auth/permissions";
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import { prisma } from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 
 const TicketIdSchema = z.uuidv4();
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const tenant = await requireAdmin();
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
 
+    const { clienteId, usuarioId } = auth;
+
+    const body = await req.json();
     const ticketId = (await params).id;
 
     const ticketIdValid = TicketIdSchema.safeParse(ticketId).success;
@@ -30,14 +35,17 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     await prisma.ticket.update({
       where: { id: ticketId, clienteId: clienteId },
       data: {
-        status: "FECHADO",
-        resolvidoEm: new Date(),
+        responsavelId: usuarioId,
+        status: body.status,
+        ...(body.status === "RESOLVIDO" && {
+          resolvidoEm: new Date(),
+        }),
       },
     });
 
     return NextResponse.json({
       sucesso: true,
-      mensagem: "Chamado fechado.",
+      mensagem: "Status do chamado atualizado.",
     });
   } catch (error) {
     const msgError = error instanceof Error ? error.message : "ERRO_INESPERADO";

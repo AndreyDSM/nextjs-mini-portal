@@ -1,35 +1,99 @@
-import { requireAdmin } from "@/core/auth/permissions";
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { sendEmail } from "@/core/notification/email";
+import { emailBodies } from "@/core/notification/models-notifications";
 import { prisma } from "@brportais/prisma";
 import { Prisma, TicketPrioridade, TicketStatus, TicketTipo } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { pt } from "zod/locales";
+
+z.config(pt());
+
+const TicketCreateSchema = z.object({
+  titulo: z.string().min(10, "O título deve conter 10 caracteres ou mais."),
+  descricao: z.string().min(15, "A descrição deve conter 3 caracteres ou mais."),
+  prioridade: z.enum(Object.values(TicketPrioridade), "Opção inválida para o campo Propriedade."),
+  tipo: z.enum(Object.values(TicketTipo), "Opção inválida para o campo Tipo."),
+  emailDestinatario: z.email("Digite um email válido."),
+});
+
+export async function POST(req: NextRequest) {
+  try {
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId, usuarioId } = auth;
+
+    const body = await req.json();
+    const inputs = TicketCreateSchema.safeParse(body);
+
+    if (inputs.error) {
+      return NextResponse.json(
+        { sucesso: false, mensagem: inputs.error.issues[0].message },
+        { status: 400 }
+      );
+    }
+
+    const chamado = await prisma.ticket.create({
+      data: {
+        clienteId: clienteId,
+        usuarioId: usuarioId,
+        titulo: inputs.data.titulo,
+        descricao: inputs.data.descricao,
+        tipo: inputs.data.tipo,
+        prioridade: inputs.data.prioridade,
+      },
+    });
+
+    const htmlBody = emailBodies.chamado.novo_chamado({
+      titulo: chamado.titulo,
+      descricao: chamado.descricao,
+      tipo: chamado.tipo,
+      prioridade: chamado.prioridade,
+    });
+
+    await sendEmail({
+      to: inputs.data.emailDestinatario,
+      subject: "Chamado cadastrado",
+      html: htmlBody,
+    });
+
+    return NextResponse.json({ data: chamado, sucesso: true }, { status: 201 });
+  } catch (error) {
+    const msgError = error instanceof Error ? error.message : "ERRO_INESPERADO";
+
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
+  }
+}
 
 export async function GET(req: NextRequest) {
   try {
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
+
     const { searchParams } = new URL(req.url);
 
-    const tenant = await requireAdmin();
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
-
-    const pagina = Number(searchParams.get("pagina")) || 1;
-    const limite = Number(searchParams.get("limite")) || 20;
+    const pagina = Number(searchParams.get("pagina") || 1);
+    const limite = Number(searchParams.get("limite") || 20);
     const status = searchParams.get("status") as TicketStatus;
-    const prioridade = searchParams.get("prioridade") as TicketPrioridade;
+    const propriedade = searchParams.get("propriedade") as TicketPrioridade;
     const tipo = searchParams.get("tipo") as TicketTipo;
-    const dataInicio = searchParams.get("dataInicio");
-    const dataFim = searchParams.get("dataFim");
 
     const skip = (pagina - 1) * limite;
 
     const where: Prisma.TicketWhereInput = {
-      clienteId: clienteId,
+      clienteId,
+      excluidoEm: null,
       ...(status && { status }),
-      ...(prioridade && { prioridade }),
+      ...(propriedade && { propriedade }),
       ...(tipo && { tipo }),
-      criadoEm: {
-        gte: dataInicio ? new Date(dataInicio) : undefined,
-        lte: dataFim ? new Date(dataFim) : undefined,
-      },
     };
 
     const [total, chamados] = await prisma.$transaction([
@@ -38,13 +102,6 @@ export async function GET(req: NextRequest) {
         skip,
         take: limite,
         where: where,
-        include: {
-          usuario: true,
-          mensagens: {
-            orderBy: { criadoEm: "desc" },
-            take: 1,
-          },
-        },
         orderBy: { criadoEm: "desc" },
       }),
     ]);
