@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
-import {prisma} from "@brportais/prisma";
-import { requireTenantAdmin } from "@/core/auth/permissions";
-import { uploadFile } from "@/core/storage/uploadFile";
-import { validateFile, allowedImageTypes } from "@/core/storage/fileValidation";
-import { z } from "zod";
-import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { requireTenantAdmin } from "@/core/auth/permissions";
+import { allowedImageTypes, validateFile } from "@/core/storage/fileValidation";
+import { uploadFile } from "@/core/storage/uploadFile";
+import { prisma } from "@brportais/prisma";
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 
 const schemaUpdate = z.object({
   nome: z.string().optional(),
@@ -17,17 +17,14 @@ const schemaUpdate = z.object({
   fimGestao: z.string().optional(),
 });
 
-export async function GET(
-  req: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
+export async function GET(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
     const auth = await guard(req, {
       globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
     });
     if (auth instanceof NextResponse) return auth;
-    
-    const { clienteId } = auth; 
+
+    const { clienteId } = auth;
 
     const { id } = await context.params;
 
@@ -37,14 +34,11 @@ export async function GET(
         clienteId,
         ativo: true,
         excluidoEm: null,
-      }
+      },
     });
 
     if (!gestor) {
-      return NextResponse.json(
-        { sucesso: false, erro: "GESTOR_NAO_ENCONTRADO" },
-        { status: 404 }
-      );
+      return NextResponse.json({ sucesso: false, erro: "GESTOR_NAO_ENCONTRADO" }, { status: 404 });
     }
 
     return NextResponse.json({ sucesso: true, gestor });
@@ -53,13 +47,8 @@ export async function GET(
   }
 }
 
-export async function PUT(
-  req: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
+export async function PUT(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
-
-
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
@@ -92,7 +81,6 @@ export async function PUT(
 
     const cargoId = form.get("cargoId")?.toString();
 
-
     const gestor = await prisma.organizacionalGestor.update({
       where: { id },
       data: {
@@ -113,12 +101,8 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
-  req: NextRequest,
-  context: { params: Promise<{ id: string }> }
-) {
+export async function DELETE(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   try {
-
     const tenant = await requireTenantAdmin(req);
     if (tenant instanceof NextResponse) return tenant;
 
@@ -129,8 +113,8 @@ export async function DELETE(
       data: {
         ativo: false,
         excluidoEm: new Date(),
-      }
-    })
+      },
+    });
 
     return NextResponse.json({ sucesso: true });
   } catch (err: any) {

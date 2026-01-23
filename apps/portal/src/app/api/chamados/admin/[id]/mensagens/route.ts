@@ -1,28 +1,30 @@
-import { requireAdmin } from "@/core/auth/permissions";
+import { requireAuth } from "@/core/auth/permissions";
+import { sendEmail } from "@/core/notification/email";
+import { emailBodies } from "@/core/notification/models-notifications";
 import { prisma } from "@brportais/prisma";
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { NextResponse } from "next/server";
+import z from "zod";
 import { pt } from "zod/locales";
 
 z.config(pt());
 
-const TicketAddMessageSchema = z.object({
+const TicketResponseSchema = z.object({
   ticketId: z.uuidv4("Id do chamado inválido."),
   mensagem: z
     .string("A mensagem deve ser um texto válido")
     .min(5, "A mensagem deve conter 5 caracteres ou mais."),
 });
 
-export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const tenant = await requireAdmin();
+    const tenant = await requireAuth();
     if (tenant instanceof NextResponse) return tenant;
     const { usuarioId } = tenant;
 
     const ticketId = (await params).id;
-
     const body = await req.json();
-    const inputs = TicketAddMessageSchema.safeParse({ ...body, ticketId });
+
+    const inputs = TicketResponseSchema.safeParse({ ...body, ticketId });
 
     if (inputs.error) {
       return NextResponse.json(
@@ -31,16 +33,45 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       );
     }
 
-    const ticketMessage = await prisma.ticketMensagem.create({
+    const mensagem = await prisma.ticketMensagem.create({
       data: {
         ticketId: inputs.data.ticketId,
         usuarioId: usuarioId,
         mensagem: inputs.data.mensagem,
-        ...(body.interno && { interno: body.interno }),
+      },
+      include: {
+        ticket: {
+          select: {
+            titulo: true,
+          },
+        },
+        usuario: {
+          select: {
+            email: true,
+          },
+        },
       },
     });
 
-    return NextResponse.json({ data: ticketMessage, sucesso: true }, { status: 201 });
+    await prisma.ticket.update({
+      where: { id: ticketId },
+      data: { status: "EM_ATENDIMENTO" },
+    });
+
+    const htmlBody = emailBodies.chamado.nova_mensagem({
+      titulo: mensagem.ticket.titulo,
+      mensagem: inputs.data.mensagem,
+    });
+
+    if (mensagem.usuario?.email) {
+      await sendEmail({
+        to: mensagem.usuario.email,
+        subject: "Chamado cadastrado",
+        html: htmlBody,
+      });
+    }
+
+    return NextResponse.json({ data: mensagem, sucesso: true }, { status: 201 });
   } catch (error) {
     const msgError = error instanceof Error ? error.message : "ERRO_INESPERADO";
 

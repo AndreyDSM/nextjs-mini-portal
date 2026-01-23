@@ -1,49 +1,97 @@
-import { requireAdmin } from "@/core/auth/permissions";
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
+import { sendEmail } from "@/core/notification/email";
+import { emailBodies } from "@/core/notification/models-notifications";
 import { prisma } from "@brportais/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import z from "zod";
 
-const TicketIdSchema = z.uuidv4();
-
-export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const tenant = await requireAdmin();
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId, usuarioId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
 
-    const body = await req.json();
+    const { clienteId } = auth;
+
     const ticketId = (await params).id;
 
-    const ticketIdValid = TicketIdSchema.safeParse(ticketId).success;
-
-    if (!ticketIdValid) {
-      return NextResponse.json(
-        {
-          sucesso: false,
-          mensagem: "Id do chamado inválido",
+    const ticket = await prisma.ticket.findFirst({
+      where: {
+        id: ticketId,
+        clienteId: clienteId,
+      },
+      include: {
+        mensagens: {
+          include: {
+            usuario: { select: { nome: true } },
+            anexos: true,
+          },
+          orderBy: { criadoEm: "asc" },
         },
-        {
-          status: 400,
-        }
-      );
-    }
-
-    await prisma.ticket.update({
-      where: { id: ticketId, clienteId: clienteId },
-      data: {
-        responsavelId: usuarioId,
-        status: body.status,
-        ...(body.status === "RESOLVIDO" && {
-          resolvidoEm: new Date(),
-        }),
+        anexos: true,
       },
     });
 
-    return NextResponse.json({
-      sucesso: true,
-      mensagem: "Status do chamado atualizado.",
-    });
+    if (!ticket) {
+      return NextResponse.json({ error: "Chamado não encontrado" }, { status: 404 });
+    }
+
+    return NextResponse.json(ticket);
   } catch (error) {
+    const msgError = error instanceof Error ? error.message : "ERRO_INESPERADO";
+
+    return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
+
+    const ticketId = (await params).id;
+
+    const chamado = await prisma.ticket.update({
+      where: {
+        id: ticketId,
+        clienteId: clienteId,
+        status: "RESOLVIDO",
+        excluidoEm: null,
+      },
+      data: {
+        status: "FECHADO",
+        fechadoEm: new Date(),
+      },
+      include: {
+        usuario: {
+          select: {
+            email: true,
+          },
+        },
+      },
+    });
+
+    const htmlBody = emailBodies.chamado.atualizacao_status({
+      titulo: chamado.titulo,
+      status: chamado.status,
+    });
+
+    if (chamado.usuario?.email) {
+      await sendEmail({
+        to: chamado.usuario.email,
+        subject: "Atualização de status de chamado",
+        html: htmlBody,
+      });
+    }
+
+    return NextResponse.json({ sucesso: true, messagem: "Chamado fechado" });
+  } catch (error) {
+    console.log(error);
     const msgError = error instanceof Error ? error.message : "ERRO_INESPERADO";
 
     return NextResponse.json({ sucesso: false, erro: msgError }, { status: 500 });

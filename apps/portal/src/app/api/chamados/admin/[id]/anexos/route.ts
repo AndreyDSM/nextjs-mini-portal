@@ -1,4 +1,5 @@
-import { requireAuth } from "@/core/auth/permissions";
+import { guard } from "@/core/auth/guards";
+import { GLOBAL_ROLES } from "@/core/auth/perfisAcesso";
 import {
   allowedDocumentTypes,
   allowedImageTypes,
@@ -6,7 +7,7 @@ import {
 } from "@/core/storage/fileValidation";
 import { uploadFile } from "@/core/storage/uploadFile";
 import { prisma } from "@brportais/prisma";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 import { pt } from "zod/locales";
 
@@ -17,11 +18,14 @@ const TicketAnexoSchema = z.object({
   mensagemId: z.uuidv4().optional(),
 });
 
-export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const tenant = await requireAuth();
-    if (tenant instanceof NextResponse) return tenant;
-    const { clienteId } = tenant;
+    const auth = await guard(req, {
+      globalRoles: GLOBAL_ROLES.ADMIN_ONLY,
+    });
+    if (auth instanceof NextResponse) return auth;
+
+    const { clienteId } = auth;
 
     const ticketId = (await params).id;
 
