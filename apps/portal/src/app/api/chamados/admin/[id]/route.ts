@@ -12,13 +12,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     });
     if (auth instanceof NextResponse) return auth;
 
-    const { clienteId } = auth;
+    const { clienteId, usuarioId } = auth;
 
     const ticketId = (await params).id;
 
     const ticket = await prisma.ticket.findFirst({
       where: {
         id: ticketId,
+        usuarioId: usuarioId,
         clienteId: clienteId,
       },
       include: {
@@ -52,7 +53,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     });
     if (auth instanceof NextResponse) return auth;
 
-    const { clienteId } = auth;
+    const { clienteId, usuarioId } = auth;
 
     const ticketId = (await params).id;
 
@@ -60,6 +61,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
       where: {
         id: ticketId,
         clienteId: clienteId,
+        usuarioId: usuarioId,
         status: "RESOLVIDO",
         excluidoEm: null,
       },

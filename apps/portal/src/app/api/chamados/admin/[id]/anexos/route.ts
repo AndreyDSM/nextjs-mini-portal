@@ -25,7 +25,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     });
     if (auth instanceof NextResponse) return auth;
 
-    const { clienteId } = auth;
+    const { clienteId, usuarioId } = auth;
 
     const ticketId = (await params).id;
 
@@ -57,6 +57,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const ticket = await prisma.ticket.findFirst({
       where: {
         id: ticketId,
+        usuarioId: usuarioId,
         clienteId: clienteId,
       },
     });

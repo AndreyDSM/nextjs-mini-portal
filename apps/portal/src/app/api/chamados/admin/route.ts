@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
     });
     if (auth instanceof NextResponse) return auth;
 
-    const { clienteId } = auth;
+    const { clienteId, usuarioId } = auth;
 
     const { searchParams } = new URL(req.url);
 
@@ -89,7 +89,8 @@ export async function GET(req: NextRequest) {
     const skip = (pagina - 1) * limite;
 
     const where: Prisma.TicketWhereInput = {
-      clienteId,
+      clienteId: clienteId,
+      usuarioId: usuarioId,
       excluidoEm: null,
       ...(status && { status }),
       ...(propriedade && { propriedade }),
